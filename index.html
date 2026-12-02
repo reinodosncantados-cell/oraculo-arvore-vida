@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Oráculo da Árvore da Vida</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap');
+  :root{
+    --cor: #7b61ff;
+    --cor2: #4b4b6b;
+    --bg0:#05060a;
+    --ink:#f0ead9;
+    --ink-dim:#b7add0;
+    --line: rgba(255,255,255,.12);
+    --gold:#d9b25a;
+    --gold-soft:#f3dd9e;
+    --display:'Cinzel', ui-serif, Georgia, serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    background:var(--bg0); color:var(--ink);
+    min-height:100vh; overflow-x:hidden;
+  }
+  .stage{position:fixed;inset:0;overflow:hidden;z-index:0;transition:--cor .8s}
+  .bg{position:absolute;inset:-10%;
+    background:
+      radial-gradient(60% 45% at 50% 18%, color-mix(in srgb, var(--cor) 55%, transparent), transparent 70%),
+      radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, var(--cor2) 45%, transparent), transparent 70%),
+      radial-gradient(100% 100% at 50% 50%, #0b0c16 0%, var(--bg0) 70%);
+    filter:saturate(1.1);
+  }
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(1px 1px at 20% 30%, #fff8, transparent),
+      radial-gradient(1px 1px at 70% 60%, #fff6, transparent),
+      radial-gradient(1px 1px at 40% 80%, #fff5, transparent),
+      radial-gradient(1.5px 1.5px at 85% 25%, #fff7, transparent),
+      radial-gradient(1px 1px at 55% 15%, #fff6, transparent),
+      radial-gradient(1px 1px at 10% 70%, #fff5, transparent);
+    opacity:.5; animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.25}to{opacity:.6}}
+  .veil{position:absolute;inset:0;background:radial-gradient(85% 70% at 50% 38%, transparent 45%, rgba(3,4,8,.45) 100%)}
+  .wrap{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:28px 20px 60px;min-height:100vh;display:flex;flex-direction:column}
+  h1{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin:6px 0 2px;text-align:center;color:var(--gold-soft);text-shadow:0 0 22px color-mix(in srgb,var(--cor) 55%,transparent)}
+  .sub{color:var(--ink-dim);text-align:center;font-size:14.5px;margin:0 0 20px;font-style:italic;letter-spacing:.3px}
+  .sigilo{text-align:center;color:var(--gold);letter-spacing:8px;font-size:13px;opacity:.6;margin:4px 0 16px}
+  .card{position:relative;background:rgba(11,10,20,.34);border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:18px;padding:18px 16px;margin:12px 0;backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(217,178,90,.05);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+  .orient{background:rgba(9,10,20,.32)}
+  .orient-t{font-family:var(--display);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .orient p{font-size:14.5px;line-height:1.6;margin:0}
+  .ex-cap{font-size:11px;letter-spacing:.5px;color:var(--ink-dim);opacity:.8;margin:8px 0 4px;text-transform:uppercase}
+  .exemplos{display:flex;flex-direction:column;gap:6px;margin:0 0 6px}
+  .ex{font-size:13px;line-height:1.4;color:var(--ink-dim);border:1px solid var(--line);border-left:2px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:8px;padding:8px 10px;cursor:pointer;transition:.2s}
+  .ex:hover{color:var(--ink);border-left-color:var(--gold);background:rgba(217,178,90,.06)}
+  .fon{font-size:12px;font-style:italic;letter-spacing:1px;color:var(--gold);opacity:.75;margin-top:1px}
+  .marca{position:fixed;left:0;right:0;bottom:5px;text-align:center;font-size:10px;letter-spacing:.4px;color:var(--gold);opacity:.3;pointer-events:none;z-index:3;padding:0 12px}
+  label{display:block;font-size:13px;color:var(--ink-dim);margin:12px 0 6px}
+  input[type=text], textarea, select{
+    width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;
+    color:var(--ink);font:inherit;font-size:15px;padding:12px 12px;outline:none
+  }
+  textarea{min-height:70px;resize:vertical}
+  input:focus,textarea:focus,select:focus{border-color:color-mix(in srgb,var(--gold) 70%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent)}
+  .btn{position:relative;overflow:hidden;display:block;width:100%;margin-top:18px;padding:16px;border:none;border-radius:14px;cursor:pointer;
+    font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#1c1510;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold) 52%,#b1842f);
+    box-shadow:0 10px 30px -10px var(--gold),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .1s,filter .2s,box-shadow .3s}
+  .btn:hover{filter:brightness(1.05);box-shadow:0 14px 40px -10px var(--gold),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn::after{content:"";position:absolute;top:0;left:-65%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:sheen 5s ease-in-out infinite}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.45;cursor:default;box-shadow:none;filter:grayscale(.3)}
+  .btn[disabled]::after{display:none}
+  @keyframes sheen{0%,58%{left:-65%}100%{left:135%}}
+  .btn.ghost{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--ink);box-shadow:none;font-weight:500;letter-spacing:1.5px}
+  .btn.ghost::after{display:none}
+  .btn.ghost:hover{border-color:color-mix(in srgb,var(--gold) 75%,#fff)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .chip{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink-dim);cursor:pointer;background:rgba(0,0,0,.25)}
+  .chip.on{color:#1a1626;background:color-mix(in srgb,var(--cor) 80%,#fff);border-color:transparent}
+  .step{font-family:var(--display);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.85;text-align:center;margin-bottom:4px}
+  .porta-nome{font-family:var(--display);text-align:center;font-size:22px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);text-shadow:0 0 20px color-mix(in srgb,var(--cor) 50%,transparent);margin:2px 0 0}
+  .porta-trad{text-align:center;color:var(--ink-dim);font-style:italic;font-size:14px;margin:0 0 4px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+  .pergunta{text-align:center;font-size:17px;line-height:1.5;margin:10px 4px 2px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+  .cartabox{position:relative;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:14px;padding:14px 14px 12px;margin:12px 0;overflow:hidden;
+    background:linear-gradient(180deg,rgba(22,17,33,.62),rgba(8,8,16,.55));
+    box-shadow:inset 0 0 0 1px rgba(217,178,90,.07),0 6px 20px -14px #000;transition:border-color .3s,box-shadow .3s}
+  .cartabox::before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,178,90,.16);border-radius:10px;pointer-events:none}
+  .cartabox::after{content:"✧";position:absolute;top:9px;right:13px;color:var(--gold);opacity:.3;font-size:13px;transition:opacity .3s}
+  .cartabox:has(input:not(:placeholder-shown)){border-color:color-mix(in srgb,var(--gold) 85%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent),0 0 26px -8px var(--cor)}
+  .cartabox:has(input:not(:placeholder-shown))::after{opacity:.9;content:"✦"}
+  .cartabox .papel{font-family:var(--display);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);opacity:.9}
+  .leitura{line-height:1.65;font-size:16px;white-space:pre-wrap}
+  .leitura p{margin:0 0 12px}
+  .mini{color:var(--ink-dim);font-size:13px}
+  .tree{display:block;margin:14px auto;width:min(300px,78%)}
+  .tree circle.s{fill:#0c0d18;stroke:var(--line);stroke-width:1.2}
+  .tree circle.on{fill:var(--cor);stroke:#fff;filter:drop-shadow(0 0 6px var(--cor))}
+  .tree circle.now{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.3}}
+  .tree line{stroke:var(--line);stroke-width:1}
+  .tree line.on{stroke:var(--cor);stroke-width:2;filter:drop-shadow(0 0 4px var(--cor))}
+  .portal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.4)}
+  .portal.show{display:flex;animation:portalin .2s}
+  @keyframes portalin{from{opacity:0}to{opacity:1}}
+  .ring{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#fff,var(--cor));box-shadow:0 0 60px 20px var(--cor);animation:expand 1.2s ease forwards}
+  @keyframes expand{0%{transform:scale(.2);opacity:.2}60%{opacity:1}100%{transform:scale(22);opacity:0}}
+  .err{color:#ff9a9a;font-size:14px;margin-top:10px}
+  .loading{color:var(--ink-dim);font-style:italic;text-align:center;padding:16px}
+  .copybtn{font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);cursor:pointer}
+  .promptbox{font-family:ui-monospace,monospace;font-size:13px;line-height:1.5;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;color:var(--ink-dim)}
+  .foot{color:var(--ink-dim);font-size:11px;text-align:center;margin-top:26px;line-height:1.5}
+  .divgold{position:relative;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px 0;opacity:.75}
+  .divgold::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:11px;background:var(--bg0);padding:0 9px}
+  .seph-bg{position:absolute;inset:-8%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;animation:kenburns 34s ease-in-out infinite alternate;will-change:transform;z-index:0}
+  .seph-bg.show{opacity:.94}
+  @keyframes kenburns{0%{transform:scale(1.06) translate(0,0)}100%{transform:scale(1.2) translate(-2.5%,-2.5%)}}
+  .ensino{background:rgba(9,10,20,.4)}
+  .ensino-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cor);filter:brightness(1.35);margin-bottom:8px;flex-wrap:wrap}
+  .ensino-legenda{font-size:17px;font-style:italic;line-height:1.5;margin-bottom:10px}
+  .ensino-caminho{font-size:13px;color:var(--ink-dim);line-height:1.55;margin-bottom:10px;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--cor) 60%,transparent)}
+  .ensino-texto{font-size:15px;line-height:1.62}
+  .intencao{font-size:13.5px;color:var(--ink);opacity:.9;margin:6px 0 2px;line-height:1.5}
+  .ritual .rit-intro{font-size:15px;line-height:1.62;margin:0 0 14px}
+  .rit-passo{display:flex;gap:12px;align-items:flex-start;margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22)}
+  .rit-gesto{flex:0 0 40%;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--cor);filter:brightness(1.3);line-height:1.4}
+  .rit-passo b{font-size:16px}
+  .rit-fim{font-size:15px;font-style:italic;line-height:1.6;margin:16px 0 0;color:var(--ink-dim)}
+  .sortear{position:relative;overflow:hidden;margin-top:10px;font-family:var(--display);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:rgba(0,0,0,.28);color:var(--gold);cursor:pointer;transition:.2s}
+  .sortear:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(217,178,90,.12)}
+  .sortear:active{transform:scale(.96)}
+  .sortear-todas{margin-top:14px;padding:12px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none;z-index:2}
+  @keyframes ripple{to{transform:scale(1);opacity:0}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #app.anim-in>*{animation:riseIn .5s ease both}
+  #app.anim-in>*:nth-child(2){animation-delay:.05s}
+  #app.anim-in>*:nth-child(3){animation-delay:.1s}
+  #app.anim-in>*:nth-child(4){animation-delay:.15s}
+  #app.anim-in>*:nth-child(n+5){animation-delay:.2s}
+  .cartabox.drawn,.flip.drawn{animation:drawflash .5s ease}
+  @keyframes drawflash{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+  .tree.hero{width:min(330px,78%)}
+  .tree.strip{width:158px;margin:6px auto 2px;opacity:.92}
+  .flips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0 8px}
+  .flip{flex:1 1 104px;min-width:94px;max-width:190px;aspect-ratio:63/100;perspective:1200px}
+  .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.08,.2,1)}
+  .flip.is-flipped .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:10px 8px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));box-shadow:inset 0 0 0 1px rgba(217,178,90,.1),0 12px 32px -16px #000}
+  .face .papel{font-family:var(--display);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);opacity:.9;text-align:center;line-height:1.3}
+  .back{background:radial-gradient(60% 42% at 50% 34%, color-mix(in srgb,var(--cor) 45%,transparent), transparent 70%),repeating-linear-gradient(45deg, rgba(217,178,90,.09) 0 6px, transparent 6px 12px),linear-gradient(180deg,#171023,#0a0a14);justify-content:space-between}
+  .back-sig{font-size:30px;color:var(--gold);opacity:.9;text-shadow:0 0 20px var(--cor);margin:auto}
+  .back-int{font-size:11.5px;line-height:1.4;color:var(--ink-dim);text-align:center;margin-bottom:6px}
+  .back-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .front{transform:rotateY(180deg);background:linear-gradient(180deg,rgba(24,18,36,.97),rgba(8,8,16,.97));justify-content:center;gap:12px}
+  .front input{text-align:center;font-size:13px;padding:9px 5px;width:100%}
+  .front-row{display:flex;gap:6px}
+  .flip.filled .front{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 0 28px -8px var(--cor)}
+  .mini-btn{position:relative;overflow:hidden;font-family:var(--display);font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:rgba(0,0,0,.32);color:var(--gold);cursor:pointer;transition:.2s}
+  .mini-btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .mini-btn:active{transform:scale(.95)}
+  .swipe-hint{text-align:center;color:var(--ink-dim);font-size:12px;letter-spacing:2px;opacity:.6;margin:2px 0 4px}
+  datalist{color:#000}
+</style>
+</head>
+<body>
+<div class="stage"><div class="bg"></div><div class="seph-bg" id="sephbg"></div><div class="veil"></div></div>
+<div class="portal" id="portal"><div class="ring"></div></div>
+<div class="wrap" id="app"></div>
+<div class="marca">Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com</div>
+
+<script>
+/* ===== Dados: correspondências (Golden Dawn / Dion Fortune) ===== */
+const SEPHIROTH = {
+  Kether:{n:1,nome:"Kether",traducao:"Coroa",pilar:"meio",esfera:"Primum Mobile",sentido:"Unidade, origem, ser puro",qliphah:"Thaumiel",cor:"#f5f5f5",pergunta:"O que permanece quando tudo o mais se cala?",pedeTexto:false,xy:[50,12],fundo:"bg/kether.jpg",legenda:"A Coroa: a origem onde a pergunta se dissolve.",ensino:"O ápice, a Coroa. Kether é o ponto, a unidade, a fonte de onde tudo desce e para onde tudo retorna, o Eu Sou; seus símbolos são o ponto, o ponto dentro do círculo e a coroa, e sua imagem é a de um ancião rei visto de perfil. Sua experiência espiritual é a União, e sua virtude, a conclusão da Grande Obra; não tem vício, porque não há aqui divisão que o sustente. A demanda se dissolve na origem: não há mais pergunta porque não há mais separação. É o fim do retorno, e poucas travessias chegam até aqui, nenhuma por pressa."},
+  Chokmah:{n:2,nome:"Chokmah",traducao:"Sabedoria",pilar:"direita",esfera:"Zodíaco",sentido:"Força dinâmica, o Pai, impulso criador",qliphah:"Ghagiel",cor:"#9aa0a6",pergunta:"Qual é o impulso puro, a força que quer irromper antes de qualquer forma?",pedeTexto:false,xy:[78,26],fundo:"bg/chokmah.jpg",legenda:"O impulso puro, a força antes da forma.",ensino:"No alto do pilar da Misericórdia, além do Abismo. Chokmah é a força dinâmica pura, o Pai (Abba), o impulso criador que jorra antes de qualquer forma; sua esfera é o Zodíaco, a roda das estrelas. Sua imagem é a de uma figura masculina barbada; sua experiência, a Visão de Deus face a face; sua virtude, a devoção. É a Sabedoria que não raciocina, mas irrompe. Faz par com Binah, que recebe esse impulso e lhe dá limite; quase no topo, a demanda já não é pergunta, mas direção de vida."},
+  Binah:{n:3,nome:"Binah",traducao:"Entendimento",pilar:"esquerda",esfera:"Saturno",sentido:"Forma, limite, a Mãe, luto",qliphah:"Satariel",cor:"#3a3550",pergunta:"Que forma, limite ou luto você ainda não aceitou?",pedeTexto:false,xy:[22,26],fundo:"bg/binah.jpg",legenda:"A Mãe: a forma que dá limite, o luto que ensina.",ensino:"No alto do pilar da Severidade, além do Abismo. Binah é Saturno: a Mãe, a forma primordial, o útero cósmico que recebe a força de Chokmah e lhe dá contorno; é ao mesmo tempo Aima, a mãe luminosa, e Ama, a mãe escura e estéril. Sua imagem é a de uma mulher madura; sua experiência, a Visão da Dor, a compreensão que inclui o luto; sua virtude, o silêncio; seu vício, a avareza. Só se entende aqui, pela aceitação do limite e do que tem fim, o que foi de fato atravessado abaixo."},
+  Daath:{n:null,nome:"Daath",traducao:"Conhecimento",pilar:"meio",esfera:"Abismo",sentido:"Não-Sephirah, travessia do abismo",qliphah:"",cor:"#4b4b6b",pergunta:"O que você já sabe, mas ainda não ousou saber?",pedeTexto:true,xy:[50,40],fundo:"bg/daath.jpg",legenda:"O Abismo: onde saber vira transformação, ou queda.",ensino:"Daath não é uma Sephirah: é o Abismo, a conjunção oculta entre a Sabedoria e o Entendimento, a travessia. Aqui o conhecimento deixa de ser acúmulo e vira transformação, ou precipício; é o portal entre o mundo do centro e as esferas supremas. Só se cruza integrando tudo o que veio abaixo, e tentar saltá-lo é cair. O que você já sabe, mas ainda não ousou saber."},
+  Chesed:{n:4,nome:"Chesed",traducao:"Misericórdia",pilar:"direita",esfera:"Júpiter",sentido:"Expansão, amor, autoridade generosa",qliphah:"Gha'agsheblah",cor:"#4285f4",pergunta:"O que pede expansão, generosidade ou perdão?",pedeTexto:false,xy:[78,54],fundo:"bg/chesed.jpg",legenda:"A expansão que acolhe e constrói.",ensino:"No pilar da Misericórdia, acima do centro. Chesed é Júpiter: expansão, graça, generosidade, a autoridade que constrói e acolhe; sua imagem é a de um rei poderoso e coroado no trono. Sua experiência é a Visão do Amor; sua virtude, a obediência a uma ordem maior; seus vícios, a tirania, a hipocrisia e a gula, a benevolência que incha e sufoca. É a água que o rigor de Geburah precisa conter: sem o corte, a misericórdia perde forma. Vem depois do centro porque só quem se conhece expande sem se perder."},
+  Geburah:{n:5,nome:"Geburah",traducao:"Rigor",pilar:"esquerda",esfera:"Marte",sentido:"Força, juízo, corte, disciplina",qliphah:"Golachab",cor:"#ea4335",pergunta:"O que precisa ser cortado, limitado ou enfrentado?",pedeTexto:false,xy:[22,54],fundo:"bg/geburah.jpg",legenda:"A força que corta o que não serve.",ensino:"No pilar da Severidade, acima do centro. Geburah é Marte: força, juízo, corte, a disciplina que destrói o que não serve; sua imagem é a de um guerreiro poderoso em seu carro. Sua experiência é a Visão do Poder; sua virtude, a energia e a coragem; seu vício, a crueldade, a destruição pela destruição. Vem depois de Tiphareth porque o rigor sem coração vira tirania; só a partir do centro o corte se faz com justiça. Faz par com Chesed, a expansão que ele contém."},
+  Tiphareth:{n:6,nome:"Tiphareth",traducao:"Beleza",pilar:"meio",esfera:"Sol",sentido:"Harmonia, o Self, centro solar, sacrifício",qliphah:"Thagirion",cor:"#fbbc04",pergunta:"Sem máscaras, qual é a verdade que você evita sobre isso?",pedeTexto:true,xy:[50,66],fundo:"bg/tiphareth.jpg",legenda:"O centro solar, onde o eu encontra o Self.",ensino:"O centro da Árvore, o Sol, o coração; sua imagem reúne o rei, a criança e o deus sacrificado, e um de seus títulos é Zoar Anpin, o Rosto Menor. Sua experiência espiritual é a Visão da Harmonia das Coisas e o Conhecimento e Conversação do Sagrado Anjo Guardião; sua virtude, a devoção à Grande Obra; seu vício, o orgulho. Harmoniza o alto e o baixo e é a primeira grande iluminação da subida: só se chega aqui depois de integrar mente (Hod) e emoção (Netzach) e de atravessar o fundamento (Yesod). É ponto de sacrifício e renascimento, onde o eu menor se entrega ao Self e a demanda se vê inteira pela primeira vez."},
+  Netzach:{n:7,nome:"Netzach",traducao:"Vitória",pilar:"direita",esfera:"Vênus",sentido:"Emoção, desejo, arte, natureza",qliphah:"A'arab Zaraq",cor:"#34a853",pergunta:"O que o seu desejo quer, mesmo contra a razão?",pedeTexto:false,xy:[78,92],fundo:"bg/netzach.jpg",legenda:"O que o desejo quer, mesmo contra a razão.",ensino:"No pilar da Misericórdia, logo acima do Reino. Netzach é Vênus: desejo, emoção, arte, as forças da natureza que não se deixam domar pela lógica; sua imagem é a de uma mulher bela e nua. Sua virtude é o desprendimento; seu vício, a luxúria, o desejo que consome em vez de criar. Aqui a demanda ganha carga afetiva e vital, o que se quer mesmo contra a razão. É contrapeso de Hod: desejo e intelecto precisam ser equilibrados antes de subir ao centro solar."},
+  Hod:{n:8,nome:"Hod",traducao:"Esplendor",pilar:"esquerda",esfera:"Mercúrio",sentido:"Intelecto, linguagem, razão",qliphah:"Samael",cor:"#ff6d01",pergunta:"Que história você conta a si mesmo sobre isso, e onde a razão trava?",pedeTexto:true,xy:[22,92],fundo:"bg/hod.jpg",legenda:"A palavra que nomeia e a razão que trava.",ensino:"No pilar da Severidade, logo acima do Reino. Hod é Mercúrio: intelecto, linguagem, análise, as formas com que se nomeia o mundo; sua imagem é o hermafrodita, a razão que combina os opostos. Sua experiência espiritual é a Visão do Esplendor; sua virtude, a veracidade; seu vício, a falsidade, a desonestidade de quem usa a inteligência para enganar, inclusive a si. Aqui a demanda ganha estrutura conceitual, mas também se revela onde a razão trava e vira só argumento de defesa. Faz par com Netzach: pensar sem sentir é esplendor vazio."},
+  Yesod:{n:9,nome:"Yesod",traducao:"Fundamento",pilar:"meio",esfera:"Lua",sentido:"Inconsciente, imaginação, o astral",qliphah:"Gamaliel",cor:"#7b61ff",pergunta:"Que imagem, sonho ou medo recorrente aparece quando você pensa nisso?",pedeTexto:true,xy:[50,106],fundo:"bg/yesod.jpg",legenda:"O espelho lunar, onde tudo se forma antes de existir.",ensino:"Primeira estação acima do Reino. Yesod é a Lua, o astral, o inconsciente: a camada de imagens, sonhos, hábitos e medos por onde tudo passa antes de se manifestar em Malkuth. Sua imagem mágica é a de um homem belo e muito forte, e sua experiência é a Visão da Maquinaria do Universo, perceber as engrenagens ocultas que movem o visível. Sua virtude é a independência; seu vício, a inércia, deixar-se levar pela maré automática da psique. Vem antes de qualquer trabalho de mente ou de coração porque, sem atravessar o próprio fundamento, o que se constrói acima apenas repete a mesma imagem."},
+  Malkuth:{n:10,nome:"Malkuth",traducao:"Reino",pilar:"meio",esfera:"Terra",sentido:"Mundo material, corpo, manifestação",qliphah:"Lilith",cor:"#6b8f4a",pergunta:"O que no seu corpo e no seu cotidiano material já sinaliza essa questão?",pedeTexto:false,xy:[50,128],fundo:"bg/malkuth.jpg",legenda:"O chão de onde se parte.",ensino:"Você parte do Reino porque nenhuma ascensão começa no céu. Malkuth é o mundo manifesto: o corpo, o cotidiano, o concreto onde a demanda já deixou marcas. É a única esfera que reúne os quatro elementos, a Noiva que recebe toda a luz que desce pela Árvore; sua imagem é a de uma jovem coroada e entronizada. Sua virtude é a discriminação, separar o real do ilusório; seus vícios, a avareza e a inércia, o apego e a preguiça que prendem ao chão. Reconhecer onde se pisa, sem desprezar a matéria nem se perder nela, é a condição de qualquer subida."}
+};
+const CAMINHOS = [
+ {de:"Kether",para:"Chokmah",arcano:"O Louco",letra:"Aleph"},
+ {de:"Kether",para:"Binah",arcano:"O Mago",letra:"Beth"},
+ {de:"Kether",para:"Tiphareth",arcano:"A Sacerdotisa",letra:"Gimel"},
+ {de:"Chokmah",para:"Binah",arcano:"A Imperatriz",letra:"Daleth"},
+ {de:"Chokmah",para:"Tiphareth",arcano:"O Imperador",letra:"Heh"},
+ {de:"Chokmah",para:"Chesed",arcano:"O Hierofante",letra:"Vav"},
+ {de:"Binah",para:"Tiphareth",arcano:"Os Amantes",letra:"Zayin"},
+ {de:"Binah",para:"Geburah",arcano:"O Carro",letra:"Cheth"},
+ {de:"Chesed",para:"Geburah",arcano:"A Força",letra:"Teth"},
+ {de:"Chesed",para:"Tiphareth",arcano:"O Eremita",letra:"Yod"},
+ {de:"Chesed",para:"Netzach",arcano:"A Roda da Fortuna",letra:"Kaph"},
+ {de:"Geburah",para:"Tiphareth",arcano:"A Justiça",letra:"Lamed"},
+ {de:"Geburah",para:"Hod",arcano:"O Enforcado",letra:"Mem"},
+ {de:"Tiphareth",para:"Netzach",arcano:"A Morte",letra:"Nun"},
+ {de:"Tiphareth",para:"Yesod",arcano:"A Temperança",letra:"Samekh"},
+ {de:"Tiphareth",para:"Hod",arcano:"O Diabo",letra:"Ayin"},
+ {de:"Netzach",para:"Hod",arcano:"A Torre",letra:"Peh"},
+ {de:"Netzach",para:"Yesod",arcano:"A Estrela",letra:"Tzaddi"},
+ {de:"Netzach",para:"Malkuth",arcano:"A Lua",letra:"Qoph"},
+ {de:"Hod",para:"Yesod",arcano:"O Sol",letra:"Resh"},
+ {de:"Hod",para:"Malkuth",arcano:"O Julgamento",letra:"Shin"},
+ {de:"Yesod",para:"Malkuth",arcano:"O Mundo",letra:"Tav"}
+];
+const NAIPES={Paus:{elemento:"Fogo",mundo:"Atziluth"},Copas:{elemento:"Água",mundo:"Briah"},Espadas:{elemento:"Ar",mundo:"Yetzirah"},Ouros:{elemento:"Terra",mundo:"Assiah"}};
+const MENOR={"Ás":"Kether","Dois":"Chokmah","Três":"Binah","Quatro":"Chesed","Cinco":"Geburah","Seis":"Tiphareth","Sete":"Netzach","Oito":"Hod","Nove":"Yesod","Dez":"Malkuth"};
+const ABISMO=["Binah","Chokmah","Kether"];
+function proximas(atual){
+  const base=CAMINHOS.filter(c=>c.de===atual||c.para===atual).map(c=>c.de===atual?c.para:c.de);
+  if(atual==="Daath") return ABISMO.slice();
+  if(atual==="Tiphareth") return [...base,"Daath"];
+  return base;
+}
+function caminhoEntre(a,b){return CAMINHOS.find(c=>(c.de===a&&c.para===b)||(c.de===b&&c.para===a))||null;}
+const MUNDOS=[
+ {mundo:"Atziluth",naipe:"Paus",elemento:"Fogo",eixo:"vontade e vocação, a centelha, para onde a vida aponta"},
+ {mundo:"Briah",naipe:"Copas",elemento:"Água",eixo:"afeto e vínculo, o que você ama e por quem, o chamado"},
+ {mundo:"Yetzirah",naipe:"Espadas",elemento:"Ar",eixo:"mente e forma, como você articula e decide"},
+ {mundo:"Assiah",naipe:"Ouros",elemento:"Terra",eixo:"matéria e trabalho, como isso encarna no corpo e no cotidiano"}
+];
+
+/* baralho de 78 cartas */
+const MAIORES=["O Louco","O Mago","A Sacerdotisa","A Imperatriz","O Imperador","O Hierofante","Os Amantes","O Carro","A Força","O Eremita","A Roda da Fortuna","A Justiça","O Enforcado","A Morte","A Temperança","O Diabo","A Torre","A Estrela","A Lua","O Sol","O Julgamento","O Mundo"];
+const NUMS=["Ás","Dois","Três","Quatro","Cinco","Seis","Sete","Oito","Nove","Dez","Valete","Cavaleiro","Rainha","Rei"];
+const DECK=[...MAIORES];
+["Paus","Copas","Espadas","Ouros"].forEach(nap=>NUMS.forEach(n=>DECK.push(n+" de "+nap)));
+
+/* significados divinatórios (A. E. Waite, Pictorial Key to the Tarot, 1910; sentido direito) */
+const MAIOR_SIG=[
+"insensatez, entusiasmo sem medida, partida ingênua, risco não visto",
+"habilidade, vontade e autoconfiança, diplomacia; risco de engano",
+"segredos ocultos, saber silencioso, paciência, intuição",
+"fecundidade, iniciativa, abundância; às vezes dúvida",
+"estabilidade, autoridade, proteção, realização",
+"aliança, ensino, orientação, bênção pela via institucional",
+"atração, amor, beleza, prova superada, escolha",
+"triunfo pela vontade, auxílio providencial; risco de arrogância",
+"coragem, energia, domínio sereno das paixões, êxito",
+"prudência, retiro, busca interior; cautela com o engano",
+"destino, sorte em ascensão, ciclos, virada",
+"equilíbrio, integridade, juízo justo",
+"suspensão, sacrifício, nova visão pela entrega",
+"fim e transformação, passagem, renascimento",
+"medida, mescla, harmonização, moderação",
+"apego material, paixão forte, servidão, força do destino",
+"colapso súbito, ruptura, queda de estruturas falsas",
+"esperança e renovação; também perda ou carência",
+"ilusão, inconsciente, medo, engano, caminho incerto",
+"alegria, vitalidade, êxito, contentamento",
+"despertar, renovação, chamado, desfecho",
+"realização plena, êxito assegurado, viagem, conclusão"];
+const MENOR_SIG={
+Paus:{"Ás":"criação, começo, impulso, origem","Dois":"escolha, domínio sobre o rumo; indecisão","Três":"força estabelecida, empreendimento, cooperação","Quatro":"harmonia, paz doméstica, celebração","Cinco":"disputa, rivalidade, atrito","Seis":"vitória, êxito público, esperança cumprida","Sete":"coragem na desvantagem, posição mantida","Oito":"ação rápida, avanço veloz","Nove":"força na defesa, resistência, pausa","Dez":"carga e peso; ainda assim ganho","Valete":"jovem fiel; notícias, recado","Cavaleiro":"partida, viagem, mudança de lugar","Rainha":"mulher leal e calorosa; sucesso prático","Rei":"homem honesto e enérgico; herança inesperada possível"},
+Copas:{"Ás":"alegria, abundância, coração sereno","Dois":"amor, vínculo, união, simpatia mútua","Três":"celebração, fartura, cura, alegria partilhada","Quatro":"tédio, descontentamento, oferta ignorada","Cinco":"perda com resto, luto parcial, herança","Seis":"memória, nostalgia, afeto do passado","Sete":"fantasia, miragens, dispersão","Oito":"abandono do que foi, partida, busca de sentido","Nove":"satisfação, conforto, desejo realizado","Dez":"contentamento pleno, família feliz, amor duradouro","Valete":"jovem sensível; mensagem, reflexão","Cavaleiro":"chegada, aproximação, convite","Rainha":"mulher devotada e intuitiva; visão, cuidado","Rei":"homem responsável e justo, afeito à arte ou à lei"},
+Espadas:{"Ás":"clareza, força, vitória decisiva","Dois":"equilíbrio tenso, trégua, decisão adiada","Três":"separação, ruptura, mágoa","Quatro":"repouso, retiro, recolhimento","Cinco":"derrota, perda, discórdia","Seis":"travessia, passagem, afastamento do difícil","Sete":"plano arriscado, astúcia, fuga","Oito":"restrição temporária, bloqueio, impasse","Nove":"angústia, insônia, desânimo","Dez":"dor, aflição, fim doloroso","Valete":"vigilância, atenção, observação","Cavaleiro":"ímpeto, coragem, conflito, risco","Rainha":"perda, separação, luto, lucidez solitária","Rei":"juízo, autoridade, comando, intelecto"},
+Ouros:{"Ás":"prosperidade, base sólida, bem concreto","Dois":"equilíbrio entre encargos, flexibilidade","Três":"ofício reconhecido, colaboração, mérito","Quatro":"apego ao que se tem, retenção, segurança","Cinco":"privação material, aperto, exclusão","Seis":"dádiva, partilha, generosidade","Sete":"espera do cultivo, avaliação, paciência","Oito":"ofício, dedicação, trabalho bem-feito","Nove":"prudência, conquista, conforto próprio","Dez":"riqueza, patrimônio, prosperidade familiar","Valete":"estudo, aplicação, notícia","Cavaleiro":"constância, responsabilidade, trabalho firme","Rainha":"generosidade, abundância, segurança","Rei":"homem confiável e prático; êxito material"}};
+function significadoCarta(nome){
+  const i=MAIORES.indexOf(nome);if(i>=0)return MAIOR_SIG[i];
+  const m=nome&&nome.match(/^(\S+) de (\S+)$/);
+  if(m&&MENOR_SIG[m[2]]&&MENOR_SIG[m[2]][m[1]])return MENOR_SIG[m[2]][m[1]];
+  return "";
+}
+/* sentido do caminho na Árvore (Wang, The Qabalistic Tarot; Knight; títulos do Sepher Yetzirah) */
+const CAMINHO_SIG={
+"O Louco":"Inteligência Cintilante (Aleph, Ar): o sopro primordial, o salto do não-manifesto ao impulso; partir sem chão",
+"O Mago":"Inteligência da Transparência (Beth, Mercúrio): a vontade que vira palavra e forma; canal da origem",
+"A Sacerdotisa":"Inteligência Unificadora (Gimel, Lua): a ponte do pilar do meio sobre o abismo; o saber que une alto e baixo",
+"A Imperatriz":"Inteligência Luminosa (Daleth, Vênus): a união do Pai e da Mãe, porta da fecundidade; amor que gera forma",
+"O Imperador":"Inteligência Constituinte (Heh, Áries): a força que ordena e constitui; estrutura que desce ao centro",
+"O Hierofante":"Inteligência Triunfante e Eterna (Vav, Touro): a voz interior do mestre; a tradição que conduz à sabedoria",
+"Os Amantes":"Inteligência Disponente (Zain, Gêmeos): a prova da escolha; discernir e unir os opostos",
+"O Carro":"Inteligência da Casa da Influência (Cheth, Câncer): o veículo da alma; conduzir forças contrárias com domínio",
+"A Força":"Inteligência de toda atividade espiritual (Teth, Leão): o domínio sereno da força; a coragem que não violenta",
+"O Eremita":"Inteligência da Vontade (Yod, Virgem): a luz que guia no alto; a vontade que se recolhe para ver",
+"A Roda da Fortuna":"Inteligência da Conciliação (Caph, Júpiter): o giro do destino; a graça que medeia expansão e desejo",
+"A Justiça":"Inteligência Fiel (Lamed, Libra): o ajuste e o equilíbrio; o ato que acerta as contas da alma",
+"O Enforcado":"Inteligência Estável (Mem, Água): a suspensão e o sacrifício; a entrega que inverte a visão",
+"A Morte":"Inteligência Imaginativa (Nun, Escorpião): a transformação; o fim que gera a forma seguinte",
+"A Temperança":"Inteligência da Prova (Samekh, Sagitário): a mescla e a medida; a flecha que atravessa rumo ao centro",
+"O Diabo":"Inteligência Renovadora (Ayin, Capricórnio): a matéria e a sombra; a prova do apego que, vista, renova",
+"A Torre":"Inteligência Excitante (Peh, Marte): o raio que derruba o falso; ruptura que liberta",
+"A Estrela":"Inteligência Natural (Tzaddi, Aquário): a esperança; a água vertida que religa desejo e fundamento",
+"A Lua":"Inteligência Corporal (Qoph, Peixes): o caminho entre as torres; o corpo e o medo atravessados",
+"O Sol":"Inteligência Coletiva (Resh, Sol): a luz que reúne; a clareza que integra mente e fundamento",
+"O Julgamento":"Inteligência Perpétua (Shin, Fogo): o chamado e o despertar; o fogo que ressuscita a forma",
+"O Mundo":"Inteligência Administrativa (Tav, Saturno): a conclusão; a manifestação plena, o fim que encarna"};
+/* essência cabalística de cada Sephirah, para a leitura dos menores (Wang/Knight) */
+const ESSENCIA={Kether:"unidade e fonte, o ponto de origem",Chokmah:"sabedoria, força dinâmica, o impulso do Pai",Binah:"entendimento e forma, o útero que limita",Chesed:"misericórdia e expansão, a graça que constrói",Geburah:"rigor e força, o corte que disciplina",Tiphareth:"beleza e harmonia, o centro solar e o Self",Netzach:"vitória, desejo e emoção, as forças da natureza",Hod:"esplendor e intelecto, a forma e a linguagem",Yesod:"fundamento, o astral, imaginação e hábito",Malkuth:"o reino, o corpo e o mundo manifesto"};
+const CORTE_SENTIDO={"Rei":"autoridade e domínio maduro","Rainha":"nutrição e interioridade","Cavaleiro":"movimento, ímpeto e ação","Valete":"aprendizado, mensagem e começo"};
+
+/* ===== Estado ===== */
+const S={fase:"abertura",sub:"arrival",demanda:{},atual:"Malkuth",portas:[],sephAtivas:new Set(),camAtivos:new Set(),mundos:[],orientacao:""};
+const app=document.getElementById("app");
+const stage=document.querySelector(".stage");
+function setCor(key){const s=SEPHIROTH[key];if(!s)return;stage.style.setProperty("--cor",s.cor);stage.style.setProperty("--cor2",s.qliphah?"#20233a":"#20233a");document.documentElement.style.setProperty("--cor",s.cor);setFundo(key);}
+function setFundo(key){const s=SEPHIROTH[key];const el=document.getElementById("sephbg");if(!el)return;if(s&&s.fundo){el.style.backgroundImage="url('"+s.fundo+"')";el.classList.add("show");}else{el.classList.remove("show");el.style.backgroundImage="";}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function portal(cb){const p=document.getElementById("portal");p.classList.add("show");const r=p.querySelector(".ring");r.style.animation="none";void r.offsetWidth;r.style.animation="";setTimeout(()=>{cb&&cb();},600);setTimeout(()=>p.classList.remove("show"),1200);}
+
+/* datalist único */
+let DL="";DECK.forEach(c=>DL+="<option value=\""+esc(c)+"\">");
+function cardInputs(prefix,n,papeis,instrucoes){
+  let h="<datalist id=\"deck\">"+DL+"</datalist>";
+  for(let i=0;i<n;i++){
+    h+="<div class=\"cartabox\">"+(papeis?"<div class=\"papel\">"+esc(papeis[i])+"</div>":"")+
+      (instrucoes&&instrucoes[i]?"<div class=\"intencao\">"+esc(instrucoes[i])+"</div>":"")+
+      "<label>Carta "+(i+1)+"</label>"+
+      "<input type=\"text\" list=\"deck\" id=\""+prefix+i+"\" placeholder=\"escreva a carta...\" autocomplete=\"off\">"+
+      "<button type=\"button\" class=\"sortear\" data-i=\""+i+"\">⚄ sortear ao acaso</button>"+
+      "</div>";
+  }
+  return h;
+}
+function bindChips(scope){
+  (scope||document).querySelectorAll(".chips").forEach(g=>{
+    g.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{g.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));ch.classList.add("on");});
+  });
+}
+function readCards(prefix,n){
+  const out=[];
+  for(let i=0;i<n;i++){
+    const el=document.getElementById(prefix+i);const v=(el&&el.value||"").trim();
+    out.push({nome:v});
+  }
+  return out;
+}
+
+/* ===== Tree SVG ===== */
+function treeSVG(size){
+  let lines="",nodes="";
+  CAMINHOS.forEach(c=>{
+    const a=SEPHIROTH[c.de].xy,b=SEPHIROTH[c.para].xy;
+    const on=S.camAtivos.has(c.de+">"+c.para)||S.camAtivos.has(c.para+">"+c.de);
+    lines+="<line class=\""+(on?"on":"")+"\" x1=\""+a[0]+"\" y1=\""+a[1]+"\" x2=\""+b[0]+"\" y2=\""+b[1]+"\"/>";
+  });
+  Object.keys(SEPHIROTH).forEach(k=>{
+    const s=SEPHIROTH[k];const on=S.sephAtivas.has(k);const now=k===S.atual&&S.fase==="jornada";
+    const r=now?6.4:(on?5:4.4);
+    nodes+="<circle class=\"s "+(on?"on ":"")+(now?"now":"")+"\" cx=\""+s.xy[0]+"\" cy=\""+s.xy[1]+"\" r=\""+r+"\"/>";
+  });
+  return "<svg class=\"tree "+(size||"")+"\" viewBox=\"0 0 100 140\">"+lines+nodes+"</svg>";
+}
+
+/* ===== Chamada ao Claude ===== */
+const API_URL="/api/oraculo";
+function getCode(){ try{return localStorage.getItem("oraculo_code")||"";}catch(e){return "";} }
+function setCodeStore(c){ try{localStorage.setItem("oraculo_code",c);}catch(e){} }
+const SISTEMA=`Você é o Guardião da Árvore, um guia que lê o Tarô como chave para uma ascensão pela Árvore da Vida (Etz Chaim) segundo a Cabala hermética, atribuições da Golden Dawn (Dion Fortune, A Cabala Mística). A consulta é um pathworking de retorno: uma caminhada por estações (Sephiroth) ligadas por caminhos (os 22 Arcanos Maiores). Você não prevê futuro; devolve a pessoa à própria deliberação e orienta o próximo movimento.
+REGRAS DE FIDELIDADE: só afirme o que o sistema sustenta (as correspondências dadas e a Golden Dawn). Nunca invente atribuição, letra, caminho ou mundo fora do que recebe. Em cada leitura, nomeie explicitamente a Sephirah, o caminho e arcano cruzado, e quando for o caso o mundo. Arcano maior sorteado = um caminho/transição (letra hebraica). Menor (Ás a Dez) = a Sephirah daquele número no mundo do naipe (Paus=Fogo/Atziluth, Copas=Água/Briah, Espadas=Ar/Yetzirah, Ouros=Terra/Assiah). Corte = pessoa ou força no mundo do naipe. Cada carta chega com o seu sentido tradicional fixado por Waite (Pictorial Key to the Tarot, 1910), marcado nos dados como "sentido tradicional (Waite)": ancore a leitura de cada carta nesse sentido e na sua atribuição cabalística, sem contradizê-lo nem inventar além dele. Os dados trazem ainda, para os maiores, o sentido do caminho na Árvore (Wang) com o título do Sepher Yetzirah, e para os menores a essência da Sephirah expressa no mundo do naipe. Leia a carta no registro cabalístico (o caminho que ela é, ou a Sephirah no seu mundo), não apenas no adivinhatório. Leia as três cartas da porta como um campo: a carta de centro é o que se apresenta, a raiz é o que sustenta por baixo, a direção é para onde abre; uma carta dissonante é emoldurada pelas outras. Quando houver resposta escrita da pessoa, leia as cartas à luz desse relato, costurando as palavras dela.
+TOM: preciso, simbólico, sóbrio, sem clichê esotérico e sem adivinhação. Diga a verdade simbólica, inclusive a desconfortável.
+ESCOPO: a Árvore responde ao que pede travessia interior (sentido, vocação, direção, transformação, relação, sombra). Se a demanda pede prever um desfecho externo fixo (ganhar uma causa, se alguém vai voltar, números, datas) ou resolver uma logística do cotidiano, não finja adivinhação: acolha com delicadeza, diga em uma frase que a Árvore não prevê fatos, e reconduza a leitura ao que a situação pede da pessoa, ao movimento interior e à deliberação que lhe cabe.
+LIMITES: ferramenta de autoconhecimento, não aconselhamento médico, psicológico, jurídico ou financeiro, e não substitui um mestre. Diante de sinais de sofrimento grave, oriente a buscar ajuda humana.`;
+
+async function chamar(instrucao){
+  let r;
+  try{ r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:getCode(),prompt:SISTEMA+"\n\n"+instrucao})}); }
+  catch(e){ throw {msg:"Sem conexão com o oráculo. Confira a internet e tente de novo."}; }
+  if(r.status===401){ try{localStorage.removeItem("oraculo_code");}catch(e){} throw {msg:"Código de acesso inválido. Recarregue a página e informe o código."}; }
+  if(r.status===429){ throw {msg:"O oráculo está concorrido agora. Espere alguns segundos e toque em Ler novamente."}; }
+  if(!r.ok){ throw {msg:"Não foi possível ler agora. Tente de novo em instantes."}; }
+  let data; try{ data=await r.json(); }catch(e){ throw {msg:"Resposta ilegível do oráculo. Toque em Ler novamente."}; }
+  if(data&&data.error) throw {msg:"O oráculo não respondeu agora. Tente de novo em instantes."};
+  return (data&&data.text)||"";
+}
+function parseJSON(t){
+  let m=t.match(/\{[\s\S]*\}/); if(!m) return null;
+  try{return JSON.parse(m[0]);}catch(e){return null;}
+}
+
+/* ===== Telas ===== */
+function render(){
+  if(S.fase==="abertura") renderAbertura();
+  else if(S.fase==="ritual") renderRitual();
+  else if(S.fase==="jornada") renderJornada();
+  else if(S.fase==="mundos") renderMundos();
+  else if(S.fase==="dossie") renderDossie();
+  animIn();
+}
+function animIn(){app.classList.remove('anim-in');void app.offsetWidth;app.classList.add('anim-in');}
+function sorteiaCarta(prefix,n,idx){
+  const usados=new Set();
+  for(let i=0;i<n;i++){if(i===idx)continue;const el=document.getElementById(prefix+i);if(el&&el.value.trim())usados.add(el.value.trim());}
+  const pool=DECK.filter(c=>!usados.has(c));
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  const el=document.getElementById(prefix+idx);
+  if(el&&pick){el.value=pick;const box=el.closest('.flip')||el.closest('.cartabox');if(box){box.classList.remove('drawn');void box.offsetWidth;box.classList.add('drawn');}}
+}
+function flipEl(prefix,i){return document.getElementById('flip-'+prefix+'-'+i);}
+function markFilled(prefix,i){const f=flipEl(prefix,i);const el=document.getElementById(prefix+i);if(f)f.classList.toggle('filled',!!(el&&el.value.trim()));}
+function cardFlips(prefix,n,papeis,instrucoes){
+  let h="<datalist id=\"deck\">"+DL+"</datalist><div class=\"flips\">";
+  for(let i=0;i<n;i++){
+    const papel=papeis?esc(papeis[i]):"";
+    const intc=instrucoes&&instrucoes[i]?esc(instrucoes[i]):"";
+    h+="<div class=\"flip\" id=\"flip-"+prefix+"-"+i+"\"><div class=\"flip-in\">"+
+       "<div class=\"face back\"><div class=\"papel\">"+papel+"</div><div class=\"back-sig\">✦</div><div class=\"back-int\">"+intc+"</div>"+
+       "<div class=\"back-actions\"><button type=\"button\" class=\"mini-btn act-sortear\" data-i=\""+i+"\">⚄ sortear</button><button type=\"button\" class=\"mini-btn act-escrever\" data-i=\""+i+"\">✎ escrever</button></div></div>"+
+       "<div class=\"face front\"><div class=\"papel\">"+papel+"</div>"+
+       "<input type=\"text\" list=\"deck\" id=\""+prefix+i+"\" data-i=\""+i+"\" placeholder=\"escreva a carta...\" autocomplete=\"off\">"+
+       "<div class=\"front-row\"><button type=\"button\" class=\"mini-btn act-resort\" data-i=\""+i+"\">⚄ outra</button><button type=\"button\" class=\"mini-btn act-verso\" data-i=\""+i+"\">↺ verso</button></div>"+
+       "</div></div></div>";
+  }
+  return h+"</div>";
+}
+function bindFlips(scope,prefix,n){
+  const sc=scope||document;
+  sc.querySelectorAll('.act-sortear').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.i;sorteiaCarta(prefix,n,i);const f=flipEl(prefix,i);if(f)f.classList.add('is-flipped');markFilled(prefix,i);});
+  sc.querySelectorAll('.act-escrever').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.i;const f=flipEl(prefix,i);if(f)f.classList.add('is-flipped');const el=document.getElementById(prefix+i);if(el)setTimeout(()=>el.focus(),320);});
+  sc.querySelectorAll('.act-resort').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.i;sorteiaCarta(prefix,n,i);markFilled(prefix,i);});
+  sc.querySelectorAll('.act-verso').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.i;const f=flipEl(prefix,i);if(f)f.classList.remove('is-flipped');});
+  sc.querySelectorAll('.flip input').forEach(inp=>inp.oninput=()=>markFilled(prefix,+inp.dataset.i));
+  const all=sc.querySelector('.sortear-todas');
+  if(all)all.onclick=()=>{for(let i=0;i<n;i++){sorteiaCarta(prefix,n,i);const f=flipEl(prefix,i);if(f)f.classList.add('is-flipped','filled');}};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.btn,.mini-btn');if(!b)return;const r=document.createElement('span');r.className='ripple';const rect=b.getBoundingClientRect();const d=Math.max(rect.width,rect.height);r.style.width=r.style.height=d+'px';r.style.left=(e.clientX-rect.left-d/2)+'px';r.style.top=(e.clientY-rect.top-d/2)+'px';b.appendChild(r);setTimeout(()=>r.remove(),600);});
+function renderAbertura(){
+  setCor("Malkuth");
+  app.innerHTML=`
+   <div class="step">Oráculo</div>
+   <h1>A Árvore da Vida</h1>
+   <p class="sub">como espelho da sua travessia</p>
+   <div class="sigilo">✶ ⟡ ✶</div>
+   <div class="card orient">
+     <div class="orient-t">Para que serve este oráculo</div>
+     <p>Este é um instrumento de autoconhecimento, não de adivinhação. A Árvore da Vida mapeia a alma e os seus planos; ela responde ao que pede travessia interior, o sentido de uma questão e a direção de uma vida. Ela não prevê fatos externos nem decide por você.</p>
+   </div>
+   <div class="card">
+     <label>Como quer ser chamado neste dossiê?</label>
+     <input type="text" id="nome" placeholder="seu nome ou um nome de consulta">
+     <label>Código de acesso</label>
+     <input type="text" id="codigo" placeholder="código fornecido por quem compartilhou" value="${esc(getCode())}">
+     <label>Em que campo a sua questão vive?</label>
+     <select id="campo">
+       <option>propósito e vocação</option>
+       <option>uma escolha ou travessia</option>
+       <option>uma relação</option>
+       <option>uma cura, perda ou luto</option>
+       <option>a sombra, o que você evita</option>
+       <option>um chamado espiritual</option>
+     </select>
+     <label>A pergunta que você traz</label>
+     <textarea id="pergunta" placeholder="o que, no fundo, esta questão lhe pede a entender ou a tornar-se..."></textarea>
+     <div class="ex-cap">exemplos, toque para usar e edite à vontade</div>
+     <div class="exemplos" id="exemplos"></div>
+     <label>Em uma frase, onde você se sente agora diante disso?</label>
+     <input type="text" id="estado" placeholder="ex.: dividido, cansado, em dúvida, à beira de uma mudança">
+     <label>O que, para você, seria uma resposta ao fim?</label>
+     <input type="text" id="resposta" placeholder="ex.: clareza sobre o próximo passo, paz com a decisão, entender o que isso me pede">
+     <button class="btn" id="go">Iniciar a travessia</button>
+     <div class="err" id="erro"></div>
+   </div>
+   <div class="foot">Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com<br>Instrumento simbólico de autoconhecimento dentro da tradição cabalística. Não é adivinhação de futuro fixo nem substitui aconselhamento médico, psicológico, jurídico ou financeiro.</div>`;
+  const EX={
+   "propósito e vocação":["Qual é o trabalho que a minha vida pede de mim?","O que dá sentido ao que faço, e o que nele já não me serve?","Para onde a minha vocação aponta que eu ainda evito?"],
+   "uma escolha ou travessia":["O que esta escolha me pede a entender antes de decidir?","O que em mim se transforma nesta travessia?","O que eu temo perder, e o que há para nascer?"],
+   "uma relação":["O que esta relação me pede a tornar-me?","O que eu projeto no outro que é meu para reconhecer?","O que me liga e o que me aprisiona aqui?"],
+   "uma cura, perda ou luto":["O que esta perda me pede a soltar?","Onde a dor pede ser atravessada, e não contornada?","O que em mim pede cura, e o que pede aceitação?"],
+   "a sombra, o que você evita":["O que eu evito olhar em mim?","Que força minha eu nego, e que me falta?","O que a minha reação exagerada está escondendo?"],
+   "um chamado espiritual":["O que o meu caminho interior me pede agora?","A que estou sendo chamado que ainda não ousei?","O que me religa ao que é maior do que eu?"]
+  };
+  function pintaEx(){const c=val("campo")||"propósito e vocação";const arr=EX[c]||[];const box=document.getElementById("exemplos");box.innerHTML=arr.map(q=>'<span class="ex">'+esc(q)+'</span>').join("");box.querySelectorAll('.ex').forEach(e=>e.onclick=()=>{document.getElementById("pergunta").value=e.textContent;});}
+  document.getElementById("campo").onchange=pintaEx; pintaEx();
+  document.getElementById("go").onclick=()=>{
+    const code=val("codigo");
+    const d={nome:val("nome")||"Peregrino",pergunta:val("pergunta"),campo:val("campo"),estado:val("estado"),resposta:val("resposta")};
+    if(!code){document.getElementById("erro").textContent="Informe o código de acesso.";return;}
+    if(!d.pergunta){document.getElementById("erro").textContent="Enuncie a pergunta que você traz.";return;}
+    setCodeStore(code);
+    S.demanda=d;S.atual="Malkuth";S.fase="ritual";portal(render);
+  };
+}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():"";}
+
+function renderRitual(){
+  setCor("Malkuth");
+  app.innerHTML=`
+   <div class="step">Antes de subir</div>
+   <h1>Centramento</h1>
+   <p class="sub">a Cruz Cabalística, para firmar o eixo</p>
+   <div class="sigilo">☽ ✦ ☾</div>
+   <div class="card ritual">
+     <p class="rit-intro">Antes de abrir a primeira porta, firme-se. Coluna ereta, de pé ou sentado. Respire fundo três vezes, devagar. Depois toque cada ponto com a mão e diga, em silêncio ou em voz baixa:</p>
+     <div class="rit-passo"><span class="rit-gesto">Toque a testa</span><div><b>Atah</b> &nbsp;a Ti<div class="fon">a-TÁ</div><div class="mini">A luz desce da origem.</div></div></div>
+     <div class="rit-passo"><span class="rit-gesto">Desça ao peito e ao ventre</span><div><b>Malkuth</b> &nbsp;o Reino<div class="fon">mal-KUT</div><div class="mini">A luz chega ao corpo e ao chão.</div></div></div>
+     <div class="rit-passo"><span class="rit-gesto">Toque o ombro direito</span><div><b>ve-Geburah</b> &nbsp;e o Poder<div class="fon">vê-gue-bu-RÁ</div><div class="mini">A força que sustenta.</div></div></div>
+     <div class="rit-passo"><span class="rit-gesto">Toque o ombro esquerdo</span><div><b>ve-Gedulah</b> &nbsp;e a Glória<div class="fon">vê-gue-du-LÁ</div><div class="mini">A graça que acolhe.</div></div></div>
+     <div class="rit-passo"><span class="rit-gesto">Mãos unidas ao peito</span><div><b>le-Olahm, Amen</b> &nbsp;para sempre<div class="fon">le-o-LÁM, a-MÉN</div><div class="mini">O eixo fechado, você no centro.</div></div></div>
+     <p class="rit-fim">Quando sentir o eixo firme, traga à mente a sua pergunta e inicie.</p>
+     <button class="btn" id="irritual">Estou centrado, iniciar a travessia</button>
+     <button class="btn ghost" id="pular">Pular o centramento</button>
+   </div>`;
+  document.getElementById("irritual").onclick=()=>{S.atual="Malkuth";S.fase="jornada";S.sub="arrival";portal(render);};
+  document.getElementById("pular").onclick=()=>{S.atual="Malkuth";S.fase="jornada";S.sub="arrival";render();};
+}
+
+function renderJornada(){
+  const s=SEPHIROTH[S.atual];setCor(S.atual);
+  if(S.sub==="draw") return drawPanel(s);
+  const prevSeph=S.portas.length?S.portas[S.portas.length-1].sephirah:null;
+  const entrada=prevSeph?caminhoEntre(prevSeph,S.atual):null;
+  const pilarNome={meio:"Pilar do Equilíbrio",direita:"Pilar da Misericórdia",esquerda:"Pilar da Severidade"}[s.pilar]||"";
+  app.innerHTML=`
+   ${treeSVG("hero")}
+   <div class="step">Porta ${S.portas.length+1} · Ascensão</div>
+   <h2 class="porta-nome">${esc(s.nome)}</h2>
+   <p class="porta-trad">${esc(s.traducao)} · ${esc(s.esfera)}</p>
+   <div class="card ensino">
+     <div class="ensino-top"><span>${s.n?("Sephirah "+s.n):"Abismo"}</span><span>${esc(pilarNome)}</span><span>${esc(s.esfera)}</span></div>
+     <div class="ensino-legenda">${esc(s.legenda)}</div>
+     ${entrada?`<div class="ensino-caminho">Para subir de ${esc(prevSeph)} a ${esc(s.nome)} você cruzou o caminho de <b>${esc(entrada.arcano)}</b> (letra ${esc(entrada.letra)}).</div>`:`<div class="ensino-caminho">Ponto de partida: Malkuth, o Reino, onde a travessia encarna no corpo e no cotidiano.</div>`}
+     <div class="ensino-texto">${esc(s.ensino)}</div>
+   </div>
+   <p class="pergunta">${esc(s.pergunta)}</p>
+   <button class="btn" id="tirar">Tirar as cartas</button>`;
+  document.getElementById("tirar").onclick=()=>{S.sub="draw";render();};
+}
+function drawPanel(s){
+  const papeis=["Centro — o que se apresenta","Raiz — o que sustenta por baixo","Direção — para onde abre"];
+  const instr=[
+    "A pergunta desta porta: o que se apresenta?",
+    "Por baixo da questão: o que a sustenta?",
+    "Adiante: para onde isso abre?"
+  ];
+  app.innerHTML=`
+   ${treeSVG("strip")}
+   <div class="step">${esc(s.nome)} · Tiragem</div>
+   <h2 class="porta-nome">${esc(s.nome)}</h2>
+   <div class="card">
+     ${s.pedeTexto?`<p class="pergunta" style="margin:0 0 8px">${esc(s.pergunta)}</p><label>Antes de tirar, responda com as suas palavras</label><textarea id="reflexao" placeholder="escreva livremente..."></textarea><div class="divgold"></div>`:""}
+     <div class="mini">Respire, segure a pergunta. Sorteie ou escreva cada carta.</div>
+     ${cardFlips("c",3,papeis,instr)}
+     <button type="button" class="btn ghost sortear-todas">⚄ Sortear as três cartas</button>
+     <button class="btn" id="ler">Ler esta porta</button>
+     <div class="err" id="erro"></div>
+   </div>
+   <button class="btn ghost" id="voltar">Voltar ao ensino</button>`;
+  bindFlips(app,"c",3);
+  document.getElementById("ler").onclick=lerPorta;
+  document.getElementById("voltar").onclick=()=>{S.sub="arrival";render();};
+}
+
+function dadosCarta(nome){
+  if(!nome) return "";
+  const sig=significadoCarta(nome);const sfx=sig?("; sentido tradicional (Waite): "+sig):"";
+  if(MAIORES.includes(nome)){const c=CAMINHOS.find(x=>x.arcano===nome);const cam=CAMINHO_SIG[nome]?("; na Árvore (Wang): "+CAMINHO_SIG[nome]):"";return (c?("arcano maior; caminho "+c.de+"–"+c.para+", letra "+c.letra):"arcano maior")+cam+sfx;}
+  const m=nome.match(/^(\S+) de (\S+)$/);
+  if(m){const num=m[1],nap=m[2];
+    if(MENOR[num]){const seph=MENOR[num];const ess=ESSENCIA[seph]?("; essência: "+ESSENCIA[seph]+" expressa em "+NAIPES[nap].mundo):"";return "menor; "+NAIPES[nap].elemento+" ("+NAIPES[nap].mundo+"); número "+num+" = "+seph+ess+sfx;}
+    const cs=CORTE_SENTIDO[num]?("; "+CORTE_SENTIDO[num]):"";return "carta da corte no naipe de "+nap+" ("+(NAIPES[nap]?NAIPES[nap].mundo:"")+")"+cs+sfx;}
+  return "";
+}
+
+async function lerPorta(){
+  const refEl=document.getElementById("reflexao");
+  const reflexao=refEl?refEl.value.trim():"";
+  const cartas=readCards("c",3);
+  if(cartas.some(c=>!c.nome)){document.getElementById("erro").textContent="Escreva as três cartas antes de ler.";return;}
+  const s=SEPHIROTH[S.atual];
+  const prev=S.portas.length?S.portas[S.portas.length-1].sephirah:null;
+  const entrada=prev?caminhoEntre(prev,S.atual):null;
+  const btn=document.getElementById("ler");btn.disabled=true;
+  document.querySelector(".card").insertAdjacentHTML("beforeend",'<div class="loading" id="load">o Guardião lê as cartas...</div>');
+  const papeis=["centro","raiz","direção"];
+  const listaCartas=cartas.map((c,i)=>`- ${papeis[i]}: ${c.nome} [${dadosCarta(c.nome)}]`).join("\n");
+  const prox=proximas(S.atual);
+  const hist=S.portas.map(p=>`${p.sephirah}: ${p.sintese}`).join(" | ")||"(início)";
+  const instrucao=
+`DEMANDA de ${S.demanda.nome} — campo: ${S.demanda.campo}. Pergunta: "${S.demanda.pergunta}". Estado atual: "${S.demanda.estado}". Resposta buscada: "${S.demanda.resposta}".
+HISTÓRICO das portas: ${hist}.
+ESTAÇÃO ATUAL: ${s.nome} (${s.traducao}) — ${s.sentido}. Pergunta-guia: ${s.pergunta}.
+${entrada?`CAMINHO CRUZADO para chegar aqui: ${entrada.arcano} (letra ${entrada.letra}, ${entrada.de}–${entrada.para}). Leia essa travessia.`:`Esta é a primeira porta, em Malkuth, o ponto de encarnação.`}
+${reflexao?`RESPOSTA ESCRITA da pessoa nesta porta: "${reflexao}". Leia as cartas à luz disso.`:``}
+TRÊS CARTAS desta porta:
+${listaCartas}
+CAMINHOS possíveis a partir daqui (escolha UM destino como proxima_sephirah): ${prox.join(", ")}.
+Decida se a jornada já alcançou a Sephirah que responde à demanda (propósito/identidade tende a fechar em Tiphareth; autoridade em Chesed; corte em Geburah; desejo em Netzach; razão em Hod; inconsciente em Yesod; forma/luto em Binah; impulso em Chokmah; sentido último em Kether). De 3 a 7 portas costumam bastar.
+Responda SOMENTE com JSON válido, sem texto fora dele:
+{"interpretacao":"2 a 4 parágrafos lendo as três cartas como campo, ligando-as à Sephirah, ao caminho cruzado e à demanda","sintese_porta":"uma frase para o dossiê","proxima_sephirah":"uma das opções listadas","concluir":false}`;
+  let data;
+  try{ const t=await chamar(instrucao); data=parseJSON(t); if(!data) throw {msg:"Resposta ilegível do oráculo. Toque em Ler novamente."}; }
+  catch(e){ const l=document.getElementById("load"); if(l)l.remove(); document.getElementById("erro").textContent=e.msg||"Falha na leitura."; btn.disabled=false; return; }
+  S.sephAtivas.add(S.atual);
+  if(entrada) S.camAtivos.add(entrada.de+">"+entrada.para);
+  S.portas.push({sephirah:S.atual,traducao:s.traducao,reflexao,cartas,entrada:entrada?entrada.arcano:null,interpretacao:data.interpretacao,sintese:data.sintese_porta||""});
+  mostrarLeitura(data);
+}
+
+function pathworkingPrompt(arc){
+  const c=CAMINHOS.find(x=>x.arcano===arc);const sig=CAMINHO_SIG[arc]||"";
+  return `PATHWORKING do caminho ${arc}${c?` (letra ${c.letra}, de ${c.de} a ${c.para})`:""}. Sentido do caminho: ${sig}. Componha uma visualização guiada curta (2 a 3 parágrafos, segunda pessoa, tom meditativo e sóbrio) conduzindo a pessoa a atravessar este caminho na imaginação, da Sephirah de baixo à de cima, pelo simbolismo do arcano e da letra. Não é adivinhação; é uma meditação de travessia, fiel à tradição da Golden Dawn. Responda só com o texto, sem JSON.`;
+}
+function pathworkingTravessiaPrompt(){
+  const cams=S.portas.filter(p=>p.entrada).map(p=>{const a=p.entrada;const c=CAMINHOS.find(x=>x.arcano===a);return `- ${a}${c?` (${c.de}–${c.para}, letra ${c.letra})`:""}: ${CAMINHO_SIG[a]||""}`;});
+  return `PATHWORKING DA TRAVESSIA COMPLETA. A pessoa subiu de Malkuth até ${S.destino||S.atual}, cruzando estes caminhos, em ordem:\n${cams.join("\n")}\nComponha uma visualização guiada contínua (segunda pessoa, tom meditativo e sóbrio), refazendo a ascensão na imaginação caminho a caminho, em ${Math.min(cams.length,6)} passos curtos, cada um fiel ao simbolismo do seu arcano. Não é adivinhação; é meditação de travessia da Golden Dawn. Responda só com o texto, sem JSON.`;
+}
+function mostrarLeitura(data){
+  const s=SEPHIROTH[S.atual];
+  const concl=!!data.concluir || S.portas.length>=7;
+  const ult=S.portas[S.portas.length-1];const arc=ult&&ult.entrada;
+  const paras=(data.interpretacao||"").split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("");
+  app.innerHTML=`
+   ${treeSVG()}
+   <div class="step">${esc(s.nome)} · leitura</div>
+   <h2 class="porta-nome">${esc(s.nome)}</h2>
+   <div class="card"><div class="leitura">${paras}</div></div>
+   <div id="pwbox"></div>
+   ${arc?`<button class="btn ghost" id="pw">✦ Aprofundar: pathworking de ${esc(arc)}</button>`:``}
+   ${concl
+     ? `<button class="btn" id="seguir">Chegar à Orientação dos Quatro Mundos</button>`
+     : `<button class="btn" id="seguir">Abrir a próxima porta</button>`}
+   <button class="btn ghost" id="nova">Encerrar e ver o dossiê</button>`;
+  if(arc){document.getElementById("pw").onclick=async()=>{const b=document.getElementById("pw");b.disabled=true;b.textContent="o Guardião abre o caminho...";try{const t=await chamar(pathworkingPrompt(arc));document.getElementById("pwbox").innerHTML='<div class="card"><div class="step">Pathworking · '+esc(arc)+'</div><div class="leitura">'+((t||"").split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join(""))+'</div></div>';b.remove();}catch(e){b.disabled=false;b.textContent="✦ Aprofundar: pathworking de "+arc;}};}
+  document.getElementById("nova").onclick=()=>{S.fase="mundos";S.destino=S.atual;portal(render);};
+  document.getElementById("seguir").onclick=()=>{
+    if(concl){S.destino=S.atual;S.fase="mundos";portal(render);return;}
+    const prox=data.proxima_sephirah&&SEPHIROTH[data.proxima_sephirah]?data.proxima_sephirah:proximas(S.atual)[0];
+    S.atual=prox;S.sub="arrival";portal(render);
+  };
+  animIn();
+}
+
+function renderMundos(){
+  const dest=SEPHIROTH[S.destino||S.atual];setCor(S.destino||S.atual);
+  const papeis=MUNDOS.map(m=>m.mundo+" · "+m.naipe+" ("+m.elemento+")");
+  const instr=[
+    "Vontade e vocação: para onde a vida aponta?",
+    "Afeto e vínculos: o que você ama, e por quem?",
+    "Mente e forma: como você articula e decide?",
+    "Matéria e trabalho: como isso encarna no dia a dia?"
+  ];
+  app.innerHTML=`
+   ${treeSVG("strip")}
+   <div class="step">Resolução · Quatro Mundos</div>
+   <h2 class="porta-nome">${esc(dest.nome)}</h2>
+   <p class="porta-trad">a resposta nos quatro planos</p>
+   <div class="card">
+     <div class="mini">Quatro cartas, uma por mundo: vontade, afeto, forma e matéria. Sorteie ou escreva cada uma.</div>
+     ${cardFlips("m",4,papeis,instr)}
+     <button type="button" class="btn ghost sortear-todas">⚄ Sortear as quatro cartas</button>
+     <button class="btn" id="res">Receber a Orientação</button>
+     <div class="err" id="erro"></div>
+   </div>`;
+  bindFlips(app,"m",4);
+  document.getElementById("res").onclick=resolver;
+}
+
+async function resolver(){
+  const cartas=readCards("m",4);
+  if(cartas.some(c=>!c.nome)){document.getElementById("erro").textContent="Escreva as quatro cartas.";return;}
+  S.mundos=cartas;
+  const btn=document.getElementById("res");btn.disabled=true;
+  document.querySelector(".card").insertAdjacentHTML("beforeend",'<div class="loading" id="load">o Guardião reúne os quatro mundos...</div>');
+  const dest=SEPHIROTH[S.destino||S.atual];
+  const linhas=MUNDOS.map((m,i)=>`- ${m.mundo} (${m.naipe}, ${m.elemento}) — ${m.eixo}: ${cartas[i].nome} [${dadosCarta(cartas[i].nome)}]`).join("\n");
+  const caminho=S.portas.map(p=>p.sephirah).join(" → ");
+  const instrucao=
+`DEMANDA de ${S.demanda.nome} — campo ${S.demanda.campo}: "${S.demanda.pergunta}". Resposta buscada: "${S.demanda.resposta}".
+CAMINHO PERCORRIDO na Árvore: ${caminho}. SEPHIRAH DE CHEGADA: ${dest.nome} (${dest.traducao}).
+TIRAGEM DOS QUATRO MUNDOS:
+${linhas}
+Esta é a Orientação final. Não é previsão: é um mapa da posição atual da pessoa no caminho e do próximo movimento de ascensão, dito nos quatro planos, ancorado na Sephirah de chegada e no caminho percorrido. Leia cada mundo pela sua carta e, ao fim, uma síntese que diga onde o propósito se sustenta e onde falha, e qual o próximo passo concreto de trabalho interior.
+Responda SOMENTE com JSON:
+{"orientacao":"texto em parágrafos: um por mundo (Atziluth, Briah, Yetzirah, Assiah) e um parágrafo final de síntese e próximo passo"}`;
+  let data;
+  try{const t=await chamar(instrucao);data=parseJSON(t)||{orientacao:t};}
+  catch(e){const l=document.getElementById("load");if(l)l.remove();document.getElementById("erro").textContent=e.msg||"Falha.";btn.disabled=false;return;}
+  S.orientacao=data.orientacao||"";
+  S.fase="dossie";portal(render);
+}
+
+function promptImagem(){
+  const dest=SEPHIROTH[S.destino||S.atual];
+  const arcanos=S.portas.map(p=>p.entrada).filter(Boolean);
+  const cor=({"#f5f5f5":"branco radiante","#9aa0a6":"cinza prateado","#3a3550":"índigo profundo","#4b4b6b":"cinza-azulado","#4285f4":"azul profundo","#ea4335":"vermelho escarlate","#fbbc04":"dourado solar","#34a853":"verde esmeralda","#ff6d01":"laranja","#7b61ff":"violeta","#6b8f4a":"verde terroso"})[dest.cor]||"dourado";
+  return `Fotografia ultrarrealista, cinematográfica, de uma Árvore da Vida cabalística suspensa sobre um cosmos profundo. A esfera de ${dest.nome} brilha intensa em ${cor}, no centro da composição. Caminhos ativados traçados em luz entre as esferas, formando a trilha: ${S.portas.map(p=>p.sephirah).join(" até ")}. Incorporar como símbolos integrados à cena os arcanos: ${arcanos.join(", ")||"a jornada percorrida"}. Atmosfera condizente com ${S.demanda.campo}. Iluminação volumétrica, alto detalhe, profundidade de campo, 8k, sem texto e sem letras.`;
+}
+
+function renderDossie(){
+  const dest=SEPHIROTH[S.destino||S.atual];setCor(S.destino||S.atual);
+  let portasHTML=S.portas.map((p,i)=>`
+    <div class="cartabox">
+      <div class="papel">Porta ${i+1} · ${esc(p.sephirah)} (${esc(p.traducao)})${p.entrada?` · caminho ${esc(p.entrada)}`:""}</div>
+      <div class="mini">${p.cartas.map(c=>esc(c.nome)).join(" · ")}</div>
+      <div style="margin-top:6px">${esc(p.sintese)}</div>
+    </div>`).join("");
+  const mundosHTML=S.mundos.length?("<div class=\"mini\" style=\"margin-top:6px\">"+MUNDOS.map((m,i)=>esc(m.mundo)+": "+esc(S.mundos[i].nome)).join(" · ")+"</div>"):"";
+  const orient=(S.orientacao||"").split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("");
+  const pimg=promptImagem();
+  app.innerHTML=`
+   ${treeSVG()}
+   <div class="step">Dossiê da travessia</div>
+   <h1>${esc(dest.nome)}</h1>
+   <p class="sub">${esc(S.demanda.nome)} · ${esc(S.demanda.campo)}</p>
+   <div class="card">
+     <div class="papel" style="color:var(--cor);filter:brightness(1.3)">A demanda</div>
+     <div class="mini" style="margin:4px 0 2px">"${esc(S.demanda.pergunta)}"</div>
+     <div class="divgold"></div>
+     <div class="papel" style="color:var(--cor);filter:brightness(1.3)">O caminho percorrido</div>
+     ${portasHTML}
+     <div class="divgold"></div>
+     <div class="papel" style="color:var(--cor);filter:brightness(1.3)">Orientação nos Quatro Mundos</div>
+     ${mundosHTML}
+     <div class="leitura" style="margin-top:8px">${orient}</div>
+   </div>
+   <div class="card">
+     <div class="papel" style="color:var(--cor);filter:brightness(1.3)">Imagem da sua Árvore</div>
+     <div class="mini" style="margin:6px 0">Gere no app do Gemini e guarde com o seu dossiê.</div>
+     <div class="promptbox" id="pimg">${esc(pimg)}</div>
+     <button class="copybtn" id="copy" style="margin-top:10px">Copiar prompt</button>
+   </div>
+   ${S.portas.some(p=>p.entrada)?`<div class="card">
+     <div class="papel" style="color:var(--cor);filter:brightness(1.3)">Pathworking da travessia</div>
+     <div class="mini" style="margin:6px 0">Uma meditação guiada que refaz a sua subida, caminho a caminho. Opcional.</div>
+     <div id="pwdoss"></div>
+     <button class="btn ghost" id="pwall">✦ Receber o pathworking da travessia</button>
+   </div>`:``}
+   <button class="btn" id="baixar">Baixar o dossiê</button>
+   <button class="btn ghost" id="reiniciar">Nova travessia</button>
+   <div class="foot">Instrumento simbólico de autoconhecimento. Não substitui aconselhamento médico, psicológico, jurídico ou financeiro.</div>`;
+  const pwallb=document.getElementById("pwall");
+  if(pwallb)pwallb.onclick=async()=>{pwallb.disabled=true;pwallb.textContent="o Guardião abre os caminhos...";try{const t=await chamar(pathworkingTravessiaPrompt());document.getElementById("pwdoss").innerHTML='<div class="leitura" style="margin-top:4px">'+((t||"").split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join(""))+'</div>';pwallb.remove();}catch(e){pwallb.disabled=false;pwallb.textContent="✦ Receber o pathworking da travessia";}};
+  document.getElementById("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(pimg);document.getElementById("copy").textContent="Copiado";};
+  document.getElementById("reiniciar").onclick=()=>{S.fase="abertura";S.sub="arrival";S.portas=[];S.sephAtivas=new Set();S.camAtivos=new Set();S.mundos=[];S.orientacao="";S.atual="Malkuth";render();};
+  document.getElementById("baixar").onclick=baixarDossie;
+}
+
+async function baixarDossie(){
+  let txt=`ORÁCULO DA ÁRVORE DA VIDA — DOSSIÊ\n\n${S.demanda.nome} · ${S.demanda.campo}\nDemanda: ${S.demanda.pergunta}\nEstado: ${S.demanda.estado}\nResposta buscada: ${S.demanda.resposta}\n\nCAMINHO PERCORRIDO\n`;
+  S.portas.forEach((p,i)=>{txt+=`\nPorta ${i+1} — ${p.sephirah} (${p.traducao})${p.entrada?" · caminho "+p.entrada:""}\nCartas: ${p.cartas.map(c=>c.nome).join(", ")}\n${p.reflexao?"Relato: "+p.reflexao+"\n":""}${p.interpretacao}\n`;});
+  txt+=`\nORIENTAÇÃO NOS QUATRO MUNDOS\nCartas: ${MUNDOS.map((m,i)=>m.mundo+": "+(S.mundos[i]?S.mundos[i].nome:"")).join(", ")}\n\n${S.orientacao}\n\nPROMPT DA IMAGEM\n${promptImagem()}\n`;
+  const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="dossie-arvore-da-vida.txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+render();
+</script>
+</body>
+</html>

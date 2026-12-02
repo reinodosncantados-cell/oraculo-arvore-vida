@@ -1,0 +1,7 @@
+{
+  "name": "oraculo-arvore-da-vida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oraculo da Arvore da Vida - versao hospedada (Gemini)",
+  "engines": { "node": ">=18.x" }
+}
