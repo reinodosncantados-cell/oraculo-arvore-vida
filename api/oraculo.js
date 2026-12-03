@@ -1,13 +1,17 @@
-// Backend do Oráculo da Árvore da Vida — chama a API do Gemini com a chave do servidor.
+// Backend do Oráculo da Árvore da Vida e do Campo — chama a API do Gemini com a chave do servidor.
 // A chave NUNCA vai para a página; fica só aqui, nas variáveis de ambiente.
 //
 // Variáveis de ambiente (configuradas no painel da hospedagem, nunca no código):
 //   GEMINI_API_KEY     — a sua chave do Google AI Studio (obrigatória)
 //   ACCESS_CODE        — o código de acesso que você entrega aos testadores (obrigatório)
 //   GEMINI_MODEL       — opcional; padrão "gemini-3.5-flash-lite" (modelo de texto gratuito atual)
-//   GEMINI_IMAGE_MODEL — opcional; padrão "gemini-2.5-flash-image" (Nano Banana, imagem gratuita com limite diário)
+//   GEMINI_MODEL_DEEP  — opcional; modelo de texto mais forte usado só nas chamadas pesadas
+//                        (elenco, leitura, devolutiva). Exige cobrança ativa na conta Gemini.
+//                        Se não for definido, ou se a chamada falhar, cai para GEMINI_MODEL.
+//   GEMINI_IMAGE_MODEL — opcional; padrão "gemini-2.5-flash-image" (Nano Banana, imagem com limite)
 //
-// A página manda { code, prompt } para texto, ou { code, prompt, kind:"image" } para gerar imagem.
+// A página manda { code, prompt } para texto gratuito; { code, prompt, model:"deep" } para texto
+// com o modelo forte; ou { code, prompt, kind:"image" } para gerar imagem.
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -18,6 +22,7 @@ module.exports = async (req, res) => {
   const KEY = process.env.GEMINI_API_KEY || "";
   const ACCESS = process.env.ACCESS_CODE || "";
   const TEXT_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const DEEP_MODEL = process.env.GEMINI_MODEL_DEEP || "";
   const IMAGE_MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
 
   let body = req.body;
@@ -39,15 +44,11 @@ module.exports = async (req, res) => {
   if (prompt.length > 20000) { res.status(413).json({ error: "too_long" }); return; }
 
   const wantImage = body.kind === "image";
-  const MODEL = wantImage ? IMAGE_MODEL : TEXT_MODEL;
-  const generationConfig = wantImage
-    ? { responseModalities: ["TEXT", "IMAGE"] }
-    : { temperature: 0.9, maxOutputTokens: 2048 };
+  const wantDeep = body.model === "deep";
 
-  const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(MODEL) + ":generateContent?key=" + encodeURIComponent(KEY);
-
-  try {
+  async function callModel(modelName, generationConfig) {
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(KEY);
     const gr = await fetch(url, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -56,30 +57,50 @@ module.exports = async (req, res) => {
         generationConfig
       })
     });
+    return gr;
+  }
 
-    if (gr.status === 429) { res.status(429).json({ error: "rate_limited" }); return; }
-    if (!gr.ok) {
-      const t = await gr.text();
-      res.status(502).json({ error: "upstream", detail: t.slice(0, 300) });
-      return;
-    }
-
-    const gj = await gr.json();
-    const cand = (gj.candidates || [])[0] || {};
-    const parts = (cand.content && cand.content.parts) || [];
-
-    if (wantImage) {
-      const img = parts.find(p => p.inlineData && p.inlineData.data) ||
-                  parts.find(p => p.inline_data && p.inline_data.data);
+  // ---- Imagem ----
+  if (wantImage) {
+    try {
+      const gr = await callModel(IMAGE_MODEL, { responseModalities: ["TEXT", "IMAGE"] });
+      if (gr.status === 429) { res.status(429).json({ error: "rate_limited" }); return; }
+      if (!gr.ok) { const t = await gr.text(); res.status(502).json({ error: "upstream", detail: t.slice(0, 300) }); return; }
+      const gj = await gr.json();
+      const parts = (((gj.candidates || [])[0] || {}).content || {}).parts || [];
+      const img = parts.find(p => (p.inlineData && p.inlineData.data) || (p.inline_data && p.inline_data.data));
       const inline = img && (img.inlineData || img.inline_data);
       if (!inline || !inline.data) { res.status(502).json({ error: "no_image" }); return; }
       const mime = inline.mimeType || inline.mime_type || "image/png";
       res.status(200).json({ image: "data:" + mime + ";base64," + inline.data });
-      return;
+    } catch (e) {
+      res.status(500).json({ error: "server", detail: String(e).slice(0, 300) });
     }
+    return;
+  }
 
-    const text = parts.map(p => p.text || "").join("");
-    res.status(200).json({ text });
+  // ---- Texto ----
+  const genDeep = { temperature: 0.8, maxOutputTokens: 4096 };
+  const genBase = { temperature: 0.9, maxOutputTokens: 2048 };
+
+  async function readText(gr) {
+    const gj = await gr.json();
+    const parts = (((gj.candidates || [])[0] || {}).content || {}).parts || [];
+    return parts.map(p => p.text || "").join("");
+  }
+
+  try {
+    // Chamada pesada: tenta o modelo forte; se não houver ou falhar, cai para o gratuito.
+    if (wantDeep && DEEP_MODEL) {
+      try {
+        const gr = await callModel(DEEP_MODEL, genDeep);
+        if (gr.ok) { res.status(200).json({ text: await readText(gr), model: "deep" }); return; }
+      } catch (e) { /* cai para o gratuito abaixo */ }
+    }
+    const gr = await callModel(TEXT_MODEL, wantDeep ? genDeep : genBase);
+    if (gr.status === 429) { res.status(429).json({ error: "rate_limited" }); return; }
+    if (!gr.ok) { const t = await gr.text(); res.status(502).json({ error: "upstream", detail: t.slice(0, 300) }); return; }
+    res.status(200).json({ text: await readText(gr), model: "base" });
   } catch (e) {
     res.status(500).json({ error: "server", detail: String(e).slice(0, 300) });
   }
