@@ -375,7 +375,7 @@ async function gerarImagem(prompt){
   try{ r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:getCode(),prompt:prompt,kind:"image"})}); }
   catch(e){ throw {msg:"Sem conexão com o oráculo."}; }
   if(r.status===401){ try{localStorage.removeItem("oraculo_code");}catch(e){} throw {msg:"Código de acesso inválido."}; }
-  if(r.status===429){ throw {msg:"O limite gratuito de imagens do dia foi atingido. Use o prompt abaixo para gerar a imagem no app do Gemini."}; }
+  if(r.status===429){ throw {msg:"A geração automática de imagem não está disponível no plano gratuito. Use o prompt abaixo para criar a imagem, de graça, no app do Gemini."}; }
   if(!r.ok){ throw {msg:"Não foi possível gerar a imagem agora. Use o prompt abaixo no app do Gemini."}; }
   let d; try{ d=await r.json(); }catch(e){ throw {msg:"Resposta ilegível ao gerar a imagem."}; }
   if(!d||!d.image) throw {msg:"O oráculo não devolveu imagem desta vez. Use o prompt abaixo no app do Gemini."};
