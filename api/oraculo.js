@@ -4,7 +4,7 @@
 // Variáveis de ambiente (configuradas no painel da hospedagem, nunca no código):
 //   GEMINI_API_KEY  — a sua chave do Google AI Studio (obrigatória)
 //   ACCESS_CODE     — o código de acesso que você entrega aos testadores (obrigatório)
-//   GEMINI_MODEL    — opcional; padrão "gemini-2.5-flash". Para o mais barato: "gemini-2.5-flash-lite"
+//   GEMINI_MODEL    — opcional; padrão "gemini-3.5-flash-lite" (modelo gratuito atual do Gemini)
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
 
   const KEY = process.env.GEMINI_API_KEY || "";
   const ACCESS = process.env.ACCESS_CODE || "";
-  const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
   let body = req.body;
   if (typeof body === "string") {
