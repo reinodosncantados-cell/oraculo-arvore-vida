@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/oraculo.js": {
+      "maxDuration": 60
+    }
+  }
+}

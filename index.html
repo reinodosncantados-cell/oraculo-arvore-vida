@@ -370,6 +370,17 @@ async function chamar(instrucao){
   if(data&&data.error) throw {msg:"O oráculo não respondeu agora. Tente de novo em instantes."};
   return (data&&data.text)||"";
 }
+async function gerarImagem(prompt){
+  let r;
+  try{ r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:getCode(),prompt:prompt,kind:"image"})}); }
+  catch(e){ throw {msg:"Sem conexão com o oráculo."}; }
+  if(r.status===401){ try{localStorage.removeItem("oraculo_code");}catch(e){} throw {msg:"Código de acesso inválido."}; }
+  if(r.status===429){ throw {msg:"O limite gratuito de imagens do dia foi atingido. Use o prompt abaixo para gerar a imagem no app do Gemini."}; }
+  if(!r.ok){ throw {msg:"Não foi possível gerar a imagem agora. Use o prompt abaixo no app do Gemini."}; }
+  let d; try{ d=await r.json(); }catch(e){ throw {msg:"Resposta ilegível ao gerar a imagem."}; }
+  if(!d||!d.image) throw {msg:"O oráculo não devolveu imagem desta vez. Use o prompt abaixo no app do Gemini."};
+  return d.image;
+}
 function parseJSON(t){
   let m=t.match(/\{[\s\S]*\}/); if(!m) return null;
   try{return JSON.parse(m[0]);}catch(e){return null;}
@@ -683,6 +694,13 @@ function promptImagem(){
   return `Fotografia ultrarrealista, cinematográfica, de uma Árvore da Vida cabalística suspensa sobre um cosmos profundo. A esfera de ${dest.nome} brilha intensa em ${cor}, no centro da composição. Caminhos ativados traçados em luz entre as esferas, formando a trilha: ${S.portas.map(p=>p.sephirah).join(" até ")}. Incorporar como símbolos integrados à cena os arcanos: ${arcanos.join(", ")||"a jornada percorrida"}. Atmosfera condizente com ${S.demanda.campo}. Iluminação volumétrica, alto detalhe, profundidade de campo, 8k, sem texto e sem letras.`;
 }
 
+function mostrarImagem(img){
+  const w=document.getElementById("imgwrap"); if(!w) return;
+  w.innerHTML='<img src="'+img+'" alt="Árvore da Vida" style="width:100%;border-radius:12px;display:block;margin:6px 0 10px">'+
+    '<button class="btn ghost" id="baiximg">Baixar a imagem</button>';
+  const b=document.getElementById("baiximg");
+  if(b)b.onclick=()=>{const a=document.createElement("a");a.href=img;a.download="arvore-da-vida.png";document.body.appendChild(a);a.click();a.remove();};
+}
 function renderDossie(){
   const dest=SEPHIROTH[S.destino||S.atual];setCor(S.destino||S.atual);
   let portasHTML=S.portas.map((p,i)=>`
@@ -712,9 +730,12 @@ function renderDossie(){
    </div>
    <div class="card">
      <div class="papel" style="color:var(--cor);filter:brightness(1.3)">Imagem da sua Árvore</div>
-     <div class="mini" style="margin:6px 0">Gere no app do Gemini e guarde com o seu dossiê.</div>
-     <div class="promptbox" id="pimg">${esc(pimg)}</div>
-     <button class="copybtn" id="copy" style="margin-top:10px">Copiar prompt</button>
+     <div id="imgwrap"><div class="loading" id="imgload">o Guardião pinta a sua Árvore...</div></div>
+     <div id="imgfallback" style="display:none">
+       <div class="mini" style="margin:6px 0">Gere no app do Gemini a partir deste prompt e guarde com o seu dossiê.</div>
+       <div class="promptbox" id="pimg">${esc(pimg)}</div>
+       <button class="copybtn" id="copy" style="margin-top:10px">Copiar prompt</button>
+     </div>
    </div>
    ${S.portas.some(p=>p.entrada)?`<div class="card">
      <div class="papel" style="color:var(--cor);filter:brightness(1.3)">Pathworking da travessia</div>
@@ -727,9 +748,19 @@ function renderDossie(){
    <div class="foot">Instrumento simbólico de autoconhecimento. Não substitui aconselhamento médico, psicológico, jurídico ou financeiro.</div>`;
   const pwallb=document.getElementById("pwall");
   if(pwallb)pwallb.onclick=async()=>{pwallb.disabled=true;pwallb.textContent="o Guardião abre os caminhos...";try{const t=await chamar(pathworkingTravessiaPrompt());document.getElementById("pwdoss").innerHTML='<div class="leitura" style="margin-top:4px">'+((t||"").split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join(""))+'</div>';pwallb.remove();}catch(e){pwallb.disabled=false;pwallb.textContent="✦ Receber o pathworking da travessia";}};
-  document.getElementById("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(pimg);document.getElementById("copy").textContent="Copiado";};
-  document.getElementById("reiniciar").onclick=()=>{S.fase="abertura";S.sub="arrival";S.portas=[];S.sephAtivas=new Set();S.camAtivos=new Set();S.mundos=[];S.orientacao="";S.atual="Malkuth";render();};
+  const copyb=document.getElementById("copy");
+  if(copyb)copyb.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(pimg);copyb.textContent="Copiado";};
+  document.getElementById("reiniciar").onclick=()=>{S.fase="abertura";S.sub="arrival";S.portas=[];S.sephAtivas=new Set();S.camAtivos=new Set();S.mundos=[];S.orientacao="";S.imagem="";S.atual="Malkuth";render();};
   document.getElementById("baixar").onclick=baixarDossie;
+  (async function(){
+    if(S.imagem){ mostrarImagem(S.imagem); return; }
+    try{ const img=await gerarImagem(pimg); S.imagem=img; mostrarImagem(img); }
+    catch(e){
+      const l=document.getElementById("imgload"); if(l)l.remove();
+      const fb=document.getElementById("imgfallback");
+      if(fb){ fb.style.display="block"; fb.insertAdjacentHTML("afterbegin",'<div class="mini" style="color:#e0b0b0;margin-bottom:6px">'+esc(e.msg||"Falha ao gerar a imagem.")+'</div>'); }
+    }
+  })();
 }
 
 async function baixarDossie(){
