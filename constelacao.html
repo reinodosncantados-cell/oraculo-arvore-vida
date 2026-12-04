@@ -9,6 +9,8 @@
   *{box-sizing:border-box}html,body{margin:0;height:100%}
   body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
     font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:#07080b url('bg/campo.jpg') center top/cover no-repeat}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,11,.42) 0%,rgba(7,8,11,.66) 55%,rgba(7,8,11,.86) 100%)}
   .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px;min-height:100%}
   h1,h2{font-weight:normal;letter-spacing:.04em;margin:0}
   .kicker{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;text-align:center}
@@ -32,7 +34,7 @@
   .pergunta{border-left:2px solid #7fa3b0;padding-left:12px;margin:10px 0;color:#cfe0e6;font-style:italic}
   #stageWrap{position:relative}
   #stage{position:relative;width:100%;height:58vh;min-height:340px;border:1px solid var(--line);border-radius:16px;
-    background:radial-gradient(70% 70% at 50% 45%,rgba(201,168,106,.05),rgba(0,0,0,0) 70%),rgba(8,9,13,.6);overflow:hidden;touch-action:none}
+    background:linear-gradient(rgba(8,9,13,.4),rgba(8,9,13,.62)),url('bg/palco.jpg') center/cover,rgba(8,9,13,.6);overflow:hidden;touch-action:none}
   #stage.meta{filter:saturate(.55) brightness(.82);transition:filter .6s}
   .fig{position:absolute;opacity:0;animation:appear .6s forwards;touch-action:none;
     transition:left 1.1s cubic-bezier(.3,.7,.3,1),top 1.1s cubic-bezier(.3,.7,.3,1),width .4s,height .4s}
