@@ -9,8 +9,10 @@
   *{box-sizing:border-box}html,body{margin:0;height:100%}
   body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
     font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;z-index:-2;background:#07080b url('bg/campo.jpg') center top/cover no-repeat}
-  body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,11,.42) 0%,rgba(7,8,11,.66) 55%,rgba(7,8,11,.86) 100%)}
+  body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('bg/campo.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
+  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.42) 0%,rgba(7,8,11,.66) 55%,rgba(7,8,11,.86) 100%)}
+  #motes{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
   .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px;min-height:100%}
   h1,h2{font-weight:normal;letter-spacing:.04em;margin:0}
   .kicker{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;text-align:center}
@@ -60,14 +62,24 @@
   @keyframes br{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
   @keyframes appear{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  @media (prefers-reduced-motion:reduce){.fig,.fig .body{animation:none}}
+  @media (prefers-reduced-motion:reduce){.fig,.fig .person,body::before{animation:none}#motes{display:none}}
 </style>
 </head>
 <body>
+<canvas id="motes"></canvas>
 <div class="wrap" id="app"></div>
 <script>
 "use strict";
 const app=document.getElementById("app");
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.getElementById('motes');if(!cv)return;const ctx=cv.getContext('2d');let W,H,motes;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  function mk(){return {x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*1.8,vy:-(0.05+Math.random()*0.18),vx:(Math.random()-0.5)*0.08,a:0.08+Math.random()*0.4,tw:Math.random()*6.283};}
+  function init(){size();motes=Array.from({length:46},mk);}
+  function frame(){ctx.clearRect(0,0,W,H);for(const m of motes){m.y+=m.vy;m.x+=m.vx;m.tw+=0.02;if(m.y<-5){m.y=H+5;m.x=Math.random()*W;}const a=m.a*(0.6+0.4*Math.sin(m.tw)),R=m.r*4;const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,R);g.addColorStop(0,'rgba(201,168,106,'+a+')');g.addColorStop(1,'rgba(201,168,106,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,m.y,R,0,6.283);ctx.fill();}requestAnimationFrame(frame);}
+  init();addEventListener('resize',size);requestAnimationFrame(frame);
+})();
 const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
 const CORNOME=["neutro","ouro","azul","rosa","verde","violeta","terracota"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
@@ -81,15 +93,21 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 const API_URL="/api/oraculo";
 function getCode(){try{return localStorage.getItem("const_code")||"";}catch(e){return "";}}
 function setCode(c){try{localStorage.setItem("const_code",c);}catch(e){}}
-async function chamar(prompt,model){let r;const payload={code:getCode(),prompt};if(model)payload.model=model;
-  try{r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});}
-  catch(e){throw {msg:"Sem conexão. Confira a internet e tente de novo."};}
-  if(r.status===401){try{localStorage.removeItem("const_code");}catch(e){}throw {msg:"Código de acesso inválido. Recarregue e informe o código."};}
-  if(r.status===429)throw {msg:"O facilitador está concorrido agora. Espere alguns segundos."};
-  if(!r.ok)throw {msg:"Não foi possível agora. Tente de novo em instantes."};
-  let d;try{d=await r.json();}catch(e){throw {msg:"Resposta ilegível."};}
-  if(d&&d.error)throw {msg:"O facilitador não respondeu agora."};
-  return (d&&d.text)||"";}
+async function chamar(prompt,model){const payload={code:getCode(),prompt};if(model)payload.model=model;
+  let lastMsg="Não foi possível agora. Tente de novo em instantes.";
+  for(let attempt=0;attempt<3;attempt++){
+    if(attempt)await new Promise(r=>setTimeout(r,1200*attempt));
+    let r;
+    try{r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});}
+    catch(e){lastMsg="Sem conexão. Confira a internet e tente de novo.";continue;}
+    if(r.status===401){try{localStorage.removeItem("const_code");}catch(e){}throw {msg:"Código de acesso inválido. Recarregue e informe o código."};}
+    if(r.status===429){lastMsg="O facilitador está concorrido agora. Espere alguns segundos.";continue;}
+    if(!r.ok){lastMsg="Não foi possível agora. Tente de novo em instantes.";continue;}
+    let d;try{d=await r.json();}catch(e){lastMsg="Resposta ilegível.";continue;}
+    if(d&&d.error){lastMsg="O facilitador não respondeu agora.";continue;}
+    return (d&&d.text)||"";
+  }
+  throw {msg:lastMsg};}
 function parseJSON(t){if(!t)return null;const s=t.replace(/```json/gi,"```").replace(/```/g," ");
   const m=s.match(/\{[\s\S]*\}/);if(!m)return null;const raw=m[0];
   const tries=[raw,raw.replace(/[\u0000-\u001F]+/g," "),raw.replace(/[\u0000-\u001F]+/g," ").replace(/,\s*([}\]])/g,"$1")];
