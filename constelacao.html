@@ -36,16 +36,12 @@
   #stage.meta{filter:saturate(.55) brightness(.82);transition:filter .6s}
   .fig{position:absolute;opacity:0;animation:appear .6s forwards;touch-action:none;
     transition:left 1.1s cubic-bezier(.3,.7,.3,1),top 1.1s cubic-bezier(.3,.7,.3,1),width .4s,height .4s}
-  .fig .body{position:absolute;inset:0;border-radius:50%;background:rgba(154,145,127,.3);border:2px solid rgba(233,226,210,.5);
-    box-shadow:0 4px 14px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite;transition:background .35s,border-color .35s,box-shadow .3s}
-  .fig.quad .body{border-radius:16%}
-  .fig.tri .body{border-radius:0;clip-path:polygon(50% 5%,95% 95%,5% 95%)}
-  .fig.sel .body{box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(201,168,106,.5)}
-  .fig.dragging .body{animation:none}
-  .fig.eu::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(240,220,171,.7);pointer-events:none}
-  .fig.eu.quad::after{border-radius:18%}.fig.eu.tri::after{display:none}
-  .fig .lbl{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#efe9da;font-size:.8rem;user-select:none;pointer-events:none}
-  .fig.tri .lbl{align-items:flex-end;padding-bottom:12%}
+  .fig .person{position:absolute;inset:0;overflow:visible;animation:float 6s ease-in-out infinite;transition:filter .3s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+  .fig .person .head,.fig .person .torso{transition:fill .35s,stroke .35s}
+  .fig.sel .person{filter:drop-shadow(0 0 11px rgba(201,168,106,.7))}
+  .fig.eu .person{filter:drop-shadow(0 0 8px rgba(240,220,171,.55))}
+  .fig.dragging .person{animation:none}
+  .fig .lbl{position:absolute;left:0;right:0;top:56%;text-align:center;color:#fff;font-size:.72rem;font-weight:bold;text-shadow:0 1px 2px rgba(0,0,0,.65);user-select:none;pointer-events:none}
   .fig .nose{position:absolute;height:2px;background:rgba(255,255,255,.78);transform-origin:0 50%;pointer-events:none}
   .fig .nosed{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;pointer-events:none}
   .handle{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--gold);border:2px solid #fff;touch-action:none}
@@ -99,9 +95,9 @@ function parseJSON(t){if(!t)return null;const s=t.replace(/```json/gi,"```").rep
 
 const SISTEMA=`Você é o facilitador de uma REVELAÇÃO DO CAMPO INCONSCIENTE, fundamentada nos princípios da constelação familiar de Bert Hellinger (Ordens do Amor: pertencimento, precedência, equilíbrio entre dar e receber). NÃO é uma constelação familiar ao vivo e você NÃO percebe nenhum campo oculto: você estrutura o campo a partir do relato da pessoa e lê a imagem que ela montou às cegas.
 
-MÉTODO: a partir do relato, você define o elenco de representantes. A pessoa posiciona os bonecos sem saber quem é cada um (só o dela é conhecido) e escolhe, pela intuição, o tamanho, a cor e a forma de cada um. Ao final, você REVELA o que cada boneco era e lê o encontro entre quem a figura é e como a pessoa a tratou: onde a pôs, se a afastou ou virou de costas, se a fez grande ou pequena. A força está nesse descompasso feito às cegas.
+MÉTODO: a partir do relato, você define o elenco de representantes. A pessoa posiciona os bonecos sem saber quem é cada um (só o dela é conhecido) e escolhe, pela intuição, o tamanho e a cor de cada um. Ao final, você REVELA o que cada boneco era e lê o encontro entre quem a figura é e como a pessoa a tratou: onde a pôs, se a afastou ou virou de costas, se a fez grande ou pequena. A força está nesse descompasso feito às cegas.
 
-INDICADORES PROJETIVOS: distância e orientação são os mais firmes (quem olha para fora, quem foi afastado). Tamanho costuma marcar peso ou importância percebida. Cor e forma são pistas mais abertas, a tratar como hipótese suave, nunca como código fixo.
+INDICADORES PROJETIVOS: distância e orientação são os mais firmes (quem olha para fora, quem foi afastado). Tamanho costuma marcar peso ou importância percebida. A cor é pista mais aberta, a tratar como hipótese suave, nunca como código fixo.
 
 REGRAS DURAS: toda leitura é HIPÓTESE a testar, nunca fato afirmado. Onde faltar algo, PERGUNTE de forma factual, não afirme. Nunca invente um parente específico como fato; um representante de alguém que falta é sempre hipótese a confirmar. Fale CURTO e SÓBRIO, sem melodrama, devolvendo a autoria ("observe se assenta no seu corpo; se não, descarte"). Não é terapia nem diagnóstico. Nenhum juízo de gênero ou sexualidade. Nunca atribua doença física a dinâmica familiar. Em abuso ou violência, jamais peça que a vítima honre ou reconcilie com o agressor; só limite, proteção e devolução da responsabilidade a quem feriu, ou ajuda humana (CVV 188).
 
@@ -112,7 +108,7 @@ function resumoGeometria(){let sx=0,sy=0;S.figs.forEach(f=>{sx+=f.x;sy+=f.y;});c
   return S.figs.map((f,i)=>{const vx=cx-f.x,vy=cy-f.y,d=Math.hypot(vx,vy);const fx=Math.cos(f.face*Math.PI/180),fy=Math.sin(f.face*Math.PI/180);
     const dot=d>0?(fx*vx+fy*vy)/d:1;const dir=dot<-0.3?"olha para fora do campo":(dot>0.6?"olha para o centro":"olha de lado");
     const dist=d>Math.min(W,H)*0.42?"afastada das demais":(d<Math.min(W,H)*0.17?"no centro":"a meia distância");
-    return `- Figura ${i+1} (é: ${f.rotulo||"?"}; a pessoa NÃO sabia quem era${f.eu?", exceto esta, que é ela mesma":""}): ${dist}, ${dir}; tamanho ${SIZENOME[f.size]}, cor ${CORNOME[f.cor]}, forma ${f.forma}. No corpo: ${f.corpo||"não disse"}. Diz: ${f.diz?('"'+f.diz+'"'):"nada"}.`;}).join("\n");}
+    return `- Figura ${i+1} (é: ${f.rotulo||"?"}; a pessoa NÃO sabia quem era${f.eu?", exceto esta, que é ela mesma":""}): ${dist}, ${dir}; tamanho ${SIZENOME[f.size]}, cor ${CORNOME[f.cor]}. No corpo: ${f.corpo||"não disse"}. Diz: ${f.diz?('"'+f.diz+'"'):"nada"}.`;}).join("\n");}
 
 let actx=null,amMaster=null,amOn=false,lastStageW=0,lastStageH=0;
 function ambientOn(){if(amOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
@@ -133,7 +129,7 @@ function shutUp(){try{speechSynthesis.cancel();}catch(e){}}
 const MED_ABERTURA=`Feche os olhos, se quiser, e deixe o corpo pesar onde está.
 Não há nada para resolver agora.
 Três respirações, sem pressa. A primeira, só para chegar. A segunda, para soltar os ombros. A terceira, para descer da cabeça para o peito.
-Daqui a pouco você vai colocar algumas figuras num espaço vazio. Você não saberá quem é cada uma, e tudo bem. Deixe que as mãos escolham antes da cabeça: onde pôr, o tamanho, a cor, a forma.
+Daqui a pouco você vai colocar algumas figuras num espaço vazio. Você não saberá quem é cada uma, e tudo bem. Deixe que as mãos escolham antes da cabeça: onde pôr, o tamanho, a cor.
 Quando estiver pronto, abra os olhos e comece a montar.`;
 const FRASES_FALLBACK=["Vejo você.","Tomo a vida tal como veio.","Você pertence.","Honro o seu destino e deixo com você o que é seu.","Eu sou eu, você é você."];
 function foot(){return '<div class="foot">Revelação do campo inconsciente, fundamentada na constelação familiar. Não é terapia nem constelação ao vivo. Sessão efêmera.</div>';}
@@ -222,12 +218,12 @@ function viewAbertura(){app.innerHTML=`
   skip.onclick=()=>{shutUp();iniciarFigs();S.fase="palco";render();};}
 
 function iniciarFigs(){if(S.figs.length)return;S.figs=S.cast.map((c)=>({id:++figSeq,eu:!!c.eu,rotulo:c.rotulo,revelado:false,
-  x:0,y:0,face:Math.random()*360,size:1,cor:c.eu?1:0,forma:"circ",corpo:"",diz:""}));}
+  x:0,y:0,face:Math.random()*360,size:1,cor:c.eu?1:0,corpo:"",diz:""}));}
 function figLabel(f,i){return f.revelado?(f.rotulo||"") : (f.eu?"Você":String(i+1));}
 
 function viewPalco(){app.innerHTML=`
   <div class="kicker">o palco</div><h2>Monte a imagem</h2>
-  <p class="sub">posicione e dê forma a cada figura pela intuição; só a sua você conhece</p>
+  <p class="sub">posicione cada figura e ajuste tamanho e cor pela intuição; só a sua você conhece</p>
   <div id="stageWrap"><div id="stage"></div></div>
   <div id="panel"></div>
   <button class="btn" id="done">${S.preReveal?"Está completo":"A imagem está montada"}</button>${foot()}`;
@@ -238,35 +234,33 @@ function viewPalco(){app.innerHTML=`
 
 function renderPanel(){const p=document.getElementById("panel");if(!p)return;
   const f=S.figs.find(x=>x.id===S.sel);
-  if(!f){p.innerHTML=`<div class="panel center mut small">Toque numa figura para mudar tamanho, cor e forma.</div>`;return;}
+  if(!f){p.innerHTML=`<div class="panel center mut small">Toque numa figura para mudar o tamanho e a cor.</div>`;return;}
   const i=S.figs.indexOf(f);
   p.innerHTML=`<div class="panel">
     <p class="lab">${f.eu?"Você":("Figura "+(i+1))} — tamanho</p>
     <div class="stepper"><button id="sz-">–</button><span class="mut">${SIZENOME[f.size]}</span><button id="sz+">+</button></div>
     <p class="lab" style="margin-top:12px">cor</p><div class="row" id="cores"></div>
-    <p class="lab" style="margin-top:12px">forma</p>
-    <div class="row"><button class="shp" data-s="circ">●</button><button class="shp" data-s="quad">■</button><button class="shp" data-s="tri">▲</button></div>
   </div>`;
   const stage=document.getElementById("stage");
   document.getElementById("sz-").onclick=()=>{f.size=clamp(f.size-1,0,2);drawFig(stage,f,i);renderPanel();};
   document.getElementById("sz+").onclick=()=>{f.size=clamp(f.size+1,0,2);drawFig(stage,f,i);renderPanel();};
   const cores=document.getElementById("cores");
-  PALETTE.forEach((c,ci)=>{const b=el(`<button class="sw ${ci===f.cor?'on':''}" style="background:${c}"></button>`);b.onclick=()=>{f.cor=ci;drawFig(stage,f,i);renderPanel();};cores.appendChild(b);});
-  p.querySelectorAll(".shp").forEach(b=>{if(b.dataset.s===f.forma)b.classList.add("on");b.onclick=()=>{f.forma=b.dataset.s;drawFig(stage,f,i);renderPanel();};});}
+  PALETTE.forEach((c,ci)=>{const b=el(`<button class="sw ${ci===f.cor?'on':''}" style="background:${c}"></button>`);b.onclick=()=>{f.cor=ci;drawFig(stage,f,i);renderPanel();};cores.appendChild(b);});}
 
 function drawFig(stage,f,i){const px=SIZES[f.size],R=px/2;let n=stage.querySelector('[data-id="'+f.id+'"]');
-  if(!n){n=el(`<div class="fig" data-id="${f.id}" style="animation-delay:${i*0.08}s"><div class="body"></div><span class="lbl"></span><div class="nose"></div><div class="nosed"></div><div class="figlabel"></div><div class="handle hide"></div></div>`);stage.appendChild(n);attachDrag(n,f);}
-  n.className="fig"+(f.eu?" eu":"")+(f.forma==="quad"?" quad":f.forma==="tri"?" tri":"")+(f.id===S.sel?" sel":"");
+  if(!n){n=el(`<div class="fig" data-id="${f.id}" style="animation-delay:${i*0.08}s"><svg class="person" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><circle class="head" cx="50" cy="24" r="15"/><path class="torso" d="M50 41 C33 41 26 58 24 82 C23 92 22 97 30 97 L70 97 C78 97 77 92 76 82 C74 58 67 41 50 41 Z"/></svg><span class="lbl"></span><div class="nose"></div><div class="nosed"></div><div class="figlabel"></div><div class="handle hide"></div></div>`);stage.appendChild(n);attachDrag(n,f);}
+  n.className="fig"+(f.eu?" eu":"")+(f.id===S.sel?" sel":"");
   n.style.width=px+"px";n.style.height=px+"px";n.style.marginLeft=(-R)+"px";n.style.marginTop=(-R)+"px";
   n.style.left=f.x+"px";n.style.top=f.y+"px";n.style.animationDelay=(i*0.08)+"s";
-  n.querySelector(".body").style.background=hexA(PALETTE[f.cor],f.eu?0.62:0.42);
-  n.querySelector(".body").style.borderColor=hexA(PALETTE[f.cor],0.9);
-  const lbl=n.querySelector(".lbl");lbl.textContent=f.eu?"Você":String(i+1);lbl.style.color=f.cor===1?"#20170a":"#efe9da";
+  const col=PALETTE[f.cor],head=n.querySelector(".head"),torso=n.querySelector(".torso");
+  head.style.fill=hexA(col,0.95);torso.style.fill=hexA(col,0.82);head.style.stroke=hexA(col,1);torso.style.stroke=hexA(col,1);head.style.strokeWidth="2.5";torso.style.strokeWidth="2.5";
+  const lbl=n.querySelector(".lbl");lbl.textContent=f.eu?"Você":String(i+1);
   n.querySelector(".figlabel").textContent="";
-  const nz=n.querySelector(".nose");nz.style.left=R+"px";nz.style.top=R+"px";nz.style.width=(R*0.85)+"px";nz.style.transform="rotate("+f.face+"deg)";
-  const nd=n.querySelector(".nosed");nd.style.left=(R+R*0.85*Math.cos(f.face*Math.PI/180))+"px";nd.style.top=(R+R*0.85*Math.sin(f.face*Math.PI/180))+"px";
+  const hx=px*0.5,hy=px*0.24,len=px*0.5,rad=f.face*Math.PI/180;
+  const nz=n.querySelector(".nose");nz.style.left=hx+"px";nz.style.top=hy+"px";nz.style.width=len+"px";nz.style.transform="rotate("+f.face+"deg)";
+  const nd=n.querySelector(".nosed");nd.style.left=(hx+len*Math.cos(rad))+"px";nd.style.top=(hy+len*Math.sin(rad))+"px";
   const h=n.querySelector(".handle");h.classList.toggle("hide",f.id!==S.sel);
-  h.style.left=(R+(R+16)*Math.cos(f.face*Math.PI/180))+"px";h.style.top=(R+(R+16)*Math.sin(f.face*Math.PI/180))+"px";}
+  h.style.left=(hx+(len+14)*Math.cos(rad))+"px";h.style.top=(hy+(len+14)*Math.sin(rad))+"px";}
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
 function selectFig(id){S.sel=id;const stage=document.getElementById("stage");S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();}
 function attachDrag(node,f){const stage=node.parentElement;let mode=null,sx,sy,ox,oy;
@@ -312,7 +306,7 @@ function viewAusencia(){app.innerHTML=`
     <button class="btn ghost" id="nao">Está completo, pode revelar</button>
   </div>${foot()}`;
   falta.onclick=()=>{const r=lastStageW&&lastStageH?{x:lastStageW*0.5,y:lastStageH*0.5}:{x:160,y:160};
-    S.figs.push({id:++figSeq,eu:false,rotulo:"alguém que você sentiu faltar",revelado:false,x:r.x,y:r.y,face:Math.random()*360,size:1,cor:0,forma:"circ",corpo:"",diz:""});
+    S.figs.push({id:++figSeq,eu:false,rotulo:"alguém que você sentiu faltar",revelado:false,x:r.x,y:r.y,face:Math.random()*360,size:1,cor:0,corpo:"",diz:""});
     S.preReveal=true;S.sel=null;S.fase="palco";render();};
   nao.onclick=()=>{S.fase="leitura";render();};}
 
@@ -327,7 +321,7 @@ IMAGEM MONTADA (ela NÃO sabia quem era cada figura, exceto a dela), com os indi
 ${resumoGeometria()}
 
 Agora faça a REVELAÇÃO e a leitura.
-1) Para cada figura que não é a pessoa, revele o que ela era e aponte o descompasso com o que a pessoa fez às cegas (posição, orientação, tamanho, cor, forma). Ex.: "A figura 3, que você pôs afastada, de costas e bem pequena, era a sua mãe."
+1) Para cada figura que não é a pessoa, revele o que ela era e aponte o descompasso com o que a pessoa fez às cegas (posição, orientação, tamanho, cor). Ex.: "A figura 3, que você pôs afastada, de costas e bem pequena, era a sua mãe."
 2) Leitura como hipótese, à luz das Ordens.
 3) Se o campo pede uma figura que NÃO foi posta (um excluído), formule UMA pergunta sobre isso; senão deixe "ausente" vazio.
 4) Movimento que reordena, em uma frase.
