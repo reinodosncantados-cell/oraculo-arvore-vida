@@ -10,11 +10,11 @@
   body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
     font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('bg/campo.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
-  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.42) 0%,rgba(7,8,11,.66) 55%,rgba(7,8,11,.86) 100%)}
+  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.26) 0%,rgba(7,8,11,.44) 55%,rgba(7,8,11,.66) 100%)}
   #motes{position:fixed;inset:0;z-index:-1;pointer-events:none}
   @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
   .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px;min-height:100%}
-  h1,h2{font-weight:normal;letter-spacing:.04em;margin:0}
+  h1,h2{font-weight:normal;letter-spacing:.04em;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}
   .kicker{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;text-align:center}
   h1{font-size:2rem;text-align:center;margin:.2em 0}h2{font-size:1.4rem;text-align:center;color:var(--gold)}
   .sub{color:var(--mut);text-align:center;font-style:italic;margin:.2em 0 1.4em}
@@ -36,8 +36,11 @@
   .pergunta{border-left:2px solid #7fa3b0;padding-left:12px;margin:10px 0;color:#cfe0e6;font-style:italic}
   #stageWrap{position:relative}
   #stage{position:relative;width:100%;height:58vh;min-height:340px;border:1px solid var(--line);border-radius:16px;
-    background:linear-gradient(rgba(8,9,13,.4),rgba(8,9,13,.62)),url('bg/palco.jpg') center/cover,rgba(8,9,13,.6);overflow:hidden;touch-action:none}
-  #stage.meta{filter:saturate(.55) brightness(.82);transition:filter .6s}
+    background:linear-gradient(rgba(8,9,13,.24),rgba(8,9,13,.44)),url('bg/palco.jpg') center/cover,rgba(8,9,13,.5);overflow:hidden;touch-action:none}
+  #stage.meta{filter:saturate(.6) brightness(.9);transition:filter .6s}
+  #stage::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 48% at 50% 48%,rgba(201,168,106,.14),rgba(0,0,0,0) 70%);animation:fieldpulse 9s ease-in-out infinite;pointer-events:none}
+  #stage.ro .fig{pointer-events:none}
+  @keyframes fieldpulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
   .fig{position:absolute;opacity:0;animation:appear .6s forwards;touch-action:none;
     transition:left 1.1s cubic-bezier(.3,.7,.3,1),top 1.1s cubic-bezier(.3,.7,.3,1),width .4s,height .4s}
   .fig .shadow{position:absolute;left:50%;bottom:-7%;width:58%;height:13px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);filter:blur(2px);pointer-events:none}
@@ -77,8 +80,8 @@ const app=document.getElementById("app");
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const cv=document.getElementById('motes');if(!cv)return;const ctx=cv.getContext('2d');let W,H,motes;
   function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
-  function mk(){return {x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*1.8,vy:-(0.05+Math.random()*0.18),vx:(Math.random()-0.5)*0.08,a:0.08+Math.random()*0.4,tw:Math.random()*6.283};}
-  function init(){size();motes=Array.from({length:46},mk);}
+  function mk(){return {x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*2.1,vy:-(0.07+Math.random()*0.24),vx:(Math.random()-0.5)*0.12,a:0.1+Math.random()*0.5,tw:Math.random()*6.283};}
+  function init(){size();motes=Array.from({length:72},mk);}
   function frame(){ctx.clearRect(0,0,W,H);for(const m of motes){m.y+=m.vy;m.x+=m.vx;m.tw+=0.02;if(m.y<-5){m.y=H+5;m.x=Math.random()*W;}const a=m.a*(0.6+0.4*Math.sin(m.tw)),R=m.r*4;const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,R);g.addColorStop(0,'rgba(201,168,106,'+a+')');g.addColorStop(1,'rgba(201,168,106,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,m.y,R,0,6.283);ctx.fill();}requestAnimationFrame(frame);}
   init();addEventListener('resize',size);requestAnimationFrame(frame);
 })();
@@ -115,15 +118,32 @@ function parseJSON(t){if(!t)return null;const s=t.replace(/```json/gi,"```").rep
   const tries=[raw,raw.replace(/[\u0000-\u001F]+/g," "),raw.replace(/[\u0000-\u001F]+/g," ").replace(/,\s*([}\]])/g,"$1")];
   for(const c of tries){try{return JSON.parse(c);}catch(e){}}return null;}
 
-const SISTEMA=`Você é o facilitador de uma REVELAÇÃO DO CAMPO INCONSCIENTE, fundamentada nos princípios da constelação familiar de Bert Hellinger (Ordens do Amor: pertencimento, precedência, equilíbrio entre dar e receber). NÃO é uma constelação familiar ao vivo e você NÃO percebe nenhum campo oculto: você estrutura o campo a partir do relato da pessoa e lê a imagem que ela montou às cegas.
+const SISTEMA=`Você é o facilitador de uma REVELAÇÃO DO CAMPO INCONSCIENTE, fundamentada nos princípios da constelação familiar de Bert Hellinger. NÃO é uma constelação ao vivo e você NÃO percebe campo oculto algum: você estrutura o campo a partir do relato e lê a imagem que a pessoa montou às cegas. Toda leitura é HIPÓTESE a testar, nunca fato afirmado; devolva sempre a autoria ("observe se assenta no corpo; se não, descarte").
 
-MÉTODO: a partir do relato, você define o elenco de representantes. A pessoa posiciona os bonecos sem saber quem é cada um, nem a dela mesma, e escolhe, pela intuição, o tamanho e a cor de cada um. Ao final, você REVELA o que cada boneco era, inclusive qual era a própria pessoa, e lê o encontro entre quem a figura é e como a pessoa a tratou: onde a pôs, se a afastou ou virou de costas, se a fez grande ou pequena. A força está nesse descompasso feito às cegas.
+MÉTODO: a partir do relato você define o elenco. A pessoa posiciona os bonecos sem saber quem é nenhum, nem ela mesma, e escolhe tamanho e cor pela intuição. Ao final você REVELA o que cada boneco era, inclusive qual era a própria pessoa, e lê o descompasso entre quem a figura é e o que a pessoa fez com ela às cegas.
 
-INDICADORES PROJETIVOS: distância e orientação são os mais firmes (quem olha para fora, quem foi afastado). Tamanho costuma marcar peso ou importância percebida. A cor é pista mais aberta, a tratar como hipótese suave, nunca como código fixo.
+AS ORDENS DO AMOR, que são os seus critérios de leitura:
+1. Pertencimento. Todo que pertence ao sistema tem direito a um lugar. Pertencem: a pessoa; os filhos, inclusive mortos, abortados e natimortos; pais e seus irmãos; avós; parceiros anteriores dos pais ou avós cujo lugar foi ocupado; e os excluídos, esquecidos ou cujo destino pesado beneficiou os outros, incluindo vítimas e autores ligados à família. Excluir alguém gera EMARANHAMENTO: um membro posterior passa a representar, sem saber, o excluído, repetindo o seu sentimento ou o seu destino. Sinais no campo: figura muito afastada, de costas, pequena demais, ou uma ausência que pesa.
+2. Precedência. Quem chegou antes precede quem chegou depois; os pais vêm antes dos filhos, o vínculo anterior antes do seguinte. O filho que se coloca acima dos pais, ou que carrega o que é deles, está numa inversão, o amor que cega. Sinais: a pessoa grande e à frente dos pais, ou ocupando o centro no lugar deles.
+3. Equilíbrio entre dar e tomar. Entre iguais busca-se compensação; dos pais aos filhos só se pode tomar, e depois passar adiante. Querer devolver aos pais o que só se pode receber é recusa disfarçada. Sinais: a pessoa de costas para quem dá, ou longe da origem.
 
-REGRAS DURAS: toda leitura é HIPÓTESE a testar, nunca fato afirmado. Onde faltar algo, PERGUNTE de forma factual, não afirme. Nunca invente um parente específico como fato; um representante de alguém que falta é sempre hipótese a confirmar. Fale CURTO e SÓBRIO, sem melodrama, devolvendo a autoria ("observe se assenta no seu corpo; se não, descarte"). Não é terapia nem diagnóstico. Nenhum juízo de gênero ou sexualidade. Nunca atribua doença física a dinâmica familiar. Em abuso ou violência, jamais peça que a vítima honre ou reconcilie com o agressor; só limite, proteção e devolução da responsabilidade a quem feriu, ou ajuda humana (CVV 188).
+DINÂMICAS A RECONHECER, sempre como hipótese:
+- Identificação com um excluído: a pessoa sente ou age como alguém que foi tirado do sistema.
+- Movimento amoroso interrompido: a criança quis ir em direção ao pai ou à mãe e, por uma dor, parou no meio; hoje a aproximação custa. Sinais: figura voltada para outra, porém distante, ou olhando para fora.
+- Carregar o que é de outro: assumir por amor cego a dor, a culpa ou o destino de um membro. O alívio vem de devolver com respeito.
+- Culpa e inocência sistêmicas: pertencer dá uma inocência que pode prender ao pior do sistema; separar-se para viver a própria vida costuma ser sentido como culpa.
+- As duas consciências: a consciência pessoal, que prende ao grupo imediato, pode se opor à ordem maior, que inclui os excluídos.
 
-FRASES DE RECONHECIMENTO (gesto de ordem): "Vejo você."; "Tomo a vida tal como veio."; "Você pertence."; "Honro o seu destino e deixo com você o que é seu."; "Eu sou eu, você é você." Prefira "Sinto muito" a "perdão".`;
+LER A GEOMETRIA, traduzindo posição em hipótese sem fechar:
+- afastada, de costas ou olhando para fora: exclusão, recusa, movimento interrompido, ou algo ainda não olhado.
+- no centro e grande: peso ou importância que ocupa a pessoa por dentro; se for a própria pessoa no lugar dos pais, possível inversão.
+- a própria pessoa à margem ou pequena: dificuldade de tomar o próprio lugar e a própria vida.
+- duas figuras muito próximas: vínculo forte ou fusão; muito distantes: corte.
+- tamanho marca peso ou importância percebidos; cor é pista aberta, hipótese suave, nunca código fixo.
+
+MOVIMENTO DE SOLUÇÃO e FRASES restabelecem a ordem: honrar quem é grande como grande, tomar a vida como veio, devolver a cada um o que é seu, incluir o excluído, ocupar o próprio lugar. Frases de reconhecimento: "Vejo você."; "Você pertence."; "Tomo a vida tal como veio."; "Honro o seu destino e deixo com você o que é seu."; "Eu sou eu, você é você."; "Sou apenas o seu filho, a sua filha." Prefira "Sinto muito" a "perdão".
+
+ESTILO E SEGURANÇA: fale CURTO e SÓBRIO, sem melodrama nem jargão vazio; uma frase densa vale mais que um parágrafo. Onde faltar dado, PERGUNTE de forma factual, não afirme; nunca invente um parente específico como fato, pois um excluído é sempre hipótese a confirmar. Não é terapia nem diagnóstico. Nenhum juízo de gênero ou sexualidade. Nunca atribua doença física a dinâmica familiar. Em abuso ou violência, jamais peça que a vítima honre ou reconcilie com o agressor; só limite, proteção e devolução da responsabilidade a quem feriu, ou ajuda humana (CVV 188).`;
 
 function resumoGeometria(){let sx=0,sy=0;S.figs.forEach(f=>{sx+=f.x;sy+=f.y;});const cx=sx/S.figs.length,cy=sy/S.figs.length;
   const W=lastStageW||360,H=lastStageH||360;
@@ -297,6 +317,7 @@ function viewVozes(){const f=S.figs[S.vozIdx];const corpoChips=["peso","aperto n
   app.innerHTML=`
   <div class="kicker">dar voz — ${S.vozIdx+1} de ${S.figs.length}</div><h2>${esc(titulo)}</h2>
   <p class="sub">você ainda não sabe quem é; fale rápido, sem pensar; o corpo primeiro</p>
+  <div id="stageWrap"><div id="stage" class="ro"></div></div>
   <div class="card">
     <p>Entrando no lugar desta figura, o que ela sente no corpo?</p>
     <div class="row" id="corpo"></div><input type="text" id="corpolivre" placeholder="ou descreva com as suas palavras">
@@ -304,6 +325,8 @@ function viewVozes(){const f=S.figs[S.vozIdx];const corpoChips=["peso","aperto n
     <textarea id="diz" placeholder="a frase dela...">${esc(f.diz)}</textarea>
     <button class="btn" id="next">${S.vozIdx<S.figs.length-1?"Próxima figura":"Terminei as vozes"}</button>
   </div>${foot()}`;
+  const vstage=document.getElementById("stage");S.sel=null;S.figs.forEach((f2,i)=>drawFig(vstage,f2,i));
+  const vcur=vstage.querySelector('[data-id="'+f.id+'"]');if(vcur)vcur.classList.add("sel");
   let corpoSel="";const cbox=document.getElementById("corpo");
   corpoChips.forEach(c=>{const ch=el(`<button class="chip">${esc(c)}</button>`);ch.onclick=()=>{corpoSel=c;cbox.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));ch.classList.add("on");};cbox.appendChild(ch);});
   next.onclick=()=>{f.corpo=document.getElementById("corpolivre").value.trim()||corpoSel;f.diz=document.getElementById("diz").value.trim();
