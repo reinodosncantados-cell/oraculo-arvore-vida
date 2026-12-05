@@ -225,7 +225,7 @@ Defina o ELENCO deste campo aplicando os critérios de pertencimento de Hellinge
 - O primeiro é SEMPRE ela (rótulo "Você", eu:true).
 - NO MÁXIMO um representante de alguém que talvez falte (um excluído), só se o relato sugerir exclusão, rotulado "alguém que talvez falte". Nunca afirme como fato um parente específico que ela não citou.
 Responda SOMENTE JSON: {"personagens":[{"rotulo":"Você","eu":true},{"rotulo":"a sua mãe","eu":false}]}`;
-  chamar(instr,"deep").then(t=>{
+  chamar(instr).then(t=>{
     const d=parseJSON(t)||{};let cast=Array.isArray(d.personagens)?d.personagens:[];
     if(!cast.length)cast=[{rotulo:"Você",eu:true},{rotulo:"a figura central da sua questão",eu:false}];
     if(!cast.some(c=>c.eu))cast[0].eu=true;
@@ -442,7 +442,7 @@ Leitura: ${S.leitura||"-"}
 Movimento: ${S.movimento||"-"}
 Frase que assentou: ${S.fraseOk||"nenhuma"}
 Responda SOMENTE JSON: {"devolutiva":"texto"}`;
-  chamar(instr,"deep").then(t=>{const d=parseJSON(t)||{};const txt=(d.devolutiva||t||"").trim();S.devolutiva=txt;
+  chamar(instr).then(t=>{const d=parseJSON(t)||{};const txt=(d.devolutiva||t||"").trim();S.devolutiva=txt;
     box.innerHTML=`<div class="card"><div class="kicker" style="text-align:left">devolutiva</div>
       <div class="leitura">${txt.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}</div>
       <button class="btn" id="baixar">Salvar no meu aparelho</button>
