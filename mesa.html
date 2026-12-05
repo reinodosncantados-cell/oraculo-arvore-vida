@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Mesa do Constelador</title>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root{--bg:#0b0d12;--ink:#e9e2d2;--mut:#9a917f;--gold:#c9a86a;--line:rgba(201,168,106,.22);--card:rgba(22,24,32,.72)}
   *{box-sizing:border-box}html,body{margin:0;height:100%}
   body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
     font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('bg/campo.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
-  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.26) 0%,rgba(7,8,11,.44) 55%,rgba(7,8,11,.66) 100%)}
+  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.10) 0%,rgba(7,8,11,.22) 55%,rgba(7,8,11,.40) 100%)}
   #motes{position:fixed;inset:0;z-index:-1;pointer-events:none}
   @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
-  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px;min-height:100%}
-  h1,h2{font-weight:normal;letter-spacing:.04em;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 76px;min-height:100%}
+  h1,h2{font-weight:normal;letter-spacing:.04em;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.65)}
   .kicker{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;text-align:center}
   h1{font-size:1.8rem;text-align:center;margin:.2em 0}h2{font-size:1.3rem;text-align:center;color:var(--gold)}
-  .sub{color:var(--mut);text-align:center;font-style:italic;margin:.2em 0 1.1em}
+  .sub{color:var(--mut);text-align:center;font-style:italic;margin:.2em 0 1.1em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
   p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:.85rem}.center{text-align:center}
   button{font-family:inherit;cursor:pointer}
   .btn{display:block;width:100%;margin:10px 0 0;padding:13px 16px;border-radius:12px;border:1px solid var(--gold);
     background:linear-gradient(180deg,#d9bd84,#b9975a);color:#20170a;font-size:1rem;letter-spacing:.04em}
   .btn:active{transform:translateY(1px)}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-size:.9rem}
   input[type=text],textarea{width:100%;background:rgba(10,10,14,.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);
     font-family:inherit;font-size:1rem;padding:10px 12px;margin-top:6px}
@@ -33,14 +34,16 @@
   .tag{display:inline-block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
   .tag.priv{color:#e6cf93;border-color:rgba(201,168,106,.5);background:rgba(201,168,106,.08)}
   .tag.cli{color:#cfe0e6;border-color:rgba(127,163,176,.5);background:rgba(127,163,176,.1)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d7768;margin-right:6px;vertical-align:middle}
+  .dot.on{background:#7fb07f}.dot.wait{background:#c9a86a}
   #stageWrap{position:relative}
   #stage{position:relative;width:100%;height:60vh;min-height:360px;border:1px solid var(--line);border-radius:16px;
-    background:linear-gradient(rgba(8,9,13,.24),rgba(8,9,13,.44)),url('bg/palco.jpg') center/cover,rgba(8,9,13,.5);overflow:hidden;touch-action:none}
-  #stage::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 48% at 50% 44%,rgba(201,168,106,.14),rgba(0,0,0,0) 70%);animation:fieldpulse 9s ease-in-out infinite;pointer-events:none}
+    background:linear-gradient(rgba(8,9,13,.14),rgba(8,9,13,.30)),url('bg/palco.jpg') center/cover,rgba(8,9,13,.4);overflow:hidden;touch-action:none}
+  #stage::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 48% at 50% 44%,rgba(201,168,106,.16),rgba(0,0,0,0) 70%);animation:fieldpulse 9s ease-in-out infinite;pointer-events:none}
   @keyframes fieldpulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
   .beira{position:absolute;left:0;right:0;bottom:0;height:78px;border-top:1px dashed var(--line);
-    background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28));pointer-events:none}
-  .beira span{position:absolute;left:12px;bottom:6px;color:#6f6755;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+    background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.22));pointer-events:none}
+  .beira span{position:absolute;left:12px;bottom:6px;color:#746b58;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
   .fig{position:absolute;opacity:0;animation:appear .5s forwards;touch-action:none;
     transition:left .7s cubic-bezier(.3,.7,.3,1),top .7s cubic-bezier(.3,.7,.3,1),width .4s,height .4s}
   .fig.dragging{transition:width .4s,height .4s}
@@ -52,7 +55,7 @@
   .fig.dragging .person{animation:none}
   .fig.tray .person{opacity:.82}
   .fig .lbl{position:absolute;left:0;right:0;top:56%;text-align:center;color:#fff;font-size:.72rem;font-weight:bold;text-shadow:0 1px 3px rgba(0,0,0,.85);user-select:none;pointer-events:none}
-  .fig .figlabel{position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;color:#efe4cb;font-size:.72rem;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:7px;pointer-events:none}
+  .fig .figlabel{position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;color:#efe4cb;font-size:.72rem;background:rgba(0,0,0,.5);padding:1px 7px;border-radius:7px;pointer-events:none}
   .fig .nose{position:absolute;height:2px;background:rgba(255,255,255,.78);transform-origin:0 50%;pointer-events:none}
   .fig .nosed{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;pointer-events:none}
   .handle{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--gold);border:2px solid #fff;touch-action:none}
@@ -62,6 +65,8 @@
   .sw.on{border-color:#fff;transform:scale(1.12)}
   .stepper{display:flex;align-items:center;gap:10px}
   .stepper button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:1.1rem}
+  .credito{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:.68rem;color:#6a6454;
+    padding:6px 8px;background:linear-gradient(rgba(0,0,0,0),rgba(7,8,11,.55));pointer-events:none;z-index:2}
   @keyframes appear{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   @media (prefers-reduced-motion:reduce){.fig,.fig .person,body::before,#stage::before{animation:none}#motes{display:none}}
@@ -70,10 +75,13 @@
 <body>
 <canvas id="motes"></canvas>
 <div class="wrap" id="app"></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com</div>
 <script>
 "use strict";
 const app=document.getElementById("app");
-const isCliente=(location.hash==="#cliente");
+const PARAMS=new URLSearchParams(location.search);
+const SESSION_URL=PARAMS.get("s");
+const IS_GUEST=!!SESSION_URL||location.hash==="#cliente";
 (function(){
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const cv=document.getElementById('motes');if(!cv)return;const ctx=cv.getContext('2d');let W,H,motes;
@@ -85,37 +93,81 @@ const isCliente=(location.hash==="#cliente");
 })();
 const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
-const S={fase:isCliente?"cliente":"acesso",figs:[],sel:null,leitura:"",rev:false};
-let figSeq=0;
+const S={fase:IS_GUEST?"cliente":"acesso",figs:[],sel:null,leitura:"",rev:false,sessao:null,conectado:false};
+let figSeq=0,draggingId=null;
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
 function mix(hex,target,t){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255,tr=(target>>16)&255,tg=(target>>8)&255,tb=target&255;const R=Math.round(r+(tr-r)*t),G=Math.round(g+(tg-g)*t),B=Math.round(b+(tb-b)*t);return "#"+((1<<24)+(R<<16)+(G<<8)+B).toString(16).slice(1);}
 
-/* ---------- sincronização entre as duas janelas (mesma origem, mesmo navegador) ---------- */
-const CH=("BroadcastChannel" in window)?new BroadcastChannel("mesa_campo"):null;
-let stateT=0,applying=false;
-function serialize(){return {figs:S.figs.map(f=>({id:f.id,rotulo:f.rotulo,x:f.x,y:f.y,face:f.face,size:f.size,cor:f.cor,inField:f.inField})),rev:S.rev,t:Date.now()};}
-function sync(snapshot){if(applying)return;const st=serialize();stateT=st.t;if(CH)CH.postMessage(st);
-  if(snapshot){try{localStorage.setItem("mesa_sync",JSON.stringify(st));}catch(e){}}}
-function applyState(st){if(!st||typeof st.t!=="number"||st.t<stateT)return;stateT=st.t;applying=true;
-  S.rev=!!st.rev;
-  const byId={};S.figs.forEach(f=>byId[f.id]=f);const order=[];const keep=new Set();
-  (st.figs||[]).forEach(nf=>{keep.add(nf.id);order.push(nf.id);let f=byId[nf.id];
-    if(f){f.rotulo=nf.rotulo;f.x=nf.x;f.y=nf.y;f.face=nf.face;f.size=nf.size;f.cor=nf.cor;f.inField=nf.inField;}
-    else{S.figs.push({id:nf.id,rotulo:nf.rotulo,x:nf.x,y:nf.y,face:nf.face,size:nf.size,cor:nf.cor,inField:nf.inField});if(nf.id>figSeq)figSeq=nf.id;}});
+/* ---------- conexão direta entre os dois aparelhos (WebRTC / PeerJS) ---------- */
+let peer=null,hostConns=[],guestConn=null,lastT=0,reconTimer=null;
+const PREFIX="mesaconst-";
+function temPeer(){return typeof window.Peer!=="undefined";}
+function hostPayload(){return {kind:"state",t:Date.now(),rev:S.rev,
+  figs:S.figs.map(f=>({id:f.id,x:f.x,y:f.y,face:f.face,size:f.size,cor:f.cor,inField:f.inField,rotulo:S.rev?(f.rotulo||""):""}))};}
+function sendToGuests(except){const pl=hostPayload();lastT=pl.t;hostConns.forEach(c=>{if(c!==except&&c.open){try{c.send(pl);}catch(e){}}});}
+function guestSendMove(){if(!guestConn||!guestConn.open)return;try{guestConn.send({kind:"move",t:Date.now(),
+  figs:S.figs.map(f=>({id:f.id,x:f.x,y:f.y,face:f.face,inField:f.inField}))});}catch(e){}}
+function afterChange(){if(IS_GUEST)guestSendMove();else sendToGuests();}
+
+function applyHostState(pl){if(!pl||pl.kind!=="state"||pl.t<lastT)return;lastT=pl.t;S.rev=!!pl.rev;
+  const byId={};S.figs.forEach(f=>byId[f.id]=f);const order=[],keep=new Set();
+  pl.figs.forEach(nf=>{keep.add(nf.id);order.push(nf.id);let f=byId[nf.id];
+    if(f){if(f.id!==draggingId){f.x=nf.x;f.y=nf.y;f.face=nf.face;f.inField=nf.inField;}f.size=nf.size;f.cor=nf.cor;f.rotulo=nf.rotulo;}
+    else{S.figs.push({id:nf.id,x:nf.x,y:nf.y,face:nf.face,size:nf.size,cor:nf.cor,inField:nf.inField,rotulo:nf.rotulo});if(nf.id>figSeq)figSeq=nf.id;}});
   S.figs=S.figs.filter(f=>keep.has(f.id));
   S.figs.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
-  if(S.sel&&!keep.has(S.sel))S.sel=null;
   const stage=document.getElementById("stage");
   if(stage){stage.querySelectorAll(".fig").forEach(n=>{if(!keep.has(+n.getAttribute("data-id")))n.remove();});
-    S.figs.forEach((f,i)=>drawFig(stage,f,i));
-    if(S.fase==="cliente"){const s=document.getElementById("cliSub");if(s)s.textContent=clienteSub();}}
-  applying=false;}
-if(CH)CH.onmessage=e=>{if(e.data&&e.data.req){sync(true);return;}applyState(e.data);};
-addEventListener("storage",e=>{if(e.key==="mesa_sync"&&e.newValue){try{applyState(JSON.parse(e.newValue));}catch(_){}}});
-function loadSnapshot(){try{const raw=localStorage.getItem("mesa_sync");if(raw)applyState(JSON.parse(raw));}catch(e){}}
+    S.figs.forEach((f,i)=>drawFig(stage,f,i));const s=document.getElementById("cliSub");if(s)s.textContent=clienteSub();}}
+function applyGuestMove(pl,origem){if(!pl||pl.kind!=="move")return;const byId={};S.figs.forEach(f=>byId[f.id]=f);
+  pl.figs.forEach(nf=>{const f=byId[nf.id];if(f&&f.id!==draggingId){f.x=nf.x;f.y=nf.y;f.face=nf.face;f.inField=nf.inField;}});
+  const stage=document.getElementById("stage");if(stage)S.figs.forEach((f,i)=>drawFig(stage,f,i));
+  sendToGuests(origem);}
+
+function iniciarHost(){if(peer||!temPeer())return;S.sessao=Math.random().toString(36).slice(2,8);
+  peer=new Peer(PREFIX+S.sessao,{debug:0});
+  peer.on("open",()=>atualizarLink());
+  peer.on("connection",c=>{hostConns.push(c);
+    c.on("open",()=>{try{c.send(hostPayload());}catch(e){}atualizaStatusHost();});
+    c.on("data",d=>{if(d&&d.kind==="move")applyGuestMove(d,c);});
+    c.on("close",()=>{hostConns=hostConns.filter(x=>x!==c);atualizaStatusHost();});});
+  peer.on("error",e=>{if(e&&e.type==="unavailable-id"){try{peer.destroy();}catch(_){}peer=null;S.sessao=null;iniciarHost();}
+    else{const lb=document.getElementById("linkbox");if(lb)lb.innerHTML=`<div class="card err small">Não consegui abrir a sala agora (${esc(e&&e.type||"erro")}). Verifique a internet e toque de novo em "Gerar link".</div>`;}});}
+
+function conectarGuest(){if(!temPeer()){atualizaStatusGuest("sem-lib");return;}
+  peer=new Peer({debug:0});
+  peer.on("open",()=>abrirConexaoGuest());
+  peer.on("error",e=>{S.conectado=false;atualizaStatusGuest(e&&e.type);
+    if(e&&e.type==="peer-unavailable")agendarReconexao();});}
+function abrirConexaoGuest(){try{guestConn=peer.connect(PREFIX+SESSION_URL,{reliable:true});}catch(e){agendarReconexao();return;}
+  guestConn.on("open",()=>{S.conectado=true;atualizaStatusGuest();});
+  guestConn.on("data",d=>{if(d&&d.kind==="state")applyHostState(d);});
+  guestConn.on("close",()=>{S.conectado=false;atualizaStatusGuest();agendarReconexao();});
+  guestConn.on("error",()=>{S.conectado=false;atualizaStatusGuest();agendarReconexao();});}
+function agendarReconexao(){if(reconTimer||S.conectado)return;let t=0;
+  reconTimer=setInterval(()=>{if(S.conectado||t++>30){clearInterval(reconTimer);reconTimer=null;return;}
+    try{if(peer&&!peer.destroyed&&peer.open)abrirConexaoGuest();}catch(e){}},3000);}
+
+function atualizarLink(){const lb=document.getElementById("linkbox");if(!lb||!S.sessao)return;
+  const link=location.origin+location.pathname+"?s="+S.sessao;
+  lb.innerHTML=`<div class="card"><p class="lab">Link do cliente (envie pelo WhatsApp ou pelo chat do Zoom)</p>
+    <input type="text" id="linkf" readonly value="${esc(link)}">
+    <div class="row" style="margin-top:8px"><button class="chip" id="copiar">Copiar link</button>
+    <span class="small"><span class="dot ${hostConns.length?'on':'wait'}" id="hdot"></span><span id="statusHost">${hostConns.length?"cliente conectado":"aguardando o cliente abrir o link"}</span></span></div></div>`;
+  document.getElementById("copiar").onclick=()=>{const i=document.getElementById("linkf");i.focus();i.select();
+    try{navigator.clipboard&&navigator.clipboard.writeText(link);}catch(e){}try{document.execCommand("copy");}catch(e){}
+    document.getElementById("copiar").textContent="link copiado";};}
+function atualizaStatusHost(){const s=document.getElementById("statusHost"),d=document.getElementById("hdot");if(!s)return;
+  s.textContent=hostConns.length?"cliente conectado":"aguardando o cliente abrir o link";
+  if(d)d.className="dot "+(hostConns.length?"on":"wait");}
+function atualizaStatusGuest(tipo){const s=document.getElementById("statusCli"),d=document.getElementById("cdot");if(!s)return;
+  if(S.conectado){s.textContent="conectado à consteladora";if(d)d.className="dot on";}
+  else if(tipo==="sem-lib"){s.textContent="não foi possível carregar a conexão; recarregue a página";if(d)d.className="dot";}
+  else if(tipo==="peer-unavailable"){s.textContent="a sala ainda não está aberta; aguarde a consteladora";if(d)d.className="dot wait";}
+  else{s.textContent="conectando...";if(d)d.className="dot wait";}}
 
 const API_URL="/api/oraculo";
 function getCode(){try{return localStorage.getItem("const_code")||"";}catch(e){return "";}}
@@ -152,7 +204,6 @@ function montarPendente(st){const papeis=pendingModelo;pendingModelo=null;if(pap
   S.figs=[];figSeq=0;S.sel=null;
   (papeis||[]).forEach(p=>{S.figs.push({id:++figSeq,rotulo:p,x:0,y:0,face:0,size:1,cor:(figSeq-1)%PALETTE.length,inField:false});});
   layoutTray(st);}
-
 function layoutTray(stage){if(!stage)return;const W=stage.clientWidth,H=stage.clientHeight;
   const tray=S.figs.filter(f=>!f.inField);if(!tray.length)return;
   const gap=Math.min(96,(W-44)/tray.length);const start=(W-gap*(tray.length-1))/2;
@@ -162,9 +213,9 @@ function render(){({acesso:viewAcesso,modelo:viewModelo,setup:viewSetup,cliente:
 
 function viewAcesso(){app.innerHTML=`
   <div class="kicker">o campo</div><h1>Mesa do Constelador</h1>
-  <p class="sub">para conduzir o campo em atendimento, com partilha de tela</p>
+  <p class="sub">para conduzir o campo em atendimento online</p>
   <div class="card">
-    <p class="small mut">Ferramenta para consteladores. Você define quem é cada figura em uma tela privada e compartilha uma segunda tela, onde o cliente arrasta as figuras para dentro do campo, às cegas. A revelação e a leitura ficam com você até o momento certo.</p>
+    <p class="small mut">Ferramenta para consteladores. Você define quem é cada figura nesta tela privada e gera um link para o cliente. Ele abre o link no aparelho dele e arrasta as figuras para dentro do campo, às cegas. A revelação e a leitura ficam com você até o momento certo.</p>
     <label class="mut small">Código de acesso</label>
     <input type="text" id="code" value="${esc(getCode())}" placeholder="código">
     <button class="btn" id="go">Entrar</button>
@@ -184,7 +235,7 @@ function viewModelo(){app.innerHTML=`
       <span style="color:var(--gold);font-size:1.05rem">${esc(m.nome)}</span>
       <span class="mut small">${n?n+" figuras":"vazio"}</span></div>
       <p class="small mut" style="margin:.3em 0 0">${esc(m.desc)}</p></div>`);
-    c.onclick=()=>{S.leitura="";S.rev=false;pendingModelo=m.papeis||[];S.fase="setup";render();sync(true);};
+    c.onclick=()=>{S.leitura="";S.rev=false;pendingModelo=m.papeis||[];S.fase="setup";render();afterChange();};
     box.appendChild(c);});}
 
 function viewSetup(){app.innerHTML=`
@@ -195,23 +246,25 @@ function viewSetup(){app.innerHTML=`
   <div id="panel"></div>
   <div class="row" style="justify-content:center;margin:2px 0 0"><button class="chip" id="addfig">+ Adicionar figura</button><button class="chip" id="lerbtn">Sugestão de leitura (privada)</button></div>
   <div id="leiturabox"></div>
-  <button class="btn" id="abrir">Abrir a tela do cliente (para compartilhar)</button>
+  <button class="btn" id="gerar">Gerar link para o cliente</button>
+  <div id="linkbox"></div>
   <button class="btn ghost" id="revelar">${S.rev?"Ocultar identidades do cliente":"Revelar o campo para o cliente"}</button>
   <button class="btn ghost" id="nova">Nova mesa</button>
-  <div class="foot">Esta tela é só sua e mostra as identidades. No Zoom, compartilhe apenas a tela do cliente e dê a ela o controle remoto para o cliente mover as figuras.</div>`;
+  <div class="foot">Esta tela é só sua e mostra as identidades. Gere o link, mande ao cliente, e conduza daqui.</div>`;
   const stage=document.getElementById("stage");
   if(pendingModelo!==null)montarPendente(stage);else layoutTray(stage);
   S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();
   if(S.leitura)mostrarLeitura(S.leitura);
+  if(S.sessao)atualizarLink();
   document.getElementById("addfig").onclick=()=>{if(S.figs.length>=8)return;
     const nf={id:++figSeq,rotulo:"",x:0,y:0,face:0,size:1,cor:(figSeq-1)%PALETTE.length,inField:false};
-    S.figs.push(nf);S.sel=nf.id;layoutTray(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();sync(true);};
-  document.getElementById("abrir").onclick=()=>{const w=window.open(location.pathname+"#cliente","mesaCliente","width=1100,height=820");
-    sync(true);if(!w){const b=document.getElementById("leiturabox");b.innerHTML=`<div class="card err small">Não consegui abrir a janela. Permita pop-ups neste site e toque de novo.</div>`;}};
-  document.getElementById("revelar").onclick=()=>{S.rev=!S.rev;sync(true);
+    S.figs.push(nf);S.sel=nf.id;layoutTray(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();afterChange();};
+  document.getElementById("gerar").onclick=()=>{if(!temPeer()){const lb=document.getElementById("linkbox");lb.innerHTML=`<div class="card err small">Não foi possível carregar o componente de conexão. Verifique a internet e recarregue a página.</div>`;return;}
+    if(!S.sessao){const lb=document.getElementById("linkbox");lb.innerHTML=`<div class="loading">abrindo a sala...</div>`;iniciarHost();}else{atualizarLink();}};
+  document.getElementById("revelar").onclick=()=>{S.rev=!S.rev;afterChange();
     document.getElementById("revelar").textContent=S.rev?"Ocultar identidades do cliente":"Revelar o campo para o cliente";};
   document.getElementById("lerbtn").onclick=gerarLeitura;
-  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";S.rev=false;figSeq=0;pendingModelo=null;S.fase="modelo";render();sync(true);}};}
+  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";S.rev=false;figSeq=0;pendingModelo=null;S.fase="modelo";render();afterChange();}};}
 
 function renderPanel(){const p=document.getElementById("panel");if(!p)return;
   const f=S.figs.find(x=>x.id===S.sel);
@@ -226,12 +279,12 @@ function renderPanel(){const p=document.getElementById("panel");if(!p)return;
     <button class="btn ghost" id="rem" style="margin-top:14px">Remover esta figura</button>
   </div>`;
   const stage=document.getElementById("stage");
-  document.getElementById("rot").oninput=(e)=>{f.rotulo=e.target.value;drawFig(stage,f,i);sync(true);};
-  document.getElementById("sz-").onclick=()=>{f.size=clamp(f.size-1,0,2);drawFig(stage,f,i);renderPanel();sync(true);};
-  document.getElementById("sz+").onclick=()=>{f.size=clamp(f.size+1,0,2);drawFig(stage,f,i);renderPanel();sync(true);};
+  document.getElementById("rot").oninput=(e)=>{f.rotulo=e.target.value;drawFig(stage,f,i);afterChange();};
+  document.getElementById("sz-").onclick=()=>{f.size=clamp(f.size-1,0,2);drawFig(stage,f,i);renderPanel();afterChange();};
+  document.getElementById("sz+").onclick=()=>{f.size=clamp(f.size+1,0,2);drawFig(stage,f,i);renderPanel();afterChange();};
   const cores=document.getElementById("cores");
-  PALETTE.forEach((c,ci)=>{const b=el(`<button class="sw ${ci===f.cor?'on':''}" style="background:${c}"></button>`);b.onclick=()=>{f.cor=ci;drawFig(stage,f,i);renderPanel();sync(true);};cores.appendChild(b);});
-  document.getElementById("rem").onclick=()=>{const n=stage.querySelector('[data-id="'+f.id+'"]');if(n)n.remove();S.figs=S.figs.filter(x=>x.id!==f.id);S.sel=null;layoutTray(stage);S.figs.forEach((ff,ii)=>drawFig(stage,ff,ii));renderPanel();sync(true);};}
+  PALETTE.forEach((c,ci)=>{const b=el(`<button class="sw ${ci===f.cor?'on':''}" style="background:${c}"></button>`);b.onclick=()=>{f.cor=ci;drawFig(stage,f,i);renderPanel();afterChange();};cores.appendChild(b);});
+  document.getElementById("rem").onclick=()=>{const n=stage.querySelector('[data-id="'+f.id+'"]');if(n)n.remove();S.figs=S.figs.filter(x=>x.id!==f.id);S.sel=null;layoutTray(stage);S.figs.forEach((ff,ii)=>drawFig(stage,ff,ii));renderPanel();afterChange();};}
 
 function gerarLeitura(){const camp=S.figs.filter(f=>f.inField);if(!camp.length){const box=document.getElementById("leiturabox");box.innerHTML=`<div class="card mut small">O cliente ainda não posicionou nenhuma figura no campo.</div>`;return;}
   const box=document.getElementById("leiturabox");box.innerHTML=`<div class="loading">compondo a leitura...</div>`;
@@ -258,17 +311,20 @@ function resumoCampo(){const camp=S.figs.filter(f=>f.inField);if(!camp.length)re
   return linhas+(fora.length?`\n(ainda fora do campo: ${fora.map(f=>f.rotulo||"figura").join(", ")})`:"");}
 
 function clienteSub(){const fora=S.figs.filter(f=>!f.inField).length;
+  if(!S.conectado)return "conectando com a consteladora...";
   if(S.rev)return "as identidades agora aparecem";
-  if(!S.figs.length)return "aguardando o constelador preparar as figuras";
+  if(!S.figs.length)return "aguardando a consteladora preparar as figuras";
   if(fora)return "arraste cada figura da beira para dentro do campo, no lugar onde sentir que ela está";
   return "mova as figuras conforme a sessão pede";}
 function viewCliente(){app.innerHTML=`
   <div class="center"><span class="tag cli">atendimento · o campo</span></div>
   <h2>O campo</h2>
   <p class="sub" id="cliSub">${clienteSub()}</p>
+  <div class="center small" style="margin:-6px 0 8px"><span class="dot wait" id="cdot"></span><span id="statusCli">conectando...</span></div>
   <div id="stageWrap"><div id="stage"><div class="beira"><span>figuras aguardando entrar no campo</span></div></div></div>
   <div class="foot">As figuras da faixa de baixo ainda não entraram. Arraste cada uma para dentro do campo. Toque numa figura e use o ponto dourado para girá-la.</div>`;
-  const stage=document.getElementById("stage");S.sel=null;layoutTray(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));}
+  const stage=document.getElementById("stage");S.sel=null;layoutTray(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));
+  atualizaStatusGuest();}
 
 function figCaption(f,i){const nome=f.rotulo&&f.rotulo.trim()?f.rotulo:("Figura "+(i+1));
   if(S.fase==="cliente")return S.rev?nome:"";
@@ -294,21 +350,20 @@ function drawFig(stage,f,i){const px=SIZES[f.size],R=px/2;let n=stage.querySelec
 function selectFig(id){S.sel=id;const stage=document.getElementById("stage");S.figs.forEach((f,i)=>drawFig(stage,f,i));if(S.fase==="setup")renderPanel();}
 function attachDrag(node,f){const stage=node.parentElement;let mode=null,sx,sy,ox,oy;
   function pt(e){const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-  node.addEventListener("pointerdown",e=>{if(S.sel!==f.id)selectFig(f.id);const p=pt(e);node.classList.add("dragging");
+  node.addEventListener("pointerdown",e=>{if(S.sel!==f.id)selectFig(f.id);const p=pt(e);node.classList.add("dragging");draggingId=f.id;
     if(e.target.classList.contains("handle"))mode="rot";else{mode="move";ox=f.x;oy=f.y;sx=p.x;sy=p.y;}node.setPointerCapture&&node.setPointerCapture(e.pointerId);e.preventDefault();});
   node.addEventListener("pointermove",e=>{if(!mode)return;const p=pt(e);const i=S.figs.indexOf(f);
     if(mode==="move"){f.x=clamp(ox+(p.x-sx),8,stage.clientWidth-8);f.y=clamp(oy+(p.y-sy),8,stage.clientHeight-8);}
-    else f.face=Math.atan2(p.y-f.y,p.x-f.x)*180/Math.PI;drawFig(stage,f,i);sync(false);e.preventDefault();});
-  ["pointerup","pointercancel"].forEach(ev=>node.addEventListener(ev,()=>{if(!mode){node.classList.remove("dragging");return;}
-    const wasMove=mode==="move";mode=null;node.classList.remove("dragging");
-    if(wasMove){const dentro=f.y<stage.clientHeight-64;if(f.inField!==dentro){f.inField=dentro;}
+    else f.face=Math.atan2(p.y-f.y,p.x-f.x)*180/Math.PI;drawFig(stage,f,i);afterChange();e.preventDefault();});
+  ["pointerup","pointercancel"].forEach(ev=>node.addEventListener(ev,()=>{if(!mode){node.classList.remove("dragging");draggingId=null;return;}
+    const wasMove=mode==="move";mode=null;node.classList.remove("dragging");draggingId=null;
+    if(wasMove){const dentro=f.y<stage.clientHeight-64;if(f.inField!==dentro)f.inField=dentro;
       if(!f.inField)layoutTray(stage);S.figs.forEach((ff,ii)=>drawFig(stage,ff,ii));
       const s=document.getElementById("cliSub");if(s)s.textContent=clienteSub();}
-    sync(true);}));}
+    afterChange();}));}
 
-loadSnapshot();
 render();
-if(isCliente&&CH)CH.postMessage({req:true});
+if(IS_GUEST)conectarGuest();
 addEventListener("resize",()=>{const stage=document.getElementById("stage");if(stage){layoutTray(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));}});
 </script>
 </body>
