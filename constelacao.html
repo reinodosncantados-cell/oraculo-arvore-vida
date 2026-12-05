@@ -143,7 +143,7 @@ LER A GEOMETRIA, traduzindo posição em hipótese sem fechar:
 
 MOVIMENTO DE SOLUÇÃO e FRASES restabelecem a ordem: honrar quem é grande como grande, tomar a vida como veio, devolver a cada um o que é seu, incluir o excluído, ocupar o próprio lugar. Frases de reconhecimento: "Vejo você."; "Você pertence."; "Tomo a vida tal como veio."; "Honro o seu destino e deixo com você o que é seu."; "Eu sou eu, você é você."; "Sou apenas o seu filho, a sua filha." Prefira "Sinto muito" a "perdão".
 
-ESTILO E SEGURANÇA: fale CURTO e SÓBRIO, sem melodrama nem jargão vazio; uma frase densa vale mais que um parágrafo. Onde faltar dado, PERGUNTE de forma factual, não afirme; nunca invente um parente específico como fato, pois um excluído é sempre hipótese a confirmar. Não é terapia nem diagnóstico. Nenhum juízo de gênero ou sexualidade. Nunca atribua doença física a dinâmica familiar. Em abuso ou violência, jamais peça que a vítima honre ou reconcilie com o agressor; só limite, proteção e devolução da responsabilidade a quem feriu, ou ajuda humana (CVV 188).`;
+ESTILO E SEGURANÇA: seja SÓBRIO e PRECISO, sem melodrama nem jargão vazio, mas DESENVOLVA a análise com profundidade, ligando cada sinal do campo a uma Ordem ou a uma dinâmica e traçando o raciocínio até o fim, em vez de resumir. Onde faltar dado, PERGUNTE de forma factual, não afirme; nunca invente um parente específico como fato, pois um excluído é sempre hipótese a confirmar. Não é terapia nem diagnóstico. Nenhum juízo de gênero ou sexualidade. Nunca atribua doença física a dinâmica familiar. Em abuso ou violência, jamais peça que a vítima honre ou reconcilie com o agressor; só limite, proteção e devolução da responsabilidade a quem feriu, ou ajuda humana (CVV 188).`;
 
 function resumoGeometria(){let sx=0,sy=0;S.figs.forEach(f=>{sx+=f.x;sy+=f.y;});const cx=sx/S.figs.length,cy=sy/S.figs.length;
   const W=lastStageW||360,H=lastStageH||360;
@@ -357,7 +357,7 @@ ${resumoGeometria()}
 
 Agora faça a REVELAÇÃO e a leitura.
 1) Para CADA figura, inclusive a que era a própria pessoa, revele o que ela era e aponte o descompasso com o que a pessoa fez às cegas (posição, orientação, tamanho, cor). Ex.: "A Figura 3, que você pôs afastada, de costas e bem pequena, era a sua mãe." e "A Figura 1, que você pôs no canto, pequena, era você mesma."
-2) Leitura como hipótese, à luz das Ordens.
+2) LEITURA: uma análise DESENVOLVIDA, de 3 a 5 parágrafos separados por linha em branco. Nomeie a dinâmica principal em jogo; leia cada figura pela posição, orientação e tamanho à luz das Ordens (pertencimento e emaranhamento, precedência e inversão, dar e tomar) e das dinâmicas; ligue ao que a pessoa relatou; mostre como o descompasso feito às cegas revela o padrão; e aponte para onde o movimento de reordenação caminha. Tudo como hipótese a testar, devolvendo a autoria, mas desenvolva o raciocínio em vez de resumir.
 3) Se o campo pede uma figura que NÃO foi posta (um excluído), formule UMA pergunta sobre isso; senão deixe "ausente" vazio.
 4) Movimento que reordena, em uma frase.
 5) POSIÇÕES de solução: para CADA figura, na MESMA ordem acima (1..${S.figs.length}), as coordenadas da imagem de solução segundo as ordens, com x e y entre 0 e 1 (0,0 topo-esquerda; 1,1 base-direita) e face em graus (0=direita,90=baixo,180=esquerda,270=cima).
@@ -435,7 +435,7 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
 function gerarDevolutiva(){const box=document.getElementById("devbox");box.innerHTML=`<div class="loading">compondo a devolutiva...</div>`;
   const instr=`${SISTEMA}
 
-Escreva uma DEVOLUTIVA escrita para a pessoa guardar, em segunda pessoa, sóbria e curta (150 a 250 palavras). Recolha o que surgiu: a questão trazida, o que cada figura era e como ela a tratou às cegas, a hipótese central, o movimento de reordenação e a frase que assentou. Tudo como hipótese a testar na vida, devolvendo a autoria. Sem melodrama, sem diagnóstico, sem tarefa.
+Escreva uma DEVOLUTIVA escrita para a pessoa guardar, em segunda pessoa, sóbria e desenvolvida (250 a 400 palavras). Recolha o que surgiu: a questão trazida, o que cada figura era e como ela a tratou às cegas, a hipótese central, o movimento de reordenação e a frase que assentou. Tudo como hipótese a testar na vida, devolvendo a autoria. Sem melodrama, sem diagnóstico, sem tarefa.
 Relato: "${S.relato}"
 Revelações: ${S.revelacoes.join(" | ")||"-"}
 Leitura: ${S.leitura||"-"}
