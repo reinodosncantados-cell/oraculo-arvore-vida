@@ -80,8 +80,23 @@ const app=document.getElementById("app");
 })();
 const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
-const S={fase:"acesso",figs:[],sel:null,leitura:""};
+const S={fase:"acesso",figs:[],sel:null,leitura:"",pendingModelo:null};
 let figSeq=0;
+const MODELOS=[
+  {nome:"Campo livre",desc:"começa vazio; você acrescenta cada figura",papeis:null},
+  {nome:"Família de origem",desc:"o pai, a mãe e o cliente",papeis:["o pai","a mãe","o cliente"]},
+  {nome:"Casal",desc:"o cliente e o par",papeis:["o cliente","o par"]},
+  {nome:"Pais e filhos",desc:"o pai, a mãe e dois filhos",papeis:["o pai","a mãe","o 1º filho","o 2º filho"]},
+  {nome:"Sintoma ou tema",desc:"o cliente, o sintoma e o excluído",papeis:["o cliente","o sintoma","o excluído"]},
+  {nome:"Organizacional",desc:"a liderança, o colaborador, a organização e o cliente",papeis:["a liderança","o colaborador","a organização","o cliente"]},
+  {nome:"Movimento aos pais",desc:"o cliente diante da mãe e do pai",papeis:["o cliente","a mãe","o pai"]}
+];
+function montarPendente(st){const papeis=S.pendingModelo;S.pendingModelo=null;if(!papeis)return;
+  S.figs=[];figSeq=0;S.sel=null;const w=st.clientWidth,h=st.clientHeight,n=papeis.length;
+  const cx=w/2,cy=h/2,rad=Math.min(w,h)*(n>1?0.3:0);
+  papeis.forEach((p,k)=>{const ang=(-90+k*360/n)*Math.PI/180;const x=n>1?cx+rad*Math.cos(ang):cx,y=n>1?cy+rad*Math.sin(ang):cy;
+    const face=Math.atan2(cy-y,cx-x)*180/Math.PI;
+    S.figs.push({id:++figSeq,rotulo:p,x:x,y:y,face:n>1?face:0,size:1,cor:k%PALETTE.length});});}
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -116,7 +131,7 @@ function resumoCampo(){if(!S.figs.length)return "(campo vazio)";let sx=0,sy=0;S.
     const dist=d>Math.min(W,H)*0.42?"afastada das demais":(d<Math.min(W,H)*0.17?"no centro":"a meia distância");
     return `- ${f.rotulo||("Figura "+(i+1))}: ${dist}, ${dir}; tamanho ${SIZENOME[f.size]}.`;}).join("\n");}
 
-function render(){({acesso:viewAcesso,setup:viewSetup,cliente:viewCliente,revelado:viewRevelado}[S.fase])();}
+function render(){({acesso:viewAcesso,modelo:viewModelo,setup:viewSetup,cliente:viewCliente,revelado:viewRevelado}[S.fase])();}
 
 function viewAcesso(){app.innerHTML=`
   <div class="kicker">o campo</div><h1>Mesa do Constelador</h1>
@@ -128,7 +143,22 @@ function viewAcesso(){app.innerHTML=`
     <button class="btn" id="go">Entrar</button>
   </div>
   <div class="foot">Instrumento de apoio ao constelador. Não substitui a sua condução.</div>`;
-  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);S.fase="setup";render();};}
+  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);S.fase="modelo";render();};}
+
+function viewModelo(){app.innerHTML=`
+  <div class="center"><span class="tag priv">preparo · só você</span></div>
+  <h2>Como quer montar o campo?</h2>
+  <p class="sub">escolha um ponto de partida; tudo pode ser renomeado, removido, acrescentado e movido depois</p>
+  <div id="modelos"></div>
+  <div class="foot">Os modelos são só um arranjo inicial de figuras. A posição não dita a dinâmica; você conduz o campo.</div>`;
+  const box=document.getElementById("modelos");
+  MODELOS.forEach((m,mi)=>{const n=m.papeis?m.papeis.length:0;
+    const c=el(`<div class="card" style="cursor:pointer"><div class="row" style="justify-content:space-between;align-items:baseline">
+      <span style="color:var(--gold);font-size:1.05rem">${esc(m.nome)}</span>
+      <span class="mut small">${n?n+" figuras":"vazio"}</span></div>
+      <p class="small mut" style="margin:.3em 0 0">${esc(m.desc)}</p></div>`);
+    c.onclick=()=>{S.leitura="";S.pendingModelo=m.papeis;if(!m.papeis){S.figs=[];S.sel=null;figSeq=0;}S.fase="setup";render();};
+    box.appendChild(c);});}
 
 function viewSetup(){app.innerHTML=`
   <div class="center"><span class="tag priv">preparo · só você</span></div>
@@ -140,7 +170,7 @@ function viewSetup(){app.innerHTML=`
   <div id="leiturabox"></div>
   <button class="btn" id="iniciar">Iniciar atendimento (ocultar identidades)</button>
   <div class="foot">Esta tela mostra as identidades. Só passe a compartilhar a tela depois de tocar em "Iniciar atendimento".</div>`;
-  const stage=document.getElementById("stage");S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();
+  const stage=document.getElementById("stage");if(S.pendingModelo)montarPendente(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();
   if(S.leitura)mostrarLeitura(S.leitura);
   document.getElementById("addfig").onclick=()=>{const st=document.getElementById("stage");if(S.figs.length>=8)return;
     const nf={id:++figSeq,rotulo:"",x:st.clientWidth*0.5,y:st.clientHeight*0.5,face:Math.random()*360,size:1,cor:0};
@@ -203,7 +233,7 @@ function viewRevelado(){app.innerHTML=`
   <div class="foot">A sugestão de leitura permanece só com você, no preparo.</div>`;
   const stage=document.getElementById("stage");S.sel=null;S.figs.forEach((f,i)=>drawFig(stage,f,i));
   document.getElementById("voltarc").onclick=()=>{S.fase="cliente";render();};
-  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";figSeq=0;S.fase="setup";render();}};}
+  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";S.pendingModelo=null;figSeq=0;S.fase="modelo";render();}};}
 
 function figCaption(f,i){if(S.fase==="cliente")return "";return f.rotulo&&f.rotulo.trim()?f.rotulo:("Figura "+(i+1));}
 function drawFig(stage,f,i){const px=SIZES[f.size],R=px/2;let n=stage.querySelector('[data-id="'+f.id+'"]');
