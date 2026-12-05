@@ -80,7 +80,7 @@ module.exports = async (req, res) => {
   }
 
   // ---- Texto ----
-  const genDeep = { temperature: 0.8, maxOutputTokens: 4096 };
+  const genDeep = { temperature: 0.75, maxOutputTokens: 8192 };
   const genBase = { temperature: 0.9, maxOutputTokens: 2048 };
 
   async function readText(gr) {
@@ -91,11 +91,12 @@ module.exports = async (req, res) => {
 
   try {
     // Chamada pesada: tenta o modelo forte; se não houver ou falhar, cai para o gratuito.
-    if (wantDeep && DEEP_MODEL) {
+    if (wantDeep) {
+      const deepName = DEEP_MODEL || "gemini-3.5-flash";
       try {
-        const gr = await callModel(DEEP_MODEL, genDeep);
-        if (gr.ok) { res.status(200).json({ text: await readText(gr), model: "deep" }); return; }
-      } catch (e) { /* cai para o gratuito abaixo */ }
+        const gr = await callModel(deepName, genDeep);
+        if (gr.ok) { res.status(200).json({ text: await readText(gr), model: deepName }); return; }
+      } catch (e) { /* cai para o modelo base abaixo */ }
     }
     const gr = await callModel(TEXT_MODEL, wantDeep ? genDeep : genBase);
     if (gr.status === 429) { res.status(429).json({ error: "rate_limited" }); return; }
