@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mesa do Constelador</title>
+<style>
+  :root{--bg:#0b0d12;--ink:#e9e2d2;--mut:#9a917f;--gold:#c9a86a;--line:rgba(201,168,106,.22);--card:rgba(22,24,32,.72)}
+  *{box-sizing:border-box}html,body{margin:0;height:100%}
+  body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('bg/campo.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
+  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.26) 0%,rgba(7,8,11,.44) 55%,rgba(7,8,11,.66) 100%)}
+  #motes{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px;min-height:100%}
+  h1,h2{font-weight:normal;letter-spacing:.04em;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .kicker{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;text-align:center}
+  h1{font-size:1.8rem;text-align:center;margin:.2em 0}h2{font-size:1.3rem;text-align:center;color:var(--gold)}
+  .sub{color:var(--mut);text-align:center;font-style:italic;margin:.2em 0 1.1em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:.85rem}.center{text-align:center}
+  button{font-family:inherit;cursor:pointer}
+  .btn{display:block;width:100%;margin:10px 0 0;padding:13px 16px;border-radius:12px;border:1px solid var(--gold);
+    background:linear-gradient(180deg,#d9bd84,#b9975a);color:#20170a;font-size:1rem;letter-spacing:.04em}
+  .btn:active{transform:translateY(1px)}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-size:.9rem}
+  input[type=text],textarea{width:100%;background:rgba(10,10,14,.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+    font-family:inherit;font-size:1rem;padding:10px 12px;margin-top:6px}
+  .hide{display:none!important}.foot{color:#5c5647;text-align:center;font-size:.72rem;margin-top:22px}
+  .res{color:#d9c08a}.err{color:#e0b0b0}.leitura p{margin:.6em 0}.loading{color:var(--gold);text-align:center;font-style:italic;padding:16px}
+  .tag{display:inline-block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+  .tag.priv{color:#e6cf93;border-color:rgba(201,168,106,.5);background:rgba(201,168,106,.08)}
+  .tag.cli{color:#cfe0e6;border-color:rgba(127,163,176,.5);background:rgba(127,163,176,.1)}
+  #stageWrap{position:relative}
+  #stage{position:relative;width:100%;height:60vh;min-height:360px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(rgba(8,9,13,.24),rgba(8,9,13,.44)),url('bg/palco.jpg') center/cover,rgba(8,9,13,.5);overflow:hidden;touch-action:none}
+  #stage::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 48% at 50% 48%,rgba(201,168,106,.14),rgba(0,0,0,0) 70%);animation:fieldpulse 9s ease-in-out infinite;pointer-events:none}
+  @keyframes fieldpulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+  .fig{position:absolute;opacity:0;animation:appear .5s forwards;touch-action:none;
+    transition:left .7s cubic-bezier(.3,.7,.3,1),top .7s cubic-bezier(.3,.7,.3,1),width .4s,height .4s}
+  .fig .shadow{position:absolute;left:50%;bottom:-7%;width:58%;height:13px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);filter:blur(2px);pointer-events:none}
+  .fig .person{position:absolute;inset:0;overflow:visible;opacity:.95;animation:float 6s ease-in-out infinite;transition:filter .3s;filter:drop-shadow(0 3px 7px rgba(0,0,0,.55))}
+  .fig .person .head,.fig .person .torso{transition:stroke .35s;stroke-width:1.5}
+  .fig .person .shine{opacity:.55;pointer-events:none}
+  .fig.sel .person{filter:drop-shadow(0 0 13px rgba(201,168,106,.8))}
+  .fig.dragging .person{animation:none}
+  .fig .lbl{position:absolute;left:0;right:0;top:56%;text-align:center;color:#fff;font-size:.72rem;font-weight:bold;text-shadow:0 1px 3px rgba(0,0,0,.85);user-select:none;pointer-events:none}
+  .fig .figlabel{position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;color:#efe4cb;font-size:.72rem;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:7px;pointer-events:none}
+  .fig .nose{position:absolute;height:2px;background:rgba(255,255,255,.78);transform-origin:0 50%;pointer-events:none}
+  .fig .nosed{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;pointer-events:none}
+  .handle{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--gold);border:2px solid #fff;touch-action:none}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+  .panel .lab{color:var(--mut);font-size:.8rem;margin:0 0 6px}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0}
+  .sw.on{border-color:#fff;transform:scale(1.12)}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:1.1rem}
+  .loading{color:var(--gold);text-align:center;font-style:italic;padding:16px}
+  @keyframes appear{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.fig,.fig .person,body::before,#stage::before{animation:none}#motes{display:none}}
+</style>
+</head>
+<body>
+<canvas id="motes"></canvas>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+const app=document.getElementById("app");
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.getElementById('motes');if(!cv)return;const ctx=cv.getContext('2d');let W,H,motes;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  function mk(){return {x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*2.1,vy:-(0.07+Math.random()*0.24),vx:(Math.random()-0.5)*0.12,a:0.1+Math.random()*0.5,tw:Math.random()*6.283};}
+  function init(){size();motes=Array.from({length:60},mk);}
+  function frame(){ctx.clearRect(0,0,W,H);for(const m of motes){m.y+=m.vy;m.x+=m.vx;m.tw+=0.02;if(m.y<-5){m.y=H+5;m.x=Math.random()*W;}const a=m.a*(0.6+0.4*Math.sin(m.tw)),R=m.r*4;const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,R);g.addColorStop(0,'rgba(201,168,106,'+a+')');g.addColorStop(1,'rgba(201,168,106,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,m.y,R,0,6.283);ctx.fill();}requestAnimationFrame(frame);}
+  init();addEventListener('resize',size);requestAnimationFrame(frame);
+})();
+const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
+const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
+const S={fase:"acesso",figs:[],sel:null,leitura:""};
+let figSeq=0;
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
+function mix(hex,target,t){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255,tr=(target>>16)&255,tg=(target>>8)&255,tb=target&255;const R=Math.round(r+(tr-r)*t),G=Math.round(g+(tg-g)*t),B=Math.round(b+(tb-b)*t);return "#"+((1<<24)+(R<<16)+(G<<8)+B).toString(16).slice(1);}
+
+const API_URL="/api/oraculo";
+function getCode(){try{return localStorage.getItem("const_code")||"";}catch(e){return "";}}
+function setCode(c){try{localStorage.setItem("const_code",c);}catch(e){}}
+async function chamar(prompt,model){const payload={code:getCode(),prompt};if(model)payload.model=model;
+  let lastMsg="Não foi possível agora. Tente de novo em instantes.";
+  for(let attempt=0;attempt<3;attempt++){
+    if(attempt)await new Promise(r=>setTimeout(r,1200*attempt));
+    let r;
+    try{r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});}
+    catch(e){lastMsg="Sem conexão. Confira a internet e tente de novo.";continue;}
+    if(r.status===401){try{localStorage.removeItem("const_code");}catch(e){}throw {msg:"Código de acesso inválido. Recarregue e informe o código."};}
+    if(r.status===429){lastMsg="O serviço está concorrido agora. Espere alguns segundos.";continue;}
+    if(!r.ok){lastMsg="Não foi possível agora. Tente de novo em instantes.";continue;}
+    let d;try{d=await r.json();}catch(e){lastMsg="Resposta ilegível.";continue;}
+    if(d&&d.error){lastMsg="O serviço não respondeu agora.";continue;}
+    return (d&&d.text)||"";
+  }
+  throw {msg:lastMsg};}
+
+const SISTEMA=`Você assessora um CONSTELADOR humano, à luz dos princípios da constelação familiar de Bert Hellinger (Ordens do Amor: pertencimento e emaranhamento; precedência e inversão; equilíbrio entre dar e tomar). Você NÃO percebe campo oculto; lê a imagem que o constelador montou. Dinâmicas a reconhecer como hipótese: identificação com um excluído; movimento amoroso interrompido; carregar o que é de outro; culpa e inocência sistêmicas. Leia a geometria: afastada, de costas ou olhando para fora sugere exclusão ou recusa; no centro e grande sugere peso ou importância; muito próximas, fusão; muito distantes, corte. Tudo é HIPÓTESE a testar na sessão. Sóbrio, sem melodrama; nenhum juízo de gênero ou sexualidade; nunca atribua doença a dinâmica familiar; em abuso, só limite, proteção e responsabilidade de quem feriu.`;
+
+function resumoCampo(){if(!S.figs.length)return "(campo vazio)";let sx=0,sy=0;S.figs.forEach(f=>{sx+=f.x;sy+=f.y;});const cx=sx/S.figs.length,cy=sy/S.figs.length;
+  const st=document.getElementById("stage");const W=st?st.clientWidth:600,H=st?st.clientHeight:400;
+  return S.figs.map((f,i)=>{const vx=cx-f.x,vy=cy-f.y,d=Math.hypot(vx,vy);const fx=Math.cos(f.face*Math.PI/180),fy=Math.sin(f.face*Math.PI/180);
+    const dot=d>0?(fx*vx+fy*vy)/d:1;const dir=dot<-0.3?"olha para fora do campo":(dot>0.6?"olha para o centro":"olha de lado");
+    const dist=d>Math.min(W,H)*0.42?"afastada das demais":(d<Math.min(W,H)*0.17?"no centro":"a meia distância");
+    return `- ${f.rotulo||("Figura "+(i+1))}: ${dist}, ${dir}; tamanho ${SIZENOME[f.size]}.`;}).join("\n");}
+
+function render(){({acesso:viewAcesso,setup:viewSetup,cliente:viewCliente,revelado:viewRevelado}[S.fase])();}
+
+function viewAcesso(){app.innerHTML=`
+  <div class="kicker">o campo</div><h1>Mesa do Constelador</h1>
+  <p class="sub">para conduzir o campo em atendimento, com partilha de tela</p>
+  <div class="card">
+    <p class="small mut">Ferramenta para consteladores. Você monta o campo em modo privado, define quem é cada boneco, e só então compartilha a tela. O cliente vê as figuras às cegas; a revelação e a leitura ficam com você até o momento certo.</p>
+    <label class="mut small">Código de acesso</label>
+    <input type="text" id="code" value="${esc(getCode())}" placeholder="código">
+    <button class="btn" id="go">Entrar</button>
+  </div>
+  <div class="foot">Instrumento de apoio ao constelador. Não substitui a sua condução.</div>`;
+  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);S.fase="setup";render();};}
+
+function viewSetup(){app.innerHTML=`
+  <div class="center"><span class="tag priv">preparo · só você</span></div>
+  <h2>Monte o campo</h2>
+  <p class="sub">defina quantas figuras, quem cada uma representa, e posicione</p>
+  <div id="stageWrap"><div id="stage"></div></div>
+  <div id="panel"></div>
+  <div class="row" style="justify-content:center;margin:2px 0 0"><button class="chip" id="addfig">+ Adicionar figura</button><button class="chip" id="lerbtn">Sugestão de leitura (privada)</button></div>
+  <div id="leiturabox"></div>
+  <button class="btn" id="iniciar">Iniciar atendimento (ocultar identidades)</button>
+  <div class="foot">Esta tela mostra as identidades. Só passe a compartilhar a tela depois de tocar em "Iniciar atendimento".</div>`;
+  const stage=document.getElementById("stage");S.figs.forEach((f,i)=>drawFig(stage,f,i));renderPanel();
+  if(S.leitura)mostrarLeitura(S.leitura);
+  document.getElementById("addfig").onclick=()=>{const st=document.getElementById("stage");if(S.figs.length>=8)return;
+    const nf={id:++figSeq,rotulo:"",x:st.clientWidth*0.5,y:st.clientHeight*0.5,face:Math.random()*360,size:1,cor:0};
+    S.figs.push(nf);S.sel=nf.id;S.figs.forEach((f,i)=>drawFig(st,f,i));renderPanel();};
+  document.getElementById("iniciar").onclick=()=>{S.sel=null;S.fase="cliente";render();};
+  document.getElementById("lerbtn").onclick=gerarLeitura;}
+
+function renderPanel(){const p=document.getElementById("panel");if(!p)return;
+  const f=S.figs.find(x=>x.id===S.sel);
+  if(!f){p.innerHTML=`<div class="panel center mut small">Toque em "Adicionar figura" e depois numa figura para nomeá-la e ajustar tamanho e cor.</div>`;return;}
+  const i=S.figs.indexOf(f);
+  p.innerHTML=`<div class="panel">
+    <p class="lab">Figura ${i+1} — quem representa</p>
+    <input type="text" id="rot" value="${esc(f.rotulo)}" placeholder="ex.: a mãe, o pai, o sintoma, Você">
+    <p class="lab" style="margin-top:12px">tamanho</p>
+    <div class="stepper"><button id="sz-">–</button><span class="mut">${SIZENOME[f.size]}</span><button id="sz+">+</button></div>
+    <p class="lab" style="margin-top:12px">cor</p><div class="row" id="cores"></div>
+    <button class="btn ghost" id="rem" style="margin-top:14px">Remover esta figura</button>
+  </div>`;
+  const stage=document.getElementById("stage");
+  document.getElementById("rot").oninput=(e)=>{f.rotulo=e.target.value;drawFig(stage,f,i);};
+  document.getElementById("sz-").onclick=()=>{f.size=clamp(f.size-1,0,2);drawFig(stage,f,i);renderPanel();};
+  document.getElementById("sz+").onclick=()=>{f.size=clamp(f.size+1,0,2);drawFig(stage,f,i);renderPanel();};
+  const cores=document.getElementById("cores");
+  PALETTE.forEach((c,ci)=>{const b=el(`<button class="sw ${ci===f.cor?'on':''}" style="background:${c}"></button>`);b.onclick=()=>{f.cor=ci;drawFig(stage,f,i);renderPanel();};cores.appendChild(b);});
+  document.getElementById("rem").onclick=()=>{const n=stage.querySelector('[data-id="'+f.id+'"]');if(n)n.remove();S.figs=S.figs.filter(x=>x.id!==f.id);S.sel=null;S.figs.forEach((ff,ii)=>drawFig(stage,ff,ii));renderPanel();};}
+
+function gerarLeitura(){if(!S.figs.length){return;}const box=document.getElementById("leiturabox");box.innerHTML=`<div class="loading">compondo a leitura...</div>`;
+  const instr=`${SISTEMA}
+
+O constelador montou este campo e CONHECE as identidades. Escreva uma SUGESTÃO DE LEITURA para o CONSTELADOR (não para o cliente), densa, de 2 a 3 parágrafos: nomeie a dinâmica provável à luz das Ordens, aponte o que observar na imagem e possíveis movimentos e frases a conduzir na sessão. Tudo como hipótese a testar. Responda em texto corrido, sem JSON.
+
+CAMPO MONTADO:
+${resumoCampo()}`;
+  chamar(instr,"deep").then(t=>{S.leitura=(t||"").trim();mostrarLeitura(S.leitura);})
+   .catch(e=>{box.innerHTML=`<div class="card err">${esc(e.msg||"Não consegui compor agora.")}</div>`;});}
+function mostrarLeitura(txt){const box=document.getElementById("leiturabox");if(!box)return;
+  box.innerHTML=`<div class="card"><div class="center" style="margin-bottom:6px"><span class="tag priv">leitura · só você</span></div>
+    <div class="leitura">${txt.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}</div></div>`;}
+
+function viewCliente(){app.innerHTML=`
+  <div class="center"><span class="tag cli">atendimento · tela do cliente</span></div>
+  <h2>O campo</h2>
+  <p class="sub">as identidades estão ocultas; mostre esta tela ao cliente</p>
+  <div id="stageWrap"><div id="stage"></div></div>
+  <button class="btn" id="revelar">Revelar o campo</button>
+  <button class="btn ghost" id="voltar">Voltar ao preparo (mostra identidades)</button>
+  <div class="foot">Pode mover e girar as figuras conforme a sessão pede. As identidades só aparecem ao revelar.</div>`;
+  const stage=document.getElementById("stage");S.sel=null;S.figs.forEach((f,i)=>drawFig(stage,f,i));
+  document.getElementById("revelar").onclick=()=>{S.fase="revelado";render();};
+  document.getElementById("voltar").onclick=()=>{if(confirm("Isto volta ao preparo e mostra as identidades na tela. Faça isso só se não estiver compartilhando a tela. Continuar?")){S.fase="setup";render();}};}
+
+function viewRevelado(){app.innerHTML=`
+  <div class="center"><span class="tag cli">revelação</span></div>
+  <h2>Quem cada figura era</h2>
+  <p class="sub">agora o campo mostra as identidades</p>
+  <div id="stageWrap"><div id="stage"></div></div>
+  <button class="btn ghost" id="voltarc">Voltar à tela do cliente</button>
+  <button class="btn ghost" id="nova">Nova mesa</button>
+  <div class="foot">A sugestão de leitura permanece só com você, no preparo.</div>`;
+  const stage=document.getElementById("stage");S.sel=null;S.figs.forEach((f,i)=>drawFig(stage,f,i));
+  document.getElementById("voltarc").onclick=()=>{S.fase="cliente";render();};
+  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";figSeq=0;S.fase="setup";render();}};}
+
+function figCaption(f,i){if(S.fase==="cliente")return "";return f.rotulo&&f.rotulo.trim()?f.rotulo:("Figura "+(i+1));}
+function drawFig(stage,f,i){const px=SIZES[f.size],R=px/2;let n=stage.querySelector('[data-id="'+f.id+'"]');
+  if(!n){n=el(`<div class="fig" data-id="${f.id}" style="animation-delay:${i*0.06}s"><div class="shadow"></div><svg class="person" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="hg${f.id}" cx="38%" cy="30%" r="80%"><stop offset="0%"/><stop offset="55%"/><stop offset="100%"/></radialGradient><linearGradient id="tg${f.id}" x1="35%" y1="0%" x2="62%" y2="100%"><stop offset="0%"/><stop offset="45%"/><stop offset="100%"/></linearGradient></defs><path class="torso" d="M50 41 C33 41 26 58 24 82 C23 92 22 97 30 97 L70 97 C78 97 77 92 76 82 C74 58 67 41 50 41 Z" fill="url(#tg${f.id})"/><circle class="head" cx="50" cy="24" r="15" fill="url(#hg${f.id})"/><ellipse class="shine" cx="44" cy="19" rx="5.5" ry="3.6" fill="#ffffff"/></svg><span class="lbl"></span><div class="nose"></div><div class="nosed"></div><div class="figlabel"></div><div class="handle hide"></div></div>`);stage.appendChild(n);attachDrag(n,f);}
+  n.className="fig"+(f.id===S.sel?" sel":"");
+  n.style.width=px+"px";n.style.height=px+"px";n.style.marginLeft=(-R)+"px";n.style.marginTop=(-R)+"px";
+  n.style.left=f.x+"px";n.style.top=f.y+"px";n.style.animationDelay=(i*0.06)+"s";
+  const col=PALETTE[f.cor],light=mix(col,0xffffff,0.62),dark=mix(col,0x000000,0.5);
+  const hs=n.querySelectorAll('#hg'+f.id+' stop'),ts=n.querySelectorAll('#tg'+f.id+' stop');
+  if(hs[0]){hs[0].setAttribute('stop-color',light);hs[1].setAttribute('stop-color',col);hs[2].setAttribute('stop-color',dark);}
+  if(ts[0]){ts[0].setAttribute('stop-color',light);ts[1].setAttribute('stop-color',col);ts[2].setAttribute('stop-color',dark);}
+  const head=n.querySelector(".head"),torso=n.querySelector(".torso");head.style.stroke=hexA(dark,0.5);torso.style.stroke=hexA(dark,0.5);
+  n.querySelector(".lbl").textContent=String(i+1);
+  const cap=figCaption(f,i);const fl=n.querySelector(".figlabel");fl.textContent=cap;fl.style.display=cap?"":"none";
+  const hx=px*0.5,hy=px*0.24,len=px*0.5,rad=f.face*Math.PI/180;
+  const nz=n.querySelector(".nose");nz.style.left=hx+"px";nz.style.top=hy+"px";nz.style.width=len+"px";nz.style.transform="rotate("+f.face+"deg)";
+  const nd=n.querySelector(".nosed");nd.style.left=(hx+len*Math.cos(rad))+"px";nd.style.top=(hy+len*Math.sin(rad))+"px";
+  const h=n.querySelector(".handle");h.classList.toggle("hide",f.id!==S.sel);
+  h.style.left=(hx+(len+14)*Math.cos(rad))+"px";h.style.top=(hy+(len+14)*Math.sin(rad))+"px";}
+
+function selectFig(id){S.sel=id;const stage=document.getElementById("stage");S.figs.forEach((f,i)=>drawFig(stage,f,i));if(S.fase==="setup")renderPanel();}
+function attachDrag(node,f){const stage=node.parentElement;let mode=null,sx,sy,ox,oy;
+  function pt(e){const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+  node.addEventListener("pointerdown",e=>{if(S.sel!==f.id)selectFig(f.id);const p=pt(e);node.classList.add("dragging");
+    if(e.target.classList.contains("handle"))mode="rot";else{mode="move";ox=f.x;oy=f.y;sx=p.x;sy=p.y;}node.setPointerCapture&&node.setPointerCapture(e.pointerId);e.preventDefault();});
+  node.addEventListener("pointermove",e=>{if(!mode)return;const p=pt(e);const i=S.figs.indexOf(f);
+    if(mode==="move"){f.x=clamp(ox+(p.x-sx),8,stage.clientWidth-8);f.y=clamp(oy+(p.y-sy),8,stage.clientHeight-8);}
+    else f.face=Math.atan2(p.y-f.y,p.x-f.x)*180/Math.PI;drawFig(stage,f,i);e.preventDefault();});
+  ["pointerup","pointercancel"].forEach(ev=>node.addEventListener(ev,()=>{mode=null;node.classList.remove("dragging");}));}
+
+render();
+</script>
+</body>
+</html>
