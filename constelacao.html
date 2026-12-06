@@ -188,9 +188,18 @@ function viewSeguranca(){app.innerHTML=`
     <label class="mut small">Código de acesso</label>
     <input type="text" id="code" value="${esc(getCode())}" placeholder="código de quem compartilhou">
     <button class="btn" id="go">Nenhum desses é o meu caso. Quero seguir.</button>
+    <div id="acerr"></div>
     <button class="btn ghost" id="help">Quero falar com alguém</button>
   </div>${foot()}`;
-  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);ambientOn();S.fase="relato";render();};
+  go.onclick=async ()=>{const inp=document.getElementById("code"),err=document.getElementById("acerr");const c=inp.value.trim();
+    if(!c){inp.focus();return;}
+    ambientOn();err.innerHTML="";go.disabled=true;const txt=go.textContent;go.textContent="verificando...";
+    function falha(msg){err.innerHTML=`<div class="card err small" style="margin-top:10px">${msg}</div>`;go.disabled=false;go.textContent=txt;}
+    try{const r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:c,check:true})});
+      if(r.status===401){falha("Código inválido.");inp.focus();return;}
+      if(!r.ok){falha("Não foi possível verificar agora. Tente de novo em instantes.");return;}
+      setCode(c);S.fase="relato";render();
+    }catch(e){falha("Sem conexão. Confira a internet e tente de novo.");}};
   help.onclick=()=>{S.fase="apoio";render();};}
 function viewApoio(){app.innerHTML=`
   <div class="kicker">apoio</div><h2>Falar com alguém</h2>
