@@ -262,14 +262,14 @@ A pessoa relatou: "${S.relato}"
 Perguntas e respostas até agora:
 ${hist}
 
-Seu objetivo é reunir informação SUFICIENTE para montar o campo com os critérios de pertencimento: a questão central, as pessoas e forças envolvidas, perdas e mortes, exclusões, afastamentos ou segredos, e o que a pessoa busca. Faça UMA pergunta por vez, a mais importante que ainda falta, curta, factual e sem jargão, oferecendo opções de múltipla escolha quando fizer sentido e permitindo sempre resposta livre. Se, e somente se, já houver o suficiente para montar um campo fiel, responda suficiente:true. NUNCA conclua com informação essencial faltando: é melhor perguntar do que montar um campo incompleto. Já foram feitas ${S.entrevista.length} perguntas; raramente ultrapasse 6.
+Seu objetivo é sondar as lacunas típicas de um campo antes de montar, pelos critérios de pertencimento. Antes de concluir, confira se o relato e as respostas já cobrem cada ponto; se algum estiver em aberto ou vago, pergunte sobre ele: a questão central e o que a pessoa busca; quem pertence ao sistema (pessoas e forças, inclusive quem foi só citado de passagem); mortes e perdas precoces (inclusive entre pais e avós); filhos que não nasceram ou morreram cedo (aborto, natimorto); relações anteriores importantes dos pais (ex-cônjuge, noivado, união rompida); exclusões, segredos ou alguém de quem quase não se fala; afastamentos, rupturas e brigas; destinos pesados no sistema (doença grave, acidente, destino tido como vergonhoso). Faça UMA pergunta por vez, a lacuna mais importante que ainda falta, curta, factual e sem jargão, oferecendo opções de múltipla escolha quando fizer sentido e permitindo sempre resposta livre. Só responda suficiente:true depois de cobrir esses pontos e de ter feito ao menos 4 perguntas; nunca conclua com informação essencial faltando. Já foram feitas ${S.entrevista.length} perguntas; raramente ultrapasse 8.
 Responda SOMENTE JSON: {"suficiente":false,"pergunta":"texto","opcoes":["curta","curta"],"multi":false} ou {"suficiente":true}`;
   chamar(instr,"deep").then(t=>{
     const d=parseJSON(t)||{};
-    if(d.suficiente===true||S.entrevista.length>=7){S.fase="elenco";render();return;}
+    if((d.suficiente===true&&S.entrevista.length>=4)||S.entrevista.length>=9){S.fase="elenco";render();return;}
     const opcoes=Array.isArray(d.opcoes)?d.opcoes.filter(Boolean).slice(0,6):[];
     const multi=!!d.multi;
-    const perg=(d.pergunta||"Há algo importante que você ainda não disse?").toString();
+    const perg=(d.pergunta||["Quem mais pertence a essa história, mesmo citado de passagem?","Houve mortes ou perdas precoces no sistema, inclusive entre pais e avós?","Houve filhos que não nasceram ou morreram cedo (aborto, natimorto)?","Algum dos seus pais teve uma união anterior importante?","Há alguém excluído ou um segredo de família de que quase não se fala?","Houve afastamentos ou rupturas que ainda pesam?"][Math.min(S.entrevista.length,5)]).toString();
     let sel=[];
     app.innerHTML=`<div class="kicker">o facilitador pergunta — ${S.entrevista.length+1}</div><h2>Para entender melhor</h2>
       <div class="card"><p class="pergunta" style="font-style:normal">${esc(perg)}</p>
