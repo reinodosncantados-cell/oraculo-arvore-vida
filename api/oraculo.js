@@ -39,6 +39,9 @@ module.exports = async (req, res) => {
     return;
   }
 
+  // Validação leve do código (usada pela tela de entrada), sem chamar o modelo.
+  if (body.check) { res.status(200).json({ ok: true }); return; }
+
   const prompt = (body.prompt || "").toString();
   if (!prompt) { res.status(400).json({ error: "no_prompt" }); return; }
   if (prompt.length > 20000) { res.status(413).json({ error: "too_long" }); return; }
