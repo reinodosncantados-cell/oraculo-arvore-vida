@@ -83,7 +83,7 @@ module.exports = async (req, res) => {
   }
 
   // ---- Texto ----
-  const genDeep = { temperature: 0.75, maxOutputTokens: 2048 };
+  const genDeep = { temperature: 0.75, maxOutputTokens: 4096 };
   const genBase = { temperature: 0.9, maxOutputTokens: 2048 };
 
   async function readText(gr) {
