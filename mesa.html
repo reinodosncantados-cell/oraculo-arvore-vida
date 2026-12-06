@@ -228,10 +228,20 @@ function viewAcesso(){app.innerHTML=`
     <label class="mut small">Código de acesso</label>
     <input type="text" id="code" value="${esc(getCode())}" placeholder="código">
     <button class="btn" id="go">Entrar</button>
+    <div id="acerr"></div>
     <button class="btn ghost" id="primeira">Primeira vez no app?</button>
   </div>
   <div class="foot">Instrumento de apoio ao constelador. Não substitui a sua condução.</div>`;
-  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);S.fase="modelo";render();};
+  const go=document.getElementById("go");
+  go.onclick=async ()=>{const inp=document.getElementById("code"),err=document.getElementById("acerr");const c=inp.value.trim();
+    if(!c){inp.focus();return;}
+    err.innerHTML="";go.disabled=true;go.textContent="verificando...";
+    function falha(msg){err.innerHTML=`<div class="card err small" style="margin-top:10px">${msg}</div>`;go.disabled=false;go.textContent="Entrar";}
+    try{const r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:c,check:true})});
+      if(r.status===401){falha("Código inválido.");inp.focus();return;}
+      if(!r.ok){falha("Não foi possível verificar agora. Tente de novo em instantes.");return;}
+      setCode(c);S.fase="modelo";render();
+    }catch(e){falha("Sem conexão. Confira a internet e tente de novo.");}};
   document.getElementById("primeira").onclick=()=>{S.fase="ajuda";render();};}
 
 function bonecoSVG(cor,num){const dark=mix(cor,0x000000,0.45),light=mix(cor,0xffffff,0.5);
