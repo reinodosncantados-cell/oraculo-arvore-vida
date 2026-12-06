@@ -29,6 +29,7 @@
   .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-size:.9rem}
   input[type=text],textarea{width:100%;background:rgba(10,10,14,.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);
     font-family:inherit;font-size:1rem;padding:10px 12px;margin-top:6px}
+  select{background:rgba(10,10,14,.6);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:inherit;font-size:.9rem;padding:6px 10px}
   .hide{display:none!important}.foot{color:#5c5647;text-align:center;font-size:.72rem;margin-top:22px}
   .res{color:#d9c08a}.err{color:#e0b0b0}.leitura p{margin:.6em 0}.loading{color:var(--gold);text-align:center;font-style:italic;padding:16px}
   .tag{display:inline-block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
@@ -93,7 +94,7 @@ const IS_GUEST=!!SESSION_URL||location.hash==="#cliente";
 })();
 const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
-const S={fase:IS_GUEST?"cliente":"acesso",figs:[],sel:null,leitura:"",rev:false,sessao:null,conectado:false};
+const S={fase:IS_GUEST?"cliente":"acesso",figs:[],sel:null,leitura:"",leituraLinha:"",linha:"classico",rev:false,sessao:null,conectado:false};
 let figSeq=0,draggingId=null;
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
@@ -197,7 +198,13 @@ async function chamar(prompt,model){const payload={code:getCode(),prompt};if(mod
   }
   throw {msg:lastMsg};}
 
-const SISTEMA=`Você assessora um CONSTELADOR humano, à luz dos princípios da constelação familiar de Bert Hellinger (Ordens do Amor: pertencimento e emaranhamento; precedência e inversão; equilíbrio entre dar e tomar). Você NÃO percebe campo oculto; lê a imagem que o cliente montou ao posicionar os representantes. Dinâmicas a reconhecer como hipótese: identificação com um excluído; movimento amoroso interrompido; carregar o que é de outro; culpa e inocência sistêmicas. Leia a geometria: afastada, de costas ou olhando para fora sugere exclusão ou recusa; no centro e grande sugere peso ou importância; muito próximas, fusão; muito distantes, corte. Tudo é HIPÓTESE a testar na sessão. Sóbrio, sem melodrama; nenhum juízo de gênero ou sexualidade; nunca atribua doença a dinâmica familiar; em abuso, só limite, proteção e responsabilidade de quem feriu.`;
+const SISTEMA_BASE=`Você assessora um CONSTELADOR humano. Você NÃO percebe campo oculto; lê a imagem que o cliente montou ao posicionar os representantes. Leia a geometria: afastada, de costas ou olhando para fora sugere exclusão ou recusa; no centro e grande sugere peso ou importância; muito próximas, fusão; muito distantes, corte. Tudo é HIPÓTESE a testar na sessão. Sóbrio, sem melodrama; nenhum juízo de gênero ou sexualidade; nunca atribua doença a dinâmica familiar; em abuso, só limite, proteção e responsabilidade de quem feriu.`;
+const LINHAS={
+  classico:{nome:"Ordens do Amor (Hellinger clássico)",guia:"Leia pelas Ordens do Amor de Bert Hellinger: pertencimento (todos têm direito de pertencer; um sintoma pode indicar identificação com um excluído), precedência e hierarquia (quem veio antes tem precedência; inversões sobrecarregam os filhos) e equilíbrio entre dar e tomar. Reconheça emaranhamentos, movimento amoroso interrompido em direção aos pais e culpa/inocência sistêmicas. Sugira frases resolutivas sóbrias de reconhecimento, honra e devolução do que é do outro."},
+  movimentos:{nome:"Movimentos do Espírito (Hellinger tardio)",guia:"Leia pelos Movimentos do Espírito-Mente, fase tardia de Hellinger: abordagem fenomenológica e contemplativa. Menos correção de regras, mais atenção ao movimento que quer acontecer por si. Observe para onde as figuras parecem ser levadas e o que pede para se mover. Aponte o movimento emergente e um assentimento possível ao que é, sem prescrever nem forçar."},
+  estruturais:{nome:"Constelações Estruturais Sistêmicas (Varga von Kibéd e Sparrer)",guia:"Leia pelas Constelações Estruturais Sistêmicas: enfoque sistêmico-construtivista e focado em solução. Trate as figuras como posições de uma estrutura, não necessariamente pessoas. Pergunte por diferenças entre as posições, pelo estado desejado e pelo próximo passo mínimo. Atenção à linguagem. Evite interpretar; ofereça hipóteses testáveis orientadas a recurso e solução."},
+  trauma:{nome:"Trauma e Método do Intento (Franz Ruppert)",guia:"Leia pela abordagem de trauma de Franz Ruppert (IoPT, método do intento): foco no trauma precoce e na cisão da identidade em partes traumatizadas, sobreviventes e saudáveis. Observe sinais de dissociação, de fusão com quem feriu, e a parte saudável que busca contato. Não romantize o amor cego; priorize segurança, o intento do cliente e a reintegração das partes."}
+};
 
 const MODELOS=[
   {nome:"Campo livre",desc:"começa sem figuras; você define quantas e quem são",papeis:null},
@@ -303,6 +310,12 @@ function viewSetup(){app.innerHTML=`
   <div id="stageWrap"><div id="stage"><div class="beira"><span>aguardando o cliente posicionar</span></div></div></div>
   <div id="panel"></div>
   <div class="row" style="justify-content:center;margin:2px 0 0"><button class="chip" id="addfig">+ Adicionar figura</button><button class="chip" id="lerbtn">Sugestão de leitura (privada)</button></div>
+  <div class="row" style="justify-content:center;align-items:center;gap:8px;margin:8px 0 0"><span class="mut small">linha de leitura:</span><select id="linha">
+    <option value="classico">Ordens do Amor (clássico)</option>
+    <option value="movimentos">Movimentos do Espírito</option>
+    <option value="estruturais">Estruturais (Varga/Sparrer)</option>
+    <option value="trauma">Trauma e Intento (Ruppert)</option>
+  </select></div>
   <div id="leiturabox"></div>
   <button class="btn" id="gerar">Gerar link para o cliente</button>
   <div id="linkbox"></div>
@@ -322,7 +335,8 @@ function viewSetup(){app.innerHTML=`
   document.getElementById("revelar").onclick=()=>{S.rev=!S.rev;afterChange();
     document.getElementById("revelar").textContent=S.rev?"Ocultar identidades do cliente":"Revelar o campo para o cliente";};
   document.getElementById("lerbtn").onclick=gerarLeitura;
-  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";S.rev=false;figSeq=0;pendingModelo=null;S.fase="modelo";render();afterChange();}};}
+  const selLinha=document.getElementById("linha");selLinha.value=S.linha;selLinha.onchange=(e)=>{S.linha=e.target.value;};
+  document.getElementById("nova").onclick=()=>{if(confirm("Limpar o campo e começar uma nova mesa?")){S.figs=[];S.sel=null;S.leitura="";S.leituraLinha="";S.rev=false;figSeq=0;pendingModelo=null;S.fase="modelo";render();afterChange();}};}
 
 function renderPanel(){const p=document.getElementById("panel");if(!p)return;
   const f=S.figs.find(x=>x.id===S.sel);
@@ -346,16 +360,21 @@ function renderPanel(){const p=document.getElementById("panel");if(!p)return;
 
 function gerarLeitura(){const camp=S.figs.filter(f=>f.inField);if(!camp.length){const box=document.getElementById("leiturabox");box.innerHTML=`<div class="card mut small">O cliente ainda não posicionou nenhuma figura no campo.</div>`;return;}
   const box=document.getElementById("leiturabox");box.innerHTML=`<div class="loading">compondo a leitura...</div>`;
-  const instr=`${SISTEMA}
+  const L=LINHAS[S.linha]||LINHAS.classico;
+  const instr=`${SISTEMA_BASE}
 
-O cliente posicionou este campo e o CONSTELADOR CONHECE as identidades. Escreva uma SUGESTÃO DE LEITURA para o CONSTELADOR (não para o cliente), densa, de 2 a 3 parágrafos: nomeie a dinâmica provável à luz das Ordens, aponte o que observar na imagem e possíveis movimentos e frases a conduzir na sessão. Tudo como hipótese a testar. Responda em texto corrido, sem JSON.
+LENTE DE LEITURA — ${L.nome}:
+${L.guia}
+
+O cliente posicionou este campo e o CONSTELADOR CONHECE as identidades. Escreva uma SUGESTÃO DE LEITURA para o CONSTELADOR (não para o cliente), densa, de 2 a 3 parágrafos, segundo a lente acima: nomeie a dinâmica provável, aponte o que observar na imagem e possíveis movimentos e frases a conduzir na sessão. Tudo como hipótese a testar. Responda em texto corrido, sem JSON.
 
 CAMPO MONTADO:
 ${resumoCampo()}`;
-  chamar(instr,"deep").then(t=>{S.leitura=(t||"").trim();mostrarLeitura(S.leitura);})
+  chamar(instr,"deep").then(t=>{S.leitura=(t||"").trim();S.leituraLinha=L.nome;mostrarLeitura(S.leitura);})
    .catch(e=>{box.innerHTML=`<div class="card err">${esc(e.msg||"Não consegui compor agora.")}</div>`;});}
 function mostrarLeitura(txt){const box=document.getElementById("leiturabox");if(!box)return;
-  box.innerHTML=`<div class="card"><div class="center" style="margin-bottom:6px"><span class="tag priv">leitura · só você</span></div>
+  const ln=S.leituraLinha?`<div class="mut small center" style="margin-top:4px">${esc(S.leituraLinha)}</div>`:"";
+  box.innerHTML=`<div class="card"><div class="center" style="margin-bottom:6px"><span class="tag priv">leitura · só você</span></div>${ln}
     <div class="leitura">${txt.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}</div></div>`;}
 
 function resumoCampo(){const camp=S.figs.filter(f=>f.inField);if(!camp.length)return "(nenhuma figura posicionada)";
