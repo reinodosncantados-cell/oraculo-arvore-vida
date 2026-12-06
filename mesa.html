@@ -104,6 +104,13 @@ function mix(hex,target,t){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>
 /* ---------- conexão direta entre os dois aparelhos (WebRTC / PeerJS) ---------- */
 let peer=null,hostConns=[],guestConn=null,lastT=0,reconTimer=null;
 const PREFIX="mesaconst-";
+const ICE={iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"},
+  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+]};
 function temPeer(){return typeof window.Peer!=="undefined";}
 function hostPayload(){return {kind:"state",t:Date.now(),rev:S.rev,
   figs:S.figs.map(f=>({id:f.id,x:f.x,y:f.y,face:f.face,size:f.size,cor:f.cor,inField:f.inField,rotulo:S.rev?(f.rotulo||""):""}))};}
@@ -128,7 +135,7 @@ function applyGuestMove(pl,origem){if(!pl||pl.kind!=="move")return;const byId={}
   sendToGuests(origem);}
 
 function iniciarHost(){if(peer||!temPeer())return;S.sessao=Math.random().toString(36).slice(2,8);
-  peer=new Peer(PREFIX+S.sessao,{debug:0});
+  peer=new Peer(PREFIX+S.sessao,{debug:0,config:ICE});
   peer.on("open",()=>atualizarLink());
   peer.on("connection",c=>{hostConns.push(c);
     c.on("open",()=>{try{c.send(hostPayload());}catch(e){}atualizaStatusHost();});
@@ -138,10 +145,11 @@ function iniciarHost(){if(peer||!temPeer())return;S.sessao=Math.random().toStrin
     else{const lb=document.getElementById("linkbox");if(lb)lb.innerHTML=`<div class="card err small">Não consegui abrir a sala agora (${esc(e&&e.type||"erro")}). Verifique a internet e toque de novo em "Gerar link".</div>`;}});}
 
 function conectarGuest(){if(!temPeer()){atualizaStatusGuest("sem-lib");return;}
-  peer=new Peer({debug:0});
+  peer=new Peer({debug:0,config:ICE});
   peer.on("open",()=>abrirConexaoGuest());
   peer.on("error",e=>{S.conectado=false;atualizaStatusGuest(e&&e.type);
-    if(e&&e.type==="peer-unavailable")agendarReconexao();});}
+    if(e&&e.type==="peer-unavailable")agendarReconexao();});
+  setTimeout(()=>{if(!S.conectado)atualizaStatusGuest("timeout");},16000);}
 function abrirConexaoGuest(){try{guestConn=peer.connect(PREFIX+SESSION_URL,{reliable:true});}catch(e){agendarReconexao();return;}
   guestConn.on("open",()=>{S.conectado=true;atualizaStatusGuest();});
   guestConn.on("data",d=>{if(d&&d.kind==="state")applyHostState(d);});
@@ -167,6 +175,7 @@ function atualizaStatusGuest(tipo){const s=document.getElementById("statusCli"),
   if(S.conectado){s.textContent="conectado à consteladora";if(d)d.className="dot on";}
   else if(tipo==="sem-lib"){s.textContent="não foi possível carregar a conexão; recarregue a página";if(d)d.className="dot";}
   else if(tipo==="peer-unavailable"){s.textContent="a sala ainda não está aberta; aguarde a consteladora";if(d)d.className="dot wait";}
+  else if(tipo==="timeout"){s.textContent="não consegui conectar nesta rede; tente outra rede (Wi-Fi) ou recarregue o link";if(d)d.className="dot";}
   else{s.textContent="conectando...";if(d)d.className="dot wait";}}
 
 const API_URL="/api/oraculo";
