@@ -218,7 +218,7 @@ function layoutTray(stage){if(!stage)return;const W=stage.clientWidth,H=stage.cl
   const gap=Math.min(96,(W-44)/tray.length);const start=(W-gap*(tray.length-1))/2;
   tray.forEach((f,k)=>{f.x=clamp(start+gap*k,24,W-24);f.y=H-38;});}
 
-function render(){({acesso:viewAcesso,modelo:viewModelo,setup:viewSetup,cliente:viewCliente}[S.fase]||viewAcesso)();}
+function render(){({acesso:viewAcesso,ajuda:viewAjuda,modelo:viewModelo,setup:viewSetup,cliente:viewCliente}[S.fase]||viewAcesso)();}
 
 function viewAcesso(){app.innerHTML=`
   <div class="kicker">o campo</div><h1>Mesa do Constelador</h1>
@@ -228,9 +228,48 @@ function viewAcesso(){app.innerHTML=`
     <label class="mut small">Código de acesso</label>
     <input type="text" id="code" value="${esc(getCode())}" placeholder="código">
     <button class="btn" id="go">Entrar</button>
+    <button class="btn ghost" id="primeira">Primeira vez no app?</button>
   </div>
   <div class="foot">Instrumento de apoio ao constelador. Não substitui a sua condução.</div>`;
-  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);S.fase="modelo";render();};}
+  go.onclick=()=>{const c=document.getElementById("code").value.trim();if(!c){document.getElementById("code").focus();return;}setCode(c);S.fase="modelo";render();};
+  document.getElementById("primeira").onclick=()=>{S.fase="ajuda";render();};}
+
+function bonecoSVG(cor,num){const dark=mix(cor,0x000000,0.45),light=mix(cor,0xffffff,0.5);
+  return `<svg viewBox="0 0 100 112" width="54" height="60" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))" aria-hidden="true">
+    <path d="M50 41 C33 41 26 58 24 82 C23 92 22 97 30 97 L70 97 C78 97 77 92 76 82 C74 58 67 41 50 41 Z" fill="${cor}" stroke="${dark}" stroke-width="1.5"/>
+    <circle cx="50" cy="24" r="15" fill="${light}" stroke="${dark}" stroke-width="1.5"/>
+    ${num?`<text x="50" y="80" text-anchor="middle" fill="#fff" font-size="19" font-weight="bold" font-family="Georgia">${num}</text>`:""}
+  </svg>`;}
+
+function viewAjuda(){app.innerHTML=`
+  <div class="center"><span class="tag priv">como funciona</span></div>
+  <h2>Primeira vez no app</h2>
+  <p class="sub">são duas telas: a sua, privada, e a do cliente, que você compartilha</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-around;text-align:center;gap:16px;align-items:flex-start">
+      <div style="flex:1;min-width:120px">
+        <div class="mut small" style="margin-bottom:8px">O que VOCÊ vê</div>
+        ${bonecoSVG("#c9a86a","2")}
+        <div style="color:#efe4cb;font-size:.82rem;margin-top:6px;background:rgba(0,0,0,.4);display:inline-block;padding:1px 8px;border-radius:7px">a mãe</div>
+      </div>
+      <div style="flex:1;min-width:120px">
+        <div class="mut small" style="margin-bottom:8px">O que o CLIENTE vê</div>
+        ${bonecoSVG("#c9a86a","2")}
+        <div class="mut" style="font-size:.82rem;margin-top:6px">só o número</div>
+      </div>
+    </div>
+    <p class="small center mut" style="margin-top:12px">É a mesma figura. A identidade e a sugestão de leitura ficam só com você, até o momento de revelar.</p>
+  </div>
+  <div class="card">
+    <p><b>1. Monte o campo, em modo privado.</b> Escolha um modelo pronto ou comece do zero, e defina quem cada figura representa, ajustando tamanho e cor. Só você vê os nomes.</p>
+    <p><b>2. Gere o link e mande ao cliente.</b> Toque em "Gerar link para o cliente" e envie pelo WhatsApp ou pelo chat do Zoom.</p>
+    <p><b>3. O cliente posiciona, às cegas.</b> No aparelho dele, ele arrasta cada figura da beira para dentro do campo e a gira pelo ponto dourado. Ele vê apenas números, nunca os nomes.</p>
+    <p><b>4. Você conduz com tudo à vista.</b> Acompanha os movimentos em tempo real, com as identidades, e pode pedir uma "Sugestão de leitura (privada)", que o cliente não vê.</p>
+    <p><b>5. Revele no fim.</b> Quando fizer sentido, "Revelar o campo para o cliente" faz as identidades aparecerem na tela dele.</p>
+  </div>
+  <button class="btn" id="comecar">Entendi, quero começar</button>
+  <div class="foot">Você pode voltar aqui a qualquer momento por "Primeira vez no app?" na tela inicial.</div>`;
+  document.getElementById("comecar").onclick=()=>{S.fase="acesso";render();};}
 
 function viewModelo(){app.innerHTML=`
   <div class="center"><span class="tag priv">preparo · só você</span></div>
