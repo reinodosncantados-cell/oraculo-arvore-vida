@@ -88,7 +88,7 @@ const app=document.getElementById("app");
 const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
 const CORNOME=["neutro","ouro","azul","rosa","verde","violeta","terracota"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
-const S={fase:"seguranca",relato:"",cast:[],figs:[],sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,
+const S={fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,
   leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:""};
 let figSeq=0;
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -145,6 +145,25 @@ MOVIMENTO DE SOLUÇÃO e FRASES restabelecem a ordem: honrar quem é grande como
 
 ESTILO E SEGURANÇA: seja SÓBRIO e PRECISO, sem melodrama nem jargão vazio, mas DESENVOLVA a análise com profundidade, ligando cada sinal do campo a uma Ordem ou a uma dinâmica e traçando o raciocínio até o fim, em vez de resumir. Onde faltar dado, PERGUNTE de forma factual, não afirme; nunca invente um parente específico como fato, pois um excluído é sempre hipótese a confirmar. Não é terapia nem diagnóstico. Nenhum juízo de gênero ou sexualidade. Nunca atribua doença física a dinâmica familiar. Em abuso ou violência, jamais peça que a vítima honre ou reconcilie com o agressor; só limite, proteção e devolução da responsabilidade a quem feriu, ou ajuda humana (CVV 188).`;
 
+const LINHAS=[
+  {id:"classico",nome:"Ordens do Amor (clássico)",
+   resumo:"Lê o campo pelas leis do vínculo familiar: quem pertence, a ordem entre as gerações e o equilíbrio entre dar e receber. Aponta o que ficou fora do lugar e oferece frases de reordenação.",
+   melhor:"você quer uma leitura estruturada, com um nome claro para a dinâmica e caminhos práticos.",guia:""},
+  {id:"movimentos",nome:"Movimentos do Espírito",
+   resumo:"Acompanha o movimento que quer surgir na imagem, sem corrigir nem forçar uma solução. Mais contemplativa do que diretiva.",
+   melhor:"você busca uma resposta aberta, para reflexão e aceitação, mais do que uma solução imediata.",
+   guia:"Leia pelos Movimentos do Espírito-Mente, fase tardia de Hellinger: abordagem fenomenológica e contemplativa. Menos correção de regras, mais atenção ao movimento que quer acontecer por si. Aponte o movimento emergente e um assentimento possível ao que é, sem prescrever nem forçar."},
+  {id:"estruturais",nome:"Estruturais (Varga e Sparrer)",
+   resumo:"Olha a imagem como uma estrutura e foca no próximo passo: a menor mudança que traz mais clareza e espaço de ação.",
+   melhor:"você quer uma resposta objetiva e orientada à solução.",
+   guia:"Leia pelas Constelações Estruturais Sistêmicas (Varga von Kibéd e Sparrer): enfoque sistêmico-construtivista e focado em solução. Trate as figuras como posições de uma estrutura. Observe as diferenças entre as posições, o estado desejado e a menor mudança que amplia a clareza e a capacidade de ação. Evite interpretar; ofereça hipóteses orientadas a recurso e solução."},
+  {id:"trauma",nome:"Trauma e Intento (Ruppert)",
+   resumo:"Centra a leitura nas feridas antigas e nas partes de si (a que foi ferida, a que sobreviveu, a que está inteira), com cuidado e sem dramatizar.",
+   melhor:"você sente que a questão tem raiz em experiências difíceis e quer olhar para isso com cautela.",
+   guia:"Leia pela abordagem de trauma de Franz Ruppert (IoPT, método do intento): foco no trauma precoce e na cisão da identidade em partes traumatizadas, sobreviventes e saudáveis. Observe sinais de dissociação, de fusão com quem feriu, e a parte saudável que busca contato. Não romantize o amor cego; priorize segurança, o intento da pessoa e a reintegração das partes."}
+];
+function linhaById(id){return LINHAS.find(l=>l.id===id)||LINHAS[0];}
+
 function resumoGeometria(){let sx=0,sy=0;S.figs.forEach(f=>{sx+=f.x;sy+=f.y;});const cx=sx/S.figs.length,cy=sy/S.figs.length;
   const W=lastStageW||360,H=lastStageH||360;
   return S.figs.map((f,i)=>{const vx=cx-f.x,vy=cy-f.y,d=Math.hypot(vx,vy);const fx=Math.cos(f.face*Math.PI/180),fy=Math.sin(f.face*Math.PI/180);
@@ -175,7 +194,7 @@ Daqui a pouco você vai colocar algumas figuras num espaço vazio. Você não sa
 Quando estiver pronto, abra os olhos e comece a montar.`;
 const FRASES_FALLBACK=["Vejo você.","Tomo a vida tal como veio.","Você pertence.","Honro o seu destino e deixo com você o que é seu.","Eu sou eu, você é você."];
 function foot(){return '<div class="foot">Revelação do campo inconsciente, fundamentada na constelação familiar. Não é terapia nem constelação ao vivo. Sessão efêmera.</div>';}
-function render(){shutUp();({seguranca:viewSeguranca,apoio:viewApoio,relato:viewRelato,elenco:viewElenco,abertura:viewAbertura,
+function render(){shutUp();({seguranca:viewSeguranca,apoio:viewApoio,linha:viewLinha,relato:viewRelato,entrevista:viewEntrevista,elenco:viewElenco,abertura:viewAbertura,
   palco:viewPalco,metaposicao:viewMeta,vozes:viewVozes,ausencia:viewAusencia,leitura:viewLeitura,fraseteste:viewFraseTeste,
   movimento:viewMovimento,encerramento:viewEncerramento}[S.fase])();}
 
@@ -198,9 +217,20 @@ function viewSeguranca(){app.innerHTML=`
     try{const r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:c,check:true})});
       if(r.status===401){falha("Código inválido.");inp.focus();return;}
       if(!r.ok){falha("Não foi possível verificar agora. Tente de novo em instantes.");return;}
-      setCode(c);S.fase="relato";render();
+      setCode(c);S.fase="linha";render();
     }catch(e){falha("Sem conexão. Confira a internet e tente de novo.");}};
   help.onclick=()=>{S.fase="apoio";render();};}
+
+function viewLinha(){app.innerHTML=`
+  <div class="kicker">a lente</div><h2>Como você quer que o campo seja lido?</h2>
+  <p class="sub">cada abordagem dá um tipo de resposta; escolha a que combina com o que você procura, ou siga na primeira</p>
+  <div id="linhas"></div>${foot()}`;
+  const box=document.getElementById("linhas");
+  LINHAS.forEach(m=>{const c=el(`<div class="card" style="cursor:pointer">
+    <div style="color:var(--gold);font-size:1.05rem">${esc(m.nome)}</div>
+    <p class="small" style="margin:.35em 0 0">${esc(m.resumo)}</p>
+    <p class="small mut" style="margin:.35em 0 0"><b>Melhor quando</b> ${esc(m.melhor)}</p></div>`);
+    c.onclick=()=>{S.linha=m.id;S.fase="relato";render();};box.appendChild(c);});}
 function viewApoio(){app.innerHTML=`
   <div class="kicker">apoio</div><h2>Falar com alguém</h2>
   <div class="card"><p>Você não precisa atravessar isso sozinho.</p>
@@ -212,22 +242,62 @@ function viewApoio(){app.innerHTML=`
 
 function viewRelato(){app.innerHTML=`
   <div class="kicker">o relato</div><h2>Conte a sua questão</h2>
-  <p class="sub">com as suas palavras, sem precisar organizar</p>
+  <p class="sub">quanto mais completo o relato, mais precisa será a constelação</p>
   <div class="card">
-    <p class="mut small">O que está pesando, o que se repete, o que você gostaria de entender. Fale das pessoas por papel ou inicial (minha mãe, meu irmão, Tia M.).</p>
-    <textarea id="relato" style="min-height:140px" placeholder="o que te traz aqui...">${esc(S.relato)}</textarea>
-    <button class="btn" id="go">O facilitador vai montar o campo</button>
+    <p class="mut small">O que está pesando, o que se repete, o que você gostaria de entender. Inclua as pessoas envolvidas (por papel ou inicial: minha mãe, meu irmão, Tia M.), perdas, afastamentos e o que você sente. Depois o facilitador vai lhe fazer algumas perguntas antes de montar o campo.</p>
+    <textarea id="relato" style="min-height:160px" placeholder="o que te traz aqui...">${esc(S.relato)}</textarea>
+    <button class="btn" id="go">Continuar</button>
   </div>${foot()}`;
-  go.onclick=()=>{const t=document.getElementById("relato").value.trim();if(t.length<10){document.getElementById("relato").focus();return;}S.relato=t;S.fase="elenco";render();};}
+  go.onclick=()=>{const t=document.getElementById("relato").value.trim();if(t.length<10){document.getElementById("relato").focus();return;}
+    if(t!==S.relato){S.relato=t;S.entrevista=[];}S.fase="entrevista";render();};}
+
+function viewEntrevista(){
+  app.innerHTML=`<div class="kicker">o facilitador pergunta</div><h2>Para entender melhor</h2>
+    <div class="loading" id="load">${S.entrevista.length?"considerando a sua resposta...":"lendo o seu relato..."}</div>${foot()}`;
+  const hist=S.entrevista.map((q,i)=>`P${i+1}: ${q.pergunta}\nR${i+1}: ${q.resposta}`).join("\n")||"(ainda nenhuma)";
+  const instr=`${SISTEMA}
+
+A pessoa relatou: "${S.relato}"
+Perguntas e respostas até agora:
+${hist}
+
+Seu objetivo é reunir informação SUFICIENTE para montar o campo com os critérios de pertencimento: a questão central, as pessoas e forças envolvidas, perdas e mortes, exclusões, afastamentos ou segredos, e o que a pessoa busca. Faça UMA pergunta por vez, a mais importante que ainda falta, curta, factual e sem jargão, oferecendo opções de múltipla escolha quando fizer sentido e permitindo sempre resposta livre. Se, e somente se, já houver o suficiente para montar um campo fiel, responda suficiente:true. NUNCA conclua com informação essencial faltando: é melhor perguntar do que montar um campo incompleto. Já foram feitas ${S.entrevista.length} perguntas; raramente ultrapasse 6.
+Responda SOMENTE JSON: {"suficiente":false,"pergunta":"texto","opcoes":["curta","curta"],"multi":false} ou {"suficiente":true}`;
+  chamar(instr,"deep").then(t=>{
+    const d=parseJSON(t)||{};
+    if(d.suficiente===true||S.entrevista.length>=7){S.fase="elenco";render();return;}
+    const opcoes=Array.isArray(d.opcoes)?d.opcoes.filter(Boolean).slice(0,6):[];
+    const multi=!!d.multi;
+    const perg=(d.pergunta||"Há algo importante que você ainda não disse?").toString();
+    let sel=[];
+    app.innerHTML=`<div class="kicker">o facilitador pergunta — ${S.entrevista.length+1}</div><h2>Para entender melhor</h2>
+      <div class="card"><p class="pergunta" style="font-style:normal">${esc(perg)}</p>
+      ${multi&&opcoes.length?`<p class="mut small">pode marcar mais de uma</p>`:""}
+      <div class="row" id="ops" style="margin-top:6px"></div>
+      <textarea id="livre" placeholder="${opcoes.length?"ou escreva com as suas palavras...":"escreva com as suas palavras..."}"></textarea>
+      <button class="btn" id="resp">Responder</button>
+      <button class="btn ghost" id="pular">Não sei responder</button></div>${foot()}`;
+    const ob=document.getElementById("ops");
+    opcoes.forEach(o=>{const ch=el(`<button class="chip">${esc(o)}</button>`);ch.onclick=()=>{
+      if(multi){ch.classList.toggle("on");}else{ob.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));ch.classList.add("on");}
+      sel=[...ob.querySelectorAll(".chip.on")].map(x=>x.textContent);};ob.appendChild(ch);});
+    function enviar(resp){S.entrevista.push({pergunta:perg,resposta:resp});S.fase="entrevista";render();}
+    document.getElementById("resp").onclick=()=>{const livre=document.getElementById("livre").value.trim();
+      const r=[sel.join(", "),livre].filter(Boolean).join(" — ");
+      if(!r){document.getElementById("livre").focus();return;}enviar(r);};
+    document.getElementById("pular").onclick=()=>enviar("(não soube responder)");
+  }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
+}
 
 function viewElenco(){
   app.innerHTML=`<div class="kicker">o campo</div><h2>O facilitador escuta o seu relato</h2>
     <div class="loading" id="load">definindo quem precisa estar no campo...</div>${foot()}`;
+  const _ent=S.entrevista.length?("\nPerguntas e respostas da entrevista:\n"+S.entrevista.map((q,i)=>`P${i+1}: ${q.pergunta}\nR${i+1}: ${q.resposta}`).join("\n")):"";
   const instr=`${SISTEMA}
 
-A pessoa relatou: "${S.relato}"
+A pessoa relatou: "${S.relato}"${_ent}
 
-Defina o ELENCO deste campo aplicando os critérios de pertencimento de Hellinger ao que ela relatou, não um número fixo. Princípios:
+Defina o ELENCO deste campo aplicando os critérios de pertencimento de Hellinger ao que ela relatou e respondeu, não um número fixo. Princípios:
 - Parcimônia: só quem a questão pede. Comece pelo mínimo necessário (em geral de 2 a 4; nunca mais de 5). Elenco grande dilui o movimento.
 - Pertencem ao sistema e podem entrar, se o relato os tocar: a própria pessoa; filhos, inclusive os que morreram ou não nasceram; pais e seus irmãos; avós; parceiros anteriores dos pais ou avós cujo lugar foi ocupado; e quem foi excluído, esquecido ou cujo destino pesado beneficiou os outros, o que inclui vítimas e autores ligados à família.
 - Um representante pode ser uma força, não só uma pessoa: o peso, a doença como lugar, o que foi perdido, o destino. Use quando o relato apontar para isso.
@@ -357,9 +427,14 @@ function viewAusencia(){app.innerHTML=`
 function viewLeitura(){
   app.innerHTML=`<div class="kicker">a revelação</div><h2>O facilitador lê o campo</h2>
     <div class="loading" id="load">lendo o que você fez com cada figura, sem saber quem era...</div>${foot()}`;
-  const instr=`${SISTEMA}
+  const _L=linhaById(S.linha);
+  const _lente=_L.guia?`
 
-Relato da pessoa: "${S.relato}"
+LENTE DE LEITURA PRIORITÁRIA — ${_L.nome}: embora os princípios acima descrevam as Ordens do Amor, para ESTE campo PRIORIZE a seguinte lente e releia a geometria por ela, sem forçar o vocabulário das Ordens: ${_L.guia}`:"";
+  const _entL=S.entrevista.length?("\nEntrevista:\n"+S.entrevista.map((q,i)=>`P${i+1}: ${q.pergunta}\nR${i+1}: ${q.resposta}`).join("\n")):"";
+  const instr=`${SISTEMA}${_lente}
+
+Relato da pessoa: "${S.relato}"${_entL}
 Observação dela ao olhar de fora: ${S.metaobs||"nenhuma"}
 IMAGEM MONTADA (ela NÃO sabia quem era NENHUMA figura, nem a dela), com os indicadores que ela escolheu às cegas:
 ${resumoGeometria()}
@@ -437,7 +512,7 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
       <div id="devbox"></div>${foot()}`;
     document.getElementById("play").onclick=()=>{document.getElementById("et").textContent="...";speak(med,()=>{document.getElementById("et").textContent="Fim. Fique um instante no silêncio.";ambientOff();});};
     document.getElementById("dev").onclick=gerarDevolutiva;
-    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",relato:"",cast:[],figs:[],sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:""});figSeq=0;render();};
+    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:""});figSeq=0;render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
 
