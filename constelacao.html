@@ -89,7 +89,7 @@ const app=document.getElementById("app");
 const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07a5a"];
 const CORNOME=["neutro","ouro","azul","rosa","verde","violeta","terracota"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
-const S={fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,
+const S={fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,
   leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:""};
 let figSeq=0;
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -309,7 +309,7 @@ Responda SOMENTE JSON: {"personagens":[{"rotulo":"Você","eu":true},{"rotulo":"a
     const d=parseJSON(t)||{};let cast=Array.isArray(d.personagens)?d.personagens:[];
     if(!cast.length)cast=[{rotulo:"Você",eu:true},{rotulo:"a figura central da sua questão",eu:false}];
     if(!cast.some(c=>c.eu))cast[0].eu=true;
-    S.cast=cast.slice(0,5);S.fase="abertura";render();
+    cast=cast.slice(0,5);for(let i=cast.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=cast[i];cast[i]=cast[j];cast[j]=t;}S.cast=cast;S.fase="abertura";render();
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
 
@@ -322,23 +322,29 @@ function viewAbertura(){app.innerHTML=`
     play.textContent="Continuar";play.onclick=()=>{iniciarFigs();S.fase="palco";render();};};
   skip.onclick=()=>{shutUp();iniciarFigs();S.fase="palco";render();};}
 
-function iniciarFigs(){if(S.figs.length)return;S.figs=S.cast.map((c)=>({id:++figSeq,eu:!!c.eu,rotulo:c.rotulo,revelado:false,
+function iniciarFigs(){if(S.figs.length)return;S.nPost=1;S.figs=S.cast.map((c)=>({id:++figSeq,eu:!!c.eu,rotulo:c.rotulo,revelado:false,
   x:0,y:0,face:Math.random()*360,size:1,cor:0,corpo:"",diz:""}));}
 function figLabel(f,i){return f.revelado?(f.rotulo||"") : String(i+1);}
 
-function viewPalco(){app.innerHTML=`
+function viewPalco(){const total=S.figs.length;if(S.preReveal)S.nPost=total;else if(!S.nPost)S.nPost=1;if(S.nPost>total)S.nPost=total;
+  const last=S.nPost>=total;
+  app.innerHTML=`
   <div class="kicker">o palco</div><h2>Monte a imagem</h2>
-  <p class="sub">posicione cada figura e ajuste tamanho e cor pela intuição; nenhuma você conhece ainda</p>
+  <p class="sub">${last?"ajuste o que quiser; você pode mover qualquer figura. nenhuma você conhece ainda":"posicione esta figura e ajuste tamanho e cor pela intuição; depois finalize e a próxima entra"}</p>
   <div id="stageWrap"><div id="stage"></div></div>
   <div id="panel"></div>
-  <div class="row" style="justify-content:center;margin:2px 0 0"><button class="chip" id="menosfig">Sobra uma</button><button class="chip" id="maisfig">Falta alguém</button></div>
-  <button class="btn" id="done">${S.preReveal?"Está completo":"A imagem está montada"}</button>${foot()}`;
+  ${last?`<div class="row" style="justify-content:center;margin:2px 0 0"><button class="chip" id="menosfig">Sobra uma</button><button class="chip" id="maisfig">Falta alguém</button></div><button class="btn" id="done">${S.preReveal?"Está completo":"A imagem está montada"}</button>`:`<button class="btn" id="next">Finalizei esta figura</button>`}${foot()}`;
   const stage=document.getElementById("stage");const r=stage.getBoundingClientRect();lastStageW=r.width;lastStageH=r.height;
-  S.figs.forEach((f,i)=>{if(!f.x&&!f.y){f.x=r.width*(0.2+0.6*(S.figs.length>1?i/(S.figs.length-1):0.5));f.y=r.height*0.5+(Math.random()*60-30);}drawFig(stage,f,i);});
+  const vis=S.figs.slice(0,S.nPost);
+  vis.forEach((f,i)=>{if(!f.x&&!f.y){f.x=r.width*0.5+(Math.random()*70-35);f.y=r.height*0.5+(Math.random()*70-35);}drawFig(stage,f,i);});
+  if(!S.preReveal)S.sel=S.figs[S.nPost-1].id;
   renderPanel();
-  document.getElementById("maisfig").onclick=()=>{if(S.figs.length>=6)return;const st=document.getElementById("stage");const nf={id:++figSeq,eu:false,rotulo:"alguém que você sentiu faltar",revelado:false,x:st.clientWidth*0.5,y:st.clientHeight*0.5,face:Math.random()*360,size:1,cor:0,corpo:"",diz:""};S.figs.push(nf);S.sel=nf.id;S.figs.forEach((f,i)=>drawFig(st,f,i));renderPanel();};
-  document.getElementById("menosfig").onclick=()=>{if(S.figs.length<=2)return;const st=document.getElementById("stage");const rem=S.figs.pop();const n=st.querySelector('[data-id="'+rem.id+'"]');if(n)n.remove();if(S.sel===rem.id)S.sel=null;S.figs.forEach((f,i)=>drawFig(st,f,i));renderPanel();};
-  done.onclick=()=>{if(S.preReveal){S.preReveal=false;S.fase="leitura";}else{S.fase="metaposicao";}render();};}
+  if(!last){document.getElementById("next").onclick=()=>{S.nPost++;render();};}
+  else{
+    document.getElementById("maisfig").onclick=()=>{if(S.figs.length>=6)return;const st=document.getElementById("stage");const nf={id:++figSeq,eu:false,rotulo:"alguém que você sentiu faltar",revelado:false,x:st.clientWidth*0.5,y:st.clientHeight*0.5,face:Math.random()*360,size:1,cor:0,corpo:"",diz:""};S.figs.push(nf);S.nPost=S.figs.length;S.sel=nf.id;S.figs.forEach((f,i)=>drawFig(st,f,i));renderPanel();};
+    document.getElementById("menosfig").onclick=()=>{if(S.figs.length<=2)return;const st=document.getElementById("stage");const rem=S.figs.pop();const n=st.querySelector('[data-id="'+rem.id+'"]');if(n)n.remove();S.nPost=S.figs.length;if(S.sel===rem.id)S.sel=null;S.figs.forEach((f,i)=>drawFig(st,f,i));renderPanel();};
+    document.getElementById("done").onclick=()=>{if(S.preReveal){S.preReveal=false;S.fase="leitura";}else{S.fase="metaposicao";}render();};
+  }}
 
 function renderPanel(){const p=document.getElementById("panel");if(!p)return;
   const f=S.figs.find(x=>x.id===S.sel);
@@ -519,7 +525,7 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
       <div id="devbox"></div>${foot()}`;
     document.getElementById("play").onclick=()=>{document.getElementById("et").textContent="...";speak(med,()=>{document.getElementById("et").textContent="Fim. Fique um instante no silêncio.";ambientOff();});};
     document.getElementById("dev").onclick=gerarDevolutiva;
-    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:""});figSeq=0;render();};
+    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:""});figSeq=0;render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
 
