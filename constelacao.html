@@ -69,6 +69,7 @@
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   @media (prefers-reduced-motion:reduce){.fig,.fig .person,body::before{animation:none}#motes{display:none}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 </head>
 <body>
 <canvas id="motes"></canvas>
@@ -461,7 +462,13 @@ Responda SOMENTE JSON: {"revelacoes":["uma frase por figura revelada"],"leitura"
       ${rev}
       <div class="card leitura">${S.leitura.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}${S.movimento?`<p class="res">${esc(S.movimento)}</p>`:""}</div>
       ${aus}
+      <button class="btn ghost" id="baixarpdf">Baixar análise com a imagem do campo (PDF)</button>
+      <div id="pdferr"></div>
       <button class="btn" id="go">Ir para as frases</button>${foot()}`;
+    const _b=document.getElementById("baixarpdf");
+    if(_b)_b.onclick=()=>{const blocos=[{h:"O que cada figura era",t:(S.revelacoes||[]).join("\n")},{h:"Leitura",t:S.leitura}];if(S.movimento)blocos.push({h:"Movimento",t:S.movimento});
+      const ok=baixarPDF("Revelação do campo",blocos,true,"campo-constelacao");
+      if(!ok){document.getElementById("pdferr").innerHTML='<div class="small err" style="margin:8px 0">Não consegui gerar o PDF agora. Verifique a internet e tente de novo.</div>';}};
     document.getElementById("go").onclick=()=>{S.ftRound=0;S.fase="fraseteste";render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
@@ -535,6 +542,31 @@ Responda SOMENTE JSON: {"devolutiva":"texto"}`;
       a.href=URL.createObjectURL(blob);a.download="campo-devolutiva.txt";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);};
     document.getElementById("copiar").onclick=()=>{try{navigator.clipboard.writeText(txt);document.getElementById("copiar").textContent="Copiado";}catch(e){}};
   }).catch(e=>{box.innerHTML=`<div class="card err">${esc(e.msg||"Não consegui compor agora.")}</div>`;});}
+
+function drawFigCanvas(c,f,i,showNames){const px=SIZES[f.size],R=px/2,x=f.x,y=f.y;
+  const col=PALETTE[f.cor],light=mix(col,0xffffff,0.5),dark=mix(col,0x000000,0.45);
+  c.save();c.fillStyle='rgba(0,0,0,0.45)';c.beginPath();c.ellipse(x,y+R*0.85,R*0.5,R*0.13,0,0,6.283);c.fill();c.restore();
+  c.fillStyle=col;c.strokeStyle=dark;c.lineWidth=1.5;c.beginPath();
+  c.moveTo(x-R*0.52,y+R*0.5);c.quadraticCurveTo(x-R*0.5,y-R*0.1,x,y-R*0.12);c.quadraticCurveTo(x+R*0.5,y-R*0.1,x+R*0.52,y+R*0.5);c.closePath();c.fill();c.stroke();
+  c.beginPath();c.arc(x,y-R*0.4,R*0.3,0,6.283);c.fillStyle=light;c.fill();c.stroke();
+  const rad=f.face*Math.PI/180;c.strokeStyle='rgba(255,255,255,0.8)';c.lineWidth=2;c.beginPath();c.moveTo(x,y-R*0.4);c.lineTo(x+Math.cos(rad)*R*0.95,y-R*0.4+Math.sin(rad)*R*0.95);c.stroke();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='bold '+Math.round(R*0.5)+'px Georgia';c.fillText(String(i+1),x,y+R*0.16);
+  const nome=showNames?(f.rotulo||''):'';
+  if(nome){c.font=Math.round(Math.max(11,R*0.3))+'px Georgia';const tw=c.measureText(nome).width;c.fillStyle='rgba(0,0,0,0.5)';c.fillRect(x-tw/2-5,y+R*0.6,tw+10,R*0.42);c.fillStyle='#efe4cb';c.fillText(nome,x,y+R*0.81);}}
+function campoCanvas(showNames){const stage=document.getElementById('stage');const W=stage?stage.clientWidth:(lastStageW||720),H=stage?stage.clientHeight:(lastStageH||420),sc=2;
+  const cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.scale(sc,sc);
+  const g=c.createRadialGradient(W/2,H*0.44,0,W/2,H*0.44,Math.max(W,H)*0.72);g.addColorStop(0,'#1b2432');g.addColorStop(1,'#0a0d13');c.fillStyle=g;c.fillRect(0,0,W,H);
+  S.figs.forEach((f,i)=>drawFigCanvas(c,f,i,showNames));return cv;}
+function baixarPDF(titulo,blocos,showNames,nomeArq){if(!window.jspdf){return false;}
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});
+  const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),M=42;let y=50;
+  pdf.setFont('times','bold');pdf.setFontSize(16);pdf.setTextColor(35,35,35);pdf.text(titulo,M,y);y+=16;
+  pdf.setFont('times','italic');pdf.setFontSize(10);pdf.setTextColor(120,120,120);pdf.text(new Date().toLocaleDateString('pt-BR'),M,y);y+=16;
+  try{const cv=campoCanvas(showNames);const iw=pageW-2*M,ih=iw*cv.height/cv.width;pdf.addImage(cv.toDataURL('image/jpeg',0.85),'JPEG',M,y,iw,ih);y+=ih+20;}catch(e){}
+  (blocos||[]).forEach(b=>{if(b.h){if(y>pageH-60){pdf.addPage();y=50;}pdf.setFont('times','bold');pdf.setFontSize(12);pdf.setTextColor(35,35,35);pdf.text(b.h,M,y);y+=17;}
+    if(b.t){pdf.setFont('times','normal');pdf.setFontSize(11);pdf.setTextColor(30,30,30);
+      pdf.splitTextToSize(b.t,pageW-2*M).forEach(ln=>{if(y>pageH-48){pdf.addPage();y=50;}pdf.text(ln,M,y);y+=15;});y+=10;}});
+  pdf.save((nomeArq||'registro')+'.pdf');return true;}
 
 render();
 </script>

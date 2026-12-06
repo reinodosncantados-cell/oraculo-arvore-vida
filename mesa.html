@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Mesa do Constelador</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <style>
   :root{--bg:#0b0d12;--ink:#e9e2d2;--mut:#9a917f;--gold:#c9a86a;--line:rgba(201,168,106,.22);--card:rgba(22,24,32,.72)}
   *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -375,7 +376,12 @@ ${resumoCampo()}`;
 function mostrarLeitura(txt){const box=document.getElementById("leiturabox");if(!box)return;
   const ln=S.leituraLinha?`<div class="mut small center" style="margin-top:4px">${esc(S.leituraLinha)}</div>`:"";
   box.innerHTML=`<div class="card"><div class="center" style="margin-bottom:6px"><span class="tag priv">leitura · só você</span></div>${ln}
-    <div class="leitura">${txt.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}</div></div>`;}
+    <div class="leitura">${txt.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}</div>
+    <button class="chip" id="baixarpdf" style="margin-top:12px">Baixar análise com a imagem do campo (PDF)</button>
+    <div id="pdferr"></div></div>`;
+  const bpdf=document.getElementById("baixarpdf");
+  if(bpdf)bpdf.onclick=()=>{const ok=baixarPDF("Mesa do Constelador",[{h:"Leitura"+(S.leituraLinha?" — "+S.leituraLinha:""),t:txt}],true,"mesa-constelacao");
+    if(!ok){document.getElementById("pdferr").innerHTML='<div class="small err" style="margin-top:8px">Não consegui gerar o PDF agora. Verifique a internet e tente de novo.</div>';}};}
 
 function resumoCampo(){const camp=S.figs.filter(f=>f.inField);if(!camp.length)return "(nenhuma figura posicionada)";
   let sx=0,sy=0;camp.forEach(f=>{sx+=f.x;sy+=f.y;});const cx=sx/camp.length,cy=sy/camp.length;
@@ -438,6 +444,31 @@ function attachDrag(node,f){const stage=node.parentElement;let mode=null,sx,sy,o
       if(!f.inField)layoutTray(stage);S.figs.forEach((ff,ii)=>drawFig(stage,ff,ii));
       const s=document.getElementById("cliSub");if(s)s.textContent=clienteSub();}
     afterChange();}));}
+
+function drawFigCanvas(c,f,i,showNames){const px=SIZES[f.size],R=px/2,x=f.x,y=f.y;
+  const col=PALETTE[f.cor],light=mix(col,0xffffff,0.5),dark=mix(col,0x000000,0.45);
+  c.save();c.fillStyle='rgba(0,0,0,0.45)';c.beginPath();c.ellipse(x,y+R*0.85,R*0.5,R*0.13,0,0,6.283);c.fill();c.restore();
+  c.fillStyle=col;c.strokeStyle=dark;c.lineWidth=1.5;c.beginPath();
+  c.moveTo(x-R*0.52,y+R*0.5);c.quadraticCurveTo(x-R*0.5,y-R*0.1,x,y-R*0.12);c.quadraticCurveTo(x+R*0.5,y-R*0.1,x+R*0.52,y+R*0.5);c.closePath();c.fill();c.stroke();
+  c.beginPath();c.arc(x,y-R*0.4,R*0.3,0,6.283);c.fillStyle=light;c.fill();c.stroke();
+  const rad=f.face*Math.PI/180;c.strokeStyle='rgba(255,255,255,0.8)';c.lineWidth=2;c.beginPath();c.moveTo(x,y-R*0.4);c.lineTo(x+Math.cos(rad)*R*0.95,y-R*0.4+Math.sin(rad)*R*0.95);c.stroke();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='bold '+Math.round(R*0.5)+'px Georgia';c.fillText(String(i+1),x,y+R*0.16);
+  const nome=showNames?(f.rotulo||''):'';
+  if(nome){c.font=Math.round(Math.max(11,R*0.3))+'px Georgia';const tw=c.measureText(nome).width;c.fillStyle='rgba(0,0,0,0.5)';c.fillRect(x-tw/2-5,y+R*0.6,tw+10,R*0.42);c.fillStyle='#efe4cb';c.fillText(nome,x,y+R*0.81);}}
+function campoCanvas(showNames){const stage=document.getElementById('stage');const W=stage?stage.clientWidth:720,H=stage?stage.clientHeight:420,sc=2;
+  const cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.scale(sc,sc);
+  const g=c.createRadialGradient(W/2,H*0.44,0,W/2,H*0.44,Math.max(W,H)*0.72);g.addColorStop(0,'#1b2432');g.addColorStop(1,'#0a0d13');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const figs=S.figs.filter(f=>f.inField===undefined?true:f.inField);figs.forEach(f=>{const i=S.figs.indexOf(f);drawFigCanvas(c,f,i,showNames);});return cv;}
+function baixarPDF(titulo,blocos,showNames,nomeArq){if(!window.jspdf){return false;}
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});
+  const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),M=42;let y=50;
+  pdf.setFont('times','bold');pdf.setFontSize(16);pdf.setTextColor(35,35,35);pdf.text(titulo,M,y);y+=16;
+  pdf.setFont('times','italic');pdf.setFontSize(10);pdf.setTextColor(120,120,120);pdf.text(new Date().toLocaleDateString('pt-BR'),M,y);y+=16;
+  try{const cv=campoCanvas(showNames);const iw=pageW-2*M,ih=iw*cv.height/cv.width;pdf.addImage(cv.toDataURL('image/jpeg',0.85),'JPEG',M,y,iw,ih);y+=ih+20;}catch(e){}
+  (blocos||[]).forEach(b=>{if(b.h){if(y>pageH-60){pdf.addPage();y=50;}pdf.setFont('times','bold');pdf.setFontSize(12);pdf.setTextColor(35,35,35);pdf.text(b.h,M,y);y+=17;}
+    if(b.t){pdf.setFont('times','normal');pdf.setFontSize(11);pdf.setTextColor(30,30,30);
+      pdf.splitTextToSize(b.t,pageW-2*M).forEach(ln=>{if(y>pageH-48){pdf.addPage();y=50;}pdf.text(ln,M,y);y+=15;});y+=10;}});
+  pdf.save((nomeArq||'registro')+'.pdf');return true;}
 
 render();
 if(IS_GUEST)conectarGuest();
