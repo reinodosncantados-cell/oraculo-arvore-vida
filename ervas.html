@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Ervas e Cristais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0c0b09;
+      --bg-surface: #151310;
+      --bg-surface-2: #1c1915;
+      --bg-hover: #24201a;
+      --border: #332b1e;
+      --border-strong: #57472c;
+      --gold: #c9a45c;
+      --gold-light: #e5c989;
+      --gold-dim: #8c703c;
+      --text-main: #ece5d8;
+      --text-muted: #b5aa97;
+      --text-soft: #857b6b;
+      --warn-bg: rgba(168, 74, 50, 0.16);
+      --warn-border: rgba(209, 106, 77, 0.5);
+      --warn-text: #f2b7a5;
+      --radius: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(201, 164, 92, 0.08), transparent 42%),
+        radial-gradient(circle at 80% 100%, rgba(201, 164, 92, 0.05), transparent 45%);
+      color: var(--text-main);
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Aviso fixo no topo */
+    .fixed-notice {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(21, 19, 16, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .fixed-notice strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Cabeçalho */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0 22px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(28, 24, 18, 0.85), rgba(12, 11, 9, 0));
+    }
+
+    .eyebrow {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3.5vw, 2.45rem);
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Abas */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--bg-surface-2);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.22), rgba(201, 164, 92, 0.08));
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(201, 164, 92, 0.14);
+    }
+
+    /* Conteúdo principal */
+    main {
+      flex: 1;
+      padding-bottom: 48px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Layout de consulta (2 colunas) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.02rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-soft);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .count-label {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .item-list {
+      list-style: none;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .item-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .item-list::-webkit-scrollbar-track {
+      background: var(--bg-main);
+      border-radius: 4px;
+    }
+
+    .item-list::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface-2);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .item-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .item-btn.selected {
+      background: rgba(201, 164, 92, 0.14);
+      border-color: var(--gold);
+    }
+
+    .item-btn-title {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .item-btn-sub {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      font-style: italic;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Painel de detalhes */
+    .detail-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      min-height: 420px;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 360px;
+      color: var(--text-soft);
+      padding: 20px;
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      stroke: var(--gold-dim);
+      margin-bottom: 14px;
+      opacity: 0.8;
+    }
+
+    .detail-header {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .media-frame {
+      width: 190px;
+      height: 190px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .media-placeholder svg {
+      width: 40px;
+      height: 40px;
+      stroke: var(--gold-dim);
+      opacity: 0.7;
+    }
+
+    .detail-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .detail-scientific {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .alt-names {
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      background: rgba(201, 164, 92, 0.1);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    .tag-muted {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .info-section {
+      margin-bottom: 18px;
+    }
+
+    .info-label {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .info-text {
+      color: var(--text-main);
+    }
+
+    .inline-disclaimer {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
+    .bath-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .bath-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .bath-meta-item strong {
+      display: block;
+      font-size: 0.8rem;
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .precautions-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--warn-text);
+    }
+
+    .precautions-box .info-label {
+      color: var(--warn-text);
+    }
+
+    /* Aba 3: Montar banho */
+    .oracle-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .oracle-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .oracle-card h2 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .oracle-desc {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .oracle-textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.06rem;
+      line-height: 1.5;
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .oracle-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.28), rgba(201, 164, 92, 0.12));
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.4), rgba(201, 164, 92, 0.2));
+      box-shadow: 0 0 18px rgba(201, 164, 92, 0.2);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .oracle-status {
+      margin-top: 14px;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .oracle-error {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .oracle-result {
+      margin-top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .oracle-result h3 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .herb-suggestion-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 20px;
+    }
+
+    .herb-suggestion-item {
+      background: var(--bg-surface-2);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .herb-suggestion-item strong {
+      color: var(--gold-light);
+      font-size: 1.08rem;
+    }
+
+    .herb-suggestion-precaution {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: var(--warn-text);
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      background: rgba(15, 13, 10, 0.9);
+    }
+
+    footer p + p {
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item-list {
+        max-height: 280px;
+      }
+
+      .detail-header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .tags-row {
+        justify-content: center;
+      }
+
+      .detail-card,
+      .oracle-card,
+      .oracle-result {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Aviso fixo no topo -->
+  <div class="fixed-notice" role="note">
+    <strong>Aviso:</strong> Conteúdo de tradição e espiritualidade, não substitui avaliação médica; banhos são de uso externo.
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container">
+      <h1>Guia de Ervas e Cristais</h1>
+      <p class="subtitle">Consulta prática de saberes tradicionais sobre ervas, pedras e banhos rituais.</p>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+    <nav class="tabs-bar" role="tablist" aria-label="Funcionalidades do guia">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="ervas">Consultar erva</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pedras">Consultar pedra/cristal</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="banho">Montar banho de ervas</button>
+    </nav>
+
+    <!-- ABA 1: CONSULTAR ERVA -->
+    <section id="tab-ervas" class="tab-panel active" role="tabpanel">
+      <div class="catalog-grid">
+        <aside class="sidebar">
+          <div class="search-box">
+            <input
+              type="search"
+              id="search-ervas"
+              class="search-input"
+              placeholder="Buscar erva ou sinônimo..."
+              aria-label="Buscar erva por nome ou sinônimo"
+            />
+          </div>
+          <div id="count-ervas" class="count-label">Carregando catálogo...</div>
+          <ul id="list-ervas" class="item-list"></ul>
+        </aside>
+
+        <article id="detail-ervas" class="detail-card" aria-live="polite">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <p>Selecione uma erva na lista ao lado para consultar seus atributos, usos rituais e precauções.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 2: CONSULTAR PEDRA/CRISTAL -->
+    <section id="tab-pedras" class="tab-panel" role="tabpanel">
+      <div class="catalog-grid">
+        <aside class="sidebar">
+          <div class="search-box">
+            <input
+              type="search"
+              id="search-pedras"
+              class="search-input"
+              placeholder="Buscar pedra, cristal ou sinônimo..."
+              aria-label="Buscar pedra ou cristal por nome ou sinônimo"
+            />
+          </div>
+          <div id="count-pedras" class="count-label">Carregando catálogo...</div>
+          <ul id="list-pedras" class="item-list"></ul>
+        </aside>
+
+        <article id="detail-pedras" class="detail-card" aria-live="polite">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 19 8 16 22 8 22 5 8 12 2" />
+              <line x1="5" y1="8" x2="19" y2="8" />
+              <line x1="12" y1="2" x2="12" y2="22" />
+            </svg>
+            <p>Selecione uma pedra ou cristal na lista ao lado para consultar suas correspondências, formas de uso e cuidados.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 3: MONTAR BANHO DE ERVAS -->
+    <section id="tab-banho" class="tab-panel" role="tabpanel">
+      <div class="oracle-wrap">
+        <div class="oracle-card">
+          <h2>Montar banho de ervas</h2>
+          <p class="oracle-desc">
+            Descreva livremente o que você está sentindo neste momento e o que busca (por exemplo: cansaço após semana pesada, necessidade de paz, foco, abertura de caminhos ou proteção). A sugestão será montada exclusivamente com ervas adequadas presentes neste catálogo.
+          </p>
+          <form id="bath-form">
+            <textarea
+              id="bath-input"
+              class="oracle-textarea"
+              placeholder="Ex.: Tenho me sentido sobrecarregado(a), com a mente agitada e sem ânimo. Busco limpeza leve e serenidade para recomeçar a semana..."
+              required
+            ></textarea>
+            <button type="submit" id="bath-submit" class="btn-primary">Sugerir banho ritual</button>
+          </form>
+          <div id="bath-status" class="oracle-status" style="display:none;"></div>
+          <div id="bath-error" class="oracle-error" style="display:none;"></div>
+        </div>
+
+        <div id="bath-result" class="oracle-result" style="display:none;" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <p>Elaborado por Thiago Cabral Rodrigues</p>
+      <p><a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Catálogo embutido utilizado automaticamente caso fetch('ervas.json') falhe */
+      const FALLBACK_DATA = {
+        ervas: [
+          {
+            id: "arruda",
+            nome: "Arruda",
+            nomesAlt: ["Arruda-fedida", "Arruda-dos-jardins"],
+            cientifico: "Ruta graveolens",
+            wiki: "Ruta graveolens",
+            orixaEntidade: ["Exu", "Preto-Velho", "Ogum"],
+            elemento: "Fogo",
+            usosRituais: ["banho de descarrego", "defumação", "benzimento", "proteção ambiental"],
+            usoTradicional: "Na tradição popular, é associada ao corte de energias densas e mau-olhado. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Descarrego energético e proteção contra inveja e cargas pesadas.",
+              preparo: "Macere um punhado de folhas frescas em 2 litros de água fria ou faça infusão rápida com água morna. Coe antes de usar.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante",
+              diaHorario: "Segunda-feira ou sexta-feira, à noite",
+              repeticoes: "1 vez por semana ou quando sentir necessidade",
+              observacoes: "Não enxaguar após o banho; secar levemente com toalha limpa."
+            },
+            precaucoes: "Planta tóxica e abortiva. Uso interno estritamente desaconselhado. Contraindicada para gestantes mesmo em banhos. Pode causar fotodermatite (queimaduras na pele) se houver exposição ao sol após contato."
+          },
+          {
+            id: "guine",
+            nome: "Guiné",
+            nomesAlt: ["Pipi", "Amansa-senhor", "Erva-de-pipi"],
+            cientifico: "Petiveria alliacea",
+            wiki: "Petiveria alliacea",
+            orixaEntidade: ["Oxóssi", "Preto-Velho", "Ogum", "Exu"],
+            elemento: "Terra",
+            usosRituais: ["banho de descarrego", "defumação", "benzimento", "bate-folha"],
+            usoTradicional: "Tradicionalmente associada à limpeza espiritual profunda e proteção contra demandas. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Limpeza de cargas densas, quebra de demandas e proteção.",
+              preparo: "Macere folhas frescas em 2 litros de água fria ou faça infusão leve. Coe bem.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante",
+              diaHorario: "Segunda-feira ou quinta-feira",
+              repeticoes: "1 vez a cada 15 dias",
+              observacoes: "Uso externo ritual; recomenda-se tomar um banho de ervas calmantes no dia seguinte."
+            },
+            precaucoes: "Planta tóxica em uso interno e potencialmente abortiva. Contraindicada para gestantes e lactantes. Uso exclusivamente externo."
+          },
+          {
+            id: "alecrim",
+            nome: "Alecrim",
+            nomesAlt: ["Alecrim-de-jardim", "Rosmarino"],
+            cientifico: "Salvia rosmarinus",
+            wiki: "Salvia rosmarinus",
+            orixaEntidade: ["Oxalá", "Oxóssi", "Caboclos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de energização", "defumação", "amaci", "proteção"],
+            usoTradicional: "A tradição atribui propriedades revigorantes, de clareza mental e alegria. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Renovação energética, ânimo, foco e abertura de caminhos.",
+              preparo: "Faça infusão de 3 ramos em 2 litros de água quente (sem ferver a planta), abafe por 15 minutos e coe.",
+              parteDoCorpo: "Corpo todo (incluindo a cabeça, conforme a tradição da casa)",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Manhã ou início da tarde",
+              repeticoes: "1 a 2 vezes por semana",
+              observacoes: "Evitar à noite se houver sensibilidade à insônia; não enxaguar."
+            },
+            precaucoes: "Evitar uso excessivo em pessoas com hipertensão ou epilepsia. Uso externo ritual."
+          },
+          {
+            id: "alfazema",
+            nome: "Alfazema",
+            nomesAlt: ["Lavanda"],
+            cientifico: "Lavandula angustifolia",
+            wiki: "Lavandula angustifolia",
+            orixaEntidade: ["Iemanjá", "Oxalá", "Erês"],
+            elemento: "Ar",
+            usosRituais: ["banho de harmonização", "defumação", "limpeza de ambientes"],
+            usoTradicional: "Associada na tradição popular à paz, serenidade e equilíbrio emocional. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Acalmar a mente, harmonizar o campo energético e aliviar tensões.",
+              preparo: "Infusão de 2 colheres de sopa de flores secas em 2 litros de água morna. Abafe por 10 minutos e coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Todas as fases",
+              diaHorario: "À noite, antes de dormir",
+              repeticoes: "Sempre que necessário",
+              observacoes: "Não enxaguar; deixar secar naturalmente ou dar leves batidinhas com a toalha."
+            },
+            precaucoes: "Geralmente segura para uso externo; testar em pequena área da pele se houver histórico de alergia a óleos essenciais."
+          },
+          {
+            id: "manjericao",
+            nome: "Manjericão",
+            nomesAlt: ["Alfavaca", "Basilicão"],
+            cientifico: "Ocimum basilicum",
+            wiki: "Ocimum basilicum",
+            orixaEntidade: ["Oxalá", "Iemanjá", "Oxum"],
+            elemento: "Fogo",
+            usosRituais: ["banho de harmonização", "banho de prosperidade", "amaci", "defumação"],
+            usoTradicional: "Considerada erva pacificadora e atrativa de bons fluidos na tradição umbandista. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Equilíbrio espiritual, paz interior e atração de prosperidade.",
+              preparo: "Macere folhas frescas em 2 litros de água fria ou morna. Coe antes do uso.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Qualquer horário",
+              repeticoes: "1 vez por semana",
+              observacoes: "Não enxaguar após o banho."
+            },
+            precaucoes: "Segura para uso externo. Evitar contato com os olhos."
+          },
+          {
+            id: "espada-de-sao-jorge",
+            nome: "Espada-de-São-Jorge",
+            nomesAlt: ["Espada-de-Ogum", "Língua-de-sogra"],
+            cientifico: "Dracaena trifasciata",
+            wiki: "Dracaena trifasciata",
+            orixaEntidade: ["Ogum"],
+            elemento: "Fogo",
+            usosRituais: ["banho de descarrego", "proteção ambiental", "bate-folha"],
+            usoTradicional: "Na tradição, simboliza corte de demandas, coragem e proteção da casa. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Proteção energética forte e quebra de demandas.",
+              preparo: "Corte 1 folha em 7 pedaços, macere bem em 2 litros de água fria e coe cuidadosamente.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante ou Nova",
+              diaHorario: "Terça-feira",
+              repeticoes: "Esporádico, apenas quando necessário",
+              observacoes: "Descartar as folhas em jardim ou lixo orgânico após o uso."
+            },
+            precaucoes: "Planta tóxica se ingerida e irritante para mucosas e pele sensível. Uso interno proibido. Manter longe de crianças e animais domésticos."
+          },
+          {
+            id: "comigo-ninguem-pode",
+            nome: "Comigo-ninguém-pode",
+            nomesAlt: ["Aningapara"],
+            cientifico: "Dieffenbachia seguine",
+            wiki: "Dieffenbachia seguine",
+            orixaEntidade: ["Exu", "Ogum"],
+            elemento: "Terra",
+            usosRituais: ["proteção ambiental", "firmeza de porteira"],
+            usoTradicional: "Usada tradicionalmente em vasos na entrada de imóveis para absorver energias negativas. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Não recomendada para banhos corporais devido à alta toxicidade.",
+              preparo: "Uso restrito a vasos de proteção ou lavagem de pisos (com luvas).",
+              parteDoCorpo: "Não aplicar no corpo",
+              lua: "Minguante",
+              diaHorario: "Segunda-feira",
+              repeticoes: "Apenas manutenção do vaso",
+              observacoes: "Nunca usar em banhos de imersão ou despejo sobre a pele."
+            },
+            precaucoes: "ALTAMENTE TÓXICA. Contém cristais de oxalato de cálcio que causam edema grave de glote, queimaduras e irritação severa na pele e olhos. Usar luvas ao manusear. Manter fora do alcance de crianças e pets."
+          },
+          {
+            id: "boldo",
+            nome: "Boldo",
+            nomesAlt: ["Tapete-de-Oxalá", "Boldo-da-terra", "Boldo-brasileiro"],
+            cientifico: "Plectranthus barbatus",
+            wiki: "Plectranthus barbatus",
+            orixaEntidade: ["Oxalá"],
+            elemento: "Água",
+            usosRituais: ["banho de harmonização", "amaci", "limpeza suave"],
+            usoTradicional: "Na umbanda, é a erva principal de Oxalá, ligada à calma, purificação e conexão espiritual. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Limpeza suave, paz de espírito e fortalecimento mediúnico.",
+              preparo: "Macere 7 a 14 folhas frescas em 2 litros de água fria ou morna até soltar o sumo verde. Coe.",
+              parteDoCorpo: "Corpo todo (inclusive cabeça)",
+              lua: "Todas as fases",
+              diaHorario: "Sexta-feira",
+              repeticoes: "Semanalmente ou antes de giras",
+              observacoes: "Não ferver a folha; usar apenas macerada."
+            },
+            precaucoes: "Uso externo seguro. Para uso interno (fora do escopo ritual), gestantes devem evitar."
+          },
+          {
+            id: "aroeira",
+            nome: "Aroeira",
+            nomesAlt: ["Aroeira-vermelha", "Aroeira-mansa"],
+            cientifico: "Schinus terebinthifolia",
+            wiki: "Schinus terebinthifolia",
+            orixaEntidade: ["Ogum", "Exu", "Caboclos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de descarrego", "bate-folha", "defumação"],
+            usoTradicional: "Tradicionalmente associada à limpeza profunda e proteção contra influências espirituais densas. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Descarrego forte e limpeza de ambientes.",
+              preparo: "Ferva brevemente ramos com folhas em 2 litros de água ou macere em água morna. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante",
+              diaHorario: "Segunda-feira ou terça-feira",
+              repeticoes: "Quinzenal ou quando necessário",
+              observacoes: "Seguir com um banho de ervas doces para reequilibrar."
+            },
+            precaucoes: "Pode causar dermatite alérgica de contato em pessoas sensíveis. Testar antes na pele."
+          },
+          {
+            id: "louro",
+            nome: "Louro",
+            nomesAlt: ["Loureiro"],
+            cientifico: "Laurus nobilis",
+            wiki: "Laurus nobilis",
+            orixaEntidade: ["Oxóssi", "Xangô", "Oxum"],
+            elemento: "Fogo",
+            usosRituais: ["banho de prosperidade", "defumação", "amuletos"],
+            usoTradicional: "Associado na tradição esotérica e afro-brasileira à vitória, fartura e clareza. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Atração de prosperidade, sucesso profissional e abertura de caminhos.",
+              preparo: "Faça infusão de 7 folhas secas ou frescas em 2 litros de água quente por 15 minutos. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Quinta-feira ou domingo, pela manhã",
+              repeticoes: "1 vez por mês ou na mudança de lua",
+              observacoes: "Não enxaguar após o banho."
+            },
+            precaucoes: "Uso externo geralmente seguro. Evitar em caso de alergia conhecida à família Lauraceae."
+          },
+          {
+            id: "canela",
+            nome: "Canela",
+            nomesAlt: ["Canela-verdadeira", "Canela-do-ceilão"],
+            cientifico: "Cinnamomum verum",
+            wiki: "Cinnamomum verum",
+            orixaEntidade: ["Xangô", "Oxum", "Pombagira", "Ciganos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de prosperidade", "banho de atração", "defumação", "soprar canela"],
+            usoTradicional: "Tradicionalmente ligada ao calor energético, prosperidade e magnetismo pessoal. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Atração financeira, vitalidade e magnetismo.",
+              preparo: "Ferva 3 paus de canela em 2 litros de água por 5 minutos, desligue e abafe até amornar. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Dia 1º do mês ou quintas-feiras",
+              repeticoes: "1 vez por mês",
+              observacoes: "Não enxaguar; usar preferencialmente canela em pau para banhos."
+            },
+            precaucoes: "Pode causar irritação ou vermelhidão em peles sensíveis. Evitar em gestantes e hipertensos."
+          },
+          {
+            id: "cravo-da-india",
+            nome: "Cravo-da-índia",
+            nomesAlt: ["Cravo"],
+            cientifico: "Syzygium aromaticum",
+            wiki: "Syzygium aromaticum",
+            orixaEntidade: ["Xangô", "Pombagira", "Ciganos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de energização", "defumação", "proteção"],
+            usoTradicional: "A tradição atribui poder de aquecimento energético, coragem e atração de boas oportunidades. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Dar disposição, atrair oportunidades e afastar negatividade.",
+              preparo: "Ferva 7 a 14 cravos em 2 litros de água por 3 minutos, deixe amornar e coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Quarta-feira ou quinta-feira",
+              repeticoes: "Quinzenal",
+              observacoes: "Combina bem com canela e louro."
+            },
+            precaucoes: "Pode irritar peles sensíveis e mucosas. Evitar uso em gestantes."
+          },
+          {
+            id: "salvia",
+            nome: "Sálvia",
+            nomesAlt: ["Sálvia-comum", "Erva-santa"],
+            cientifico: "Salvia officinalis",
+            wiki: "Salvia officinalis",
+            orixaEntidade: ["Oxalá", "Preto-Velho"],
+            elemento: "Ar",
+            usosRituais: ["defumação", "banho de limpeza", "purificação de objetos"],
+            usoTradicional: "No esoterismo e tradições populares, é usada para purificação de ambientes, sabedoria e proteção. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Limpeza energética equilibrada e clareza mental.",
+              preparo: "Infusão de um punhado de folhas em 2 litros de água morna por 10 minutos. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante ou Nova",
+              diaHorario: "Qualquer horário",
+              repeticoes: "Quinzenal",
+              observacoes: "Muito utilizada seca em bastões de defumação."
+            },
+            precaucoes: "Uso interno contraindicado para gestantes, lactantes e pessoas com histórico de convulsões. Uso externo seguro com moderação."
+          },
+          {
+            id: "hortela",
+            nome: "Hortelã",
+            nomesAlt: ["Hortelã-verde", "Menta"],
+            cientifico: "Mentha spicata",
+            wiki: "Mentha spicata",
+            orixaEntidade: ["Oxóssi", "Iemanjá", "Erês"],
+            elemento: "Ar",
+            usosRituais: ["banho de energização", "banho de prosperidade", "defumação"],
+            usoTradicional: "Associada pela tradição ao frescor espiritual, clareza e renovação. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Refrescar a mente, aliviar cansaço e atrair prosperidade.",
+              preparo: "Macere folhas frescas em 2 litros de água fria ou faça infusão rápida. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Crescente",
+              diaHorario: "Manhã ou tarde",
+              repeticoes: "Semanal",
+              observacoes: "Proporciona sensação refrescante na pele."
+            },
+            precaucoes: "Evitar contato com os olhos e uso em bebês ou crianças muito pequenas."
+          },
+          {
+            id: "erva-doce",
+            nome: "Erva-doce",
+            nomesAlt: ["Anis", "Anis-verde"],
+            cientifico: "Pimpinella anisum",
+            wiki: "Pimpinella anisum",
+            orixaEntidade: ["Oxum", "Oxalá", "Erês"],
+            elemento: "Ar",
+            usosRituais: ["banho de harmonização", "defumação", "banho para crianças (sob orientação)"],
+            usoTradicional: "A tradição atribui doçura, calma e proteção suave. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Acalmar emoções, atrair harmonia e suavizar ambientes.",
+              preparo: "Infusão de 2 colheres de sopa de sementes em 2 litros de água quente por 15 minutos. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "À noite",
+              repeticoes: "Sempre que necessário",
+              observacoes: "Excelente para equilibrar após banhos de descarrego."
+            },
+            precaucoes: "Geralmente segura para uso externo."
+          },
+          {
+            id: "camomila",
+            nome: "Camomila",
+            nomesAlt: ["Maçanilha"],
+            cientifico: "Matricaria chamomilla",
+            wiki: "Matricaria chamomilla",
+            orixaEntidade: ["Oxum", "Oxalá", "Erês"],
+            elemento: "Água",
+            usosRituais: ["banho de harmonização", "banho de prosperidade suave"],
+            usoTradicional: "Tradicionalmente ligada à tranquilidade, consolo emocional e paz. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Alívio de ansiedade energética, paz e sono tranquilo.",
+              preparo: "Infusão de 2 colheres de sopa de flores secas em 2 litros de água morna. Abafe 10 minutos e coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Todas as fases",
+              diaHorario: "À noite",
+              repeticoes: "Livre",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Pessoas com alergia a plantas da família Asteraceae devem testar antes na pele."
+          },
+          {
+            id: "calendula",
+            nome: "Calêndula",
+            nomesAlt: ["Maravilha-dos-jardins", "Malmequer"],
+            cientifico: "Calendula officinalis",
+            wiki: "Calendula officinalis",
+            orixaEntidade: ["Oxum", "Oxalá"],
+            elemento: "Fogo",
+            usosRituais: ["banho de harmonização", "banho de autoestima", "oferendas"],
+            usoTradicional: "Associada pela tradição à luz solar, acolhimento e cura emocional. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Elevar a autoestima, trazer alegria e suavizar mágoas.",
+              preparo: "Infusão de flores secas ou frescas em 2 litros de água morna por 10 minutos. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Cheia ou Crescente",
+              diaHorario: "Sábado ou domingo",
+              repeticoes: "Semanal",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Atenção a alergias à família Asteraceae."
+          },
+          {
+            id: "rosa-branca",
+            nome: "Rosa-branca",
+            nomesAlt: ["Roseira-branca"],
+            cientifico: "Rosa × alba",
+            wiki: "Rosa × alba",
+            orixaEntidade: ["Oxalá", "Iemanjá", "Preto-Velho"],
+            elemento: "Água",
+            usosRituais: ["banho de harmonização", "oferendas", "amaci"],
+            usoTradicional: "Símbolo tradicional de paz, pureza espiritual e reconciliação. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Paz interior, perdão e elevação espiritual.",
+              preparo: "Macere pétalas de 1 a 3 rosas brancas em 2 litros de água fria ou morna.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Cheia ou Nova",
+              diaHorario: "Sexta-feira ou sábado",
+              repeticoes: "Semanal",
+              observacoes: "Recolher as pétalas do chão após o banho e descartar em local limpo."
+            },
+            precaucoes: "Lavar bem as pétalas se forem de floricultura, devido a agrotóxicos."
+          },
+          {
+            id: "rosa-vermelha",
+            nome: "Rosa-vermelha",
+            nomesAlt: ["Roseira-vermelha"],
+            cientifico: "Rosa gallica",
+            wiki: "Rosa gallica",
+            orixaEntidade: ["Pombagira", "Iansã", "Ciganos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de atração", "oferendas", "rituais de amor-próprio"],
+            usoTradicional: "Na tradição, está ligada à paixão, autoestima, coragem e magnetismo pessoal. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Despertar autoestima, confiança e magnetismo afetivo.",
+              preparo: "Macere pétalas de 1 a 3 rosas vermelhas em 2 litros de água morna.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Cheia ou Crescente",
+              diaHorario: "Sexta-feira, à noite",
+              repeticoes: "Quinzenal",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Lavar bem as pétalas de origem comercial para remover resíduos químicos."
+          },
+          {
+            id: "hibisco",
+            nome: "Hibisco",
+            nomesAlt: ["Graxa-de-estudante", "Mimo-de-vênus"],
+            cientifico: "Hibiscus rosa-sinensis",
+            wiki: "Hibiscus rosa-sinensis",
+            orixaEntidade: ["Iansã", "Pombagira", "Oxum"],
+            elemento: "Fogo",
+            usosRituais: ["banho de atração", "banho de vitalidade"],
+            usoTradicional: "Associado pela tradição à sensualidade, criatividade e força feminina. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Vitalidade, magnetismo e renovação afetiva.",
+              preparo: "Infusão de 3 a 5 flores em 2 litros de água morna. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Cheia",
+              diaHorario: "Quarta-feira ou sexta-feira",
+              repeticoes: "Quinzenal",
+              observacoes: "Pode manchar levemente toalhas claras."
+            },
+            precaucoes: "Uso externo seguro. Em uso interno (fora do escopo ritual), gestantes devem evitar."
+          },
+          {
+            id: "girassol",
+            nome: "Girassol",
+            nomesAlt: ["Flor-do-sol"],
+            cientifico: "Helianthus annuus",
+            wiki: "Helianthus annuus",
+            orixaEntidade: ["Oxum", "Oxalá", "Ciganos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de prosperidade", "banho de alegria", "oferendas"],
+            usoTradicional: "Ligado na tradição ao brilho pessoal, fartura e otimismo. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Atrair prosperidade, sucesso e espantar o desânimo.",
+              preparo: "Infusão das pétalas de 1 flor em 2 litros de água morna por 10 minutos.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Domingo, pela manhã",
+              repeticoes: "Mensal ou quinzenal",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Atenção a alergias à família Asteraceae."
+          },
+          {
+            id: "folha-da-costa",
+            nome: "Folha-da-costa",
+            nomesAlt: ["Saião", "Folha-da-fortuna", "Odundun"],
+            cientifico: "Kalanchoe pinnata",
+            wiki: "Kalanchoe pinnata",
+            orixaEntidade: ["Oxalá", "Iemanjá", "Oxum"],
+            elemento: "Água",
+            usosRituais: ["amaci", "banho de harmonização", "firmezas"],
+            usoTradicional: "Erva sagrada nas tradições afro-brasileiras, associada à calma, equilíbrio e proteção da cabeça. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Acalmar a mente, harmonizar o Ori e restaurar energias.",
+              preparo: "Macere 3 a 7 folhas frescas em 2 litros de água fria até soltar o sumo. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Todas as fases",
+              diaHorario: "Sexta-feira",
+              repeticoes: "Semanal",
+              observacoes: "Usar sempre macerada a frio."
+            },
+            precaucoes: "Uso externo seguro. Não ingerir sem orientação médica."
+          },
+          {
+            id: "levante",
+            nome: "Levante",
+            nomesAlt: ["Alevante", "Elevante"],
+            cientifico: "a confirmar",
+            wiki: "Mentha",
+            orixaEntidade: ["Ogum", "Oxalá", "Oxóssi", "Caboclos"],
+            elemento: "Ar",
+            usosRituais: ["banho de energização", "amaci", "defumação"],
+            usoTradicional: "Na umbanda, o nome já indica seu uso tradicional: levantar o ânimo, a força espiritual e a disposição. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Combater o cansaço espiritual, reerguer o ânimo e abrir caminhos.",
+              preparo: "Macere um punhado de folhas frescas em 2 litros de água fria ou morna. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Pela manhã",
+              repeticoes: "Semanal",
+              observacoes: "Espécie botânica varia por região (frequentemente variedades de Mentha)."
+            },
+            precaucoes: "Evitar contato com os olhos."
+          },
+          {
+            id: "quebra-demanda",
+            nome: "Quebra-demanda",
+            nomesAlt: ["Vence-demanda", "Abre-caminho (em algumas regiões)"],
+            cientifico: "Justicia gendarussa",
+            wiki: "Justicia gendarussa",
+            orixaEntidade: ["Ogum", "Exu", "Caboclos"],
+            elemento: "Fogo",
+            usosRituais: ["banho de descarrego", "bate-folha", "defumação"],
+            usoTradicional: "Tradicionalmente usada para cortar demandas espirituais e afastar negatividade. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Limpeza de demandas, proteção e firmeza.",
+              preparo: "Macere folhas frescas em 2 litros de água fria ou faça infusão leve. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante",
+              diaHorario: "Terça-feira",
+              repeticoes: "Quando necessário",
+              observacoes: "A identificação popular pode variar conforme a região do Brasil."
+            },
+            precaucoes: "Uso estritamente externo. Contraindicada para gestantes."
+          },
+          {
+            id: "pinhao-roxo",
+            nome: "Pinhão-roxo",
+            nomesAlt: ["Pinhão-paraguaio", "Mandioca-brava (regional)"],
+            cientifico: "Jatropha gossypiifolia",
+            wiki: "Jatropha gossypiifolia",
+            orixaEntidade: ["Exu", "Ogum", "Xangô"],
+            elemento: "Fogo",
+            usosRituais: ["banho de descarrego", "bate-folha", "proteção ambiental"],
+            usoTradicional: "Usada na tradição para limpeza pesada e quebra de feitiços. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Descarrego intenso (uso apenas sob orientação de dirigente espiritual).",
+              preparo: "Macere poucas folhas em 2 litros de água fria, usando luvas, e coe bem.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante",
+              diaHorario: "Segunda-feira",
+              repeticoes: "Apenas em casos pontuais",
+              observacoes: "Evitar contato da seiva pura com a pele."
+            },
+            precaucoes: "PLANTA TÓXICA. Sementes e látex são altamente tóxicos se ingeridos e podem causar irritação cutânea e ocular. Uso interno proibido. Contraindicada para gestantes."
+          },
+          {
+            id: "mamona",
+            nome: "Mamona",
+            nomesAlt: ["Carrapateira", "Rícino"],
+            cientifico: "Ricinus communis",
+            wiki: "Ricinus communis",
+            orixaEntidade: ["Exu", "Omolu", "Obaluaiê"],
+            elemento: "Terra",
+            usosRituais: ["bate-folha", "limpeza de ambientes", "base para oferendas"],
+            usoTradicional: "As folhas são tradicionalmente usadas para recolher energias densas e como suporte de oferendas. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Não usual em banhos corporais; preferida para bate-folha.",
+              preparo: "Passar as folhas frescas pelo ambiente ou corpo (sem romper sementes) e descartar.",
+              parteDoCorpo: "Uso externo indireto (bate-folha)",
+              lua: "Minguante",
+              diaHorario: "Segunda-feira",
+              repeticoes: "Pontual",
+              observacoes: "Nunca utilizar as sementes."
+            },
+            precaucoes: "SEMENTES EXTREMAMENTE TÓXICAS (contêm ricina, letal mesmo em pequenas quantidades). Uso interno estritamente proibido. Manter longe de crianças e animais."
+          },
+          {
+            id: "eucalipto",
+            nome: "Eucalipto",
+            nomesAlt: ["Eucalipto-comum"],
+            cientifico: "Eucalyptus globulus",
+            wiki: "Eucalyptus globulus",
+            orixaEntidade: ["Oxóssi", "Ogum", "Caboclos"],
+            elemento: "Ar",
+            usosRituais: ["banho de limpeza", "defumação", "limpeza de ambientes"],
+            usoTradicional: "Associado na tradição à limpeza energética, renovação do ar e abertura de caminhos. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Limpeza energética e renovação de forças.",
+              preparo: "Infusão de um punhado de folhas em 2 litros de água quente por 10 minutos. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante ou Nova",
+              diaHorario: "Quinta-feira",
+              repeticoes: "Quinzenal",
+              observacoes: "Excelente também para limpar pisos de ambientes."
+            },
+            precaucoes: "Evitar uso em crianças pequenas e pessoas com asma sensível a aromas fortes."
+          },
+          {
+            id: "cipo-caboclo",
+            nome: "Cipó-caboclo",
+            nomesAlt: ["Cipó-de-fogo", "Lixeira"],
+            cientifico: "Davilla rugosa",
+            wiki: "Davilla rugosa",
+            orixaEntidade: ["Oxóssi", "Caboclos", "Ogum"],
+            elemento: "Terra",
+            usosRituais: ["banho de firmeza", "defumação"],
+            usoTradicional: "Na umbanda, é associada à força das matas, coragem e conexão com os Caboclos. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Fortalecimento espiritual e firmeza de propósitos.",
+              preparo: "Ferva brevemente um punhado da erva seca em 2 litros de água, abafe e coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente",
+              diaHorario: "Quinta-feira",
+              repeticoes: "Quinzenal",
+              observacoes: "Usar coada para evitar irritação mecânica pelas folhas ásperas."
+            },
+            precaucoes: "Uso externo ritual. Evitar uso interno sem orientação profissional."
+          },
+          {
+            id: "jurema-preta",
+            nome: "Jurema-preta",
+            nomesAlt: ["Jurema"],
+            cientifico: "Mimosa tenuiflora",
+            wiki: "Mimosa tenuiflora",
+            orixaEntidade: ["Caboclos", "Oxóssi", "Mestres da Jurema"],
+            elemento: "Terra",
+            usosRituais: ["defumação", "banho de firmeza", "rituais de Jurema Sagrada"],
+            usoTradicional: "Árvore sagrada nas tradições nordestinas e na umbanda, ligada à ancestralidade e proteção. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Firmeza espiritual, proteção e conexão ancestral.",
+              preparo: "Decocção leve das cascas ou infusão das folhas em 2 litros de água. Coe bem.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Cheia ou Crescente",
+              diaHorario: "Quinta-feira",
+              repeticoes: "Conforme orientação do terreiro",
+              observacoes: "No catálogo, refere-se exclusivamente ao uso externo e defumação."
+            },
+            precaucoes: "A casca da raiz contém compostos psicoativos (DMT). Uso interno não recomendado fora de contextos rituais tradicionais supervisionados e com riscos médicos. Manter uso externo."
+          },
+          {
+            id: "erva-cidreira",
+            nome: "Erva-cidreira",
+            nomesAlt: ["Melissa", "Erva-cidreira-verdadeira"],
+            cientifico: "Melissa officinalis",
+            wiki: "Melissa officinalis",
+            orixaEntidade: ["Oxum", "Oxalá", "Iemanjá"],
+            elemento: "Água",
+            usosRituais: ["banho de harmonização", "banho de calma"],
+            usoTradicional: "Tradicionalmente ligada ao acolhimento, paz e suavização de conflitos. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Acalmar a mente e trazer bem-estar emocional.",
+              preparo: "Infusão de folhas frescas ou secas em 2 litros de água morna por 10 minutos. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Todas as fases",
+              diaHorario: "À noite",
+              repeticoes: "Livre",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Uso externo seguro."
+          },
+          {
+            id: "capim-limao",
+            nome: "Capim-limão",
+            nomesAlt: ["Capim-santo", "Capim-cidreira"],
+            cientifico: "Cymbopogon citratus",
+            wiki: "Cymbopogon citratus",
+            orixaEntidade: ["Oxalá", "Oxóssi", "Oxum"],
+            elemento: "Ar",
+            usosRituais: ["banho de harmonização", "limpeza suave", "defumação"],
+            usoTradicional: "Associado pela tradição à serenidade, limpeza suave e renovação mental. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Aliviar estresse energético e limpar pensamentos agitados.",
+              preparo: "Infusão de um punhado de folhas cortadas em 2 litros de água quente por 10 minutos. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Todas as fases",
+              diaHorario: "Final do dia",
+              repeticoes: "Semanal",
+              observacoes: "Cuidado ao manusear as folhas frescas, pois as bordas podem cortar a pele."
+            },
+            precaucoes: "Uso externo seguro."
+          },
+          {
+            id: "artemisia",
+            nome: "Artemísia",
+            nomesAlt: ["Erva-de-São-João (regional)", "Losna-brava"],
+            cientifico: "Artemisia vulgaris",
+            wiki: "Artemisia vulgaris",
+            orixaEntidade: ["Iansã", "Iemanjá", "Ciganos"],
+            elemento: "Ar",
+            usosRituais: ["defumação", "banho de intuição", "rituais lunares"],
+            usoTradicional: "No esoterismo, é ligada à intuição, sonhos lúcidos e proteção energética. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Estimular a intuição e limpar o campo energético.",
+              preparo: "Infusão de 2 colheres de sopa da erva seca em 2 litros de água morna. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Cheia",
+              diaHorario: "À noite",
+              repeticoes: "Mensal",
+              observacoes: "Muito usada seca para defumação."
+            },
+            precaucoes: "Contraindicada para gestantes e lactantes (potencial emenagogo/abortivo). Uso interno desaconselhado sem acompanhamento médico."
+          },
+          {
+            id: "manjerona",
+            nome: "Manjerona",
+            nomesAlt: ["Manjerona-doce"],
+            cientifico: "Origanum majorana",
+            wiki: "Origanum majorana",
+            orixaEntidade: ["Oxum", "Oxalá", "Iemanjá"],
+            elemento: "Ar",
+            usosRituais: ["banho de harmonização", "proteção do lar", "defumação"],
+            usoTradicional: "Tradicionalmente associada à harmonia familiar, aconchego e paz. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Harmonizar relacionamentos e acalmar o emocional.",
+              preparo: "Infusão de um punhado de folhas em 2 litros de água morna por 10 minutos. Coe.",
+              parteDoCorpo: "Corpo todo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Sábado",
+              repeticoes: "Semanal",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Uso externo seguro."
+          },
+          {
+            id: "tomilho",
+            nome: "Tomilho",
+            nomesAlt: ["Timo"],
+            cientifico: "Thymus vulgaris",
+            wiki: "Thymus vulgaris",
+            orixaEntidade: ["Ogum", "Oxóssi"],
+            elemento: "Fogo",
+            usosRituais: ["banho de coragem", "defumação", "proteção"],
+            usoTradicional: "No esoterismo, é associado à coragem, vitalidade e purificação. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Dar força de vontade, coragem e afastar apatia.",
+              preparo: "Infusão de 2 colheres de sopa em 2 litros de água morna por 10 minutos. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente",
+              diaHorario: "Pela manhã",
+              repeticoes: "Quinzenal",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Evitar uso excessivo em peles sensíveis e durante a gravidez."
+          },
+          {
+            id: "poejo",
+            nome: "Poejo",
+            nomesAlt: ["Hortelã-pimenta-miúda"],
+            cientifico: "Mentha pulegium",
+            wiki: "Mentha pulegium",
+            orixaEntidade: ["Oxóssi", "Erês", "Preto-Velho"],
+            elemento: "Ar",
+            usosRituais: ["banho de proteção", "defumação"],
+            usoTradicional: "Associado na tradição popular à proteção, calma e afastamento de energias incômodas. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Proteção suave e clareza mental.",
+              preparo: "Infusão rápida de pequeno punhado em 2 litros de água morna. Coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante ou Crescente",
+              diaHorario: "Qualquer horário",
+              repeticoes: "Esporádico",
+              observacoes: "Usar em pequenas quantidades."
+            },
+            precaucoes: "TÓXICO EM USO INTERNO (contém pulegona, hepatotóxica e abortiva). Contraindicado para gestantes, lactantes e crianças. Uso estritamente externo."
+          },
+          {
+            id: "anis-estrelado",
+            nome: "Anis-estrelado",
+            nomesAlt: ["Badiana"],
+            cientifico: "Illicium verum",
+            wiki: "Illicium verum",
+            orixaEntidade: ["Oxum", "Oxalá", "Ciganos"],
+            elemento: "Ar",
+            usosRituais: ["banho de prosperidade", "banho de intuição", "defumação", "amuletos"],
+            usoTradicional: "No esoterismo, simboliza boa sorte, prosperidade e abertura intuitiva. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Atrair sorte, prosperidade e clareza intuitiva.",
+              preparo: "Ferva 7 estrelas em 2 litros de água por 3 minutos, abafe até amornar e coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Crescente ou Cheia",
+              diaHorario: "Quinta-feira ou sábado",
+              repeticoes: "Quinzenal",
+              observacoes: "Não enxaguar."
+            },
+            precaucoes: "Não confundir com o anis-estrelado japonês (Illicium anisatum), que é tóxico. Uso externo seguro."
+          },
+          {
+            id: "benjoim",
+            nome: "Benjoim",
+            nomesAlt: ["Resina de benjoim"],
+            cientifico: "Styrax benzoin",
+            wiki: "Styrax benzoin",
+            orixaEntidade: ["Oxalá", "Preto-Velho"],
+            elemento: "Ar",
+            usosRituais: ["defumação", "purificação de ambientes"],
+            usoTradicional: "Resina tradicionalmente queimada em brasa para purificação espiritual e elevação de ambientes. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Não indicado para banhos corporais; uso próprio para defumação.",
+              preparo: "Queimar pequenos grãos sobre carvão em brasa no turíbulo.",
+              parteDoCorpo: "Não aplicável (defumação ambiental)",
+              lua: "Todas as fases",
+              diaHorario: "Qualquer horário",
+              repeticoes: "Semanal ou quando necessário",
+              observacoes: "Manter o ambiente ventilado durante a defumação."
+            },
+            precaucoes: "Não ingerir. Pessoas com alergias respiratórias ou asma devem evitar inalar fumaça diretamente."
+          },
+          {
+            id: "mirra",
+            nome: "Mirra",
+            nomesAlt: ["Resina de mirra"],
+            cientifico: "Commiphora myrrha",
+            wiki: "Commiphora myrrha",
+            orixaEntidade: ["Oxalá", "Preto-Velho", "Omolu"],
+            elemento: "Terra",
+            usosRituais: ["defumação", "proteção", "consagração"],
+            usoTradicional: "Resina ancestral ligada à proteção, cura espiritual e sacralidade de espaços. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Uso tradicional em defumação, não em banhos.",
+              preparo: "Queimar grãos de resina sobre carvão vegetal em brasa.",
+              parteDoCorpo: "Não aplicável (defumação)",
+              lua: "Minguante ou Cheia",
+              diaHorario: "Qualquer horário",
+              repeticoes: "Conforme necessidade",
+              observacoes: "Frequentemente combinada com olíbano e benjoim."
+            },
+            precaucoes: "Evitar inalação direta em ambientes fechados. Uso interno contraindicado para gestantes."
+          },
+          {
+            id: "olibano",
+            nome: "Olíbano",
+            nomesAlt: ["Incenso-verdadeiro", "Incenso-de-igreja"],
+            cientifico: "Boswellia sacra",
+            wiki: "Boswellia sacra",
+            orixaEntidade: ["Oxalá", "Anjos"],
+            elemento: "Fogo",
+            usosRituais: ["defumação", "elevação espiritual", "meditação"],
+            usoTradicional: "Resina tradicionalmente usada para purificação elevada, oração e conexão espiritual. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Uso tradicional em defumação.",
+              preparo: "Queimar grãos sobre brasa em recipiente resistente ao calor.",
+              parteDoCorpo: "Não aplicável (defumação)",
+              lua: "Todas as fases",
+              diaHorario: "Manhã ou durante orações",
+              repeticoes: "Livre",
+              observacoes: "Ventilar o local após o uso."
+            },
+            precaucoes: "Evitar fumaça excessiva perto de pessoas com problemas respiratórios ou animais."
+          },
+          {
+            id: "samambaia",
+            nome: "Samambaia",
+            nomesAlt: ["Samambaia-americana"],
+            cientifico: "Nephrolepis exaltata",
+            wiki: "Nephrolepis exaltata",
+            orixaEntidade: ["Oxóssi", "Caboclos"],
+            elemento: "Terra",
+            usosRituais: ["banho de limpeza", "proteção ambiental", "bate-folha"],
+            usoTradicional: "Na umbanda, é associada à mata virgem, absorção de energias densas e renovação. Relato de uso tradicional; não substitui orientação médica.",
+            banho: {
+              indicacao: "Limpeza energética suave e conexão com a natureza.",
+              preparo: "Macere folhas frescas em 2 litros de água fria e coe.",
+              parteDoCorpo: "Do pescoço para baixo",
+              lua: "Minguante ou Nova",
+              diaHorario: "Quinta-feira",
+              repeticoes: "Quinzenal",
+              observacoes: "Muito usada também em vasos para filtrar energias do ambiente."
+            },
+            precaucoes: "Uso externo seguro. Não ingerir."
+          }
+        ],
+        pedras: [
+          {
+            id: "ametista",
+            nome: "Ametista",
+            nomesAlt: ["Quartzo violeta"],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Ametista",
+            cor: ["roxo", "lilás", "violeta"],
+            chakra: ["Frontal", "Coronário"],
+            orixaEntidade: ["Nanã", "Oxalá"],
+            propriedade: "Transmutação de energias densas, calma mental e elevação espiritual.",
+            usos: ["meditação", "proteção", "harmonização de ambientes", "sono"],
+            comoUsar: "Manter na mesa de cabeceira, em altares ou segurar durante a meditação.",
+            limpezaCarga: "Limpar com água corrente ou defumação; energizar na luz da lua ou sobre drusa de selenita.",
+            precaucoes: "Evitar exposição prolongada ao sol forte, pois pode desbotar a cor."
+          },
+          {
+            id: "quartzo-branco",
+            nome: "Quartzo-branco",
+            nomesAlt: ["Cristal de quartzo", "Quartzo transparente"],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Quartzo",
+            cor: ["transparente", "branco"],
+            chakra: ["Coronário", "Todos os chakras"],
+            orixaEntidade: ["Oxalá"],
+            propriedade: "Amplificação energética, clareza mental, purificação e equilíbrio geral.",
+            usos: ["energização", "meditação", "amplificação", "proteção"],
+            comoUsar: "Usar como pingente, em grades de cristais ou para potencializar outras pedras.",
+            limpezaCarga: "Água corrente, água com sal ou defumação; energizar ao sol suave ou lua.",
+            precaucoes: "Atenção ao sol direto se for lapidado em esfera, pois pode atuar como lupa e causar queimaduras."
+          },
+          {
+            id: "quartzo-rosa",
+            nome: "Quartzo-rosa",
+            nomesAlt: ["Pedra do amor"],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Quartzo rosa",
+            cor: ["rosa"],
+            chakra: ["Cardíaco"],
+            orixaEntidade: ["Oxum", "Erês"],
+            propriedade: "Amor-próprio, acolhimento emocional, perdão e harmonia afetiva.",
+            usos: ["harmonização", "autoestima", "meditação"],
+            comoUsar: "Usar próximo ao peito, no quarto ou em banhos de assento/imersão indiretos.",
+            limpezaCarga: "Água corrente ou defumação; energizar na luz da lua.",
+            precaucoes: "Não expor ao sol forte para evitar perda de cor."
+          },
+          {
+            id: "quartzo-verde",
+            nome: "Quartzo-verde",
+            nomesAlt: ["Aventurina verde"],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Aventurina",
+            cor: ["verde"],
+            chakra: ["Cardíaco"],
+            orixaEntidade: ["Oxóssi", "Caboclos"],
+            propriedade: "Equilíbrio emocional, vitalidade e sensação de bem-estar.",
+            usos: ["energização", "harmonização", "meditação"],
+            comoUsar: "Carregar no bolso, usar em joias ou posicionar sobre o peito em relaxamento.",
+            limpezaCarga: "Água corrente e energização ao sol suave da manhã ou lua.",
+            precaucoes: "Pedra resistente (dureza 7 na escala Mohs)."
+          },
+          {
+            id: "quartzo-azul",
+            nome: "Quartzo-azul",
+            nomesAlt: [],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Quartzo",
+            cor: ["azul"],
+            chakra: ["Laríngeo"],
+            orixaEntidade: ["Iemanjá", "Ogum"],
+            propriedade: "Calma, comunicação serena e alívio de tensões mentais.",
+            usos: ["meditação", "comunicação", "harmonização"],
+            comoUsar: "Usar como colar próximo à garganta ou manter no local de trabalho.",
+            limpezaCarga: "Água corrente e energização à luz da lua.",
+            precaucoes: "Evitar sol intenso por longos períodos."
+          },
+          {
+            id: "quartzo-fume",
+            nome: "Quartzo-fumê",
+            nomesAlt: ["Quartzo enfumaçado"],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Quartzo fumê",
+            cor: ["marrom", "cinza-escuro"],
+            chakra: ["Básico"],
+            orixaEntidade: ["Preto-Velho", "Exu", "Omolu"],
+            propriedade: "Aterramento, proteção contra negatividade e foco prático.",
+            usos: ["proteção", "aterramento", "limpeza energética"],
+            comoUsar: "Carregar no bolso ou deixar próximo a equipamentos eletrônicos.",
+            limpezaCarga: "Água corrente ou terra; energizar no sol suave ou lua.",
+            precaucoes: "Evitar exposição solar prolongada para não clarear."
+          },
+          {
+            id: "citrino",
+            nome: "Citrino",
+            nomesAlt: ["Quartzo amarelo"],
+            mineral: "Quartzo (SiO2)",
+            wiki: "Citrino",
+            cor: ["amarelo", "dourado"],
+            chakra: ["Plexo Solar"],
+            orixaEntidade: ["Oxum", "Ciganos"],
+            propriedade: "Prosperidade, autoconfiança, clareza e alegria.",
+            usos: ["prosperidade", "energização", "trabalho"],
+            comoUsar: "Manter na carteira, mesa de trabalho ou caixa comercial.",
+            limpezaCarga: "Água corrente ou defumação; energizar brevemente ao sol da manhã.",
+            precaucoes: "Muitos citrinos comerciais são ametistas aquecidas; evitar sol excessivo para não desbotar."
+          },
+          {
+            id: "turmalina-negra",
+            nome: "Turmalina-negra",
+            nomesAlt: ["Schorl"],
+            mineral: "Turmalina (silicato complexo de boro)",
+            wiki: "Turmalina",
+            cor: ["preto"],
+            chakra: ["Básico"],
+            orixaEntidade: ["Exu", "Ogum", "Omolu"],
+            propriedade: "Proteção energética intensa, blindagem e aterramento.",
+            usos: ["proteção", "aterramento", "limpeza ambiental"],
+            comoUsar: "Deixar na entrada da casa, na mesa de trabalho ou carregar no bolso.",
+            limpezaCarga: "Limpar com defumação, pano seco ou selenita; evitar sal grosso em água.",
+            precaucoes: "Relativamente quebradiça; evitar quedas e imersão prolongada em água."
+          },
+          {
+            id: "onix",
+            nome: "Ônix",
+            nomesAlt: ["Ágata negra"],
+            mineral: "Calcedônia (SiO2)",
+            wiki: "Ônix",
+            cor: ["preto"],
+            chakra: ["Básico"],
+            orixaEntidade: ["Exu", "Ogum", "Preto-Velho"],
+            propriedade: "Força interior, autocontrole, proteção e estabilidade.",
+            usos: ["proteção", "foco", "aterramento"],
+            comoUsar: "Usar em anéis, pulseiras ou carregar junto ao corpo.",
+            limpezaCarga: "Água corrente e energização na terra ou luz da lua.",
+            precaucoes: "Pedra resistente; evitar produtos químicos abrasivos."
+          },
+          {
+            id: "obsidiana-negra",
+            nome: "Obsidiana-negra",
+            nomesAlt: ["Vidro vulcânico"],
+            mineral: "Vidro vulcânico natural",
+            wiki: "Obsidiana",
+            cor: ["preto"],
+            chakra: ["Básico"],
+            orixaEntidade: ["Exu", "Omolu"],
+            propriedade: "Proteção profunda, corte de laços energéticos e autoconhecimento.",
+            usos: ["proteção", "meditação", "aterramento"],
+            comoUsar: "Usar com moderação em meditações de autoconhecimento ou como amuleto de proteção.",
+            limpezaCarga: "Água corrente ou defumação; energizar na lua ou terra.",
+            precaucoes: "Pode lascar e formar bordas muito cortantes se cair."
+          },
+          {
+            id: "hematita",
+            nome: "Hematita",
+            nomesAlt: [],
+            mineral: "Óxido de ferro (Fe2O3)",
+            wiki: "Hematita",
+            cor: ["cinza-metálico", "preto"],
+            chakra: ["Básico"],
+            orixaEntidade: ["Ogum", "Exu"],
+            propriedade: "Aterramento, coragem, proteção e organização mental.",
+            usos: ["aterramento", "proteção", "foco"],
+            comoUsar: "Usar em pulseiras, anéis ou carregar no bolso durante o dia.",
+            limpezaCarga: "Limpar apenas com defumação ou selenita; energizar na terra seca.",
+            precaucoes: "Não molhar (pode oxidar/enferrujar devido ao alto teor de ferro)."
+          },
+          {
+            id: "pirita",
+            nome: "Pirita",
+            nomesAlt: ["Ouro-de-tolo"],
+            mineral: "Sulfeto de ferro (FeS2)",
+            wiki: "Pirita",
+            cor: ["dourado", "amarelo-metálico"],
+            chakra: ["Plexo Solar"],
+            orixaEntidade: ["Oxum", "Xangô", "Ciganos"],
+            propriedade: "Prosperidade, determinação, proteção financeira e vitalidade.",
+            usos: ["prosperidade", "proteção", "trabalho"],
+            comoUsar: "Colocar na mesa de trabalho, escritório ou cofre.",
+            limpezaCarga: "Limpar com defumação ou pano seco; energizar ao sol ou selenita.",
+            precaucoes: "Não molhar nem usar sal grosso (pode oxidar e liberar substâncias irritantes)."
+          },
+          {
+            id: "olho-de-tigre",
+            nome: "Olho-de-tigre",
+            nomesAlt: [],
+            mineral: "Quartzo com fibras de crocidolita alterada",
+            wiki: "Olho-de-tigre",
+            cor: ["marrom", "dourado", "amarelo"],
+            chakra: ["Plexo Solar", "Básico"],
+            orixaEntidade: ["Xangô", "Ogum", "Caboclos"],
+            propriedade: "Proteção contra inveja, coragem, foco e prosperidade prática.",
+            usos: ["proteção", "prosperidade", "foco"],
+            comoUsar: "Usar como pingente, pulseira ou carregar no bolso em decisões importantes.",
+            limpezaCarga: "Água corrente rápida e energização ao sol suave.",
+            precaucoes: "Pedra resistente; evitar produtos químicos."
+          },
+          {
+            id: "jaspe-vermelho",
+            nome: "Jaspe-vermelho",
+            nomesAlt: [],
+            mineral: "Calcedônia (SiO2)",
+            wiki: "Jaspe",
+            cor: ["vermelho", "terracota"],
+            chakra: ["Básico"],
+            orixaEntidade: ["Xangô", "Ogum", "Iansã"],
+            propriedade: "Vitalidade, resistência, coragem e estabilidade.",
+            usos: ["energização", "aterramento", "proteção"],
+            comoUsar: "Carregar no bolso ou usar em momentos que exijam vigor e firmeza.",
+            limpezaCarga: "Água corrente; energizar ao sol ou na terra.",
+            precaucoes: "Pedra resistente."
+          },
+          {
+            id: "cornalina",
+            nome: "Cornalina",
+            nomesAlt: ["Ágata cornalina"],
+            mineral: "Calcedônia (SiO2)",
+            wiki: "Cornalina",
+            cor: ["laranja", "vermelho-alaranjado"],
+            chakra: ["Sacral"],
+            orixaEntidade: ["Iansã", "Xangô", "Pombagira"],
+            propriedade: "Criatividade, motivação, coragem e energia vital.",
+            usos: ["energização", "criatividade", "autoestima"],
+            comoUsar: "Usar em joias ou deixar no espaço criativo e de estudos.",
+            limpezaCarga: "Água corrente e energização ao sol suave.",
+            precaucoes: "Pedra resistente."
+          },
+          {
+            id: "agata-azul",
+            nome: "Ágata-azul",
+            nomesAlt: ["Ágata rendada azul"],
+            mineral: "Calcedônia (SiO2)",
+            wiki: "Ágata",
+            cor: ["azul-claro", "branco"],
+            chakra: ["Laríngeo"],
+            orixaEntidade: ["Iemanjá", "Oxalá"],
+            propriedade: "Comunicação gentil, paz interior e alívio de estresse.",
+            usos: ["comunicação", "harmonização", "meditação"],
+            comoUsar: "Usar como colar ou segurar antes de conversas difíceis.",
+            limpezaCarga: "Água corrente e energização à luz da lua.",
+            precaucoes: "Pedra resistente; verificar se não é tingida artificialmente."
+          },
+          {
+            id: "sodalita",
+            nome: "Sodalita",
+            nomesAlt: [],
+            mineral: "Sodalita (silicato de sódio e alumínio com cloro)",
+            wiki: "Sodalita",
+            cor: ["azul-escuro", "branco"],
+            chakra: ["Frontal", "Laríngeo"],
+            orixaEntidade: ["Ogum", "Iemanjá"],
+            propriedade: "Lógica, clareza mental, foco nos estudos e intuição equilibrada.",
+            usos: ["estudos", "meditação", "comunicação"],
+            comoUsar: "Manter na mesa de estudos ou usar durante reuniões.",
+            limpezaCarga: "Água corrente rápida ou defumação; energizar na lua.",
+            precaucoes: "Dureza média (5,5-6); evitar sal grosso e impactos."
+          },
+          {
+            id: "lapis-lazuli",
+            nome: "Lápis-lazúli",
+            nomesAlt: [],
+            mineral: "Rocha composta principalmente por lazurita, calcita e pirita",
+            wiki: "Lápis-lazúli",
+            cor: ["azul-royal", "dourado"],
+            chakra: ["Frontal", "Laríngeo"],
+            orixaEntidade: ["Ogum", "Iemanjá", "Oxalá"],
+            propriedade: "Sabedoria, verdade, intuição e expressão autêntica.",
+            usos: ["meditação", "estudos", "proteção espiritual"],
+            comoUsar: "Usar como pingente ou sobre a testa em meditações.",
+            limpezaCarga: "Limpar com defumação ou selenita; energizar na luz da lua.",
+            precaucoes: "Não deixar de molho em água nem usar sal (contém calcita e pirita; dureza 5-5,5)."
+          },
+          {
+            id: "agua-marinha",
+            nome: "Água-marinha",
+            nomesAlt: [],
+            mineral: "Berilo (Be3Al2Si6O18)",
+            wiki: "Água-marinha",
+            cor: ["azul-claro", "verde-água"],
+            chakra: ["Laríngeo", "Cardíaco"],
+            orixaEntidade: ["Iemanjá"],
+            propriedade: "Serenidade, clareza emocional, proteção em viagens e fluidez.",
+            usos: ["harmonização", "comunicação", "meditação"],
+            comoUsar: "Usar em joias ou meditar segurando a pedra.",
+            limpezaCarga: "Água corrente e energização na luz da lua.",
+            precaucoes: "Evitar sol forte prolongado e produtos químicos."
+          },
+          {
+            id: "amazonita",
+            nome: "Amazonita",
+            nomesAlt: [],
+            mineral: "Microclina (feldspato potássico)",
+            wiki: "Amazonita",
+            cor: ["verde-azulado", "turquesa"],
+            chakra: ["Cardíaco", "Laríngeo"],
+            orixaEntidade: ["Oxóssi", "Iemanjá"],
+            propriedade: "Equilíbrio emocional, filtragem de estresse e expressão verdadeira.",
+            usos: ["harmonização", "proteção", "comunicação"],
+            comoUsar: "Manter próxima a computadores ou usar como colar.",
+            limpezaCarga: "Água corrente rápida ou defumação; energizar na lua.",
+            precaucoes: "Evitar sal grosso e choques térmicos."
+          },
+          {
+            id: "malaquita",
+            nome: "Malaquita",
+            nomesAlt: [],
+            mineral: "Carbonato de cobre hidratado",
+            wiki: "Malaquita",
+            cor: ["verde", "verde-escuro"],
+            chakra: ["Cardíaco"],
+            orixaEntidade: ["Oxóssi", "Caboclos"],
+            propriedade: "Transformação emocional, proteção e liberação de padrões antigos.",
+            usos: ["proteção", "meditação", "transformação"],
+            comoUsar: "Usar apenas polida, em joias ou sobre o coração em meditações.",
+            limpezaCarga: "Limpar exclusivamente com defumação ou selenita.",
+            precaucoes: "TÓXICA SE INGERIDA OU INALADA (pó). Nunca fazer elixir direto em água. Não molhar (dureza 3,5-4)."
+          },
+          {
+            id: "pedra-da-lua",
+            nome: "Pedra-da-lua",
+            nomesAlt: ["Adulária"],
+            mineral: "Feldspato (ortoclásio/albita)",
+            wiki: "Pedra-da-lua",
+            cor: ["branco", "furta-cor", "azulado"],
+            chakra: ["Frontal", "Coronário", "Sacral"],
+            orixaEntidade: ["Iemanjá", "Oxum", "Nanã"],
+            propriedade: "Intuição, ciclos emocionais, sensibilidade e energia lunar.",
+            usos: ["meditação", "intuição", "harmonização"],
+            comoUsar: "Usar em joias ou meditar sob a lua cheia.",
+            limpezaCarga: "Água corrente rápida ou defumação; energizar na lua cheia.",
+            precaucoes: "Sensível a impactos e produtos químicos; não confundir com opalina (vidro sintético)."
+          },
+          {
+            id: "pedra-do-sol",
+            nome: "Pedra-do-sol",
+            nomesAlt: [],
+            mineral: "Feldspato (oligoclásio com inclusões de hematita)",
+            wiki: "Pedra do sol",
+            cor: ["laranja", "dourado", "cobre"],
+            chakra: ["Plexo Solar", "Sacral"],
+            orixaEntidade: ["Oxum", "Xangô", "Ciganos"],
+            propriedade: "Alegria, otimismo, vitalidade e liderança.",
+            usos: ["energização", "autoestima", "prosperidade"],
+            comoUsar: "Carregar durante o dia ou usar como pingente.",
+            limpezaCarga: "Defumação ou água rápida; energizar ao sol suave.",
+            precaucoes: "Evitar confundir com a pedra-do-sol sintética (vidro com cobre); evitar quedas."
+          },
+          {
+            id: "selenita",
+            nome: "Selenita",
+            nomesAlt: ["Gipsita fibrosa"],
+            mineral: "Gipsita (sulfato de cálcio hidratado)",
+            wiki: "Selenita",
+            cor: ["branco", "translúcido"],
+            chakra: ["Coronário"],
+            orixaEntidade: ["Oxalá"],
+            propriedade: "Limpeza energética contínua, paz profunda e conexão espiritual.",
+            usos: ["limpeza de cristais", "meditação", "harmonização ambiental"],
+            comoUsar: "Deixar no altar ou apoiar outros cristais sobre ela para limpeza.",
+            limpezaCarga: "Autolimpante segundo a tradição; pode ser energizada na lua ou defumação.",
+            precaucoes: "NÃO MOLHAR (dissolve-se na água). Muito macia (dureza 2); risca facilmente."
+          },
+          {
+            id: "fluorita",
+            nome: "Fluorita",
+            nomesAlt: [],
+            mineral: "Fluoreto de cálcio (CaF2)",
+            wiki: "Fluorita",
+            cor: ["roxo", "verde", "azul", "amarelo"],
+            chakra: ["Frontal", "Cardíaco"],
+            orixaEntidade: ["a confirmar"],
+            propriedade: "Organização mental, foco nos estudos e limpeza de confusão emocional.",
+            usos: ["estudos", "meditação", "foco"],
+            comoUsar: "Manter na mesa de estudos ou escritório.",
+            limpezaCarga: "Defumação ou selenita; energizar na luz da lua.",
+            precaucoes: "Dureza baixa (4); não expor ao sol (desbota) e evitar sal grosso."
+          },
+          {
+            id: "granada",
+            nome: "Granada",
+            nomesAlt: [],
+            mineral: "Grupo das granadas (silicatos)",
+            wiki: "Granada (mineral)",
+            cor: ["vermelho-escuro", "vinho"],
+            chakra: ["Básico", "Sacral"],
+            orixaEntidade: ["Pombagira", "Iansã", "Ogum"],
+            propriedade: "Paixão, coragem, regeneração energética e determinação.",
+            usos: ["energização", "proteção", "autoestima"],
+            comoUsar: "Usar em anéis, brincos ou carregar quando precisar de vigor.",
+            limpezaCarga: "Água corrente; energizar ao sol suave.",
+            precaucoes: "Pedra resistente (dureza 6,5-7,5)."
+          },
+          {
+            id: "turquesa",
+            nome: "Turquesa",
+            nomesAlt: [],
+            mineral: "Fosfato hidratado de cobre e alumínio",
+            wiki: "Turquesa",
+            cor: ["azul-turquesa", "verde-azulado"],
+            chakra: ["Laríngeo"],
+            orixaEntidade: ["Iemanjá", "Ciganos"],
+            propriedade: "Proteção em viagens, comunicação sincera e equilíbrio espiritual.",
+            usos: ["proteção", "comunicação", "harmonização"],
+            comoUsar: "Usar como amuleto em joias ou levar em viagens.",
+            limpezaCarga: "Limpar com defumação ou selenita; energizar na lua.",
+            precaucoes: "Porosa; evitar água, sal, perfumes, cremes e sol direto."
+          },
+          {
+            id: "rodonita",
+            nome: "Rodonita",
+            nomesAlt: [],
+            mineral: "Silicato de manganês",
+            wiki: "Rodonita",
+            cor: ["rosa", "preto"],
+            chakra: ["Cardíaco"],
+            orixaEntidade: ["Oxum"],
+            propriedade: "Cura de mágoas, compaixão, equilíbrio emocional e perdão.",
+            usos: ["harmonização", "meditação", "autoestima"],
+            comoUsar: "Segurar durante meditações ou usar próximo ao coração.",
+            limpezaCarga: "Água corrente rápida ou defumação; energizar na lua.",
+            precaucoes: "Evitar sal grosso e ácidos."
+          },
+          {
+            id: "cianita-azul",
+            nome: "Cianita-azul",
+            nomesAlt: ["Espada de Arcanjo Miguel"],
+            mineral: "Cianita (silicato de alumínio)",
+            wiki: "Cianita",
+            cor: ["azul"],
+            chakra: ["Laríngeo", "Frontal"],
+            orixaEntidade: ["Ogum", "Arcanjo Miguel"],
+            propriedade: "Proteção espiritual, corte de energias negativas e alinhamento dos chakras.",
+            usos: ["proteção", "meditação", "alinhamento"],
+            comoUsar: "Usar como pingente ou passar ao redor do campo energético.",
+            limpezaCarga: "Considerada autolimpante pela tradição; pode usar defumação ou selenita.",
+            precaucoes: "Não molhar (tende a esfarelar ou soltar lâminas); frágil a quedas."
+          },
+          {
+            id: "labradorita",
+            nome: "Labradorita",
+            nomesAlt: [],
+            mineral: "Feldspato plagioclásio",
+            wiki: "Labradorita",
+            cor: ["cinza", "azul", "verde", "dourado"],
+            chakra: ["Frontal", "Coronário"],
+            orixaEntidade: ["Ciganos", "Nanã"],
+            propriedade: "Proteção áurica, intuição, magia e percepção sutil.",
+            usos: ["proteção", "meditação", "intuição"],
+            comoUsar: "Usar em práticas intuitivas, leitura de oráculos ou como amuleto.",
+            limpezaCarga: "Água corrente rápida ou defumação; energizar na luz da lua.",
+            precaucoes: "Evitar sal grosso e impactos fortes."
+          }
+        ]
+      };
+
+      const state = {
+        ervas: [],
+        pedras: [],
+        selectedErvaId: null,
+        selectedPedraId: null,
+        wikiCache: new Map()
+      };
+
+      const el = {
+        tabs: document.querySelectorAll(".tab-btn"),
+        panels: document.querySelectorAll(".tab-panel"),
+        searchErvas: document.getElementById("search-ervas"),
+        countErvas: document.getElementById("count-ervas"),
+        listErvas: document.getElementById("list-ervas"),
+        detailErvas: document.getElementById("detail-ervas"),
+        searchPedras: document.getElementById("search-pedras"),
+        countPedras: document.getElementById("count-pedras"),
+        listPedras: document.getElementById("list-pedras"),
+        detailPedras: document.getElementById("detail-pedras"),
+        bathForm: document.getElementById("bath-form"),
+        bathInput: document.getElementById("bath-input"),
+        bathSubmit: document.getElementById("bath-submit"),
+        bathStatus: document.getElementById("bath-status"),
+        bathError: document.getElementById("bath-error"),
+        bathResult: document.getElementById("bath-result")
+      };
+
+      /* Utilitários de texto e segurança */
+      function normalizeText(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function placeholderSvg(type) {
+        if (type === "pedra") {
+          return `
+            <div class="media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 19 8 16 22 8 22 5 8 12 2" />
+                <line x1="5" y1="8" x2="19" y2="8" />
+              </svg>
+              <span>Imagem indisponível</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="media-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <span>Imagem indisponível</span>
+          </div>
+        `;
+      }
+
+      /* Busca imagem em tempo real na Wikipédia em português */
+      async function fetchWikiThumb(wikiTitle) {
+        if (!wikiTitle || !wikiTitle.trim()) return null;
+        const key = wikiTitle.trim();
+        if (state.wikiCache.has(key)) {
+          return state.wikiCache.get(key);
+        }
+        try {
+          const url = "https://pt.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(key);
+          const resp = await fetch(url, { headers: { Accept: "application/json" } });
+          if (!resp.ok) {
+            state.wikiCache.set(key, null);
+            return null;
+          }
+          const data = await resp.json();
+          const src = data && data.thumbnail && data.thumbnail.source ? data.thumbnail.source : null;
+          state.wikiCache.set(key, src);
+          return src;
+        } catch (err) {
+          state.wikiCache.set(key, null);
+          return null;
+        }
+      }
+
+      function renderTags(items, muted) {
+        if (!Array.isArray(items) || !items.length) return "<span class=\"info-text\">—</span>";
+        const cls = muted ? "tag tag-muted" : "tag";
+        return `<div class="tags-row">${items.map((t) => `<span class="${cls}">${escapeHtml(t)}</span>`).join("")}</div>`;
+      }
+
+      /* Navegação entre abas */
+      el.tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          el.tabs.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", String(isActive));
+          });
+          el.panels.forEach((p) => {
+            p.classList.toggle("active", p.id === "tab-" + target);
+          });
+        });
+      });
+
+      /* Filtragem por nome e sinônimos */
+      function matchesQuery(item, query) {
+        if (!query) return true;
+        const q = normalizeText(query);
+        if (normalizeText(item.nome).includes(q)) return true;
+        if (Array.isArray(item.nomesAlt)) {
+          return item.nomesAlt.some((alt) => normalizeText(alt).includes(q));
+        }
+        return false;
+      }
+
+      function renderErvasList() {
+        const query = el.searchErvas.value;
+        const filtered = state.ervas.filter((item) => matchesQuery(item, query));
+        el.countErvas.textContent = `${filtered.length} ${filtered.length === 1 ? "erva encontrada" : "ervas encontradas"}`;
+
+        if (!filtered.length) {
+          el.listErvas.innerHTML = `<li style="color:var(--text-soft);padding:10px 4px;font-style:italic;">Nenhuma erva corresponde à busca.</li>`;
+          return;
+        }
+
+        el.listErvas.innerHTML = filtered
+          .map((item) => {
+            const selected = item.id === state.selectedErvaId ? " selected" : "";
+            const sub = item.cientifico && item.cientifico !== "a confirmar"
+              ? item.cientifico
+              : (item.nomesAlt || []).slice(0, 2).join(", ");
+            return `
+              <li>
+                <button type="button" class="item-btn${selected}" data-erva-id="${escapeHtml(item.id)}">
+                  <span class="item-btn-title">${escapeHtml(item.nome)}</span>
+                  <span class="item-btn-sub">${escapeHtml(sub || "")}</span>
+                </button>
+              </li>
+            `;
+          })
+          .join("");
+
+        el.listErvas.querySelectorAll("[data-erva-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectErva(btn.getAttribute("data-erva-id"));
+          });
+        });
+      }
+
+      function renderPedrasList() {
+        const query = el.searchPedras.value;
+        const filtered = state.pedras.filter((item) => matchesQuery(item, query));
+        el.countPedras.textContent = `${filtered.length} ${filtered.length === 1 ? "pedra encontrada" : "pedras encontradas"}`;
+
+        if (!filtered.length) {
+          el.listPedras.innerHTML = `<li style="color:var(--text-soft);padding:10px 4px;font-style:italic;">Nenhuma pedra corresponde à busca.</li>`;
+          return;
+        }
+
+        el.listPedras.innerHTML = filtered
+          .map((item) => {
+            const selected = item.id === state.selectedPedraId ? " selected" : "";
+            const sub = Array.isArray(item.cor) ? item.cor.join(", ") : "";
+            return `
+              <li>
+                <button type="button" class="item-btn${selected}" data-pedra-id="${escapeHtml(item.id)}">
+                  <span class="item-btn-title">${escapeHtml(item.nome)}</span>
+                  <span class="item-btn-sub">${escapeHtml(sub)}</span>
+                </button>
+              </li>
+            `;
+          })
+          .join("");
+
+        el.listPedras.querySelectorAll("[data-pedra-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectPedra(btn.getAttribute("data-pedra-id"));
+          });
+        });
+      }
+
+      /* Seleção e exibição de detalhes de erva */
+      async function selectErva(id) {
+        const item = state.ervas.find((e) => e.id === id);
+        if (!item) return;
+        state.selectedErvaId = id;
+        renderErvasList();
+
+        const altText = Array.isArray(item.nomesAlt) && item.nomesAlt.length
+          ? `Também conhecida como: ${item.nomesAlt.join(", ")}`
+          : "";
+
+        const banho = item.banho || {};
+
+        el.detailErvas.innerHTML = `
+          <div class="detail-header">
+            <div class="media-frame" id="media-erva-${escapeHtml(item.id)}">
+              <div class="media-placeholder"><span>Carregando imagem...</span></div>
+            </div>
+            <div>
+              <h2 class="detail-title">${escapeHtml(item.nome)}</h2>
+              <div class="detail-scientific">Nome científico: ${escapeHtml(item.cientifico || "a confirmar")}</div>
+              ${altText ? `<div class="alt-names">${escapeHtml(altText)}</div>` : ""}
+              <div class="info-label">Orixá / Linha</div>
+              ${renderTags(item.orixaEntidade, false)}
+              ${item.elemento ? `<div style="margin-top:10px;font-size:0.95rem;color:var(--text-muted);">Elemento: <strong style="color:var(--gold-light);">${escapeHtml(item.elemento)}</strong></div>` : ""}
+            </div>
+          </div>
+
+          <div class="info-section">
+            <div class="info-label">Uso tradicional</div>
+            <p class="info-text">${escapeHtml(item.usoTradicional || "—")}</p>
+            <span class="inline-disclaimer">Relato de saber popular e tradição espiritual; não constitui diagnóstico, prescrição ou conselho médico.</span>
+          </div>
+
+          <div class="info-section">
+            <div class="info-label">Usos rituais</div>
+            ${renderTags(item.usosRituais, true)}
+          </div>
+
+          ${banho.indicacao ? `
+            <div class="bath-box">
+              <div class="info-label">Banho ritual (uso externo)</div>
+              <p class="info-text"><strong>Indicação:</strong> ${escapeHtml(banho.indicacao)}</p>
+              ${banho.preparo ? `<p class="info-text" style="margin-top:6px;"><strong>Preparo:</strong> ${escapeHtml(banho.preparo)}</p>` : ""}
+              <div class="bath-grid">
+                ${banho.parteDoCorpo ? `<div class="bath-meta-item"><strong>Parte do corpo</strong><span>${escapeHtml(banho.parteDoCorpo)}</span></div>` : ""}
+                ${banho.lua ? `<div class="bath-meta-item"><strong>Fase da lua</strong><span>${escapeHtml(banho.lua)}</span></div>` : ""}
+                ${banho.diaHorario ? `<div class="bath-meta-item"><strong>Dia / Horário</strong><span>${escapeHtml(banho.diaHorario)}</span></div>` : ""}
+                ${banho.repeticoes ? `<div class="bath-meta-item"><strong>Repetições</strong><span>${escapeHtml(banho.repeticoes)}</span></div>` : ""}
+              </div>
+              ${banho.observacoes ? `<p class="info-text" style="margin-top:10px;color:var(--text-muted);"><em>Observações: ${escapeHtml(banho.observacoes)}</em></p>` : ""}
+            </div>
+          ` : ""}
+
+          <div class="precautions-box">
+            <div class="info-label">Precauções</div>
+            <p>${escapeHtml(item.precaucoes || "Uso estritamente externo e ritual.")}</p>
+          </div>
+        `;
+
+        if (window.innerWidth <= 860) {
+          el.detailErvas.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        const thumb = await fetchWikiThumb(item.wiki);
+        const frame = document.getElementById("media-erva-" + item.id);
+        if (frame && state.selectedErvaId === item.id) {
+          if (thumb) {
+            frame.innerHTML = `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.nome)}" loading="lazy" />`;
+            const img = frame.querySelector("img");
+            img.addEventListener("error", () => {
+              frame.innerHTML = placeholderSvg("erva");
+            });
+          } else {
+            frame.innerHTML = placeholderSvg("erva");
+          }
+        }
+      }
+
+      /* Seleção e exibição de detalhes de pedra/cristal */
+      async function selectPedra(id) {
+        const item = state.pedras.find((p) => p.id === id);
+        if (!item) return;
+        state.selectedPedraId = id;
+        renderPedrasList();
+
+        const altText = Array.isArray(item.nomesAlt) && item.nomesAlt.length
+          ? `Também conhecida como: ${item.nomesAlt.join(", ")}`
+          : "";
+
+        el.detailPedras.innerHTML = `
+          <div class="detail-header">
+            <div class="media-frame" id="media-pedra-${escapeHtml(item.id)}">
+              <div class="media-placeholder"><span>Carregando imagem...</span></div>
+            </div>
+            <div>
+              <h2 class="detail-title">${escapeHtml(item.nome)}</h2>
+              <div class="detail-scientific">Mineral: ${escapeHtml(item.mineral || "a confirmar")}</div>
+              ${altText ? `<div class="alt-names">${escapeHtml(altText)}</div>` : ""}
+              <div class="info-label">Cor</div>
+              ${renderTags(item.cor, true)}
+              <div class="info-label" style="margin-top:12px;">Chakras</div>
+              ${renderTags(item.chakra, false)}
+              ${Array.isArray(item.orixaEntidade) && item.orixaEntidade.length ? `
+                <div class="info-label" style="margin-top:12px;">Orixá / Linha</div>
+                ${renderTags(item.orixaEntidade, true)}
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="info-section">
+            <div class="info-label">Propriedade atribuída pela tradição</div>
+            <p class="info-text">${escapeHtml(item.propriedade || "—")}</p>
+          </div>
+
+          ${Array.isArray(item.usos) && item.usos.length ? `
+            <div class="info-section">
+              <div class="info-label">Usos</div>
+              ${renderTags(item.usos, true)}
+            </div>
+          ` : ""}
+
+          <div class="info-section">
+            <div class="info-label">Como usar</div>
+            <p class="info-text">${escapeHtml(item.comoUsar || "—")}</p>
+          </div>
+
+          <div class="info-section">
+            <div class="info-label">Limpeza e energização</div>
+            <p class="info-text">${escapeHtml(item.limpezaCarga || "—")}</p>
+          </div>
+
+          <div class="precautions-box">
+            <div class="info-label">Precauções</div>
+            <p>${escapeHtml(item.precaucoes || "Manusear com cuidado conforme a dureza do mineral.")}</p>
+          </div>
+        `;
+
+        if (window.innerWidth <= 860) {
+          el.detailPedras.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        const thumb = await fetchWikiThumb(item.wiki);
+        const frame = document.getElementById("media-pedra-" + item.id);
+        if (frame && state.selectedPedraId === item.id) {
+          if (thumb) {
+            frame.innerHTML = `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.nome)}" loading="lazy" />`;
+            const img = frame.querySelector("img");
+            img.addEventListener("error", () => {
+              frame.innerHTML = placeholderSvg("pedra");
+            });
+          } else {
+            frame.innerHTML = placeholderSvg("pedra");
+          }
+        }
+      }
+
+      /* Aba 3: Montar banho de ervas via POST /api/oraculo.js */
+      function buildBathPrompt(userFeeling) {
+        const catalogoTexto = state.ervas
+          .map((e) => {
+            const ind = e.banho && e.banho.indicacao ? e.banho.indicacao : "uso ritual";
+            return `- ${e.nome}: ${ind}`;
+          })
+          .join("\n");
+
+        return [
+          "Você é um pesquisador e orientador de tradições afro-brasileiras (umbanda) e esoterismo.",
+          "Responda dentro da linha da umbanda e do esoterismo, com sobriedade, respeito e clareza.",
+          "",
+          "Relato da pessoa:",
+          userFeeling,
+          "",
+          "Catálogo disponível de ervas (sugira APENAS ervas desta lista que sejam adequadas para banho corporal externo; nunca sugira plantas marcadas como não recomendadas para banhos corporais, como comigo-ninguém-pode, mamona ou resinas de defumação):",
+          catalogoTexto,
+          "",
+          "Instruções obrigatórias:",
+          "1. Escolha de 1 a 3 ervas do catálogo acima e explique brevemente por que cada uma foi escolhida.",
+          "2. Informe o modo de preparo passo a passo.",
+          "3. Informe a parte do corpo recomendada (ex.: do pescoço para baixo ou corpo todo).",
+          "4. Informe a melhor fase da lua e o melhor dia/horário, se houver.",
+          "5. Informe quantas vezes repetir.",
+          "6. Inclua observações práticas (ex.: não enxaguar, precauções importantes).",
+          "7. Inclua explicitamente a ressalva de que o banho é de uso externo e ritual e não substitui avaliação ou cuidado de saúde.",
+          "",
+          "Responda SOMENTE com um objeto JSON válido neste formato exato, sem texto fora do JSON:",
+          "{",
+          '  "titulo": "Nome curto para o banho sugerido",',
+          '  "sintese": "Breve acolhimento espiritual e objetivo do banho",',
+          '  "ervasEscolhidas": [',
+          '    { "nome": "Nome exato da erva do catálogo", "motivo": "Por que foi escolhida" }',
+          "  ],",
+          '  "modoPreparo": "Passo a passo claro do preparo",',
+          '  "parteDoCorpo": "Do pescoço para baixo / Corpo todo",',
+          '  "melhorLua": "Fase da lua recomendada ou Qualquer fase",',
+          '  "diaHorario": "Dia e horário sugeridos, se houver",',
+          '  "repeticoes": "Quantas vezes repetir",',
+          '  "observacoes": "Orientações finais e cuidados",',
+          '  "ressalva": "Banho de uso externo e ritual; não substitui avaliação ou cuidado médico."',
+          "}"
+        ].join("\n");
+      }
+
+      function tryParseOracleJson(rawText) {
+        if (!rawText || typeof rawText !== "string") return null;
+        let cleaned = rawText.trim();
+        cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch (_) {
+          const start = cleaned.indexOf("{");
+          const end = cleaned.lastIndexOf("}");
+          if (start !== -1 && end > start) {
+            try {
+              return JSON.parse(cleaned.slice(start, end + 1));
+            } catch (__) {
+              return null;
+            }
+          }
+          return null;
+        }
+      }
+
+      function findCatalogHerbByName(name) {
+        const target = normalizeText(name);
+        return state.ervas.find((e) => normalizeText(e.nome) === target) || null;
+      }
+
+      function renderOracleResponse(rawText) {
+        const parsed = tryParseOracleJson(rawText);
+
+        if (!parsed || typeof parsed !== "object") {
+          el.bathResult.innerHTML = `
+            <h3>Sugestão de banho ritual</h3>
+            <p class="info-text" style="white-space:pre-line;">${escapeHtml(rawText)}</p>
+            <div class="precautions-box" style="margin-top:18px;">
+              <div class="info-label">Ressalva</div>
+              <p>Este banho é de uso externo e ritual, pertencente à tradição espiritual, e não substitui avaliação ou cuidado de saúde.</p>
+            </div>
+          `;
+          el.bathResult.style.display = "block";
+          return;
+        }
+
+        const ervasArr = Array.isArray(parsed.ervasEscolhidas) ? parsed.ervasEscolhidas : [];
+        const ervasHtml = ervasArr.length
+          ? `<ul class="herb-suggestion-list">${ervasArr
+              .map((item) => {
+                const nome = typeof item === "string" ? item : item.nome || "";
+                const motivo = typeof item === "object" && item.motivo ? item.motivo : "";
+                const match = findCatalogHerbByName(nome);
+                const prec = match && match.precaucoes ? match.precaucoes : "";
+                return `
+                  <li class="herb-suggestion-item">
+                    <strong>${escapeHtml(nome)}</strong>
+                    ${motivo ? `<p class="info-text">${escapeHtml(motivo)}</p>` : ""}
+                    ${prec ? `<span class="herb-suggestion-precaution">Precaução do catálogo: ${escapeHtml(prec)}</span>` : ""}
+                  </li>
+                `;
+              })
+              .join("")}</ul>`
+          : "";
+
+        el.bathResult.innerHTML = `
+          <h3>${escapeHtml(parsed.titulo || "Sugestão de banho ritual")}</h3>
+          ${parsed.sintese ? `<p class="info-text" style="margin-bottom:18px;color:var(--text-muted);">${escapeHtml(parsed.sintese)}</p>` : ""}
+
+          ${ervasHtml ? `<div class="info-label">Ervas escolhidas</div>${ervasHtml}` : ""}
+
+          ${parsed.modoPreparo ? `
+            <div class="info-section">
+              <div class="info-label">Modo de preparo</div>
+              <p class="info-text" style="white-space:pre-line;">${escapeHtml(parsed.modoPreparo)}</p>
+            </div>
+          ` : ""}
+
+          <div class="bath-box">
+            <div class="bath-grid">
+              ${parsed.parteDoCorpo ? `<div class="bath-meta-item"><strong>Parte do corpo</strong><span>${escapeHtml(parsed.parteDoCorpo)}</span></div>` : ""}
+              ${parsed.melhorLua ? `<div class="bath-meta-item"><strong>Melhor fase da lua</strong><span>${escapeHtml(parsed.melhorLua)}</span></div>` : ""}
+              ${parsed.diaHorario ? `<div class="bath-meta-item"><strong>Dia / Horário</strong><span>${escapeHtml(parsed.diaHorario)}</span></div>` : ""}
+              ${parsed.repeticoes ? `<div class="bath-meta-item"><strong>Repetições</strong><span>${escapeHtml(parsed.repeticoes)}</span></div>` : ""}
+            </div>
+          </div>
+
+          ${parsed.observacoes ? `
+            <div class="info-section">
+              <div class="info-label">Observações</div>
+              <p class="info-text" style="white-space:pre-line;">${escapeHtml(parsed.observacoes)}</p>
+            </div>
+          ` : ""}
+
+          <div class="precautions-box">
+            <div class="info-label">Ressalva importante</div>
+            <p>${escapeHtml(parsed.ressalva || "Banho de uso externo e ritual; não substitui avaliação ou cuidado de saúde.")}</p>
+          </div>
+        `;
+        el.bathResult.style.display = "block";
+        el.bathResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      el.bathForm.addEventListener("submit", async (evt) => {
+        evt.preventDefault();
+        const feeling = el.bathInput.value.trim();
+        if (!feeling) return;
+
+        el.bathError.style.display = "none";
+        el.bathResult.style.display = "none";
+        el.bathStatus.textContent = "Consultando o catálogo e montando a sugestão de banho...";
+        el.bathStatus.style.display = "block";
+        el.bathSubmit.disabled = true;
+
+        try {
+          const resp = await fetch("/api/oraculo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              code: "constelacao",
+              prompt: buildBathPrompt(feeling)
+            })
+          });
+
+          if (resp.status === 401) {
+            throw new Error("Código inválido (erro 401). Verifique a autorização do serviço.");
+          }
+
+          if (!resp.ok) {
+            throw new Error(`Não foi possível obter a sugestão (erro ${resp.status}).`);
+          }
+
+          const data = await resp.json();
+          if (!data || typeof data.text !== "string" || !data.text.trim()) {
+            throw new Error("A resposta do servidor veio vazia ou em formato inesperado.");
+          }
+
+          renderOracleResponse(data.text);
+        } catch (err) {
+          el.bathError.textContent = err.message || "Ocorreu um erro ao consultar o oráculo.";
+          el.bathError.style.display = "block";
+        } finally {
+          el.bathStatus.style.display = "none";
+          el.bathSubmit.disabled = false;
+        }
+      });
+
+      /* Eventos de busca */
+      el.searchErvas.addEventListener("input", renderErvasList);
+      el.searchPedras.addEventListener("input", renderPedrasList);
+
+      /* Inicialização: tenta ervas.json e usa FALLBACK_DATA se falhar */
+      async function init() {
+        let data = null;
+        try {
+          const resp = await fetch("ervas.json");
+          if (resp.ok) {
+            data = await resp.json();
+          }
+        } catch (_) {
+          data = null;
+        }
+
+        if (!data || !Array.isArray(data.ervas) || !Array.isArray(data.pedras)) {
+          data = FALLBACK_DATA;
+        }
+
+        state.ervas = data.ervas.slice().sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        state.pedras = data.pedras.slice().sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
+        renderErvasList();
+        renderPedrasList();
+
+        if (state.ervas.length) selectErva(state.ervas[0].id);
+        if (state.pedras.length) selectPedra(state.pedras[0].id);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
