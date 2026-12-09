@@ -831,6 +831,44 @@
     @media (prefers-reduced-motion: reduce) {
       .art-hero .layer { animation: none !important; transition: opacity 0.4s ease; transform: none; }
     }
+
+    /* Encarte de divulgação no card */
+    .encarte-thumb {
+      display: block;
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      max-width: 340px;
+      line-height: 0;
+    }
+    .encarte-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .encarte-thumb:hover img { transform: scale(1.03); }
+
+    /* Importação em lote (admin) */
+    #import-json {
+      width: 100%;
+      min-height: 220px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    #import-log {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-family: "Courier New", monospace;
+    }
+    #import-log .imp-ok { color: var(--emerald-glow); }
+    #import-log .imp-fail { color: var(--danger-text); }
   </style>
 </head>
 <body>
@@ -1002,6 +1040,21 @@
             <strong>Publicar exige conta Google.</strong> Use os formulários abaixo para divulgar um trabalho na agenda, compartilhar um relato de vivência ou pedir e oferecer apoio.
           </div>
 
+          <div class="glass-card panel-card" id="panel-import" style="display:none;">
+            <div class="panel-card-header">
+              <h2>Importar agenda em lote</h2>
+            </div>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px;">
+              Cole um array JSON de trabalhos. Cada item aceita: <code>nomeCasa</code>, <code>tradicao</code>, <code>data</code> (AAAA-MM-DD), <code>horario</code> (HH:MM), <code>cidade</code>, <code>estado</code> (UF), <code>endereco</code>, <code>abertoVisitantes</code> (true/false), <code>contato</code>, <code>whatsapp</code>, <code>observacoes</code>, <code>encarteUrl</code>. Os itens são publicados sob a sua conta Google.
+            </p>
+            <textarea id="import-json" placeholder='[&#10;  {&#10;    "nomeCasa": "Centro Flor das Águas",&#10;    "tradicao": "Santo Daime",&#10;    "data": "2027-01-15",&#10;    "horario": "20:00",&#10;    "cidade": "Florianópolis",&#10;    "estado": "SC",&#10;    "endereco": "bairro Lagoa da Conceição",&#10;    "abertoVisitantes": true,&#10;    "contato": "@centrofloraguas",&#10;    "whatsapp": "48999998888",&#10;    "observacoes": "Chegar 30 min antes.",&#10;    "encarteUrl": ""&#10;  }&#10;]'></textarea>
+            <div class="form-actions">
+              <button type="button" class="btn btn-gold" id="btn-import">Importar lote</button>
+              <span id="import-msg" class="feedback-msg"></span>
+            </div>
+            <div id="import-log"></div>
+          </div>
+
           <div class="glass-card panel-card" id="panel-pub-trabalho">
             <div class="panel-card-header">
               <h2>Publicar trabalho na agenda</h2>
@@ -1072,6 +1125,10 @@
                 <div class="form-group full">
                   <label for="tr-obs">Observações</label>
                   <textarea id="tr-obs" maxlength="1000" placeholder="Vestimenta recomendada, chegada antecipada, orientações gerais da casa..."></textarea>
+                </div>
+                <div class="form-group full">
+                  <label for="tr-encarte">Link do encarte (imagem) — opcional</label>
+                  <input type="url" id="tr-encarte" maxlength="500" placeholder="URL de uma imagem do encarte de divulgação (https://...)" />
                 </div>
               </div>
               <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);margin-top:4px;">
@@ -1882,6 +1939,76 @@
       }
     })();
 
+    /* Importação em lote da agenda (modo admin via #admin na URL) */
+    (function initBulkImport() {
+      const btn = document.getElementById("btn-import");
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        const msg = document.getElementById("import-msg");
+        const logEl = document.getElementById("import-log");
+        if (!state.user || !state.isGoogle) {
+          msg.textContent = "Entre com uma conta Google para importar.";
+          return;
+        }
+        let arr;
+        try {
+          arr = JSON.parse(document.getElementById("import-json").value);
+        } catch (e) {
+          msg.textContent = "JSON inválido: " + e.message;
+          return;
+        }
+        if (!Array.isArray(arr) || arr.length === 0) {
+          msg.textContent = "Cole um array JSON com pelo menos um item.";
+          return;
+        }
+        btn.disabled = true;
+        msg.textContent = `Importando ${arr.length} item(ns)...`;
+        const log = [];
+        let ok = 0, fail = 0;
+        for (const raw of arr) {
+          const nome = (raw && raw.nomeCasa) ? String(raw.nomeCasa).trim() : "(sem nome)";
+          try {
+            const cidade = String(raw.cidade || "").trim();
+            const p = {
+              nomeCasa: String(raw.nomeCasa || "").trim(),
+              tradicao: String(raw.tradicao || "Outro").trim(),
+              data: String(raw.data || "").trim(),
+              horario: String(raw.horario || "").trim(),
+              cidade,
+              cidadeNormalizada: normalizeText(cidade),
+              estado: String(raw.estado || "").trim().toUpperCase().slice(0, 2),
+              endereco: String(raw.endereco || "").trim(),
+              abertoVisitantes: raw.abertoVisitantes !== false,
+              contato: String(raw.contato || "").trim(),
+              whatsapp: String(raw.whatsapp || "").replace(/\D/g, ""),
+              observacoes: String(raw.observacoes || "").trim(),
+              encarteUrl: String(raw.encarteUrl || "").trim(),
+              autorUid: state.user.uid,
+              autorApelido: state.apelido
+            };
+            if (!p.nomeCasa || !p.data || !p.cidade || p.estado.length !== 2) {
+              throw new Error("faltam campos obrigatórios (nomeCasa, data, cidade, estado UF)");
+            }
+            if (isDemoMode) {
+              demoStore.trabalhos.push({ id: "demo-imp-" + Date.now() + "-" + ok, ...p, criadoEm: { toDate: () => new Date() } });
+            } else {
+              await addDoc(collection(db, "trabalhos"), { ...p, criadoEm: serverTimestamp() });
+            }
+            ok++;
+            log.push(`<span class="imp-ok">OK: ${escapeHtml(p.nomeCasa)} — ${escapeHtml(p.data)} (${escapeHtml(p.cidade)}/${escapeHtml(p.estado)})</span>`);
+          } catch (e) {
+            fail++;
+            log.push(`<span class="imp-fail">FALHA: ${escapeHtml(nome)} — ${escapeHtml(e.message || e.code || "erro")}</span>`);
+          }
+        }
+        msg.textContent = `Concluído: ${ok} publicado(s), ${fail} falha(s).`;
+        logEl.innerHTML = log.join("<br>");
+        btn.disabled = false;
+        try { await loadAgenda(); } catch (e) {}
+        showToast(`Importação: ${ok} trabalho(s) na agenda.`);
+      });
+    })();
+
     /* Botão de alternar formulário da agenda foi removido na reorganização de abas */
     if (el.toggleAgendaForm) {
       el.toggleAgendaForm.addEventListener("click", () => {
@@ -1913,6 +2040,11 @@
         const p = document.getElementById(id);
         if (p) p.style.display = canPublish ? "block" : "none";
       });
+      const imp = document.getElementById("panel-import");
+      if (imp) {
+        const adminMode = (location.hash || "").toLowerCase().indexOf("admin") !== -1;
+        imp.style.display = canPublish && adminMode ? "block" : "none";
+      }
     }
 
     function leaveApp() {
@@ -2050,6 +2182,7 @@
         contato: document.getElementById("tr-contato").value.trim(),
         whatsapp: document.getElementById("tr-whatsapp").value.replace(/\D/g, ""),
         observacoes: document.getElementById("tr-obs").value.trim(),
+        encarteUrl: document.getElementById("tr-encarte").value.trim(),
         autorUid: state.user.uid,
         autorApelido: state.apelido
       };
@@ -2169,6 +2302,7 @@
               </div>
               <p class="item-body" style="color:var(--text-soft);font-size:0.9rem;">O endereço exato é passado pelo contato da casa.</p>
               ${wpp ? `<a class="btn btn-sm btn-gold" href="https://wa.me/55${wpp}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>` : ""}
+              ${item.encarteUrl ? `<a class="encarte-thumb" href="${escapeHtml(item.encarteUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir encarte de divulgação"><img src="${escapeHtml(item.encarteUrl)}" alt="Encarte de divulgação" loading="lazy" /></a>` : ""}
               ${item.observacoes ? `<p class="item-body" style="margin-top:12px;">${escapeHtml(item.observacoes)}</p>` : ""}
               <div class="item-footer">
                 <span>Publicado por <strong>${escapeHtml(item.autorApelido || "Participante")}</strong></span>
@@ -2429,6 +2563,7 @@
         document.getElementById("tr-contato").value = item.contato || "";
         document.getElementById("tr-whatsapp").value = item.whatsapp || "";
         document.getElementById("tr-obs").value = item.observacoes || "";
+        document.getElementById("tr-encarte").value = item.encarteUrl || "";
         document.getElementById("tr-consent").checked = true;
       } else if (col === "relatos") {
         document.getElementById("rel-titulo").value = item.titulo || "";
