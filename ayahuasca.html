@@ -850,6 +850,23 @@
     }
     .encarte-thumb:hover img { transform: scale(1.03); }
 
+    /* Uploader de encarte com IA */
+    .encarte-uploader {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    #encarte-preview {
+      display: none;
+      margin-top: 10px;
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
     /* Importação em lote (admin) */
     #import-json {
       width: 100%;
@@ -1122,13 +1139,24 @@
                   <label for="tr-whatsapp">WhatsApp (com DDD, só números)</label>
                   <input type="text" id="tr-whatsapp" inputmode="numeric" maxlength="15" placeholder="Ex.: 48999998888 (opcional)" />
                 </div>
+                <div class="form-group">
+                  <label for="tr-instagram">Instagram da casa (captura semanal)</label>
+                  <input type="text" id="tr-instagram" maxlength="60" placeholder="@suacasa (opcional)" />
+                </div>
                 <div class="form-group full">
                   <label for="tr-obs">Observações</label>
                   <textarea id="tr-obs" maxlength="1000" placeholder="Vestimenta recomendada, chegada antecipada, orientações gerais da casa..."></textarea>
                 </div>
                 <div class="form-group full">
-                  <label for="tr-encarte">Link do encarte (imagem) — opcional</label>
-                  <input type="url" id="tr-encarte" maxlength="500" placeholder="URL de uma imagem do encarte de divulgação (https://...)" />
+                  <label>Encarte (imagem) — opcional</label>
+                  <div class="encarte-uploader">
+                    <input type="file" id="tr-encarte-file" accept="image/*" />
+                    <button type="button" class="btn btn-sm btn-gold" id="btn-ler-encarte">Ler encarte com IA</button>
+                    <span id="encarte-msg" class="feedback-msg"></span>
+                  </div>
+                  <img id="encarte-preview" alt="Prévia do encarte" />
+                  <label for="tr-encarte" style="margin-top:10px;display:block;">Ou cole o link de uma imagem do encarte</label>
+                  <input type="url" id="tr-encarte" maxlength="500" placeholder="https://... (opcional)" />
                 </div>
               </div>
               <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);margin-top:4px;">
@@ -1734,7 +1762,8 @@
       pendingReport: null,
       editing: { trabalhos: null, relatos: null, apoio: null },
       lists: { trabalhos: [], relatos: [], apoio: [] },
-      shown: { trabalhos: 20, relatos: 20, apoio: 20 }
+      shown: { trabalhos: 20, relatos: 20, apoio: 20 },
+      encarteData: ""
     };
     const PAGE = 20;
 
@@ -1983,6 +2012,7 @@
               whatsapp: String(raw.whatsapp || "").replace(/\D/g, ""),
               observacoes: String(raw.observacoes || "").trim(),
               encarteUrl: String(raw.encarteUrl || "").trim(),
+              instagram: String(raw.instagram || "").trim(),
               autorUid: state.user.uid,
               autorApelido: state.apelido
             };
@@ -2006,6 +2036,97 @@
         btn.disabled = false;
         try { await loadAgenda(); } catch (e) {}
         showToast(`Importação: ${ok} trabalho(s) na agenda.`);
+      });
+    })();
+
+    /* Encarte com IA: comprime a imagem, lê com o Gemini e pré-preenche o formulário */
+    (function initEncarteIA() {
+      const fileInput = document.getElementById("tr-encarte-file");
+      const btn = document.getElementById("btn-ler-encarte");
+      const msg = document.getElementById("encarte-msg");
+      const preview = document.getElementById("encarte-preview");
+      if (!fileInput || !btn) return;
+
+      function compress(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const max = 1100;
+              let { width: w, height: h } = img;
+              const s = Math.min(1, max / Math.max(w, h));
+              w = Math.round(w * s); h = Math.round(h * s);
+              const c = document.createElement("canvas");
+              c.width = w; c.height = h;
+              c.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL("image/jpeg", 0.72));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      fileInput.addEventListener("change", async () => {
+        const f = fileInput.files && fileInput.files[0];
+        if (!f) return;
+        msg.textContent = "Processando imagem...";
+        try {
+          const dataUrl = await compress(f);
+          state.encarteData = dataUrl;
+          preview.src = dataUrl;
+          preview.style.display = "block";
+          msg.textContent = "Imagem pronta. Clique em “Ler encarte com IA” para preencher.";
+        } catch (e) {
+          msg.textContent = "Não foi possível ler a imagem.";
+        }
+      });
+
+      btn.addEventListener("click", async () => {
+        if (!state.encarteData) { msg.textContent = "Escolha uma imagem do encarte primeiro."; return; }
+        btn.disabled = true;
+        msg.textContent = "Lendo o encarte com IA...";
+        const extraction =
+          "Você recebe o ENCARTE de divulgação de uma cerimônia/trabalho espiritual. " +
+          "Extraia os dados e responda APENAS com um objeto JSON (sem texto fora dele, sem crase), com as chaves: " +
+          "nomeCasa (nome da casa ou do evento), tradicao (uma de: Santo Daime, UDV, Barquinha, Indígena, Neoxamânico, Outro), " +
+          "data (formato AAAA-MM-DD; se o ano não aparecer, use " + new Date().getFullYear() + " ou o próximo ano se a data já tiver passado), " +
+          "horario (HH:MM em 24h, ou vazio), cidade, estado (sigla UF de 2 letras), endereco (ponto de referência/bairro/endereço do flyer), " +
+          "contato (telefone, @ ou site), whatsapp (somente dígitos com DDD, ou vazio), observacoes (valor de troca, o que levar, condução, demais detalhes). " +
+          "Não invente: se um campo não estiver no encarte, deixe-o como string vazia.";
+        try {
+          const resp = await fetch("/api/oraculo", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ code: "constelacao", model: "deep", image: state.encarteData, mime: "image/jpeg", prompt: extraction })
+          });
+          const j = await resp.json();
+          if (!resp.ok) { msg.textContent = "Erro da IA: " + (j.error || resp.status); btn.disabled = false; return; }
+          let txt = (j.text || "").trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+          const a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+          if (a >= 0 && b > a) txt = txt.slice(a, b + 1);
+          let d;
+          try { d = JSON.parse(txt); } catch (e) { msg.textContent = "A IA não retornou dados legíveis. Preencha manualmente."; btn.disabled = false; return; }
+          const setv = (id, v) => { const el2 = document.getElementById(id); if (el2 && v) el2.value = v; };
+          setv("tr-nome", d.nomeCasa);
+          const trad = ["Santo Daime", "UDV", "Barquinha", "Indígena", "Neoxamânico", "Outro"];
+          if (d.tradicao && trad.indexOf(d.tradicao) >= 0) document.getElementById("tr-tradicao").value = d.tradicao;
+          setv("tr-data", d.data);
+          setv("tr-horario", d.horario);
+          setv("tr-cidade", d.cidade);
+          if (d.estado) document.getElementById("tr-estado").value = String(d.estado).toUpperCase().slice(0, 2);
+          setv("tr-endereco", d.endereco);
+          setv("tr-contato", d.contato);
+          if (d.whatsapp) document.getElementById("tr-whatsapp").value = String(d.whatsapp).replace(/\D/g, "");
+          setv("tr-obs", d.observacoes);
+          msg.textContent = "Campos preenchidos pela IA. Confira tudo antes de publicar.";
+        } catch (e) {
+          msg.textContent = "Falha ao ler o encarte: " + (e.message || e);
+        }
+        btn.disabled = false;
       });
     })();
 
@@ -2089,6 +2210,17 @@
 
     function onlyDigits(s) {
       return String(s || "").replace(/\D/g, "");
+    }
+
+    function instagramLink(v) {
+      const raw = String(v || "").trim();
+      if (!raw) return "";
+      let handle = raw;
+      const m = /instagram\.com\/([^/?#]+)/i.exec(raw);
+      if (m) handle = m[1];
+      handle = handle.replace(/^@/, "").replace(/\/.*$/, "");
+      if (!/^[A-Za-z0-9._]+$/.test(handle)) return escapeHtml(raw);
+      return `<a href="https://www.instagram.com/${encodeURIComponent(handle)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(handle)}</a>`;
     }
 
     /* Autenticação */
@@ -2182,7 +2314,8 @@
         contato: document.getElementById("tr-contato").value.trim(),
         whatsapp: document.getElementById("tr-whatsapp").value.replace(/\D/g, ""),
         observacoes: document.getElementById("tr-obs").value.trim(),
-        encarteUrl: document.getElementById("tr-encarte").value.trim(),
+        encarteUrl: state.encarteData || document.getElementById("tr-encarte").value.trim(),
+        instagram: document.getElementById("tr-instagram").value.trim(),
         autorUid: state.user.uid,
         autorApelido: state.apelido
       };
@@ -2209,6 +2342,9 @@
           });
         }
         el.formTrabalho.reset();
+        state.encarteData = "";
+        const _ep = document.getElementById("encarte-preview"); if (_ep) { _ep.style.display = "none"; _ep.src = ""; }
+        const _em = document.getElementById("encarte-msg"); if (_em) _em.textContent = "";
         clearEditing("trabalhos");
         el.msgTrabalho.textContent = editId ? "Trabalho atualizado." : "Trabalho publicado com sucesso.";
         showToast(editId ? "Trabalho atualizado." : "Trabalho publicado na agenda.");
@@ -2299,6 +2435,7 @@
                 <div><strong>Local:</strong> ${escapeHtml(item.cidade)} / ${escapeHtml(item.estado)}</div>
                 <div><strong>Ponto de referência:</strong> ${escapeHtml(item.endereco)}</div>
                 <div><strong>Contato:</strong> ${escapeHtml(item.contato)}</div>
+                ${item.instagram ? `<div><strong>Instagram:</strong> ${instagramLink(item.instagram)}</div>` : ""}
               </div>
               <p class="item-body" style="color:var(--text-soft);font-size:0.9rem;">O endereço exato é passado pelo contato da casa.</p>
               ${wpp ? `<a class="btn btn-sm btn-gold" href="https://wa.me/55${wpp}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>` : ""}
@@ -2563,7 +2700,14 @@
         document.getElementById("tr-contato").value = item.contato || "";
         document.getElementById("tr-whatsapp").value = item.whatsapp || "";
         document.getElementById("tr-obs").value = item.observacoes || "";
-        document.getElementById("tr-encarte").value = item.encarteUrl || "";
+        document.getElementById("tr-instagram").value = item.instagram || "";
+        // preserva o encarte atual (link ou imagem embutida); novo upload sobrescreve
+        state.encarteData = item.encarteUrl || "";
+        document.getElementById("tr-encarte").value = (item.encarteUrl && /^https?:/i.test(item.encarteUrl)) ? item.encarteUrl : "";
+        {
+          const _ep = document.getElementById("encarte-preview");
+          if (_ep) { if (item.encarteUrl) { _ep.src = item.encarteUrl; _ep.style.display = "block"; } else { _ep.style.display = "none"; _ep.src = ""; } }
+        }
         document.getElementById("tr-consent").checked = true;
       } else if (col === "relatos") {
         document.getElementById("rel-titulo").value = item.titulo || "";

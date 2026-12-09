@@ -45,9 +45,24 @@ module.exports = async (req, res) => {
   const prompt = (body.prompt || "").toString();
   if (!prompt) { res.status(400).json({ error: "no_prompt" }); return; }
   if (prompt.length > 20000) { res.status(413).json({ error: "too_long" }); return; }
+  if (body.image && String(body.image).length > 8000000) { res.status(413).json({ error: "image_too_big" }); return; }
 
   const wantImage = body.kind === "image";
-  const wantDeep = body.model === "deep";
+  // Imagem de ENTRADA (visão): quando a página manda body.image, usamos o modelo forte (multimodal).
+  const hasInputImage = !!body.image && !wantImage;
+  const wantDeep = body.model === "deep" || hasInputImage;
+
+  // Monta as partes da mensagem: texto e, quando houver, a imagem de entrada para leitura.
+  function buildParts() {
+    const parts = [{ text: prompt }];
+    if (hasInputImage) {
+      let data = String(body.image), mime = body.mime || "image/jpeg";
+      const m = /^data:([^;]+);base64,(.*)$/.exec(data);
+      if (m) { mime = m[1]; data = m[2]; }
+      parts.push({ inlineData: { mimeType: mime, data } });
+    }
+    return parts;
+  }
 
   async function callModel(modelName, generationConfig) {
     const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
@@ -56,7 +71,7 @@ module.exports = async (req, res) => {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        contents: [{ role: "user", parts: buildParts() }],
         generationConfig
       })
     });
