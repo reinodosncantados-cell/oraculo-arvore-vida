@@ -4,11 +4,12 @@
       "maxDuration": 60
     }
   },
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [{ "type": "host", "value": "circulo-da-floresta.vercel.app" }],
-      "destination": "/ayahuasca.html"
+      "destination": "/ayahuasca.html",
+      "permanent": false
     }
   ],
   "headers": [
