@@ -7,14 +7,32 @@
   "redirects": [
     {
       "source": "/",
+      "has": [{ "type": "host", "value": "arvoredavida.vercel.app" }],
+      "destination": "/hub.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
       "has": [{ "type": "host", "value": "circulo-da-floresta.vercel.app" }],
       "destination": "/ayahuasca.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "arvore-da-vida.vercel.app" }],
-      "destination": "/hub.html",
+      "has": [{ "type": "host", "value": "constelacao-hellinger.vercel.app" }],
+      "destination": "/constelacao.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "mesa-do-constelador.vercel.app" }],
+      "destination": "/mesa.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "ervas-e-cristais.vercel.app" }],
+      "destination": "/ervas.html",
       "permanent": false
     }
   ],
