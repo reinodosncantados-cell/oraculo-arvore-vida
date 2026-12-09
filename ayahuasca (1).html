@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Círculo da Floresta — Comunidade Ayahuasca Brasil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050b08;
+      --bg-surface: rgba(11, 22, 16, 0.82);
+      --bg-surface-2: rgba(17, 33, 25, 0.86);
+      --bg-hover: rgba(25, 47, 36, 0.9);
+      --border: rgba(56, 92, 71, 0.45);
+      --border-strong: rgba(201, 164, 92, 0.36);
+      --gold: #c9a45c;
+      --gold-light: #e8cf96;
+      --gold-dim: #8a6e38;
+      --emerald-glow: #2f7d57;
+      --text-main: #eeeae0;
+      --text-muted: #bcc7be;
+      --text-soft: #87988d;
+      --danger-bg: rgba(168, 66, 54, 0.22);
+      --danger-border: rgba(214, 102, 88, 0.55);
+      --danger-text: #f5bcb4;
+      --crisis-bg: rgba(201, 164, 92, 0.13);
+      --crisis-border: rgba(201, 164, 92, 0.55);
+      --radius: 12px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Canvas de fundo animado */
+    #visionary-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Camada de conteúdo acima do fundo animado */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Banner de enquadramento */
+    .scope-banner {
+      background: rgba(7, 15, 11, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .scope-banner strong {
+      color: var(--gold-light);
+    }
+
+    /* Cabeçalho */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 26px 0 20px;
+      background: linear-gradient(180deg, rgba(10, 22, 16, 0.86), rgba(5, 11, 8, 0.45));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      text-align: left;
+    }
+
+    .eyebrow {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 1.02rem;
+      margin-top: 4px;
+    }
+
+    /* Barra de usuário */
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+
+    /* Botões */
+    .btn {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--bg-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.3), rgba(201, 164, 92, 0.12));
+      color: var(--gold-light);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.45), rgba(201, 164, 92, 0.2));
+      box-shadow: 0 0 20px rgba(201, 164, 92, 0.2);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.72rem;
+    }
+
+    .btn-report {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-report:hover {
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      background: var(--danger-bg);
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 26px 0 48px;
+    }
+
+    /* Aviso de modo demonstração */
+    .demo-banner {
+      background: rgba(201, 164, 92, 0.12);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      font-size: 0.94rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Glassmorphism base para cards */
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Tela de login */
+    .auth-gate {
+      max-width: 580px;
+      margin: 24px auto;
+      padding: 32px;
+      text-align: center;
+      border-color: var(--border-strong);
+    }
+
+    .auth-gate h2 {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold-light);
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .auth-gate p {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .anon-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    /* Abas */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(201, 164, 92, 0.26), rgba(201, 164, 92, 0.1));
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(201, 164, 92, 0.16);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Avisos e caixas de destaque */
+    .notice-box {
+      background: var(--bg-surface-2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .notice-box strong {
+      color: var(--gold-light);
+    }
+
+    .crisis-box {
+      background: var(--crisis-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--crisis-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .crisis-box h3 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.06rem;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .crisis-box ul {
+      margin: 10px 0 10px 20px;
+      color: var(--text-main);
+    }
+
+    .crisis-box li {
+      margin-bottom: 5px;
+    }
+
+    .crisis-note {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-top: 8px;
+    }
+
+    /* Painéis de formulário e filtro */
+    .panel-card {
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+
+    .panel-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-card h2,
+    .panel-card h3 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(5, 11, 8, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .form-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-msg {
+      font-size: 0.94rem;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .error-msg {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Filtros da agenda */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    /* Cards de conteúdo */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item-card {
+      padding: 20px 22px;
+    }
+
+    .item-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.22rem;
+      color: var(--gold-light);
+      line-height: 1.25;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(201, 164, 92, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    .badge-soft {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-support-ask {
+      background: rgba(201, 164, 92, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .badge-support-offer {
+      background: rgba(56, 138, 92, 0.24);
+      border-color: #4ea272;
+      color: #c2ebd3;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px 16px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .meta-grid strong {
+      color: var(--text-main);
+    }
+
+    .item-body {
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+
+    /* Conteúdo sensível */
+    .sensitive-gate {
+      background: rgba(15, 29, 21, 0.85);
+      border: 1px dashed var(--gold-dim);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .sensitive-gate p {
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .empty-list {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    /* Modal de denúncia */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 4, 0.82);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      border-color: var(--gold-dim);
+    }
+
+    .modal-card h3 {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    /* Toast de notificação (substitui alert()) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1100;
+      max-width: 380px;
+      background: rgba(14, 29, 21, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 13px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: 0.95rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(4, 10, 7, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .conad-note {
+      max-width: 840px;
+      margin: 0 auto 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .conad-note strong {
+      color: var(--gold-light);
+    }
+
+    .footer-credits {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .panel-card,
+      .item-card,
+      .auth-gate {
+        padding: 18px;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fundo animado em Canvas inspirado na arte visionária amazônica -->
+  <canvas id="visionary-bg" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div class="scope-banner" role="note">
+      <strong>Espaço comunitário, cultural e espiritual:</strong> não é serviço médico nem terapêutico e não trata de preparo, dosagem ou forma de consumo da medicina.
+    </div>
+
+    <header>
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="eyebrow">Tradições Religiosas &amp; Culturais do Brasil</div>
+          <h1>Círculo da Floresta</h1>
+          <p class="subtitle">Agenda de trabalhos, relatos de vivência e rede de apoio entre pares.</p>
+        </div>
+        <div id="user-bar" class="user-bar" style="display:none;">
+          <span id="user-pill" class="user-pill"></span>
+          <button type="button" id="btn-logout" class="btn btn-sm">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="demo-banner" class="demo-banner" style="display:none;"></div>
+
+      <!-- PORTAL DE AUTENTICAÇÃO -->
+      <section id="auth-gate" class="glass-card auth-gate">
+        <h2>Entrar na comunidade</h2>
+        <p>
+          Para consultar e publicar na agenda, ler relatos e participar da rede de apoio, acesse com sua conta Google ou entre de forma anônima escolhendo um apelido.
+        </p>
+
+        <button type="button" id="btn-google-login" class="btn btn-gold" style="width:100%;">
+          Entrar com conta Google
+        </button>
+
+        <div class="auth-divider">ou entre de forma anônima</div>
+
+        <form id="anon-login-form" class="anon-form">
+          <div class="form-group">
+            <label for="anon-nickname">Escolha um apelido</label>
+            <input
+              type="text"
+              id="anon-nickname"
+              placeholder="Ex.: Viajante da Mata"
+              maxlength="40"
+              required
+            />
+          </div>
+          <button type="submit" id="btn-anon-login" class="btn" style="width:100%;">
+            Entrar anonimamente
+          </button>
+        </form>
+
+        <div id="auth-error" class="error-msg" style="display:none;"></div>
+      </section>
+
+      <!-- ÁREA LOGADA -->
+      <section id="app-content" style="display:none;">
+        <nav class="tabs-bar" role="tablist" aria-label="Áreas da comunidade">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="agenda">Agenda de trabalhos</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="relatos">Experiências e relatos</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="apoio">Rede de apoio</button>
+        </nav>
+
+        <div id="anon-notice" class="notice-box" style="display:none;">
+          <strong>Você está como anônimo (somente leitura).</strong> Para publicar na agenda, nos relatos ou na rede de apoio, entre com uma conta Google.
+          <div style="margin-top:10px;">
+            <button type="button" id="btn-anon-to-google" class="btn btn-gold btn-sm">Entrar com conta Google</button>
+          </div>
+        </div>
+
+        <!-- ABA 1: AGENDA DE TRABALHOS -->
+        <section id="tab-agenda" class="tab-panel active" role="tabpanel">
+          <div class="glass-card panel-card" id="panel-pub-trabalho">
+            <div class="panel-card-header">
+              <h2>Publicar trabalho na agenda</h2>
+              <button type="button" id="toggle-agenda-form" class="btn btn-sm">Ocultar formulário</button>
+            </div>
+            <form id="form-trabalho">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="tr-nome">Nome da casa ou trabalho *</label>
+                  <input type="text" id="tr-nome" required maxlength="120" placeholder="Ex.: Centro Flor das Águas — Hinário de São João" />
+                </div>
+                <div class="form-group">
+                  <label for="tr-tradicao">Tradição *</label>
+                  <select id="tr-tradicao" required>
+                    <option value="Santo Daime">Santo Daime</option>
+                    <option value="UDV">UDV</option>
+                    <option value="Barquinha">Barquinha</option>
+                    <option value="Indígena">Indígena</option>
+                    <option value="Neoxamânico">Neoxamânico</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="tr-data">Data *</label>
+                  <input type="date" id="tr-data" required />
+                </div>
+                <div class="form-group">
+                  <label for="tr-horario">Horário *</label>
+                  <input type="time" id="tr-horario" required />
+                </div>
+                <div class="form-group">
+                  <label for="tr-cidade">Cidade *</label>
+                  <input type="text" id="tr-cidade" required maxlength="80" placeholder="Ex.: Florianópolis" />
+                </div>
+                <div class="form-group">
+                  <label for="tr-estado">Estado (UF) *</label>
+                  <select id="tr-estado" required>
+                    <option value="">Selecione...</option>
+                    <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                    <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                    <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                    <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                    <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                    <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                    <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                    <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                    <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="tr-endereco">Ponto de referência / bairro (aproximado) *</label>
+                  <input type="text" id="tr-endereco" required maxlength="180" placeholder="Ex.: bairro Rio Tavares, próximo à ponte (o local exato é passado pelo contato)" />
+                </div>
+                <div class="form-group">
+                  <label for="tr-visitantes">Aberto a visitantes? *</label>
+                  <select id="tr-visitantes" required>
+                    <option value="sim">Sim (mediante anamnese/contato prévio)</option>
+                    <option value="nao">Não (apenas membros/fardados)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="tr-contato">Contato *</label>
+                  <input type="text" id="tr-contato" required maxlength="120" placeholder="E-mail ou Instagram da casa" />
+                </div>
+                <div class="form-group">
+                  <label for="tr-whatsapp">WhatsApp (com DDD, só números)</label>
+                  <input type="text" id="tr-whatsapp" inputmode="numeric" maxlength="15" placeholder="Ex.: 48999998888 (opcional)" />
+                </div>
+                <div class="form-group full">
+                  <label for="tr-obs">Observações</label>
+                  <textarea id="tr-obs" maxlength="1000" placeholder="Vestimenta recomendada, chegada antecipada, orientações gerais da casa..."></textarea>
+                </div>
+              </div>
+              <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);margin-top:4px;">
+                <input type="checkbox" id="tr-consent" required />
+                Confirmo que posso divulgar este trabalho e concordo em torná-lo público na comunidade.
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold" id="btn-submit-trabalho">Publicar trabalho</button>
+                <span id="msg-trabalho" class="feedback-msg"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card panel-card">
+            <div class="panel-card-header">
+              <h3>Filtrar agenda</h3>
+            </div>
+            <div class="filter-bar">
+              <div class="form-group">
+                <label for="flt-estado">Estado (UF)</label>
+                <select id="flt-estado">
+                  <option value="">Todos</option>
+                  <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                  <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                  <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                  <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                  <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                  <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                  <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                  <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                  <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="flt-cidade">Cidade</label>
+                <input type="text" id="flt-cidade" placeholder="Digite a cidade..." />
+              </div>
+              <div class="form-group">
+                <label for="flt-data-inicio">De (data)</label>
+                <input type="date" id="flt-data-inicio" />
+              </div>
+              <div class="form-group">
+                <label for="flt-data-fim">Até (data)</label>
+                <input type="date" id="flt-data-fim" />
+              </div>
+              <div class="form-group">
+                <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);">
+                  <input type="checkbox" id="flt-ver-todos" />
+                  Ver trabalhos passados
+                </label>
+              </div>
+              <div class="form-group">
+                <button type="button" id="btn-filtrar-agenda" class="btn btn-gold">Aplicar filtros</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="agenda-list" class="cards-list">
+            <div class="glass-card empty-list">Carregando agenda...</div>
+          </div>
+        </section>
+
+        <!-- ABA 2: EXPERIÊNCIAS E RELATOS -->
+        <section id="tab-relatos" class="tab-panel" role="tabpanel">
+          <div class="notice-box" role="note">
+            <strong>Aviso:</strong> Os textos abaixo são relatos pessoais e subjetivos de vivências espirituais. Não constituem conselho médico, diagnóstico nem orientação psicológica.
+          </div>
+
+          <div class="glass-card panel-card" id="panel-pub-relato">
+            <div class="panel-card-header">
+              <h2>Compartilhar relato</h2>
+            </div>
+            <form id="form-relato">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="rel-titulo">Título *</label>
+                  <input type="text" id="rel-titulo" required maxlength="120" placeholder="Ex.: Silêncio e gratidão no trabalho de lua cheia" />
+                </div>
+                <div class="form-group">
+                  <label for="rel-tradicao">Tradição *</label>
+                  <select id="rel-tradicao" required>
+                    <option value="Santo Daime">Santo Daime</option>
+                    <option value="UDV">UDV</option>
+                    <option value="Barquinha">Barquinha</option>
+                    <option value="Indígena">Indígena</option>
+                    <option value="Neoxamânico">Neoxamânico</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="rel-apelido">Publicar sob apelido</label>
+                  <input type="text" id="rel-apelido" maxlength="40" placeholder="Opcional (usa seu apelido atual se vazio)" />
+                </div>
+                <div class="form-group">
+                  <label for="rel-sensivel">Contém conteúdo sensível? *</label>
+                  <select id="rel-sensivel" required>
+                    <option value="nao">Não</option>
+                    <option value="sim">Sim (ocultar atrás de aviso)</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="rel-texto">Seu relato *</label>
+                  <textarea id="rel-texto" required maxlength="4000" placeholder="Compartilhe sua vivência com respeito. Não inclua informações sobre preparo, dosagem ou consumo."></textarea>
+                </div>
+              </div>
+              <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);margin-top:4px;">
+                <input type="checkbox" id="rel-consent" required />
+                Concordo em tornar público este relato, ciente de que ele pode revelar convicção religiosa e vivência pessoal (dado pessoal sensível, art. 11 da LGPD).
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold" id="btn-submit-relato">Publicar relato</button>
+                <span id="msg-relato" class="feedback-msg"></span>
+              </div>
+            </form>
+          </div>
+
+          <div id="relatos-list" class="cards-list">
+            <div class="glass-card empty-list">Carregando relatos...</div>
+          </div>
+        </section>
+
+        <!-- ABA 3: REDE DE APOIO -->
+        <section id="tab-apoio" class="tab-panel" role="tabpanel">
+          <div class="crisis-box" role="region" aria-label="Recursos de apoio em crise">
+            <h3>Recursos de apoio imediato e saúde mental</h3>
+            <p>
+              Se você ou alguém próximo estiver passando por sofrimento emocional intenso, desorganização ou crise após um trabalho, procure ajuda profissional imediatamente:
+            </p>
+            <ul>
+              <li><strong>CVV — Centro de Valorização da Vida:</strong> ligue <strong>188</strong> (gratuito, 24 horas) ou acesse o chat em <a href="https://cvv.org.br" target="_blank" rel="noopener noreferrer">cvv.org.br</a>.</li>
+              <li><strong>CAPS (Centro de Atenção Psicossocial):</strong> procure a unidade do SUS mais próxima da sua residência para acolhimento gratuito.</li>
+              <li><strong>Emergências médicas ou psiquiátricas:</strong> acione o SAMU (<strong>192</strong>) ou dirija-se a uma UPA / pronto-socorro.</li>
+            </ul>
+            <p class="crisis-note">
+              Este espaço é exclusivamente de apoio mútuo entre pares para integração pós-trabalho — não é terapia, atendimento psicológico nem serviço médico.
+            </p>
+          </div>
+
+          <div class="glass-card panel-card" id="panel-pub-apoio">
+            <div class="panel-card-header">
+              <h2>Pedir ou oferecer apoio</h2>
+            </div>
+            <form id="form-apoio">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ap-tipo">Tipo *</label>
+                  <select id="ap-tipo" required>
+                    <option value="peco">Peço apoio</option>
+                    <option value="ofereco">Ofereço apoio</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ap-cidade">Cidade (opcional)</label>
+                  <input type="text" id="ap-cidade" maxlength="80" placeholder="Ex.: Curitiba" />
+                </div>
+                <div class="form-group">
+                  <label for="ap-estado">Estado / UF (opcional)</label>
+                  <select id="ap-estado">
+                    <option value="">Não informar</option>
+                    <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                    <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                    <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                    <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                    <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                    <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                    <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                    <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                    <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="ap-mensagem">Mensagem *</label>
+                  <textarea id="ap-mensagem" required maxlength="2000" placeholder="Conte como podemos ajudar na sua integração ou como você se coloca à disposição para escuta acolhedora..."></textarea>
+                </div>
+              </div>
+              <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);margin-top:4px;">
+                <input type="checkbox" id="ap-consent" required />
+                Concordo em tornar pública esta mensagem na rede de apoio.
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold" id="btn-submit-apoio">Publicar mensagem</button>
+                <span id="msg-apoio" class="feedback-msg"></span>
+              </div>
+            </form>
+          </div>
+
+          <div id="apoio-list" class="cards-list">
+            <div class="glass-card empty-list">Carregando mensagens da rede de apoio...</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- MODAL DE DENÚNCIA -->
+    <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <div class="glass-card modal-card">
+        <h3 id="report-modal-title">Denunciar conteúdo</h3>
+        <p>Informe o motivo da denúncia. Ela será registrada para revisão da moderação.</p>
+        <form id="form-denuncia">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="den-motivo">Motivo *</label>
+            <select id="den-motivo" required>
+              <option value="Instruções de preparo, dosagem ou consumo">Instruções de preparo, dosagem ou consumo</option>
+              <option value="Promessa terapêutica ou conselho médico indevido">Promessa terapêutica ou conselho médico indevido</option>
+              <option value="Desrespeito, assédio ou discurso de ódio">Desrespeito, assédio ou discurso de ódio</option>
+              <option value="Informação falsa ou spam">Informação falsa ou spam</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="den-detalhes">Detalhes adicionais (opcional)</label>
+            <textarea id="den-detalhes" style="min-height:80px;" maxlength="500" placeholder="Descreva brevemente o problema..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold" id="btn-confirm-denuncia">Enviar denúncia</button>
+            <button type="button" class="btn" id="btn-cancel-denuncia">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST DE FEEDBACK -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+      <div class="container">
+        <p class="conad-note">
+          <strong>Nota legal e comunitária:</strong> O uso religioso da ayahuasca no Brasil é regulamentado (Resolução CONAD nº 1/2010); este é um espaço comunitário e não incentiva uso fora de contexto ritual responsável.
+        </p>
+        <p class="footer-credits">
+          Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!--
+  =============================================================================
+  REGRAS DE SEGURANÇA SUGERIDAS PARA O FIRESTORE (cole em Firestore > Rules)
+  =============================================================================
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+
+      function isSignedIn() { return request.auth != null; }
+      function isGoogle() {
+        return isSignedIn() &&
+          request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function ownsNew() {
+        return isSignedIn() && request.resource.data.autorUid == request.auth.uid;
+      }
+      function ownsOld() {
+        return isSignedIn() && resource.data.autorUid == request.auth.uid;
+      }
+      function strOk(v, max) {
+        return v is string && v.size() > 0 && v.size() <= max;
+      }
+
+      // Leitura apenas para autenticados (inclui anônimo); publicar, editar e
+      // apagar apenas com conta Google e somente o próprio autor.
+      match /trabalhos/{docId} {
+        allow read: if isSignedIn();
+        allow create: if isGoogle() && ownsNew()
+          && strOk(request.resource.data.nomeCasa, 120)
+          && strOk(request.resource.data.tradicao, 40)
+          && strOk(request.resource.data.data, 10)
+          && strOk(request.resource.data.cidade, 80)
+          && strOk(request.resource.data.estado, 2);
+        allow update, delete: if isGoogle() && ownsOld();
+      }
+
+      match /relatos/{docId} {
+        allow read: if isSignedIn();
+        allow create: if isGoogle() && ownsNew()
+          && strOk(request.resource.data.titulo, 120)
+          && strOk(request.resource.data.texto, 4000);
+        allow update, delete: if isGoogle() && ownsOld();
+      }
+
+      match /apoio/{docId} {
+        allow read: if isSignedIn();
+        allow create: if isGoogle() && ownsNew()
+          && strOk(request.resource.data.mensagem, 2000);
+        allow update, delete: if isGoogle() && ownsOld();
+      }
+
+      // Denúncias: qualquer autenticado registra; ninguém lê pelo app
+      // (você revisa e modera pelo console do Firebase).
+      match /denuncias/{docId} {
+        allow create: if isSignedIn() && ownsNew();
+        allow read, update, delete: if false;
+      }
+    }
+  }
+  =============================================================================
+  -->
+
+  <!-- Script 1: Fundo animado em Canvas (arte visionária amazônica / sucuri estilizada) -->
+  <script>
+    (function () {
+      const canvas = document.getElementById("visionary-bg");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let vines = [];
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initSceneElements();
+      }
+
+      function initSceneElements() {
+        const count = Math.min(55, Math.max(24, Math.floor((width * height) / 28000)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.1 + Math.random() * 2.1,
+            speedY: 0.12 + Math.random() * 0.28,
+            drift: Math.random() * Math.PI * 2,
+            phase: Math.random() * Math.PI * 2,
+            gold: Math.random() > 0.42
+          });
+        }
+
+        // Cipós laterais sutis
+        vines = [
+          { xBase: width * 0.06, amp: 16, freq: 0.0045, phase: 0.3, leaves: 9 },
+          { xBase: width * 0.13, amp: 12, freq: 0.0052, phase: 2.1, leaves: 7 },
+          { xBase: width * 0.88, amp: 14, freq: 0.0048, phase: 1.4, leaves: 8 },
+          { xBase: width * 0.95, amp: 18, freq: 0.0042, phase: 3.7, leaves: 9 }
+        ];
+      }
+
+      function drawBackgroundGradient(t) {
+        const grad = ctx.createRadialGradient(
+          width * (0.5 + Math.sin(t * 0.00018) * 0.06),
+          height * 0.45,
+          40,
+          width * 0.5,
+          height * 0.5,
+          Math.max(width, height) * 0.85
+        );
+        grad.addColorStop(0, "#0b1c14");
+        grad.addColorStop(0.45, "#07130e");
+        grad.addColorStop(1, "#040906");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Aura sutil azul-petróleo e dourada ao centro
+        const aura = ctx.createRadialGradient(
+          width * 0.52,
+          height * 0.55,
+          10,
+          width * 0.52,
+          height * 0.55,
+          Math.min(width, height) * 0.48
+        );
+        aura.addColorStop(0, "rgba(26, 84, 78, 0.12)");
+        aura.addColorStop(0.55, "rgba(201, 164, 92, 0.045)");
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      function drawVines(t) {
+        ctx.save();
+        for (const v of vines) {
+          ctx.beginPath();
+          const steps = 42;
+          for (let i = 0; i <= steps; i++) {
+            const y = (i / steps) * height;
+            const sway = Math.sin(y * v.freq + t * 0.0005 + v.phase) * v.amp;
+            const x = v.xBase + sway;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = "rgba(38, 86, 58, 0.16)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Folhas sutis ao longo do cipó
+          for (let j = 1; j <= v.leaves; j++) {
+            const y = (j / (v.leaves + 1)) * height;
+            const sway = Math.sin(y * v.freq + t * 0.0005 + v.phase) * v.amp;
+            const x = v.xBase + sway;
+            const side = j % 2 === 0 ? 1 : -1;
+            const angle = side * (0.45 + Math.sin(t * 0.0006 + j) * 0.08);
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(side * 16, -9, side * 30, 0);
+            ctx.quadraticCurveTo(side * 16, 9, 0, 0);
+            ctx.fillStyle = "rgba(31, 74, 50, 0.14)";
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+
+      /* Serpente/sucuri estilizada em movimento lento e orgânico com padrões Shipibo */
+      function drawSerpent(t) {
+        const segments = 68;
+        const pts = [];
+        const baseY = height * 0.54;
+        const ampY = Math.min(height * 0.17, 135);
+        const startX = -width * 0.08;
+        const spanX = width * 1.16;
+
+        for (let i = 0; i <= segments; i++) {
+          const u = i / segments;
+          const x = startX + u * spanX;
+          const wave1 = Math.sin(u * Math.PI * 2.6 - t * 0.00042) * ampY;
+          const wave2 = Math.cos(u * Math.PI * 5.2 - t * 0.00028) * (ampY * 0.2);
+          const y = baseY + wave1 + wave2;
+          // Espessura orgânica (mais larga no centro, afina na cauda e no pescoço)
+          const thickness = Math.sin(u * Math.PI) * 26 + 5;
+          pts.push({ x, y, r: thickness, u });
+        }
+
+        ctx.save();
+
+        // Halo esmeralda/dourado suave ao redor do corpo
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+          else ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.strokeStyle = "rgba(232, 117, 90, 0.14)";
+        ctx.lineWidth = 68;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+
+        // Corpo principal da serpente (contorno superior e inferior)
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const prev = pts[Math.max(0, i - 1)];
+          const next = pts[Math.min(pts.length - 1, i + 1)];
+          const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+          const nx = -Math.sin(angle);
+          const ny = Math.cos(angle);
+          const tx = p.x + nx * p.r;
+          const ty = p.y + ny * p.r;
+          if (i === 0) ctx.moveTo(tx, ty);
+          else ctx.lineTo(tx, ty);
+        }
+        for (let i = pts.length - 1; i >= 0; i--) {
+          const p = pts[i];
+          const prev = pts[Math.max(0, i - 1)];
+          const next = pts[Math.min(pts.length - 1, i + 1)];
+          const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+          const nx = -Math.sin(angle);
+          const ny = Math.cos(angle);
+          const bx = p.x - nx * p.r;
+          const by = p.y - ny * p.r;
+          ctx.lineTo(bx, by);
+        }
+        ctx.closePath();
+
+        const bodyGrad = ctx.createLinearGradient(0, baseY - ampY, width, baseY + ampY);
+        bodyGrad.addColorStop(0, "rgba(178, 74, 56, 0.26)");
+        bodyGrad.addColorStop(0.5, "rgba(232, 117, 90, 0.30)");
+        bodyGrad.addColorStop(1, "rgba(178, 74, 56, 0.24)");
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(201, 164, 92, 0.22)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Padrões geométricos amazônicos/shipibo (losangos e linhas douradas)
+        for (let i = 4; i < pts.length - 4; i += 2) {
+          const p = pts[i];
+          const prev = pts[i - 1];
+          const next = pts[i + 1];
+          const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+          const d = p.r * 0.62;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(angle);
+
+          // Losango externo
+          ctx.beginPath();
+          ctx.moveTo(d, 0);
+          ctx.lineTo(0, d * 0.72);
+          ctx.lineTo(-d, 0);
+          ctx.lineTo(0, -d * 0.72);
+          ctx.closePath();
+          ctx.strokeStyle = "rgba(201, 164, 92, 0.24)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Ponto central dourado suave
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(1.2, d * 0.16), 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(232, 207, 150, 0.28)";
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        // Cabeça estilizada na extremidade direita
+        const head = pts[pts.length - 4];
+        const neck = pts[pts.length - 6];
+        const headAngle = Math.atan2(head.y - neck.y, head.x - neck.x);
+        ctx.save();
+        ctx.translate(head.x, head.y);
+        ctx.rotate(headAngle);
+        ctx.beginPath();
+        ctx.moveTo(26, 0);
+        ctx.quadraticCurveTo(6, -15, -14, -10);
+        ctx.quadraticCurveTo(-18, 0, -14, 10);
+        ctx.quadraticCurveTo(6, 15, 26, 0);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(232, 117, 90, 0.32)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(201, 164, 92, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Olhos sutis dourados
+        ctx.fillStyle = "rgba(232, 207, 150, 0.45)";
+        ctx.beginPath();
+        ctx.arc(6, -5, 1.8, 0, Math.PI * 2);
+        ctx.arc(6, 5, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawParticles(t) {
+        ctx.save();
+        for (const p of particles) {
+          p.y -= p.speedY;
+          p.x += Math.sin(t * 0.0008 + p.drift) * 0.22;
+
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+
+          const alpha = 0.12 + (Math.sin(t * 0.0018 + p.phase) * 0.5 + 0.5) * 0.26;
+          const color = p.gold
+            ? `rgba(232, 207, 150, ${alpha.toFixed(3)})`
+            : `rgba(88, 196, 146, ${alpha.toFixed(3)})`;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function animate(t) {
+        drawBackgroundGradient(t);
+        drawVines(t);
+        drawSerpent(t);
+        drawParticles(t);
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", function () {
+        resizeCanvas();
+        requestAnimationFrame(animate);
+      });
+    })();
+  </script>
+
+  <!-- Script 2: Lógica do aplicativo + Firebase Authentication & Cloud Firestore -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInAnonymously,
+      updateProfile,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      getDocs,
+      query,
+      where,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    /* =========================================================================
+       CONFIGURAÇÃO DO FIREBASE — SUBSTITUA PELAS CHAVES DO SEU PROJETO
+       ========================================================================= */
+    const firebaseConfig = {
+      apiKey: "AIzaSyBTu0G90ulid3iJcu5LWHooEYp7DEicoVc",
+      authDomain: "ayahuasca-a9c8c.firebaseapp.com",
+      projectId: "ayahuasca-a9c8c",
+      storageBucket: "ayahuasca-a9c8c.firebasestorage.app",
+      messagingSenderId: "629281826261",
+      appId: "1:629281826261:web:395f6a9e4167da6398c95c"
+    };
+    /* ========================================================================= */
+
+    const isDemoMode =
+      !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("SUA_API_KEY");
+
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+
+    if (!isDemoMode) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      googleProvider = new GoogleAuthProvider();
+    }
+
+    const el = {
+      demoBanner: document.getElementById("demo-banner"),
+      authGate: document.getElementById("auth-gate"),
+      appContent: document.getElementById("app-content"),
+      userBar: document.getElementById("user-bar"),
+      userPill: document.getElementById("user-pill"),
+      btnLogout: document.getElementById("btn-logout"),
+      btnGoogleLogin: document.getElementById("btn-google-login"),
+      anonLoginForm: document.getElementById("anon-login-form"),
+      anonNickname: document.getElementById("anon-nickname"),
+      btnAnonLogin: document.getElementById("btn-anon-login"),
+      authError: document.getElementById("auth-error"),
+      tabs: document.querySelectorAll(".tab-btn"),
+      panels: document.querySelectorAll(".tab-panel"),
+      toggleAgendaForm: document.getElementById("toggle-agenda-form"),
+      formTrabalho: document.getElementById("form-trabalho"),
+      msgTrabalho: document.getElementById("msg-trabalho"),
+      agendaList: document.getElementById("agenda-list"),
+      fltEstado: document.getElementById("flt-estado"),
+      fltCidade: document.getElementById("flt-cidade"),
+      fltDataInicio: document.getElementById("flt-data-inicio"),
+      fltDataFim: document.getElementById("flt-data-fim"),
+      fltVerTodos: document.getElementById("flt-ver-todos"),
+      btnFiltrarAgenda: document.getElementById("btn-filtrar-agenda"),
+      formRelato: document.getElementById("form-relato"),
+      msgRelato: document.getElementById("msg-relato"),
+      relatosList: document.getElementById("relatos-list"),
+      formApoio: document.getElementById("form-apoio"),
+      msgApoio: document.getElementById("msg-apoio"),
+      apoioList: document.getElementById("apoio-list"),
+      reportModal: document.getElementById("report-modal"),
+      formDenuncia: document.getElementById("form-denuncia"),
+      denMotivo: document.getElementById("den-motivo"),
+      denDetalhes: document.getElementById("den-detalhes"),
+      btnCancelDenuncia: document.getElementById("btn-cancel-denuncia"),
+      toast: document.getElementById("toast")
+    };
+
+    const state = {
+      user: null,
+      apelido: "",
+      isGoogle: false,
+      pendingReport: null,
+      editing: { trabalhos: null, relatos: null, apoio: null },
+      lists: { trabalhos: [], relatos: [], apoio: [] },
+      shown: { trabalhos: 20, relatos: 20, apoio: 20 }
+    };
+    const PAGE = 20;
+
+    /* Dados de exemplo em memória para o modo de demonstração */
+    const demoStore = {
+      trabalhos: [
+        {
+          id: "demo-tr-1",
+          nomeCasa: "Céu da Mata Atlântica — Trabalho de Concentração",
+          tradicao: "Santo Daime",
+          data: futureDateISO(7),
+          horario: "19:30",
+          cidade: "Florianópolis",
+          cidadeNormalizada: "florianopolis",
+          estado: "SC",
+          endereco: "Estrada Geral do Rio Tavares, próximo à servidão das palmeiras",
+          abertoVisitantes: true,
+          contato: "contato@ceudamata.org (exemplo)",
+          observacoes: "Chegar com 30 minutos de antecedência. Roupas claras e confortáveis.",
+          autorUid: "demo-seed",
+          autorApelido: "Coordenação Local",
+          criadoEm: { toDate: () => new Date() }
+        },
+        {
+          id: "demo-tr-2",
+          nomeCasa: "Roda de Cantos da Floresta",
+          tradicao: "Indígena",
+          data: futureDateISO(14),
+          horario: "20:00",
+          cidade: "Curitiba",
+          cidadeNormalizada: "curitiba",
+          estado: "PR",
+          endereco: "Chácara Recanto Verde — Região Metropolitana",
+          abertoVisitantes: true,
+          contato: "@rodadafloresta (exemplo)",
+          observacoes: "Trazer manta e garrafa de água. Contato prévio obrigatório.",
+          autorUid: "demo-seed",
+          autorApelido: "Guardião do Fogo",
+          criadoEm: { toDate: () => new Date() }
+        }
+      ],
+      relatos: [
+        {
+          id: "demo-rel-1",
+          titulo: "Silêncio e reconciliação no trabalho de lua cheia",
+          tradicao: "Santo Daime",
+          texto: "Durante o hinário, senti uma serenidade profunda ao lembrar das pessoas que marcaram minha caminhada. A música sustentou o ambiente com muito respeito e saí com o coração mais leve para lidar com questões familiares.",
+          conteudoSensivel: false,
+          autorUid: "demo-seed",
+          autorApelido: "Caminhante do Sul",
+          criadoEm: { toDate: () => new Date() }
+        },
+        {
+          id: "demo-rel-2",
+          titulo: "Luto e acolhimento na força da floresta",
+          tradicao: "Neoxamânico",
+          texto: "Participei após um período difícil de perda familiar. Em alguns momentos a emoção foi muito intensa, mas o apoio dos fiscais e a respiração tranquila ajudaram a atravessar a noite com clareza e aceitação.",
+          conteudoSensivel: true,
+          autorUid: "demo-seed",
+          autorApelido: "Brisa Noturna",
+          criadoEm: { toDate: () => new Date() }
+        }
+      ],
+      apoio: [
+        {
+          id: "demo-ap-1",
+          tipo: "ofereco",
+          cidade: "Florianópolis",
+          estado: "SC",
+          mensagem: "Me coloco à disposição para uma conversa fraterna e escuta acolhedora para quem participou de um trabalho recente e está buscando organizar as reflexões no dia a dia.",
+          autorUid: "demo-seed",
+          autorApelido: "Irmã Clara",
+          criadoEm: { toDate: () => new Date() }
+        }
+      ],
+      denuncias: []
+    };
+
+    function futureDateISO(daysAhead) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function todayISO() {
+      return futureDateISO(0);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function formatDateBR(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "—";
+      const [y, m, d] = isoDate.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts || typeof ts.toDate !== "function") return "agora";
+      return ts.toDate().toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove("show");
+      }, 4200);
+    }
+
+    function showAuthError(msg) {
+      el.authError.textContent = msg;
+      el.authError.style.display = "block";
+    }
+
+    function clearAuthError() {
+      el.authError.style.display = "none";
+    }
+
+    if (isDemoMode) {
+      el.demoBanner.innerHTML =
+        "<strong>Modo de demonstração local:</strong> as chaves de exemplo em <code>firebaseConfig</code> ainda não foram substituídas. Você pode testar o login e todas as abas agora mesmo em memória; ao inserir suas chaves do Firebase, os dados serão salvos no Firestore.";
+      el.demoBanner.style.display = "block";
+    }
+
+    /* Abas */
+    el.tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        el.tabs.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        el.panels.forEach((p) => {
+          p.classList.toggle("active", p.id === "tab-" + target);
+        });
+      });
+    });
+
+    /* Alternar formulário da agenda */
+    el.toggleAgendaForm.addEventListener("click", () => {
+      const hidden = el.formTrabalho.style.display === "none";
+      el.formTrabalho.style.display = hidden ? "block" : "none";
+      el.toggleAgendaForm.textContent = hidden ? "Ocultar formulário" : "Mostrar formulário";
+    });
+
+    /* Sessão logada */
+    function enterApp(userObj, apelido) {
+      state.user = userObj;
+      state.apelido = apelido;
+      state.isGoogle = !userObj.isAnonymous;
+      const suffix = userObj.isAnonymous ? " (anônimo)" : "";
+      el.userPill.textContent = `${apelido}${suffix}`;
+      el.userBar.style.display = "flex";
+      el.authGate.style.display = "none";
+      el.appContent.style.display = "block";
+      applyGate();
+      loadAllData();
+    }
+
+    function applyGate() {
+      const canPublish = !!state.isGoogle;
+      const notice = document.getElementById("anon-notice");
+      if (notice) notice.style.display = canPublish ? "none" : "block";
+      ["panel-pub-trabalho", "panel-pub-relato", "panel-pub-apoio"].forEach((id) => {
+        const p = document.getElementById(id);
+        if (p) p.style.display = canPublish ? "block" : "none";
+      });
+    }
+
+    function leaveApp() {
+      state.user = null;
+      state.apelido = "";
+      state.isGoogle = false;
+      state.editing = { trabalhos: null, relatos: null, apoio: null };
+      el.userBar.style.display = "none";
+      el.authGate.style.display = "block";
+      el.appContent.style.display = "none";
+    }
+
+    const SUBMIT_LABELS = {
+      trabalhos: { btn: "btn-submit-trabalho", create: "Publicar trabalho", edit: "Salvar alterações" },
+      relatos: { btn: "btn-submit-relato", create: "Publicar relato", edit: "Salvar alterações" },
+      apoio: { btn: "btn-submit-apoio", create: "Publicar mensagem", edit: "Salvar alterações" }
+    };
+
+    function setEditing(col, id) {
+      state.editing[col] = id;
+      const L = SUBMIT_LABELS[col];
+      const b = document.getElementById(L.btn);
+      if (b) b.textContent = id ? L.edit : L.create;
+    }
+
+    function clearEditing(col) {
+      setEditing(col, null);
+    }
+
+    function ownerButtons(col, id, autorUid) {
+      if (!state.user || state.user.uid !== autorUid) return "";
+      return `<button type="button" class="btn-report" data-edit-col="${col}" data-edit-id="${escapeHtml(id)}">Editar</button>` +
+             `<button type="button" class="btn-report" data-del-col="${col}" data-del-id="${escapeHtml(id)}">Apagar</button>`;
+    }
+
+    function moreTail(col) {
+      if (state.lists[col].length > state.shown[col]) {
+        return `<div style="text-align:center;margin-top:4px;"><button type="button" class="btn" data-more="${col}">Carregar mais</button></div>`;
+      }
+      return "";
+    }
+
+    function onlyDigits(s) {
+      return String(s || "").replace(/\D/g, "");
+    }
+
+    /* Autenticação */
+    el.btnGoogleLogin.addEventListener("click", async () => {
+      clearAuthError();
+      if (isDemoMode) {
+        enterApp({ uid: "demo-google-user", isAnonymous: false }, "Visitante Google");
+        showToast("Sessão iniciada no modo de demonstração.");
+        return;
+      }
+      el.btnGoogleLogin.disabled = true;
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        showAuthError("Não foi possível entrar com o Google: " + (err.message || err.code));
+      } finally {
+        el.btnGoogleLogin.disabled = false;
+      }
+    });
+
+    el.anonLoginForm.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      clearAuthError();
+      const nick = el.anonNickname.value.trim();
+      if (nick.length < 2) {
+        showAuthError("Escolha um apelido com pelo menos 2 caracteres.");
+        return;
+      }
+      if (isDemoMode) {
+        enterApp({ uid: "demo-anon-" + Date.now(), isAnonymous: true }, nick);
+        showToast(`Bem-vindo(a), ${nick}.`);
+        return;
+      }
+      el.btnAnonLogin.disabled = true;
+      try {
+        const cred = await signInAnonymously(auth);
+        await updateProfile(cred.user, { displayName: nick });
+        enterApp(cred.user, nick);
+      } catch (err) {
+        showAuthError("Não foi possível entrar anonimamente: " + (err.message || err.code));
+      } finally {
+        el.btnAnonLogin.disabled = false;
+      }
+    });
+
+    el.btnLogout.addEventListener("click", async () => {
+      if (isDemoMode) {
+        leaveApp();
+        return;
+      }
+      await signOut(auth);
+    });
+
+    const btnAnonToGoogle = document.getElementById("btn-anon-to-google");
+    if (btnAnonToGoogle) {
+      btnAnonToGoogle.addEventListener("click", () => el.btnGoogleLogin.click());
+    }
+
+    if (!isDemoMode && auth) {
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          enterApp(user, user.displayName || "Participante");
+        } else {
+          leaveApp();
+        }
+      });
+    }
+
+    /* =========================================================================
+       1) AGENDA DE TRABALHOS
+       ========================================================================= */
+    el.formTrabalho.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      if (!state.user || !state.isGoogle) return;
+
+      const btn = document.getElementById("btn-submit-trabalho");
+      btn.disabled = true;
+      el.msgTrabalho.textContent = "Publicando...";
+
+      const cidade = document.getElementById("tr-cidade").value.trim();
+      const payload = {
+        nomeCasa: document.getElementById("tr-nome").value.trim(),
+        tradicao: document.getElementById("tr-tradicao").value,
+        data: document.getElementById("tr-data").value,
+        horario: document.getElementById("tr-horario").value,
+        cidade,
+        cidadeNormalizada: normalizeText(cidade),
+        estado: document.getElementById("tr-estado").value,
+        endereco: document.getElementById("tr-endereco").value.trim(),
+        abertoVisitantes: document.getElementById("tr-visitantes").value === "sim",
+        contato: document.getElementById("tr-contato").value.trim(),
+        whatsapp: document.getElementById("tr-whatsapp").value.replace(/\D/g, ""),
+        observacoes: document.getElementById("tr-obs").value.trim(),
+        autorUid: state.user.uid,
+        autorApelido: state.apelido
+      };
+
+      try {
+        const editId = state.editing.trabalhos;
+        if (isDemoMode) {
+          if (editId) {
+            const it = demoStore.trabalhos.find((x) => x.id === editId);
+            if (it) Object.assign(it, payload);
+          } else {
+            demoStore.trabalhos.push({
+              id: "demo-tr-" + Date.now(),
+              ...payload,
+              criadoEm: { toDate: () => new Date() }
+            });
+          }
+        } else if (editId) {
+          await updateDoc(doc(db, "trabalhos", editId), payload);
+        } else {
+          await addDoc(collection(db, "trabalhos"), {
+            ...payload,
+            criadoEm: serverTimestamp()
+          });
+        }
+        el.formTrabalho.reset();
+        clearEditing("trabalhos");
+        el.msgTrabalho.textContent = editId ? "Trabalho atualizado." : "Trabalho publicado com sucesso.";
+        showToast(editId ? "Trabalho atualizado." : "Trabalho publicado na agenda.");
+        await loadAgenda();
+      } catch (err) {
+        el.msgTrabalho.textContent = "Erro ao publicar: " + (err.message || err.code);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function loadAgenda() {
+      el.agendaList.innerHTML = `<div class="glass-card empty-list">Carregando agenda...</div>`;
+      const estado = el.fltEstado.value;
+      const cidadeInput = normalizeText(el.fltCidade.value);
+      const dataInicio = el.fltDataInicio.value;
+      const dataFim = el.fltDataFim.value;
+      const verTodos = el.fltVerTodos.checked;
+      const hoje = todayISO();
+
+      try {
+        let items = [];
+        if (isDemoMode) {
+          items = demoStore.trabalhos.filter((item) => {
+            if (estado && item.estado !== estado) return false;
+            if (cidadeInput && !item.cidadeNormalizada.includes(cidadeInput)) return false;
+            if (!verTodos) {
+              const minDate = dataInicio && dataInicio > hoje ? dataInicio : hoje;
+              if (item.data < minDate) return false;
+            } else if (dataInicio && item.data < dataInicio) {
+              return false;
+            }
+            if (dataFim && item.data > dataFim) return false;
+            return true;
+          });
+          items.sort((a, b) => a.data.localeCompare(b.data));
+        } else {
+          const constraints = [];
+          if (estado) constraints.push(where("estado", "==", estado));
+          if (cidadeInput) constraints.push(where("cidadeNormalizada", "==", cidadeInput));
+          if (!verTodos) {
+            const minDate = dataInicio && dataInicio > hoje ? dataInicio : hoje;
+            constraints.push(where("data", ">=", minDate));
+          } else if (dataInicio) {
+            constraints.push(where("data", ">=", dataInicio));
+          }
+          if (dataFim) constraints.push(where("data", "<=", dataFim));
+          constraints.push(orderBy("data", "asc"));
+
+          const q = query(collection(db, "trabalhos"), ...constraints);
+          const snap = await getDocs(q);
+          items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+
+        state.lists.trabalhos = items;
+        state.shown.trabalhos = PAGE;
+        renderAgenda();
+      } catch (err) {
+        el.agendaList.innerHTML = `<div class="error-msg">Erro ao carregar agenda: ${escapeHtml(err.message || err.code)}. Se combinou filtros no Firestore, verifique se o índice composto foi criado.</div>`;
+      }
+    }
+
+    function renderAgenda() {
+      const all = state.lists.trabalhos;
+      if (!all.length) {
+        el.agendaList.innerHTML = `<div class="glass-card empty-list">Nenhum trabalho encontrado para os filtros selecionados.</div>`;
+        return;
+      }
+      const items = all.slice(0, state.shown.trabalhos);
+      el.agendaList.innerHTML = items
+        .map((item) => {
+          const wpp = onlyDigits(item.whatsapp);
+          return `
+            <article class="glass-card item-card">
+              <div class="item-card-top">
+                <h3 class="item-title">${escapeHtml(item.nomeCasa)}</h3>
+                <div class="badges" style="margin:0;">
+                  ${ownerButtons("trabalhos", item.id, item.autorUid)}
+                  <button type="button" class="btn-report" data-report-col="trabalhos" data-report-id="${escapeHtml(item.id)}">Denunciar</button>
+                </div>
+              </div>
+              <div class="badges">
+                <span class="badge">${escapeHtml(item.tradicao)}</span>
+                <span class="badge badge-soft">${item.abertoVisitantes ? "Aberto a visitantes" : "Restrito a membros"}</span>
+              </div>
+              <div class="meta-grid">
+                <div><strong>Data:</strong> ${escapeHtml(formatDateBR(item.data))} às ${escapeHtml(item.horario || "—")}</div>
+                <div><strong>Local:</strong> ${escapeHtml(item.cidade)} / ${escapeHtml(item.estado)}</div>
+                <div><strong>Ponto de referência:</strong> ${escapeHtml(item.endereco)}</div>
+                <div><strong>Contato:</strong> ${escapeHtml(item.contato)}</div>
+              </div>
+              <p class="item-body" style="color:var(--text-soft);font-size:0.9rem;">O endereço exato é passado pelo contato da casa.</p>
+              ${wpp ? `<a class="btn btn-sm btn-gold" href="https://wa.me/55${wpp}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>` : ""}
+              ${item.observacoes ? `<p class="item-body" style="margin-top:12px;">${escapeHtml(item.observacoes)}</p>` : ""}
+              <div class="item-footer">
+                <span>Publicado por <strong>${escapeHtml(item.autorApelido || "Participante")}</strong></span>
+                <span>Em ${escapeHtml(formatTimestamp(item.criadoEm))}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("") + moreTail("trabalhos");
+    }
+
+    el.btnFiltrarAgenda.addEventListener("click", loadAgenda);
+    el.fltVerTodos.addEventListener("change", loadAgenda);
+
+    /* =========================================================================
+       2) EXPERIÊNCIAS E RELATOS
+       ========================================================================= */
+    el.formRelato.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      if (!state.user || !state.isGoogle) return;
+
+      const btn = document.getElementById("btn-submit-relato");
+      btn.disabled = true;
+      el.msgRelato.textContent = "Publicando relato...";
+
+      const apelidoCustom = document.getElementById("rel-apelido").value.trim();
+      const payload = {
+        titulo: document.getElementById("rel-titulo").value.trim(),
+        tradicao: document.getElementById("rel-tradicao").value,
+        texto: document.getElementById("rel-texto").value.trim(),
+        conteudoSensivel: document.getElementById("rel-sensivel").value === "sim",
+        autorUid: state.user.uid,
+        autorApelido: apelidoCustom || state.apelido
+      };
+
+      try {
+        const editId = state.editing.relatos;
+        if (isDemoMode) {
+          if (editId) {
+            const it = demoStore.relatos.find((x) => x.id === editId);
+            if (it) Object.assign(it, payload);
+          } else {
+            demoStore.relatos.unshift({
+              id: "demo-rel-" + Date.now(),
+              ...payload,
+              criadoEm: { toDate: () => new Date() }
+            });
+          }
+        } else if (editId) {
+          await updateDoc(doc(db, "relatos", editId), payload);
+        } else {
+          await addDoc(collection(db, "relatos"), {
+            ...payload,
+            criadoEm: serverTimestamp()
+          });
+        }
+        el.formRelato.reset();
+        clearEditing("relatos");
+        el.msgRelato.textContent = editId ? "Relato atualizado." : "Relato publicado com sucesso.";
+        showToast(editId ? "Relato atualizado." : "Relato compartilhado na comunidade.");
+        await loadRelatos();
+      } catch (err) {
+        el.msgRelato.textContent = "Erro ao publicar: " + (err.message || err.code);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function loadRelatos() {
+      el.relatosList.innerHTML = `<div class="glass-card empty-list">Carregando relatos...</div>`;
+      try {
+        let items = [];
+        if (isDemoMode) {
+          items = demoStore.relatos.slice();
+        } else {
+          const q = query(collection(db, "relatos"), orderBy("criadoEm", "desc"));
+          const snap = await getDocs(q);
+          items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+
+        state.lists.relatos = items;
+        state.shown.relatos = PAGE;
+        renderRelatos();
+      } catch (err) {
+        el.relatosList.innerHTML = `<div class="error-msg">Erro ao carregar relatos: ${escapeHtml(err.message || err.code)}</div>`;
+      }
+    }
+
+    function renderRelatos() {
+      const all = state.lists.relatos;
+      if (!all.length) {
+        el.relatosList.innerHTML = `<div class="glass-card empty-list">Ainda não há relatos publicados.</div>`;
+        return;
+      }
+      const items = all.slice(0, state.shown.relatos);
+      el.relatosList.innerHTML = items
+        .map((item) => {
+          const bodyHtml = item.conteudoSensivel
+            ? `
+              <div class="sensitive-gate" id="gate-${escapeHtml(item.id)}">
+                <p>Este relato foi marcado pelo autor como contendo conteúdo sensível.</p>
+                <button type="button" class="btn btn-sm" data-reveal-id="${escapeHtml(item.id)}">Revelar relato</button>
+              </div>
+              <p class="item-body" id="body-${escapeHtml(item.id)}" style="display:none;">${escapeHtml(item.texto)}</p>
+            `
+            : `<p class="item-body">${escapeHtml(item.texto)}</p>`;
+
+          return `
+            <article class="glass-card item-card">
+              <div class="item-card-top">
+                <h3 class="item-title">${escapeHtml(item.titulo)}</h3>
+                <div class="badges" style="margin:0;">
+                  ${ownerButtons("relatos", item.id, item.autorUid)}
+                  <button type="button" class="btn-report" data-report-col="relatos" data-report-id="${escapeHtml(item.id)}">Denunciar</button>
+                </div>
+              </div>
+              <div class="badges">
+                <span class="badge">${escapeHtml(item.tradicao)}</span>
+                ${item.conteudoSensivel ? `<span class="badge badge-soft">Conteúdo sensível</span>` : ""}
+              </div>
+              ${bodyHtml}
+              <div class="item-footer">
+                <span>Por <strong>${escapeHtml(item.autorApelido || "Participante")}</strong></span>
+                <span>${escapeHtml(formatTimestamp(item.criadoEm))}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("") + moreTail("relatos");
+    }
+
+    /* =========================================================================
+       3) REDE DE APOIO
+       ========================================================================= */
+    el.formApoio.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      if (!state.user || !state.isGoogle) return;
+
+      const btn = document.getElementById("btn-submit-apoio");
+      btn.disabled = true;
+      el.msgApoio.textContent = "Publicando mensagem...";
+
+      const payload = {
+        tipo: document.getElementById("ap-tipo").value,
+        cidade: document.getElementById("ap-cidade").value.trim(),
+        estado: document.getElementById("ap-estado").value,
+        mensagem: document.getElementById("ap-mensagem").value.trim(),
+        autorUid: state.user.uid,
+        autorApelido: state.apelido
+      };
+
+      try {
+        const editId = state.editing.apoio;
+        if (isDemoMode) {
+          if (editId) {
+            const it = demoStore.apoio.find((x) => x.id === editId);
+            if (it) Object.assign(it, payload);
+          } else {
+            demoStore.apoio.unshift({
+              id: "demo-ap-" + Date.now(),
+              ...payload,
+              criadoEm: { toDate: () => new Date() }
+            });
+          }
+        } else if (editId) {
+          await updateDoc(doc(db, "apoio", editId), payload);
+        } else {
+          await addDoc(collection(db, "apoio"), {
+            ...payload,
+            criadoEm: serverTimestamp()
+          });
+        }
+        el.formApoio.reset();
+        clearEditing("apoio");
+        el.msgApoio.textContent = editId ? "Mensagem atualizada." : "Mensagem publicada na rede de apoio.";
+        showToast(editId ? "Mensagem atualizada." : "Mensagem publicada na rede de apoio.");
+        await loadApoio();
+      } catch (err) {
+        el.msgApoio.textContent = "Erro ao publicar: " + (err.message || err.code);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function loadApoio() {
+      el.apoioList.innerHTML = `<div class="glass-card empty-list">Carregando mensagens...</div>`;
+      try {
+        let items = [];
+        if (isDemoMode) {
+          items = demoStore.apoio.slice();
+        } else {
+          const q = query(collection(db, "apoio"), orderBy("criadoEm", "desc"));
+          const snap = await getDocs(q);
+          items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+
+        state.lists.apoio = items;
+        state.shown.apoio = PAGE;
+        renderApoio();
+      } catch (err) {
+        el.apoioList.innerHTML = `<div class="error-msg">Erro ao carregar rede de apoio: ${escapeHtml(err.message || err.code)}</div>`;
+      }
+    }
+
+    function renderApoio() {
+      const all = state.lists.apoio;
+      if (!all.length) {
+        el.apoioList.innerHTML = `<div class="glass-card empty-list">Ainda não há mensagens na rede de apoio.</div>`;
+        return;
+      }
+      const items = all.slice(0, state.shown.apoio);
+      el.apoioList.innerHTML = items
+        .map((item) => {
+          const isOffer = item.tipo === "ofereco";
+          const badgeClass = isOffer ? "badge badge-support-offer" : "badge badge-support-ask";
+          const badgeLabel = isOffer ? "Ofereço apoio" : "Peço apoio";
+          const loc = [item.cidade, item.estado].filter(Boolean).join(" / ");
+
+          return `
+            <article class="glass-card item-card">
+              <div class="item-card-top">
+                <div class="badges" style="margin:0;">
+                  <span class="${badgeClass}">${badgeLabel}</span>
+                  ${loc ? `<span class="badge badge-soft">${escapeHtml(loc)}</span>` : ""}
+                </div>
+                <div class="badges" style="margin:0;">
+                  ${ownerButtons("apoio", item.id, item.autorUid)}
+                  <button type="button" class="btn-report" data-report-col="apoio" data-report-id="${escapeHtml(item.id)}">Denunciar</button>
+                </div>
+              </div>
+              <p class="item-body" style="margin-top:12px;">${escapeHtml(item.mensagem)}</p>
+              <div class="item-footer">
+                <span>Por <strong>${escapeHtml(item.autorApelido || "Participante")}</strong></span>
+                <span>${escapeHtml(formatTimestamp(item.criadoEm))}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("") + moreTail("apoio");
+    }
+
+    /* =========================================================================
+       REVELAR CONTEÚDO SENSÍVEL & MODAL DE DENÚNCIAS
+       ========================================================================= */
+    const RENDERERS = { trabalhos: renderAgenda, relatos: renderRelatos, apoio: renderApoio };
+    const RELOADERS = { trabalhos: loadAgenda, relatos: loadRelatos, apoio: loadApoio };
+
+    function fillForm(col, item) {
+      if (col === "trabalhos") {
+        document.getElementById("tr-nome").value = item.nomeCasa || "";
+        document.getElementById("tr-tradicao").value = item.tradicao || "Outro";
+        document.getElementById("tr-data").value = item.data || "";
+        document.getElementById("tr-horario").value = item.horario || "";
+        document.getElementById("tr-cidade").value = item.cidade || "";
+        document.getElementById("tr-estado").value = item.estado || "";
+        document.getElementById("tr-endereco").value = item.endereco || "";
+        document.getElementById("tr-visitantes").value = item.abertoVisitantes ? "sim" : "nao";
+        document.getElementById("tr-contato").value = item.contato || "";
+        document.getElementById("tr-whatsapp").value = item.whatsapp || "";
+        document.getElementById("tr-obs").value = item.observacoes || "";
+        document.getElementById("tr-consent").checked = true;
+      } else if (col === "relatos") {
+        document.getElementById("rel-titulo").value = item.titulo || "";
+        document.getElementById("rel-tradicao").value = item.tradicao || "Outro";
+        document.getElementById("rel-apelido").value = item.autorApelido || "";
+        document.getElementById("rel-sensivel").value = item.conteudoSensivel ? "sim" : "nao";
+        document.getElementById("rel-texto").value = item.texto || "";
+        document.getElementById("rel-consent").checked = true;
+      } else if (col === "apoio") {
+        document.getElementById("ap-tipo").value = item.tipo || "peco";
+        document.getElementById("ap-cidade").value = item.cidade || "";
+        document.getElementById("ap-estado").value = item.estado || "";
+        document.getElementById("ap-mensagem").value = item.mensagem || "";
+        document.getElementById("ap-consent").checked = true;
+      }
+    }
+
+    const EDIT_TAB = { trabalhos: "agenda", relatos: "relatos", apoio: "apoio" };
+    const EDIT_PANEL = { trabalhos: "panel-pub-trabalho", relatos: "panel-pub-relato", apoio: "panel-pub-apoio" };
+
+    document.addEventListener("click", async (evt) => {
+      const revealBtn = evt.target.closest("[data-reveal-id]");
+      if (revealBtn) {
+        const id = revealBtn.getAttribute("data-reveal-id");
+        const gate = document.getElementById("gate-" + id);
+        const body = document.getElementById("body-" + id);
+        if (gate) gate.style.display = "none";
+        if (body) body.style.display = "block";
+        return;
+      }
+
+      const moreBtn = evt.target.closest("[data-more]");
+      if (moreBtn) {
+        const col = moreBtn.getAttribute("data-more");
+        state.shown[col] += PAGE;
+        RENDERERS[col]();
+        return;
+      }
+
+      const editBtn = evt.target.closest("[data-edit-id]");
+      if (editBtn) {
+        const col = editBtn.getAttribute("data-edit-col");
+        const id = editBtn.getAttribute("data-edit-id");
+        const item = (state.lists[col] || []).find((x) => x.id === id);
+        if (!item) return;
+        fillForm(col, item);
+        setEditing(col, id);
+        const tabBtn = document.querySelector(`[data-tab="${EDIT_TAB[col]}"]`);
+        if (tabBtn) tabBtn.click();
+        const panel = document.getElementById(EDIT_PANEL[col]);
+        if (panel) {
+          panel.style.display = "block";
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const delBtn = evt.target.closest("[data-del-id]");
+      if (delBtn) {
+        const col = delBtn.getAttribute("data-del-col");
+        const id = delBtn.getAttribute("data-del-id");
+        if (!window.confirm("Apagar definitivamente esta publicação?")) return;
+        try {
+          if (isDemoMode) {
+            demoStore[col] = demoStore[col].filter((x) => x.id !== id);
+          } else {
+            await deleteDoc(doc(db, col, id));
+          }
+          if (state.editing[col] === id) clearEditing(col);
+          showToast("Publicação apagada.");
+          await RELOADERS[col]();
+        } catch (err) {
+          showToast("Não foi possível apagar: " + (err.message || err.code));
+        }
+        return;
+      }
+
+      const reportBtn = evt.target.closest("[data-report-id]");
+      if (reportBtn) {
+        state.pendingReport = {
+          colecao: reportBtn.getAttribute("data-report-col"),
+          documentoId: reportBtn.getAttribute("data-report-id")
+        };
+        el.denDetalhes.value = "";
+        el.reportModal.classList.add("open");
+      }
+    });
+
+    el.btnCancelDenuncia.addEventListener("click", () => {
+      el.reportModal.classList.remove("open");
+      state.pendingReport = null;
+    });
+
+    el.reportModal.addEventListener("click", (evt) => {
+      if (evt.target === el.reportModal) {
+        el.reportModal.classList.remove("open");
+        state.pendingReport = null;
+      }
+    });
+
+    el.formDenuncia.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      if (!state.user || !state.pendingReport) return;
+
+      const btn = document.getElementById("btn-confirm-denuncia");
+      btn.disabled = true;
+
+      const payload = {
+        colecao: state.pendingReport.colecao,
+        documentoId: state.pendingReport.documentoId,
+        motivo: el.denMotivo.value,
+        detalhes: el.denDetalhes.value.trim(),
+        autorUid: state.user.uid,
+        autorApelido: state.apelido
+      };
+
+      try {
+        if (isDemoMode) {
+          demoStore.denuncias.push({
+            id: "demo-den-" + Date.now(),
+            ...payload,
+            criadoEm: { toDate: () => new Date() }
+          });
+        } else {
+          await addDoc(collection(db, "denuncias"), {
+            ...payload,
+            criadoEm: serverTimestamp()
+          });
+        }
+        el.reportModal.classList.remove("open");
+        state.pendingReport = null;
+        showToast("Denúncia registrada para revisão da moderação. Obrigado por cuidar da comunidade.");
+      } catch (err) {
+        showToast("Não foi possível registrar a denúncia: " + (err.message || err.code));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function loadAllData() {
+      loadAgenda();
+      loadRelatos();
+      loadApoio();
+    }
+  </script>
+</body>
+</html>
