@@ -15,10 +15,12 @@
       --bg-hover: rgba(25, 47, 36, 0.9);
       --border: rgba(56, 92, 71, 0.45);
       --border-strong: rgba(201, 164, 92, 0.36);
-      --gold: #c9a45c;
-      --gold-light: #e8cf96;
+      --gold: #d4af63;
+      --gold-light: #f0d9a0;
       --gold-dim: #8a6e38;
       --emerald-glow: #2f7d57;
+      --accent-coral: #e8755a;
+      --accent-coral-soft: rgba(232, 117, 90, 0.5);
       --text-main: #eeeae0;
       --text-muted: #bcc7be;
       --text-soft: #87988d;
@@ -340,10 +342,10 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(201, 164, 92, 0.26), rgba(201, 164, 92, 0.1));
-      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(232, 117, 90, 0.28), rgba(212, 175, 99, 0.14));
+      border-color: var(--gold-light);
       color: var(--gold-light);
-      box-shadow: 0 0 18px rgba(201, 164, 92, 0.16);
+      box-shadow: 0 0 20px rgba(232, 117, 90, 0.22);
     }
 
     .tab-panel {
@@ -763,6 +765,72 @@
         max-width: none;
       }
     }
+
+    /* Galeria visionária (efeito Ken Burns) */
+    .art-hero {
+      position: relative;
+      width: 100%;
+      height: clamp(170px, 30vw, 300px);
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 0 0 24px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      background: #0a1510;
+    }
+    .art-hero .layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+      will-change: transform, opacity;
+      transform: scale(1.02);
+    }
+    .art-hero .layer.show {
+      opacity: 1;
+    }
+    @keyframes kb-in {
+      from { transform: scale(1.02) translate(0, 0); }
+      to   { transform: scale(1.16) translate(-2.5%, -2%); }
+    }
+    @keyframes kb-out {
+      from { transform: scale(1.16) translate(-2%, -1%); }
+      to   { transform: scale(1.02) translate(1.5%, -2.5%); }
+    }
+    .art-hero .veil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(5, 11, 8, 0) 55%, rgba(5, 11, 8, 0.45) 100%),
+        linear-gradient(180deg, rgba(5, 11, 8, 0.18) 0%, rgba(5, 11, 8, 0) 32%, rgba(5, 11, 8, 0.52) 100%);
+    }
+    .art-hero .art-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    .art-hero .art-caption::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      vertical-align: middle;
+      margin-right: 8px;
+      background: var(--accent-coral);
+      box-shadow: 0 0 8px var(--accent-coral-soft);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .art-hero .layer { animation: none !important; transition: opacity 0.4s ease; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -829,7 +897,15 @@
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="agenda">Agenda de trabalhos</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="relatos">Experiências e relatos</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="apoio">Rede de apoio</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="publicar">Publicar</button>
         </nav>
+
+        <div class="art-hero" id="art-hero" aria-hidden="true">
+          <div class="layer"></div>
+          <div class="layer"></div>
+          <div class="veil"></div>
+          <span class="art-caption">Diário de um Médium &middot; arte visionária</span>
+        </div>
 
         <div id="anon-notice" class="notice-box" style="display:none;">
           <strong>Você está como anônimo (somente leitura).</strong> Para publicar na agenda, nos relatos ou na rede de apoio, entre com uma conta Google.
@@ -840,10 +916,96 @@
 
         <!-- ABA 1: AGENDA DE TRABALHOS -->
         <section id="tab-agenda" class="tab-panel active" role="tabpanel">
+          <div class="glass-card panel-card">
+            <div class="panel-card-header">
+              <h3>Filtrar agenda</h3>
+            </div>
+            <div class="filter-bar">
+              <div class="form-group">
+                <label for="flt-estado">Estado (UF)</label>
+                <select id="flt-estado">
+                  <option value="">Todos</option>
+                  <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                  <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                  <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                  <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                  <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                  <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                  <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                  <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                  <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="flt-cidade">Cidade</label>
+                <input type="text" id="flt-cidade" placeholder="Digite a cidade..." />
+              </div>
+              <div class="form-group">
+                <label for="flt-data-inicio">De (data)</label>
+                <input type="date" id="flt-data-inicio" />
+              </div>
+              <div class="form-group">
+                <label for="flt-data-fim">Até (data)</label>
+                <input type="date" id="flt-data-fim" />
+              </div>
+              <div class="form-group">
+                <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);">
+                  <input type="checkbox" id="flt-ver-todos" />
+                  Ver trabalhos passados
+                </label>
+              </div>
+              <div class="form-group">
+                <button type="button" id="btn-filtrar-agenda" class="btn btn-gold">Aplicar filtros</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="agenda-list" class="cards-list">
+            <div class="glass-card empty-list">Carregando agenda...</div>
+          </div>
+        </section>
+
+        <!-- ABA 2: EXPERIÊNCIAS E RELATOS -->
+        <section id="tab-relatos" class="tab-panel" role="tabpanel">
+          <div class="notice-box" role="note">
+            <strong>Aviso:</strong> Os textos abaixo são relatos pessoais e subjetivos de vivências espirituais. Não constituem conselho médico, diagnóstico nem orientação psicológica.
+          </div>
+
+          <div id="relatos-list" class="cards-list">
+            <div class="glass-card empty-list">Carregando relatos...</div>
+          </div>
+        </section>
+
+        <!-- ABA 3: REDE DE APOIO -->
+        <section id="tab-apoio" class="tab-panel" role="tabpanel">
+          <div class="crisis-box" role="region" aria-label="Recursos de apoio em crise">
+            <h3>Recursos de apoio imediato e saúde mental</h3>
+            <p>
+              Se você ou alguém próximo estiver passando por sofrimento emocional intenso, desorganização ou crise após um trabalho, procure ajuda profissional imediatamente:
+            </p>
+            <ul>
+              <li><strong>CVV — Centro de Valorização da Vida:</strong> ligue <strong>188</strong> (gratuito, 24 horas) ou acesse o chat em <a href="https://cvv.org.br" target="_blank" rel="noopener noreferrer">cvv.org.br</a>.</li>
+              <li><strong>CAPS (Centro de Atenção Psicossocial):</strong> procure a unidade do SUS mais próxima da sua residência para acolhimento gratuito.</li>
+              <li><strong>Emergências médicas ou psiquiátricas:</strong> acione o SAMU (<strong>192</strong>) ou dirija-se a uma UPA / pronto-socorro.</li>
+            </ul>
+            <p class="crisis-note">
+              Este espaço é exclusivamente de apoio mútuo entre pares para integração pós-trabalho — não é terapia, atendimento psicológico nem serviço médico.
+            </p>
+          </div>
+
+          <div id="apoio-list" class="cards-list">
+            <div class="glass-card empty-list">Carregando mensagens da rede de apoio...</div>
+          </div>
+        </section>
+        <!-- ABA 4: PUBLICAR -->
+        <section id="tab-publicar" class="tab-panel" role="tabpanel">
+          <div class="notice-box" role="note" id="publicar-login-note">
+            <strong>Publicar exige conta Google.</strong> Use os formulários abaixo para divulgar um trabalho na agenda, compartilhar um relato de vivência ou pedir e oferecer apoio.
+          </div>
+
           <div class="glass-card panel-card" id="panel-pub-trabalho">
             <div class="panel-card-header">
               <h2>Publicar trabalho na agenda</h2>
-              <button type="button" id="toggle-agenda-form" class="btn btn-sm">Ocultar formulário</button>
             </div>
             <form id="form-trabalho">
               <div class="form-grid">
@@ -924,61 +1086,6 @@
             </form>
           </div>
 
-          <div class="glass-card panel-card">
-            <div class="panel-card-header">
-              <h3>Filtrar agenda</h3>
-            </div>
-            <div class="filter-bar">
-              <div class="form-group">
-                <label for="flt-estado">Estado (UF)</label>
-                <select id="flt-estado">
-                  <option value="">Todos</option>
-                  <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
-                  <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
-                  <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
-                  <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
-                  <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
-                  <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
-                  <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
-                  <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
-                  <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="flt-cidade">Cidade</label>
-                <input type="text" id="flt-cidade" placeholder="Digite a cidade..." />
-              </div>
-              <div class="form-group">
-                <label for="flt-data-inicio">De (data)</label>
-                <input type="date" id="flt-data-inicio" />
-              </div>
-              <div class="form-group">
-                <label for="flt-data-fim">Até (data)</label>
-                <input type="date" id="flt-data-fim" />
-              </div>
-              <div class="form-group">
-                <label class="checkbox-row" style="text-transform:none;letter-spacing:0;font-family:inherit;color:var(--text-main);">
-                  <input type="checkbox" id="flt-ver-todos" />
-                  Ver trabalhos passados
-                </label>
-              </div>
-              <div class="form-group">
-                <button type="button" id="btn-filtrar-agenda" class="btn btn-gold">Aplicar filtros</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="agenda-list" class="cards-list">
-            <div class="glass-card empty-list">Carregando agenda...</div>
-          </div>
-        </section>
-
-        <!-- ABA 2: EXPERIÊNCIAS E RELATOS -->
-        <section id="tab-relatos" class="tab-panel" role="tabpanel">
-          <div class="notice-box" role="note">
-            <strong>Aviso:</strong> Os textos abaixo são relatos pessoais e subjetivos de vivências espirituais. Não constituem conselho médico, diagnóstico nem orientação psicológica.
-          </div>
-
           <div class="glass-card panel-card" id="panel-pub-relato">
             <div class="panel-card-header">
               <h2>Compartilhar relato</h2>
@@ -1027,28 +1134,6 @@
             </form>
           </div>
 
-          <div id="relatos-list" class="cards-list">
-            <div class="glass-card empty-list">Carregando relatos...</div>
-          </div>
-        </section>
-
-        <!-- ABA 3: REDE DE APOIO -->
-        <section id="tab-apoio" class="tab-panel" role="tabpanel">
-          <div class="crisis-box" role="region" aria-label="Recursos de apoio em crise">
-            <h3>Recursos de apoio imediato e saúde mental</h3>
-            <p>
-              Se você ou alguém próximo estiver passando por sofrimento emocional intenso, desorganização ou crise após um trabalho, procure ajuda profissional imediatamente:
-            </p>
-            <ul>
-              <li><strong>CVV — Centro de Valorização da Vida:</strong> ligue <strong>188</strong> (gratuito, 24 horas) ou acesse o chat em <a href="https://cvv.org.br" target="_blank" rel="noopener noreferrer">cvv.org.br</a>.</li>
-              <li><strong>CAPS (Centro de Atenção Psicossocial):</strong> procure a unidade do SUS mais próxima da sua residência para acolhimento gratuito.</li>
-              <li><strong>Emergências médicas ou psiquiátricas:</strong> acione o SAMU (<strong>192</strong>) ou dirija-se a uma UPA / pronto-socorro.</li>
-            </ul>
-            <p class="crisis-note">
-              Este espaço é exclusivamente de apoio mútuo entre pares para integração pós-trabalho — não é terapia, atendimento psicológico nem serviço médico.
-            </p>
-          </div>
-
           <div class="glass-card panel-card" id="panel-pub-apoio">
             <div class="panel-card-header">
               <h2>Pedir ou oferecer apoio</h2>
@@ -1095,10 +1180,6 @@
                 <span id="msg-apoio" class="feedback-msg"></span>
               </div>
             </form>
-          </div>
-
-          <div id="apoio-list" class="cards-list">
-            <div class="glass-card empty-list">Carregando mensagens da rede de apoio...</div>
           </div>
         </section>
       </section>
@@ -1758,12 +1839,58 @@
       });
     });
 
-    /* Alternar formulário da agenda */
-    el.toggleAgendaForm.addEventListener("click", () => {
-      const hidden = el.formTrabalho.style.display === "none";
-      el.formTrabalho.style.display = hidden ? "block" : "none";
-      el.toggleAgendaForm.textContent = hidden ? "Ocultar formulário" : "Mostrar formulário";
-    });
+    /* Galeria visionária com efeito Ken Burns (obras do livro Diário de um Médium) */
+    (function initArtHero() {
+      const hero = document.getElementById("art-hero");
+      if (!hero) return;
+      const layers = Array.from(hero.querySelectorAll(".layer"));
+      if (layers.length < 2) return;
+      const imgs = [
+        "ayah-art/01.jpg", "ayah-art/02.jpg", "ayah-art/03.jpg", "ayah-art/04.jpg",
+        "ayah-art/05.jpg", "ayah-art/06.jpg", "ayah-art/07.jpg", "ayah-art/08.jpg",
+        "ayah-art/09.jpg", "ayah-art/10.jpg"
+      ];
+      // embaralha a ordem para não gravar sempre a mesma sequência
+      for (let k = imgs.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [imgs[k], imgs[j]] = [imgs[j], imgs[k]];
+      }
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const anims = ["kb-in", "kb-out"];
+      let cur = 0, step = 0;
+      function show(n) {
+        const next = layers[(cur + 1) % 2];
+        const src = imgs[n % imgs.length];
+        const pre = new Image();
+        pre.onload = () => {
+          next.style.backgroundImage = `url("${src}")`;
+          if (!reduce) {
+            const a = anims[n % 2];
+            next.style.animation = "none";
+            void next.offsetWidth;
+            next.style.animation = `${a} 9s ease-in-out forwards`;
+          }
+          next.classList.add("show");
+          layers[cur].classList.remove("show");
+          cur = (cur + 1) % 2;
+        };
+        pre.onerror = () => {}; // falha de rede: mantém o quadro atual
+        pre.src = src;
+      }
+      show(0);
+      if (imgs.length > 1) {
+        setInterval(() => { step = (step + 1) % imgs.length; show(step); }, 7000);
+      }
+    })();
+
+    /* Botão de alternar formulário da agenda foi removido na reorganização de abas */
+    if (el.toggleAgendaForm) {
+      el.toggleAgendaForm.addEventListener("click", () => {
+        const hidden = el.formTrabalho.style.display === "none";
+        el.formTrabalho.style.display = hidden ? "block" : "none";
+        el.toggleAgendaForm.textContent = hidden ? "Ocultar formulário" : "Mostrar formulário";
+      });
+    }
 
     /* Sessão logada */
     function enterApp(userObj, apelido) {
@@ -2320,7 +2447,7 @@
       }
     }
 
-    const EDIT_TAB = { trabalhos: "agenda", relatos: "relatos", apoio: "apoio" };
+    const EDIT_TAB = { trabalhos: "publicar", relatos: "publicar", apoio: "publicar" };
     const EDIT_PANEL = { trabalhos: "panel-pub-trabalho", relatos: "panel-pub-relato", apoio: "panel-pub-apoio" };
 
     document.addEventListener("click", async (evt) => {
