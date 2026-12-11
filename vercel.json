@@ -40,6 +40,18 @@
       "has": [{ "type": "host", "value": "tapecaria-divina.vercel.app" }],
       "destination": "/tapecaria.html",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "gira-de-luz.vercel.app" }],
+      "destination": "/umbanda.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "luz-da-razao.vercel.app" }],
+      "destination": "/espiritismo.html",
+      "permanent": false
     }
   ],
   "headers": [
