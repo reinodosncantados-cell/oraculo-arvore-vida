@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animais do Poder</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);min-height:100%;overflow-x:hidden;
+    background:
+      radial-gradient(1100px 650px at 50% -8%, #1d2a22 0%, transparent 60%),
+      radial-gradient(900px 560px at 15% 112%, #142a2a 0%, transparent 55%),
+      radial-gradient(900px 560px at 85% 115%, #2a2016 0%, transparent 55%),
+      linear-gradient(180deg,#0b100d,#0a0b10)}
+  .wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 18px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.7);margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.5)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho-fosco);margin-top:8px}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px}
+  .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 30px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.35),0 2px 6px rgba(0,0,0,.6)}
+  .btn.ghost{background:none;color:var(--ouro-claro);border:1px solid rgba(217,180,90,.5);box-shadow:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:6px}
+  .animal-card{cursor:pointer;border:1px solid rgba(217,180,90,.3);border-radius:12px;overflow:hidden;background:#14110c;transition:transform .16s,border-color .16s}
+  .animal-card:hover{transform:translateY(-3px);border-color:var(--ouro)}
+  .animal-card .foto{aspect-ratio:3/4;background-size:cover;background-position:center;background-color:#1a1f1a;display:flex;align-items:center;justify-content:center}
+  .animal-card .foto.sem{background:radial-gradient(circle at 50% 35%, #2a2416, #10140f);color:var(--ouro-fosco);font-size:30px}
+  .animal-card .nm{padding:9px 8px;text-align:center;font-family:'Cinzel',Georgia,serif;font-size:13.5px;color:var(--ouro-claro);letter-spacing:.5px}
+  /* pagina do animal */
+  .retrato{width:100%;max-width:420px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid rgba(217,180,90,.3);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .retrato img{width:100%;display:block}
+  .retrato.sem{aspect-ratio:3/4;background:radial-gradient(circle at 50% 35%, #2a2416, #10140f);display:flex;align-items:center;justify-content:center;color:var(--ouro-fosco);font-size:54px}
+  .animal-nome{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:28px;color:var(--ouro-claro);letter-spacing:1px;margin-top:16px}
+  .animal-elem{text-align:center;font-style:italic;color:var(--ouro);font-size:14px;margin-top:3px}
+  .animal-poder{text-align:center;color:var(--pergaminho-fosco);font-size:15px;margin-top:4px}
+  .leituras{max-width:560px;margin:18px auto 0}
+  .leitura{background:rgba(14,17,13,.72);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 17px;margin:11px 0;line-height:1.6;font-size:15.5px}
+  .leitura b{color:var(--ouro-claro);font-family:'Cinzel',Georgia,serif;font-weight:400;letter-spacing:.3px}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:18px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .sorteio-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+<script>
+const CODE="constelacao";
+const ANIMAIS=[
+ {s:"onca",n:"Onça-pintada",e:"Terra",p:"a força silenciosa da noite",img:1},
+ {s:"lobo",n:"Lobo",e:"Ar e inverno",p:"o instinto e a lealdade",img:1},
+ {s:"urso",n:"Urso",e:"Terra",p:"a força e a cura interior",img:1},
+ {s:"aguia",n:"Águia",e:"Ar",p:"a visão do alto",img:1},
+ {s:"coruja",n:"Coruja",e:"Noite",p:"a sabedoria e o mistério",img:1},
+ {s:"serpente",n:"Serpente",e:"Fogo e terra",p:"a transmutação e a cura",img:1},
+ {s:"cervo",n:"Cervo",e:"Floresta",p:"a gentileza e a renovação",img:1},
+ {s:"raposa",n:"Raposa",e:"Bosque",p:"a astúcia e a adaptação",img:0},
+ {s:"corvo",n:"Corvo",e:"Céu",p:"a magia e a mensagem",img:0},
+ {s:"beija-flor",n:"Beija-flor",e:"Ar",p:"a alegria e o instante",img:0},
+ {s:"borboleta",n:"Borboleta",e:"Ar",p:"a transformação da alma",img:0},
+ {s:"tartaruga",n:"Tartaruga",e:"Terra",p:"a paciência e a ancestralidade",img:0},
+ {s:"golfinho",n:"Golfinho",e:"Água",p:"a harmonia e o brincar",img:0},
+ {s:"baleia",n:"Baleia",e:"Água",p:"a memória ancestral",img:0},
+ {s:"cavalo",n:"Cavalo",e:"Pradaria",p:"a liberdade e a força vital",img:0},
+ {s:"aranha",n:"Aranha",e:"Teia",p:"a criação e o destino",img:0},
+ {s:"gaviao",n:"Gavião",e:"Ar",p:"o foco e a clareza",img:0},
+ {s:"condor",n:"Condor",e:"Ar",p:"a ponte entre a terra e o céu",img:0},
+ {s:"puma",n:"Puma",e:"Montanha",p:"a liderança e a coragem",img:0},
+ {s:"bisao",n:"Bisão",e:"Terra",p:"a abundância e a gratidão",img:0},
+ {s:"jacare",n:"Jacaré",e:"Água e terra",p:"o instinto primal",img:0},
+ {s:"sapo",n:"Sapo",e:"Água",p:"a limpeza e a renovação",img:0},
+ {s:"abelha",n:"Abelha",e:"Flores",p:"a comunidade e o trabalho",img:0},
+ {s:"cisne",n:"Cisne",e:"Água",p:"a graça e a intuição",img:0},
+ {s:"libelula",n:"Libélula",e:"Ar e água",p:"a mudança e a ilusão",img:0},
+ {s:"morcego",n:"Morcego",e:"Caverna",p:"o renascimento e a travessia",img:0},
+ {s:"lontra",n:"Lontra",e:"Água",p:"a leveza e o fluir",img:0},
+ {s:"leao",n:"Leão",e:"Fogo",p:"a soberania e a coragem",img:0},
+ {s:"elefante",n:"Elefante",e:"Terra",p:"a memória e a sabedoria",img:0}
+];
+const AMAP={}; ANIMAIS.forEach(a=>AMAP[a.s]=a);
+const app=document.getElementById("app");
+const leituraCache={};
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function fmtBold(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
+
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptLeituras(a){
+  return `Você apresenta o animal de poder ${a.n} (elemento ${a.e}; palavra-chave: ${a.p}) tal como diferentes tradições espirituais o leem, em português do Brasil.
+Para cada tradição que de fato reconhece este animal, escreva uma leitura curta (2 a 3 frases) do seu poder e do seu significado, citando a tradição.
+Considere, quando fizer sentido: xamanismo amazônico, xamanismo andino, tradições indígenas norte-americanas, tradição celta e europeia, e a Umbanda (a leitura pelo caboclo), além de outras que realmente couberem.
+Não afirme que o animal pertence a uma única linha; cada tradição o lê à sua maneira. Seja respeitoso e preciso, sem exotizar nem inventar.
+Formato: para cada tradição, um parágrafo que começa com o nome da tradição em negrito seguido de dois-pontos, assim: **Xamanismo amazônico:** a leitura aqui. Uma linha em branco entre as tradições. Não use travessão.`;
+}
+
+function render(){
+  if(S.tela==="home")renderHome();
+  else if(S.tela==="indice")renderIndice();
+  else if(S.tela==="animal")renderAnimal();
+  else if(S.tela==="sorteio")renderSorteio();
+  window.scrollTo(0,0);
+}
+const S={tela:"home"};
+function cab(sub){return `<div class="crista">✦</div><h1>Animais do Poder</h1><p class="sub">${sub||"Cada bicho, muitas tradições, um espelho"}</p><div class="divisor"></div>`;}
+
+function renderHome(){
+  app.innerHTML=cab()+`
+   <div class="acoes">
+     <button class="btn" id="b-ind">Índice dos animais</button>
+     <button class="btn ghost" id="b-sort">✶ Sortear um animal</button>
+   </div>
+   <p class="nota-rodape">Um animal de poder não pertence a uma só linha: cada tradição o lê à sua maneira. Material simbólico de estudo e inspiração.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("b-ind").onclick=()=>{S.tela="indice";render();};
+  document.getElementById("b-sort").onclick=()=>{S.tela="sorteio";S.sorteado=null;render();};
+}
+function cardFoto(a){
+  return a.img? `<div class="foto" style="background-image:url('animais-art/${a.s}.jpg')"></div>`
+              : `<div class="foto sem">✦</div>`;
+}
+function renderIndice(){
+  app.innerHTML=cab("Índice")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="grade" id="grade">
+      ${ANIMAIS.map(a=>`<div class="animal-card" data-s="${a.s}">${cardFoto(a)}<div class="nm">${esc(a.n)}</div></div>`).join("")}
+    </div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("grade").addEventListener("click",e=>{const c=e.target.closest(".animal-card");if(!c)return;S.animal=c.dataset.s;S.volta="indice";S.tela="animal";render();});
+}
+async function renderAnimal(){
+  const a=AMAP[S.animal];
+  app.innerHTML=cab("")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ ${S.volta==="sorteio"?"sortear de novo":"voltar ao índice"}</span><span></span></div>
+    <div class="retrato ${a.img?'':'sem'}">${a.img?`<img src="animais-art/${a.s}.jpg" alt="${esc(a.n)}">`:'✦'}</div>
+    <div class="animal-nome">${esc(a.n)}</div>
+    <div class="animal-elem">Elemento: ${esc(a.e)}</div>
+    <div class="animal-poder">${esc(a.p)}</div>
+    <div class="leituras" id="leituras"><div class="carregando"><span class="pulsa">as tradições falam deste animal...</span></div></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>{S.tela=(S.volta==="sorteio")?"sorteio":"indice";if(S.volta==="sorteio")S.sorteado=null;render();};
+  const alvo=document.getElementById("leituras");
+  try{
+    let txt=leituraCache[a.s];
+    if(!txt){txt=await chamaProxy(promptLeituras(a));leituraCache[a.s]=txt;}
+    const blocos=txt.split(/\n\s*\n/).filter(b=>b.trim());
+    alvo.innerHTML=blocos.map(b=>`<div class="leitura">${fmtBold(b.trim())}</div>`).join("");
+  }catch(err){alvo.innerHTML=`<div class="leitura">As leituras não puderam ser trazidas agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+}
+function renderSorteio(){
+  if(S.sorteado){S.animal=S.sorteado;S.volta="sorteio";S.tela="animal";render();return;}
+  app.innerHTML=cab("Sorteio")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="sorteio-area">
+      <p class="sub" style="margin-bottom:24px;font-size:17px">Aquiete-se, respire, e deixe um animal se apresentar a você.</p>
+      <button class="btn" id="lancar">✶ CHAMAR UM ANIMAL</button>
+    </div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("lancar").onclick=()=>{
+    const pool=ANIMAIS.filter(a=>a.img); const fonte=pool.length?pool:ANIMAIS;
+    S.sorteado=fonte[Math.floor(Math.random()*fonte.length)].s; render();
+  };
+}
+render();
+</script>
+</body>
+</html>

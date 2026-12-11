@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapeçaria Divina</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+
+  :root{
+    --fundo:#0a0820;
+    --fundo2:#140b2b;
+    --ouro:#d9b45a;
+    --ouro-claro:#f0d58a;
+    --ouro-fosco:#8a6d2f;
+    --rubi:#7a1f3d;
+    --safira:#1f3f7a;
+    --esmeralda:#1d5a48;
+    --ametista:#4a2a6b;
+    --pergaminho:#ece0c8;
+    --pergaminho-fosco:#b9ab8d;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html,body{height:100%}
+
+  body{
+    font-family:'EB Garamond',Garamond,Georgia,serif;
+    color:var(--pergaminho);
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #2a1a4d 0%, transparent 60%),
+      radial-gradient(900px 600px at 15% 110%, #12324a 0%, transparent 55%),
+      radial-gradient(900px 600px at 85% 115%, #3a1330 0%, transparent 55%),
+      linear-gradient(180deg,var(--fundo) 0%, var(--fundo2) 100%);
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 20px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* campo de estrelas */
+  .estrelas{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .estrelas::before,.estrelas::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 22%, #fff 50%, transparent),
+      radial-gradient(1.2px 1.2px at 32% 68%, #fff 50%, transparent),
+      radial-gradient(1px 1px at 58% 14%, #fff 50%, transparent),
+      radial-gradient(1.6px 1.6px at 74% 52%, #fff 50%, transparent),
+      radial-gradient(1px 1px at 88% 30%, #fff 50%, transparent),
+      radial-gradient(1.2px 1.2px at 46% 86%, #fff 50%, transparent),
+      radial-gradient(1px 1px at 22% 48%, #fff 50%, transparent),
+      radial-gradient(1.3px 1.3px at 66% 80%, #fff 50%, transparent);
+    opacity:.5;
+    animation:cintila 6s ease-in-out infinite alternate;
+  }
+  .estrelas::after{opacity:.28;transform:scale(1.6) rotate(8deg);animation-delay:2.5s}
+  @keyframes cintila{from{opacity:.22}to{opacity:.6}}
+
+  /* Árvore da Vida ao fundo */
+  .arvore-fundo{
+    position:fixed;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:min(520px,78vw);
+    opacity:.14;
+    z-index:0;
+    filter:drop-shadow(0 0 14px rgba(217,180,90,.5));
+    animation:respira 9s ease-in-out infinite alternate;
+  }
+  @keyframes respira{from{opacity:.10}to{opacity:.19}}
+
+  .moldura{
+    position:relative;
+    z-index:2;
+    width:min(620px,100%);
+    padding:46px 40px 40px;
+    text-align:center;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(74,42,107,.35), transparent 70%),
+      rgba(10,8,32,.55);
+    border:1px solid rgba(217,180,90,.42);
+    border-radius:4px;
+    box-shadow:
+      0 0 0 1px rgba(217,180,90,.14) inset,
+      0 0 60px rgba(0,0,0,.6),
+      0 0 40px rgba(74,42,107,.3);
+    backdrop-filter:blur(2px);
+  }
+  /* cantos ornamentais */
+  .moldura::before,.moldura::after{
+    content:"";position:absolute;width:30px;height:30px;
+    border:2px solid var(--ouro);opacity:.75;
+  }
+  .moldura::before{top:10px;left:10px;border-right:0;border-bottom:0}
+  .moldura::after{bottom:10px;right:10px;border-left:0;border-top:0}
+
+  .crista{
+    font-size:26px;color:var(--ouro-claro);
+    letter-spacing:6px;margin-bottom:14px;
+    text-shadow:0 0 18px rgba(217,180,90,.7);
+  }
+
+  h1{
+    font-family:'Cinzel','Trajan Pro',Georgia,serif;
+    font-weight:400;
+    font-size:clamp(30px,6vw,46px);
+    letter-spacing:3px;
+    color:var(--ouro-claro);
+    text-shadow:0 0 24px rgba(217,180,90,.55), 0 2px 2px rgba(0,0,0,.6);
+    line-height:1.1;
+  }
+
+  .subtitulo{
+    font-style:italic;
+    font-size:clamp(15px,2.4vw,18px);
+    color:var(--pergaminho-fosco);
+    margin-top:12px;
+    letter-spacing:.5px;
+  }
+
+  .divisor{
+    width:160px;height:18px;margin:26px auto 30px;
+    background:
+      radial-gradient(circle at 50% 50%, var(--ouro) 0 2px, transparent 3px);
+    position:relative;
+  }
+  .divisor::before{
+    content:"";position:absolute;top:50%;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--ouro-fosco) 20%,var(--ouro) 50%,var(--ouro-fosco) 80%,transparent);
+    transform:translateY(-50%);
+  }
+  .divisor::after{
+    content:"✦";position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-55%);
+    color:var(--ouro-claro);font-size:15px;
+    text-shadow:0 0 12px rgba(217,180,90,.8);
+    background:var(--fundo2);padding:0 10px;
+  }
+
+  .campo{
+    position:relative;margin:0 auto;max-width:520px;
+  }
+  textarea{
+    width:100%;min-height:92px;resize:none;
+    font-family:inherit;font-size:19px;line-height:1.5;
+    color:var(--pergaminho);
+    background:rgba(8,6,24,.6);
+    border:1px solid rgba(217,180,90,.5);
+    border-radius:3px;
+    padding:18px 20px;
+    outline:none;
+    box-shadow:0 0 22px rgba(0,0,0,.4) inset;
+  }
+  textarea::placeholder{color:rgba(185,171,141,.6);font-style:italic}
+  textarea:focus{
+    border-color:var(--ouro);
+    box-shadow:0 0 22px rgba(0,0,0,.4) inset, 0 0 18px rgba(217,180,90,.35);
+  }
+
+  .consultar{
+    margin-top:22px;
+    font-family:'Cinzel',Georgia,serif;
+    font-size:16px;letter-spacing:3px;
+    color:#1a1430;
+    background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));
+    border:none;border-radius:3px;
+    padding:14px 42px;
+    cursor:pointer;
+    box-shadow:0 0 24px rgba(217,180,90,.4), 0 2px 6px rgba(0,0,0,.5);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .consultar:hover{transform:translateY(-1px);box-shadow:0 0 34px rgba(217,180,90,.65)}
+
+  .linhas-rotulo{
+    margin-top:34px;font-size:14px;letter-spacing:1px;
+    color:var(--pergaminho-fosco);text-transform:uppercase;
+  }
+  .linhas{
+    display:flex;flex-wrap:wrap;gap:9px;justify-content:center;
+    margin-top:14px;
+  }
+  .linha{
+    font-size:14.5px;letter-spacing:.6px;
+    color:var(--pergaminho);
+    padding:7px 15px;border-radius:20px;
+    border:1px solid rgba(217,180,90,.38);
+    background:rgba(255,255,255,.02);
+    cursor:pointer;transition:all .15s ease;
+  }
+  .linha:hover{border-color:var(--ouro);color:var(--ouro-claro);background:rgba(217,180,90,.08)}
+  .linha[data-cor="k"]{box-shadow:0 0 0 1px rgba(240,213,138,.0)}
+  .linha.oraculo{
+    font-style:italic;
+    border-style:dashed;
+    color:var(--ouro-claro);
+    border-color:var(--ouro);
+  }
+
+  .rodape{
+    margin-top:30px;font-size:12.5px;letter-spacing:.5px;
+    color:rgba(185,171,141,.5);font-style:italic;
+  }
+</style>
+</head>
+<body>
+  <div class="estrelas"></div>
+
+  <svg class="arvore-fundo" viewBox="0 0 300 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke="#d9b45a" stroke-width="1.1" opacity="0.9">
+      <!-- caminhos -->
+      <line x1="150" y1="40" x2="230" y2="100"/>
+      <line x1="150" y1="40" x2="70"  y2="100"/>
+      <line x1="150" y1="40" x2="150" y2="240"/>
+      <line x1="230" y1="100" x2="70" y2="100"/>
+      <line x1="230" y1="100" x2="150" y2="240"/>
+      <line x1="230" y1="100" x2="230" y2="200"/>
+      <line x1="70"  y1="100" x2="150" y2="240"/>
+      <line x1="70"  y1="100" x2="70"  y2="200"/>
+      <line x1="230" y1="200" x2="70"  y2="200"/>
+      <line x1="230" y1="200" x2="150" y2="240"/>
+      <line x1="230" y1="200" x2="230" y2="320"/>
+      <line x1="70"  y1="200" x2="150" y2="240"/>
+      <line x1="70"  y1="200" x2="70"  y2="320"/>
+      <line x1="150" y1="240" x2="230" y2="320"/>
+      <line x1="150" y1="240" x2="70"  y2="320"/>
+      <line x1="150" y1="240" x2="150" y2="360"/>
+      <line x1="230" y1="320" x2="70"  y2="320"/>
+      <line x1="230" y1="320" x2="150" y2="360"/>
+      <line x1="70"  y1="320" x2="150" y2="360"/>
+      <line x1="230" y1="320" x2="150" y2="440"/>
+      <line x1="70"  y1="320" x2="150" y2="440"/>
+      <line x1="150" y1="360" x2="150" y2="440"/>
+    </g>
+    <g fill="#140b2b" stroke="#f0d58a" stroke-width="1.6">
+      <!-- sefirot -->
+      <circle cx="150" cy="40"  r="13"/>
+      <circle cx="230" cy="100" r="13"/>
+      <circle cx="70"  cy="100" r="13"/>
+      <circle cx="230" cy="200" r="13"/>
+      <circle cx="70"  cy="200" r="13"/>
+      <circle cx="150" cy="240" r="13"/>
+      <circle cx="230" cy="320" r="13"/>
+      <circle cx="70"  cy="320" r="13"/>
+      <circle cx="150" cy="360" r="13"/>
+      <circle cx="150" cy="440" r="15"/>
+    </g>
+  </svg>
+
+  <main class="moldura">
+    <div class="crista">✦</div>
+    <h1>Tapeçaria Divina</h1>
+    <p class="subtitulo">Seis linhas do sagrado. Uma só pergunta.</p>
+
+    <div class="divisor"></div>
+
+    <div class="campo">
+      <textarea placeholder="Faça sua pergunta ao oráculo..."></textarea>
+      <br>
+      <button class="consultar">CONSULTAR</button>
+    </div>
+
+    <p class="linhas-rotulo">Escolha uma linha, ou deixe o oráculo indicar</p>
+    <div class="linhas">
+      <span class="linha oraculo">deixe o oráculo escolher</span>
+      <span class="linha">Kardecismo</span>
+      <span class="linha">Umbanda</span>
+      <span class="linha">Xamanismo</span>
+      <span class="linha">Crística</span>
+      <span class="linha">Kabbalah</span>
+      <span class="linha">Contato estelar</span>
+    </div>
+
+    <p class="rodape">A revelação vem com a sua fonte. Nenhuma linha é a única.</p>
+  </main>
+</body>
+</html>

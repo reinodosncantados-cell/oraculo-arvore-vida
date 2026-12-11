@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árvore da Vida</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);min-height:100%;
+    background:
+      radial-gradient(1100px 650px at 50% -8%, #2a1a4d 0%, transparent 60%),
+      radial-gradient(900px 560px at 12% 112%, #12324a 0%, transparent 55%),
+      radial-gradient(900px 560px at 88% 115%, #3a1330 0%, transparent 55%),
+      linear-gradient(180deg,#0a0820,#140b2b);
+    display:flex;flex-direction:column;align-items:center;padding:34px 16px 48px;overflow-x:hidden}
+  .estrelas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:
+      radial-gradient(1.3px 1.3px at 14% 20%,#fff,transparent),
+      radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),
+      radial-gradient(1px 1px at 60% 12%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),
+      radial-gradient(1px 1px at 88% 28%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),
+      radial-gradient(1px 1px at 22% 46%,#fff,transparent)}
+  .topo{position:relative;z-index:2;text-align:center;margin-bottom:10px}
+  .eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro)}
+  h1{font-family:'Cinzel','Trajan Pro',serif;font-weight:400;font-size:clamp(30px,7vw,46px);letter-spacing:2px;
+    color:var(--ouro-claro);text-shadow:0 0 24px rgba(217,180,90,.55);margin-top:6px}
+  .subtitle{font-style:italic;color:var(--pergaminho-fosco);margin-top:6px;font-size:15px}
+  /* orbita circular */
+  .orbita{position:relative;z-index:2;width:min(92vw,560px);aspect-ratio:1;margin:8px auto 0}
+  .arvore{position:absolute;inset:8%;z-index:1;opacity:.9;filter:drop-shadow(0 0 22px rgba(217,180,90,.4))}
+  .prov{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-size:10px;letter-spacing:1px;
+    color:var(--ouro);opacity:.4;text-transform:uppercase;z-index:3}
+  .fruto{position:absolute;transform:translate(-50%,-50%);z-index:3;text-decoration:none;
+    display:flex;flex-direction:column;align-items:center;gap:6px;width:112px;text-align:center}
+  .orbe{width:clamp(54px,15vw,74px);height:clamp(54px,15vw,74px);border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, rgba(240,213,138,.95), rgba(217,180,90,.5) 45%, rgba(74,42,107,.35) 100%);
+    border:1px solid rgba(240,213,138,.6);box-shadow:0 0 22px rgba(217,180,90,.5),inset 0 0 14px rgba(255,245,210,.4);
+    display:flex;align-items:center;justify-content:center;font-size:20px;color:#1a1430;
+    transition:transform .2s,box-shadow .2s}
+  .fruto:hover .orbe{transform:scale(1.1);box-shadow:0 0 34px rgba(217,180,90,.85)}
+  .fr-nome{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.5px;color:var(--ouro-claro);
+    line-height:1.2;text-shadow:0 1px 6px #000}
+  .centro-selo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;pointer-events:none}
+  footer{position:relative;z-index:2;margin-top:30px;text-align:center;color:var(--pergaminho-fosco);font-size:13px}
+  footer a{color:var(--ouro);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="estrelas"></div>
+  <div class="topo">
+    <div class="eyebrow">Ecossistema espiritual</div>
+    <h1>Árvore da Vida</h1>
+    <p class="subtitle">Cada caminho, um fruto da mesma árvore.</p>
+  </div>
+
+  <div class="orbita" id="orbita">
+    <!-- árvore provisória (SVG); será trocada pela imagem mística -->
+    <svg class="arvore" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><radialGradient id="glow" cx="50%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="#f0d58a" stop-opacity=".5"/><stop offset="100%" stop-color="#f0d58a" stop-opacity="0"/>
+      </radialGradient></defs>
+      <circle cx="200" cy="165" r="150" fill="url(#glow)"/>
+      <g stroke="#d9b45a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".92">
+        <path d="M200 360 L200 180"/>
+        <path d="M200 250 C170 230 150 210 120 150"/>
+        <path d="M200 250 C230 230 250 210 280 150"/>
+        <path d="M200 210 C180 195 165 180 150 120"/>
+        <path d="M200 210 C220 195 235 180 250 120"/>
+        <path d="M200 185 C195 160 198 140 200 95"/>
+        <path d="M120 150 C110 135 105 120 100 100"/>
+        <path d="M280 150 C290 135 295 120 300 100"/>
+        <path d="M150 120 C145 108 143 98 140 85"/>
+        <path d="M250 120 C255 108 257 98 260 85"/>
+        <path d="M200 360 C180 360 165 356 150 350"/>
+        <path d="M200 360 C220 360 235 356 250 350"/>
+      </g>
+      <g fill="#140b2b" stroke="#f0d58a" stroke-width="2" opacity=".85">
+        <circle cx="100" cy="98" r="7"/><circle cx="140" cy="83" r="6"/><circle cx="200" cy="92" r="8"/>
+        <circle cx="260" cy="83" r="6"/><circle cx="300" cy="98" r="7"/><circle cx="150" cy="118" r="5"/><circle cx="250" cy="118" r="5"/>
+      </g>
+    </svg>
+    <div class="prov">árvore provisória</div>
+    <!-- frutos inseridos por JS -->
+  </div>
+
+  <footer>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></footer>
+
+<script>
+  const FRUTOS=[
+    {nome:"Círculo da Floresta",sig:"🜂",href:"https://circulo-da-floresta.vercel.app"},
+    {nome:"Constelação Familiar",sig:"✶",href:"https://constelacao-hellinger.vercel.app"},
+    {nome:"Mesa do Constelador",sig:"◈",href:"https://mesa-do-constelador.vercel.app"},
+    {nome:"Ervas e Cristais",sig:"❧",href:"https://ervas-e-cristais.vercel.app"},
+    {nome:"Oráculo da Árvore",sig:"☉",href:"https://oraculo-arvore-vida.vercel.app/"},
+    {nome:"Tapeçaria Divina",sig:"✦",href:"https://tapecaria-divina.vercel.app"},
+    {nome:"Livros",sig:"❂",href:"https://linktr.ee/thiagocrodrigues.livros"}
+  ];
+  const orb=document.getElementById("orbita");
+  FRUTOS.forEach(f=>{
+    const a=document.createElement("a");a.className="fruto";a.href=f.href;a.target="_blank";a.rel="noopener";
+    a.innerHTML=`<span class="orbe">${f.sig}</span><span class="fr-nome">${f.nome}</span>`;
+    orb.appendChild(a);
+  });
+  function posiciona(){
+    const frs=orb.querySelectorAll(".fruto");const n=frs.length;const R=44; // % do raio
+    frs.forEach((el,i)=>{
+      const ang=(-90 + i*(360/n))*Math.PI/180;
+      el.style.left=(50+R*Math.cos(ang))+"%";
+      el.style.top=(50+R*Math.sin(ang))+"%";
+    });
+  }
+  posiciona();window.addEventListener("resize",posiciona);
+</script>
+</body>
+</html>
