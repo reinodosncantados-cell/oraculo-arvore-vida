@@ -34,6 +34,12 @@
       "has": [{ "type": "host", "value": "ervas-e-cristais.vercel.app" }],
       "destination": "/ervas.html",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "tapecaria-divina.vercel.app" }],
+      "destination": "/tapecaria.html",
+      "permanent": false
     }
   ],
   "headers": [
