@@ -52,6 +52,12 @@
       "has": [{ "type": "host", "value": "luz-da-razao.vercel.app" }],
       "destination": "/espiritismo.html",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "animais-do-poder.vercel.app" }],
+      "destination": "/animais.html",
+      "permanent": false
     }
   ],
   "headers": [
