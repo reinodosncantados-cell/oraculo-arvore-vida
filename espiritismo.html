@@ -140,7 +140,7 @@ function render(){
   const r={home:renderHome,doutrina:renderDoutrina,principios:renderLista,mediunidade:renderLista,obras:renderLista,mitos:renderMitos,tutor:renderTutor}[S.tela];
   r(); window.scrollTo(0,0);
 }
-function cab(sub){return `<div class="crista">✦</div><h1>Luz da Razão</h1><p class="sub">${sub||"Conhecer o Espiritismo"}</p><div class="divisor"></div>`;}
+function cab(sub){return `<div class="crista">✦</div><h1>Luz da Razão <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Espiritismo)</span></h1><p class="sub">${sub||"Conhecer o Espiritismo"}</p><div class="divisor"></div>`;}
 function volta(){document.getElementById("volta").onclick=()=>{S.tela="home";render();};}
 
 function renderHome(){

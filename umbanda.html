@@ -154,7 +154,7 @@ function render(){
   const r={home:renderHome,doutrina:renderDoutrina,entidades:renderEntidades,praticas:renderPraticas,pontos:renderPBS,mitos:renderMitos,tutor:renderTutor}[S.tela];
   r(); window.scrollTo(0,0);
 }
-function cab(sub){return `<div class="crista">✦</div><h1>Gira de Luz</h1><p class="sub">${sub||"Conhecer e compreender a Umbanda"}</p><div class="divisor"></div>`;}
+function cab(sub){return `<div class="crista">✦</div><h1>Gira de Luz <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Umbanda)</span></h1><p class="sub">${sub||"Conhecer e compreender a Umbanda"}</p><div class="divisor"></div>`;}
 function volta(){document.getElementById("volta").onclick=()=>{S.tela="home";render();};}
 
 function renderHome(){
