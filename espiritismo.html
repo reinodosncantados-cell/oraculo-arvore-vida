@@ -197,6 +197,7 @@ const QUIZ=[
  {q:"A obsessão, no Espiritismo, trata-se pela:",ops:["Magia","Desobsessão: prece, esclarecimento e reforma íntima","Oferenda","Medicação apenas"],ok:1,ex:"A desobsessão une prece, esclarecimento do espírito obsessor e reforma íntima do obsidiado."},
  {q:"O marco dos fenômenos mediúnicos modernos foi:",ops:["Hydesville, 1848","Paris, 1857","Niterói, 1908","Roma, 1869"],ok:0,ex:"Os fenômenos de Hydesville, em 1848, marcam o início do espiritismo moderno."}
 ];
+const QUIZ_TEMAS=["História e codificação","História e codificação","Fundamentos","Fundamentos","Mediunidade","Fundamentos","Mediunidade","História e codificação","Moral","Fundamentos","Mediunidade","História e codificação"];
 
 const app=document.getElementById("app");
 const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
@@ -229,7 +230,7 @@ function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{
 
 function render(){
   _pushHist();
-  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,principios:renderLista,codificacao:renderLista,leis:renderLista,mediunidade:renderLista,aprof:renderLista,obras:renderLista,glossario:renderGlossario,mitos:renderMitos,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor}[S.tela];
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,principios:renderLista,codificacao:renderLista,leis:renderLista,mediunidade:renderLista,aprof:renderLista,obras:renderLista,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor}[S.tela];
   r(); window.scrollTo(0,0);
 }
 function cab(sub){return `<div class="crista">✦</div><h1>Luz da Razão <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Espiritismo)</span></h1><p class="sub">${sub||"Conhecer o Espiritismo"}</p><div class="divisor"></div>`;}
@@ -247,6 +248,7 @@ function renderHome(){
    ["aprof","❖","Aprofundamento","Escala dos espíritos, perispírito, provas, obsessão."],
    ["obras","☽","Figuras e obras","Kardec, Chico Xavier e as obras básicas."],
    ["glossario","✹","Glossário","Os termos próprios do Espiritismo."],
+   ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
    ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos."],
    ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
    ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
@@ -310,16 +312,43 @@ function renderTrilha(){setBg(ARTE);
   volta();
   document.getElementById("tlist").addEventListener("click",e=>{const n=e.target.closest(".trilha-passo");if(!n)return;S.tela=TRILHA[+n.dataset.i].tela;render();});}
 function renderQuiz(){setBg(ARTE);
-  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <p class="sub" style="margin-bottom:12px">toque na resposta; a explicação aparece em seguida</p>
-    <div id="qlist">${QUIZ.map((q,i)=>`<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${i+1}. ${esc(q.q)}</h3>
+  if(!S.quizTema){
+    const temas=[...new Set(QUIZ_TEMAS)];
+    app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <p class="sub" style="margin-bottom:12px">escolha um tema, ou responda a todos</p>
+      <div class="menu">
+        <div class="mcard" data-tema="__all"><div class="mt">Todos os temas</div><div class="md">${QUIZ.length} perguntas</div></div>
+        ${temas.map(t=>`<div class="mcard" data-tema="${esc(t)}"><div class="mt">${esc(t)}</div><div class="md">${QUIZ_TEMAS.filter(x=>x===t).length} perguntas</div></div>`).join("")}
+      </div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    volta();
+    document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.quizTema=c.dataset.tema;render();});
+    return;
+  }
+  const alvo=S.quizTema,idxs=QUIZ.map((q,i)=>i).filter(i=>alvo==="__all"||QUIZ_TEMAS[i]===alvo);
+  const titulo=alvo==="__all"?"Todos os temas":alvo;
+  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="vtema">temas ›</span></div>
+    <p class="sub" style="margin-bottom:12px">${esc(titulo)}: toque na resposta e a explicação aparece em seguida</p>
+    <div id="qlist">${idxs.map((i,k)=>{const q=QUIZ[i];return `<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>
        <div>${q.ops.map((o,j)=>`<button class="qop" data-i="${i}" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid rgba(217,180,90,.3);background:rgba(10,8,14,.4);color:var(--pergaminho);font-family:inherit;font-size:14px;cursor:pointer">${esc(o)}</button>`).join("")}</div>
-       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`).join("")}</div>
+       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`;}).join("")}</div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
+  document.getElementById("vtema").onclick=()=>{S.quizTema=null;render();};
   document.getElementById("qlist").addEventListener("click",e=>{const b=e.target.closest(".qop");if(!b)return;const qi=+b.dataset.i,jj=+b.dataset.j,Q=QUIZ[qi];const card=b.closest(".quizq");if(card.dataset.done)return;card.dataset.done="1";
     card.querySelectorAll(".qop").forEach(op=>{const oj=+op.dataset.j;op.style.cursor="default";if(oj===Q.ok){op.style.borderColor="#6fae6f";op.style.background="rgba(80,150,80,.22)";}else if(oj===jj){op.style.borderColor="#c76b6b";op.style.background="rgba(170,70,70,.18)";}});
     const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
+function renderAZ(){setBg(ARTE);
+  const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const arr=indiceBusca().slice().sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
+  const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
+  app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">todos os verbetes em ordem alfabética; toque para abrir</p>
+    <div id="azlist">${letras.map(L=>`<div style="color:var(--ouro);font-weight:700;margin:14px 0 4px;border-bottom:1px solid var(--ouro-fosco);padding-bottom:2px">${L}</div>`+grupos[L].map(x=>`<div class="item az-item" data-tela="${esc(x.tela)}" style="cursor:pointer;padding:8px 12px;margin:4px 0"><h3 style="font-size:.98rem;margin:0">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.68em;opacity:.85">${esc(x.rot)}</span></h3></div>`).join("")).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("azlist").addEventListener("click",e=>{const n=e.target.closest(".az-item");if(!n)return;S.tela=n.dataset.tela;render();});}
 function indiceBusca(){const idx=[];
   PRINCIPIOS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Princípio",tela:"principios"}));
   CODIFICACAO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Codificação",tela:"codificacao"}));
