@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Mesa do Constelador</title>
+<title>Mesa para Constelador</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <style>
@@ -11,8 +11,8 @@
   *{box-sizing:border-box}html,body{margin:0;height:100%}
   body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
     font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('bg/campo.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
-  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.04) 0%,rgba(7,8,11,.12) 55%,rgba(7,8,11,.34) 100%)}
+  body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('entradas/mesa.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
+  body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.22) 0%,rgba(7,8,11,.40) 55%,rgba(7,8,11,.62) 100%)}
   #motes{position:fixed;inset:0;z-index:-1;pointer-events:none}
   @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
   .wrap{max-width:900px;margin:0 auto;padding:22px 18px 76px;min-height:100%}
@@ -229,7 +229,7 @@ function layoutTray(stage){if(!stage)return;const W=stage.clientWidth,H=stage.cl
 function render(){({acesso:viewAcesso,ajuda:viewAjuda,modelo:viewModelo,setup:viewSetup,cliente:viewCliente}[S.fase]||viewAcesso)();}
 
 function viewAcesso(){app.innerHTML=`
-  <div class="kicker">o campo</div><h1>Mesa do Constelador</h1>
+  <div class="kicker">o campo</div><h1>Mesa para Constelador</h1>
   <p class="sub">para conduzir o campo em atendimento online</p>
   <div class="card">
     <p class="small mut">Ferramenta para consteladores. Você define quem é cada figura nesta tela privada e gera um link para o cliente. Ele abre o link no aparelho dele e arrasta as figuras para dentro do campo, às cegas. A revelação e a leitura ficam com você até o momento certo.</p>
@@ -380,7 +380,7 @@ function mostrarLeitura(txt){const box=document.getElementById("leiturabox");if(
     <button class="chip" id="baixarpdf" style="margin-top:12px">Baixar análise com a imagem do campo (PDF)</button>
     <div id="pdferr"></div></div>`;
   const bpdf=document.getElementById("baixarpdf");
-  if(bpdf)bpdf.onclick=()=>{const ok=baixarPDF("Mesa do Constelador",[{h:"Leitura"+(S.leituraLinha?" — "+S.leituraLinha:""),t:txt}],true,"mesa-constelacao");
+  if(bpdf)bpdf.onclick=()=>{const ok=baixarPDF("Mesa para Constelador",[{h:"Leitura"+(S.leituraLinha?" — "+S.leituraLinha:""),t:txt}],true,"mesa-constelacao");
     if(!ok){document.getElementById("pdferr").innerHTML='<div class="small err" style="margin-top:8px">Não consegui gerar o PDF agora. Verifique a internet e tente de novo.</div>';}};}
 
 function resumoCampo(){const camp=S.figs.filter(f=>f.inField);if(!camp.length)return "(nenhuma figura posicionada)";
