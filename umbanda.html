@@ -218,6 +218,10 @@ const app=document.getElementById("app");
 const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
 let topo=bgA,baixo=bgB;
 const S={tela:"home"};
+var _pop=false,_DENY={__h:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState(_snap(),"");}catch(e){}}else{S.__h=1;try{history.replaceState(_snap(),"");}catch(e){}}}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
 function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 async function chamaProxy(prompt){
@@ -241,11 +245,12 @@ PERGUNTA: ${q}`;
 function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
 
 function render(){
+  _pushHist();
   const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor}[S.tela];
   r(); window.scrollTo(0,0);
 }
 function cab(sub){return `<div class="crista">✦</div><h1>Gira de Luz <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Umbanda)</span></h1><p class="sub">${sub||"Conhecer e compreender a Umbanda"}</p><div class="divisor"></div>`;}
-function volta(){document.getElementById("volta").onclick=()=>{S.tela="home";render();};}
+function volta(){document.getElementById("volta").onclick=()=>history.back();}
 
 function renderHome(){
   setBg(ARTE);

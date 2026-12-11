@@ -104,6 +104,7 @@ function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>'
 
 
 function render(){
+  _pushHist();
   if(S.tela==="home")renderHome();
   else if(S.tela==="indice")renderIndice();
   else if(S.tela==="animal")renderAnimal();
@@ -111,6 +112,10 @@ function render(){
   window.scrollTo(0,0);
 }
 const S={tela:"home"};
+var _pop=false,_DENY={__h:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState(_snap(),"");}catch(e){}}else{S.__h=1;try{history.replaceState(_snap(),"");}catch(e){}}}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
 function cab(sub){return `<div class="crista">✦</div><h1>Animais do Poder</h1><p class="sub">${sub||"Cada bicho, muitas tradições, um espelho"}</p><div class="divisor"></div>`;}
 
 function renderHome(){
@@ -135,7 +140,7 @@ function renderIndice(){
       ${ANIMAIS.map(a=>`<div class="animal-card" data-s="${a.s}">${cardFoto(a)}<div class="nm">${esc(a.n)}</div></div>`).join("")}
     </div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
-  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("volta").onclick=()=>history.back();
   document.getElementById("grade").addEventListener("click",e=>{const c=e.target.closest(".animal-card");if(!c)return;S.animal=c.dataset.s;S.volta="indice";S.tela="animal";render();});
 }
 function renderAnimal(){
@@ -148,7 +153,7 @@ function renderAnimal(){
     <div class="animal-poder">${esc(a.p)}</div>
     <div class="leituras" id="leituras"></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
-  document.getElementById("volta").onclick=()=>{S.tela=(S.volta==="sorteio")?"sorteio":"indice";if(S.volta==="sorteio")S.sorteado=null;render();};
+  document.getElementById("volta").onclick=()=>history.back();
   const alvo=document.getElementById("leituras");
   const ls=LEITURAS[a.s]||[];
   alvo.innerHTML = ls.length
@@ -164,7 +169,7 @@ function renderSorteio(){
       <button class="btn" id="lancar">✶ CHAMAR UM ANIMAL</button>
     </div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
-  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("volta").onclick=()=>history.back();
   document.getElementById("lancar").onclick=()=>{
     const pool=ANIMAIS.filter(a=>a.img); const fonte=pool.length?pool:ANIMAIS;
     S.sorteado=fonte[Math.floor(Math.random()*fonte.length)].s; render();
