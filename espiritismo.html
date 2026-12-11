@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luz da Razão — aprender Espiritismo</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);min-height:100%;overflow-x:hidden;
+    background:
+      radial-gradient(1100px 650px at 50% -8%, #2a1a4d 0%, transparent 60%),
+      radial-gradient(900px 560px at 15% 112%, #12324a 0%, transparent 55%),
+      radial-gradient(900px 560px at 85% 115%, #241a3a 0%, transparent 55%),
+      linear-gradient(180deg,#0a0820,#140b2b)}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.8) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.5) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a;font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script>
+const CODE="constelacao";
+const ARTE="entradas/espiritismo.jpg";
+const FUND="O Espiritismo é a doutrina codificada por Allan Kardec na França a partir de 1857, que estuda a natureza, a origem e o destino dos espíritos e suas relações com o mundo material. Tem tríplice aspecto: ciência, filosofia e religião. Princípios: existência de Deus, inteligência suprema e causa primeira de todas as coisas; imortalidade da alma; reencarnação como meio de evolução; lei de causa e efeito, sem punição arbitrária, com provas e expiações; comunicabilidade dos espíritos pela mediunidade; pluralidade dos mundos habitados; Jesus como guia e modelo; a caridade como critério supremo. O Espiritismo não faz ritual, oferenda nem magia, não cultua os espíritos (adora só a Deus) e é gratuito: não se cobra pela mediunidade. Difere da Umbanda: é mesa branca, estudo e passe, sem orixás nem incorporação de guias em gira.";
+
+const DOUTRINA=[
+ {h:"O que é o Espiritismo",p:"É a doutrina que estuda a natureza, a origem e o destino dos espíritos e suas relações com o mundo material. Codificada por Allan Kardec a partir de 1857, apresenta-se sob tríplice aspecto: ciência, pela observação dos fenômenos mediúnicos; filosofia, pelas consequências morais que deles tira; e religião, pela vivência da caridade segundo o Evangelho."},
+ {h:"Allan Kardec",p:"Allan Kardec é o pseudônimo de Hippolyte Léon Denizard Rivail, educador francês que, diante dos fenômenos mediúnicos de sua época, aplicou a eles um método: dirigir perguntas aos espíritos e confrontar as respostas obtidas por médiuns diferentes, em lugares distintos, retendo apenas o que fosse concordante. Dessa investigação nasceu a codificação."},
+ {h:"A codificação",p:"As cinco obras básicas, publicadas entre 1857 e 1868, formam o corpo da doutrina: O Livro dos Espíritos (1857), parte filosófica, em perguntas e respostas; O Livro dos Médiuns (1861), parte prática e experimental; O Evangelho segundo o Espiritismo (1864), parte moral; O Céu e o Inferno (1865), sobre a justiça divina; e A Gênese (1868), sobre a articulação com a ciência."},
+ {h:"No Brasil",p:"O Espiritismo encontrou no Brasil seu maior enraizamento. A obra psicografada por Francisco Cândido Xavier, o Chico Xavier, com os espíritos Emmanuel e André Luiz, difundiu a doutrina de forma ampla e consolatória, de Nosso Lar (1944) às centenas de obras seguintes."}
+];
+const PRINCIPIOS=[
+ {n:"Deus",d:"A causa primeira",t:"Inteligência suprema, causa primária de todas as coisas, eterno, imutável, soberanamente justo e bom. O Espiritismo adora só a Deus."},
+ {n:"Imortalidade da alma",d:"A vida continua",t:"O espírito preexiste ao corpo e sobrevive a ele. A morte é apenas a passagem de um plano a outro, não o fim."},
+ {n:"Reencarnação",d:"Viver para evoluir",t:"O espírito renasce muitas vezes, em novos corpos, para aprender, reparar e progredir moral e intelectualmente rumo à perfeição relativa."},
+ {n:"Lei de causa e efeito",d:"A justiça sem castigo",t:"Cada um colhe o que semeia, por uma lei natural, não por punição arbitrária. As provas e expiações são oportunidades de reparação e crescimento."},
+ {n:"Comunicabilidade dos espíritos",d:"A mediunidade",t:"Encarnados e desencarnados podem se comunicar, por lei natural, através dos médiuns. É o fato que funda a parte experimental da doutrina."},
+ {n:"Pluralidade dos mundos habitados",d:"A vida no universo",t:"A vida e a evolução dos espíritos não se restringem à Terra: há incontáveis mundos habitados, em graus diversos de adiantamento."},
+ {n:"Jesus, guia e modelo",d:"O Evangelho",t:"Jesus é apresentado como o espírito mais elevado que se manifestou à humanidade, guia e modelo moral, lido pela essência do Evangelho, não pelo dogma."},
+ {n:"A caridade",d:"O critério de tudo",t:"Fora da caridade não há salvação. A prática do bem, a tolerância e o amor ao próximo são a medida do verdadeiro progresso espiritual."}
+];
+const MEDIUNIDADE=[
+ {n:"O que é a mediunidade",t:"É a faculdade de servir de intermediário entre os espíritos e os homens. Em graus diferentes, é mais comum do que se pensa, e seu valor está no uso que dela se faz, sempre para o bem e o esclarecimento."},
+ {n:"Psicografia",t:"A comunicação dos espíritos pela escrita, com a mão do médium conduzida ou inspirada. Foi por ela que se difundiu grande parte da literatura espírita brasileira."},
+ {n:"Psicofonia",t:"A comunicação pela fala: o espírito se expressa pela voz do médium, em reunião, para instruir ou consolar."},
+ {n:"Vidência e intuição",t:"A percepção de espíritos ou de imagens espirituais, e a inspiração sutil de pensamentos e sentimentos vindos do plano espiritual."},
+ {n:"O passe",t:"A transmissão de energias pela imposição das mãos, para reequilibrar e confortar. É cuidado fraterno, nunca comércio."},
+ {n:"Disciplina e gratuidade",t:"A mediunidade pede estudo, moral e educação. E é gratuita: dai de graça o que de graça recebestes. No Espiritismo não se cobra por consulta, passe ou comunicação."}
+];
+const OBRAS=[
+ {n:"Allan Kardec",d:"O codificador",t:"Organizou a doutrina pelo método da pergunta confrontada e assinou as cinco obras básicas, além de Obras Póstumas e da Revista Espírita."},
+ {n:"O Livro dos Espíritos",d:"1857",t:"A obra inaugural, parte filosófica, em mais de mil perguntas e respostas sobre Deus, a alma, a reencarnação e a lei moral."},
+ {n:"O Evangelho segundo o Espiritismo",d:"1864",t:"A parte moral: os ensinos de Jesus comentados à luz da doutrina, com a caridade no centro."},
+ {n:"Chico Xavier",d:"O médium",t:"Francisco Cândido Xavier psicografou centenas de obras, atribuídas sobretudo a Emmanuel e a André Luiz, e marcou profundamente o Espiritismo brasileiro."},
+ {n:"Nosso Lar",d:"1944, André Luiz",t:"Relato da vida no plano espiritual numa colônia de transição, que popularizou a visão espírita do após-morte."}
+];
+const MITOS=[
+ {n:"Espiritismo não é seita",m:"Espiritismo é uma seita fechada.",t:"É uma doutrina aberta, de livre estudo, com dimensão científica, filosófica e religiosa. Não tem clero, hierarquia de poder nem obrigação de filiação; o convite é ao estudo e à razão."},
+ {n:"Espírita não faz trabalho nem magia",m:"Vou ao centro espírita fazer um trabalho.",t:"O Espiritismo rejeita rituais, oferendas, amuletos e magia. O que há é estudo, prece, passe e caridade. Quem busca ritual está pensando em outra tradição, não no Espiritismo."},
+ {n:"Espírita não cultua espíritos",m:"Espírita adora os mortos.",t:"O Espiritismo adora unicamente a Deus. Estuda e se comunica com os espíritos para instrução e consolo, e toma Jesus como guia, mas não cultua nem adora espírito algum."},
+ {n:"Reencarnação não é castigo",m:"Renascer é uma punição.",t:"A reencarnação é oportunidade de evoluir e reparar, regida pela justiça e pela misericórdia divinas. Ninguém se perde para sempre; o progresso é o destino de todos."},
+ {n:"Espiritismo e Umbanda não são o mesmo",m:"Espiritismo e Umbanda são a mesma coisa.",t:"Partilham a mediunidade e a caridade, mas diferem. O Espiritismo é mesa branca, estudo e passe, sem orixás e sem incorporação de guias em gira. A Umbanda tem orixás, entidades e culto próprios."},
+ {n:"Mediunidade não é adivinhação",m:"O médium prevê o futuro e dá sorte.",t:"A mediunidade não é jogo, sorte nem previsão de futuro fixo. É intercâmbio com o plano espiritual para instrução, consolo e orientação moral, dentro do livre-arbítrio de cada um."}
+];
+const EXEMPLOS=["O que é reencarnação para o Espiritismo?","Qual a diferença entre Espiritismo e Umbanda?","O que são as obras básicas de Kardec?","O que é a psicografia?","Por que a mediunidade é gratuita?"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+function setBg(src){if(topo.dataset.src===src)return;const img=new Image();img.onload=()=>{baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;};img.src=src;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA sobre o Espiritismo (a doutrina de Allan Kardec), em português do Brasil, com clareza e respeito. Não é um oráculo e não dá consulta: você explica, apresenta e desmistifica.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e serena, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Mantenha o caráter racional da doutrina: nada de rito, magia ou adivinhação; se a pergunta sugerir isso, esclareça que o Espiritismo não trabalha assim.
+- Cite, quando couber, a obra da codificação (por exemplo O Livro dos Espíritos, 1857) sem inventar números de questão que você não tenha certeza.
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: Espiritismo — obras da codificação de Allan Kardec
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  const r={home:renderHome,doutrina:renderDoutrina,principios:renderLista,mediunidade:renderLista,obras:renderLista,mitos:renderMitos,tutor:renderTutor}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">✦</div><h1>Luz da Razão</h1><p class="sub">${sub||"Conhecer o Espiritismo"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>{S.tela="home";render();};}
+
+function renderHome(){
+  setBg(ARTE);
+  const M=[
+   ["doutrina","☀","A doutrina e a origem","O que é o Espiritismo, Allan Kardec, a codificação e o tríplice aspecto."],
+   ["principios","✶","Os princípios","Deus, imortalidade, reencarnação, causa e efeito, a caridade."],
+   ["mediunidade","◈","A mediunidade","O que é, seus tipos, o passe, e por que é gratuita e disciplinada."],
+   ["obras","✺","Figuras e obras","Kardec, Chico Xavier e as obras básicas da doutrina."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos sobre o Espiritismo, esclarecidos."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e esclarece."]
+  ];
+  app.innerHTML=cab()+`
+   <div class="menu">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo e divulgação do Espiritismo. Não substitui aconselhamento médico, psicológico, jurídico ou financeiro.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;render();});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("A doutrina e a origem")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderLista(){
+  setBg(ARTE);
+  const map={principios:["Os princípios",PRINCIPIOS],mediunidade:["A mediunidade",MEDIUNIDADE],obras:["Figuras e obras",OBRAS]};
+  const [titulo,arr]=map[S.tela];
+  app.innerHTML=cab(titulo)+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3>${it.d?`<div class="dom">${esc(it.d)}</div>`:""}<p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre o Espiritismo?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim();if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>
