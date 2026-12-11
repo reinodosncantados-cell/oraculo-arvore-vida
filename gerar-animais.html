@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de imagens — Animais do Poder</title>
+<style>
+  body{font-family:Georgia,serif;background:#0d0b16;color:#ece0c8;margin:0;padding:24px;line-height:1.5}
+  h1{font-size:22px;color:#f0d58a;font-weight:400;margin:0 0 4px}
+  .sub{color:#b9ab8d;font-size:14px;margin-bottom:16px}
+  .barra{position:sticky;top:0;background:#0d0b16;padding:10px 0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #33304a}
+  button{font-family:inherit;font-size:14px;letter-spacing:.5px;color:#1a1430;background:linear-gradient(180deg,#f0d58a,#d9b45a 60%,#8a6d2f);border:none;border-radius:4px;padding:10px 18px;cursor:pointer}
+  button.ghost{background:none;color:#f0d58a;border:1px solid #8a6d2f}
+  button:disabled{opacity:.5;cursor:default}
+  .status{font-size:13px;color:#b9ab8d}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
+  .card{border:1px solid #33304a;border-radius:10px;overflow:hidden;background:#14111f;display:flex;flex-direction:column}
+  .card .nome{padding:8px 10px;font-size:14px;color:#f0d58a;display:flex;justify-content:space-between;align-items:center}
+  .card .ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:#6b6480;font-size:13px;background:#0f0d1a;text-align:center;padding:10px}
+  .card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+  .card a{font-size:12px;color:#f0d58a;text-decoration:none;border:1px solid #8a6d2f;border-radius:12px;padding:3px 9px}
+  .card a:hover{background:rgba(217,180,90,.1)}
+  .err{color:#e9a}
+</style>
+</head>
+<body>
+  <h1>Gerador de imagens — Animais do Poder</h1>
+  <div class="sub">Gera cada imagem pelo nano banana (Gemini), pela sua chave no servidor. Ferramenta interna; não é parte do app.</div>
+  <div class="barra">
+    <button id="gerar">Gerar todas</button>
+    <button class="ghost" id="faltantes">Gerar só as que faltam</button>
+    <button class="ghost" id="zip" disabled>Baixar todas (zip)</button>
+    <span class="status" id="status">Pronto. 0 geradas.</span>
+  </div>
+  <div class="grid" id="grid"></div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+const CODE="constelacao";
+const STYLE="Style: ultrarealistic wildlife rendering, the animal as the clear and dignified subject in sharp focus, highly detailed fur feathers or scales, natural yet softly luminous light, set in its own habitat with a gentle sacred atmosphere and subtle cues of its element, painterly realism (not a literal photograph, not cartoonish, not heavily mystical), cinematic depth of field, no text, no border, no human figures. 4k, portrait 3:4.";
+const ANIMAIS=[
+ ["onca","Onça-pintada","A jaguar standing alert at the misty edge of an Amazon rainforest at dusk, deep green shadows and shafts of golden light through the canopy, the quiet power of the night, element earth."],
+ ["lobo","Lobo","A grey wolf on a snowy forest ridge under a pale moon, breath misting in cold air, the power of instinct, loyalty and the wild, element air and winter."],
+ ["urso","Urso","A brown bear beside a clear mountain river among pines, calm and immense, the power of strength, healing and introspection, element earth."],
+ ["aguia","Águia","A golden eagle perched on a high rocky crag above a vast valley, wings half spread, clear sky behind, the power of far vision, element air."],
+ ["coruja","Coruja","A great owl perched on a mossy branch in a moonlit night forest, luminous eyes, the power of wisdom, mystery and seeing in the dark."],
+ ["serpente","Serpente","A coiled serpent on warm stone among tropical foliage, iridescent scales catching light, the power of transformation, healing and renewal, element fire and earth."],
+ ["cervo","Cervo","A noble stag in a dawn forest clearing touched by soft mist, antlers like branches, the power of gentleness, renewal and grace."],
+ ["raposa","Raposa","A red fox pausing in an autumn woodland in low golden light, alert and clever, the power of cunning and adaptation."],
+ ["corvo","Corvo","A black raven on a bare branch against a silver overcast sky, glossy feathers, the power of magic, mystery and the messenger between worlds."],
+ ["beija-flor","Beija-flor","A hummingbird hovering at a bright tropical flower, wings a blur, dew and warm light, the power of joy and the present moment, element air."],
+ ["borboleta","Borboleta","A large butterfly resting on a wildflower in a sunlit meadow, translucent patterned wings, the power of transformation and the soul, element air."],
+ ["tartaruga","Tartaruga","An old turtle on a river sandbank at golden hour, patterned shell, the power of patience, ancient wisdom and the enduring earth."],
+ ["golfinho","Golfinho","A dolphin breaking the surface of a sunlit sea, spray and light, the power of harmony and play, element water."],
+ ["baleia","Baleia","A great whale gliding through deep blue ocean light, vast and serene, the power of ancestral memory and the deep, element water."],
+ ["cavalo","Cavalo","A wild horse galloping across open grassland at sunset, mane flying, dust and golden light, the power of freedom and vital force."],
+ ["aranha","Aranha","A spider at the center of a dew-jeweled web at dawn, fine threads catching light, the power of creation, weaving fate and patience."],
+ ["gaviao","Gavião","A hawk in flight against an open blue sky over hills, wings spread and focused gaze, the power of focus, clarity and the messenger, element air."],
+ ["condor","Condor","An Andean condor soaring over high mountain peaks and clouds, immense wings, the power of the bridge between earth and sky, element air."],
+ ["puma","Puma","A puma on a rocky Andean slope in cold clear light, muscular and calm, the power of quiet leadership and courage, element earth."],
+ ["bisao","Bisão","A bison standing on a vast prairie under a wide sky, shaggy and grounded, the power of abundance, gratitude and the sacred, element earth."],
+ ["jacare","Jacaré","A crocodile half-submerged in a still tropical wetland at dawn, ancient armored skin, the power of primal instinct and survival, element water and earth."],
+ ["sapo","Sapo","A frog on a lily pad in a misty pond, glistening skin, soft green light, the power of cleansing and renewal, element water."],
+ ["abelha","Abelha","A bee on a sunlit blossom among many flowers, pollen and warm light, the power of community, devotion and sweet work."],
+ ["cisne","Cisne","A white swan gliding on a calm mirror lake at dawn, graceful reflection, the power of grace, love and intuition, element water."],
+ ["libelula","Libélula","A dragonfly resting on a reed over sunlit water, iridescent wings, the power of change and seeing through illusion, element air and water."],
+ ["morcego","Morcego","A bat in flight at the mouth of a twilight cave, wings outstretched against deep blue, the power of rebirth and facing the dark."],
+ ["lontra","Lontra","A river otter on a mossy riverbank in dappled light, playful, the power of joy, lightness and flow, element water."],
+ ["leao","Leão","A lion resting on a golden savanna at sunset, mane aglow, the power of sovereignty, courage and the sun, element fire."],
+ ["elefante","Elefante","An elephant walking across a savanna at dawn, immense and gentle, the power of memory, wisdom and loyalty, element earth."]
+];
+const feitas={}; // slug -> dataURI
+const grid=document.getElementById("grid"), statusEl=document.getElementById("status"), zipBtn=document.getElementById("zip");
+ANIMAIS.forEach(([slug,nome])=>{
+  const c=document.createElement("div");c.className="card";c.id="c-"+slug;
+  c.innerHTML=`<div class="nome"><span>${nome}</span><span class="dl"></span></div><div class="ph">aguardando</div>`;
+  c.querySelector(".ph").id="ph-"+slug;
+  grid.appendChild(c);
+});
+function ext(uri){const m=/^data:image\/([a-z]+);/.exec(uri);return m?m[1]:"png";}
+function atualizaStatus(){const n=Object.keys(feitas).length;statusEl.textContent=`${n} de ${ANIMAIS.length} geradas.`;zipBtn.disabled=n===0;}
+async function geraUm(slug,nome,subject){
+  const ph=document.getElementById("ph-"+slug); if(feitas[slug])return true;
+  ph.textContent="gerando...";ph.classList.remove("err");
+  const prompt=subject+" "+STYLE;
+  for(let tent=0;tent<3;tent++){
+    try{
+      const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,kind:"image",prompt})});
+      if(r.status===429){ph.textContent="limite, aguardando...";await new Promise(s=>setTimeout(s,9000));continue;}
+      const j=await r.json();
+      if(j.image){
+        feitas[slug]=j.image;
+        const card=document.getElementById("c-"+slug);
+        card.querySelector(".ph")?.remove();
+        const img=document.createElement("img");img.src=j.image;card.appendChild(img);
+        const a=document.createElement("a");a.href=j.image;a.download=slug+"."+ext(j.image);a.textContent="baixar";
+        card.querySelector(".dl").appendChild(a);
+        atualizaStatus();return true;
+      }
+      ph.textContent="erro: "+(j.error||"sem imagem");ph.classList.add("err");
+      if(j.error==="rate_limited"){await new Promise(s=>setTimeout(s,9000));continue;}
+      return false;
+    }catch(e){ph.textContent="falha de rede";ph.classList.add("err");await new Promise(s=>setTimeout(s,3000));}
+  }
+  return false;
+}
+async function geraTodas(soFaltantes){
+  document.getElementById("gerar").disabled=true;document.getElementById("faltantes").disabled=true;
+  for(const [slug,nome,subject] of ANIMAIS){
+    if(soFaltantes&&feitas[slug])continue;
+    await geraUm(slug,nome,subject);
+    await new Promise(s=>setTimeout(s,1500)); // respiro entre chamadas
+  }
+  document.getElementById("gerar").disabled=false;document.getElementById("faltantes").disabled=false;
+  statusEl.textContent+=" Concluído.";
+}
+document.getElementById("gerar").onclick=()=>geraTodas(false);
+document.getElementById("faltantes").onclick=()=>geraTodas(true);
+zipBtn.onclick=async()=>{
+  const zip=new JSZip();
+  for(const slug in feitas){const uri=feitas[slug];const b64=uri.split(",")[1];zip.file(slug+"."+ext(uri),b64,{base64:true});}
+  const blob=await zip.generateAsync({type:"blob"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="animais-do-poder.zip";a.click();
+};
+atualizaStatus();
+</script>
+</body>
+</html>
