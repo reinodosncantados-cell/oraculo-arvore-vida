@@ -6,6 +6,7 @@
 <title>Mesa para Constelador</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="cartas-sistemicas.js"></script>
 <style>
   :root{--bg:#0b0d12;--ink:#e9e2d2;--mut:#9a917f;--gold:#c9a86a;--line:rgba(201,168,106,.22);--card:rgba(22,24,32,.72)}
   *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -226,7 +227,7 @@ function layoutTray(stage){if(!stage)return;const W=stage.clientWidth,H=stage.cl
   const gap=Math.min(96,(W-44)/tray.length);const start=(W-gap*(tray.length-1))/2;
   tray.forEach((f,k)=>{f.x=clamp(start+gap*k,24,W-24);f.y=H-38;});}
 
-function render(){({acesso:viewAcesso,ajuda:viewAjuda,modelo:viewModelo,setup:viewSetup,cliente:viewCliente}[S.fase]||viewAcesso)();}
+function render(){({acesso:viewAcesso,sistema:viewSistema,cartas:viewCartas,ajuda:viewAjuda,modelo:viewModelo,setup:viewSetup,cliente:viewCliente}[S.fase]||viewAcesso)();}
 
 function viewAcesso(){app.innerHTML=`
   <div class="kicker">o campo</div><h1>Mesa para Constelador</h1>
@@ -248,9 +249,28 @@ function viewAcesso(){app.innerHTML=`
     try{const r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:c,check:true})});
       if(r.status===401){falha("Código inválido.");inp.focus();return;}
       if(!r.ok){falha("Não foi possível verificar agora. Tente de novo em instantes.");return;}
-      setCode(c);S.fase="modelo";render();
+      setCode(c);S.fase="sistema";render();
     }catch(e){falha("Sem conexão. Confira a internet e tente de novo.");}};
   document.getElementById("primeira").onclick=()=>{S.fase="ajuda";render();};}
+
+function viewSistema(){app.innerHTML=`
+  <div class="kicker">o campo</div><h2>Com que sistema você quer trabalhar?</h2>
+  <p class="sub">escolha a ferramenta desta sessão</p>
+  <div id="sysbox"></div>
+  <div class="foot">As figuras abrem o campo com o cliente ao vivo; as cartas são um baralho de apoio à sua condução.</div>`;
+  const box=document.getElementById("sysbox");
+  const c1=el(`<div class="card" style="cursor:pointer">
+    <div style="color:var(--gold);font-size:1.05rem">As figuras</div>
+    <p class="small mut" style="margin:.35em 0 0">Você monta o campo em modo privado e gera o link; o cliente posiciona as figuras às cegas no aparelho dele.</p></div>`);
+  c1.onclick=()=>{S.fase="modelo";render();};box.appendChild(c1);
+  const c2=el(`<div class="card" style="cursor:pointer">
+    <div style="color:var(--gold);font-size:1.05rem">As cartas sistêmicas</div>
+    <p class="small mut" style="margin:.35em 0 0">Um baralho de apoio: a frente traz a frase para o cliente; o verso traz intenção, condução, pergunta e alerta, só para você.</p></div>`);
+  c2.onclick=()=>{S.fase="cartas";render();};box.appendChild(c2);}
+
+function viewCartas(){app.innerHTML=`<div id="cshost"></div>
+  <div class="foot">Baralho de apoio à condução. O verso (intenção, como conduzir, pergunta, alerta) é material seu, não do cliente.</div>`;
+  abrirCartas(document.getElementById("cshost"),{titulo:"Baralho do constelador",subtitulo:"Folheie por categoria. Ofereça a frase da frente ao cliente e conduza pelo verso.",onSair:()=>{S.fase="sistema";render();}});}
 
 function bonecoSVG(cor,num){const dark=mix(cor,0x000000,0.45),light=mix(cor,0xffffff,0.5);
   return `<svg viewBox="0 0 100 112" width="54" height="60" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))" aria-hidden="true">

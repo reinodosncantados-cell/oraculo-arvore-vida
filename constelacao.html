@@ -70,6 +70,7 @@
   @media (prefers-reduced-motion:reduce){.fig,.fig .person,body::before{animation:none}#motes{display:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="cartas-sistemicas.js"></script>
 </head>
 <body>
 <canvas id="motes"></canvas>
@@ -195,7 +196,7 @@ Daqui a pouco você vai colocar algumas figuras num espaço vazio. Você não sa
 Quando estiver pronto, abra os olhos e comece a montar.`;
 const FRASES_FALLBACK=["Vejo você.","Tomo a vida tal como veio.","Você pertence.","Honro o seu destino e deixo com você o que é seu.","Eu sou eu, você é você."];
 function foot(){return '<div class="foot">Revelação do campo inconsciente, fundamentada na constelação familiar. Não é terapia nem constelação ao vivo. Sessão efêmera.</div>';}
-function render(){shutUp();({seguranca:viewSeguranca,apoio:viewApoio,linha:viewLinha,relato:viewRelato,entrevista:viewEntrevista,elenco:viewElenco,abertura:viewAbertura,
+function render(){shutUp();({seguranca:viewSeguranca,sistema:viewSistema,cartas:viewCartas,apoio:viewApoio,linha:viewLinha,relato:viewRelato,entrevista:viewEntrevista,elenco:viewElenco,abertura:viewAbertura,
   palco:viewPalco,metaposicao:viewMeta,vozes:viewVozes,ausencia:viewAusencia,leitura:viewLeitura,fraseteste:viewFraseTeste,
   movimento:viewMovimento,encerramento:viewEncerramento}[S.fase])();}
 
@@ -218,9 +219,26 @@ function viewSeguranca(){app.innerHTML=`
     try{const r=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:c,check:true})});
       if(r.status===401){falha("Código inválido.");inp.focus();return;}
       if(!r.ok){falha("Não foi possível verificar agora. Tente de novo em instantes.");return;}
-      setCode(c);S.fase="linha";render();
+      setCode(c);S.fase="sistema";render();
     }catch(e){falha("Sem conexão. Confira a internet e tente de novo.");}};
   help.onclick=()=>{S.fase="apoio";render();};}
+
+function viewSistema(){app.innerHTML=`
+  <div class="kicker">o campo</div><h2>Como você quer trabalhar o campo?</h2>
+  <p class="sub">dois caminhos para o mesmo campo; escolha o que combina com o seu momento</p>
+  <div id="sysbox"></div>${foot()}`;
+  const box=document.getElementById("sysbox");
+  const c1=el(`<div class="card" style="cursor:pointer">
+    <div style="color:var(--gold);font-size:1.05rem">Os bonecos</div>
+    <p class="small" style="margin:.35em 0 0">Você monta a imagem às cegas, posicionando as figuras pela intuição, e ao final o campo é revelado e lido.</p></div>`);
+  c1.onclick=()=>{S.fase="linha";render();};box.appendChild(c1);
+  const c2=el(`<div class="card" style="cursor:pointer">
+    <div style="color:var(--gold);font-size:1.05rem">As cartas</div>
+    <p class="small" style="margin:.35em 0 0">Um baralho de cartas sistêmicas: folheie por categoria e deixe a frase que ressoa abrir a reflexão, com a leitura no verso.</p></div>`);
+  c2.onclick=()=>{S.fase="cartas";render();};box.appendChild(c2);}
+
+function viewCartas(){app.innerHTML=`<div id="cshost"></div>${foot()}`;
+  abrirCartas(document.getElementById("cshost"),{titulo:"Cartas sistêmicas",subtitulo:"Folheie por categoria e deixe a carta que ressoa falar. A frente traz a frase; o verso, como lê-la.",onSair:()=>{S.fase="sistema";render();}});}
 
 function viewLinha(){app.innerHTML=`
   <div class="kicker">a lente</div><h2>Como você quer que o campo seja lido?</h2>
