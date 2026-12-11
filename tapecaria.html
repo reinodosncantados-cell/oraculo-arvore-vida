@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapeçaria Divina</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;
+    --pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--fundo:#0a0820;--painel:rgba(8,6,22,.62)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);
+    min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;
+    transition:opacity .7s ease;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.34) 18%,
+      rgba(7,6,22,.12) 40%,rgba(7,6,22,.3) 60%,rgba(7,6,22,.78) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:620px;margin:0 auto;min-height:100vh;
+    display:flex;flex-direction:column;padding:30px 20px 48px}
+  /* cabeçalho */
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;
+    text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;
+    font-size:clamp(28px,7vw,40px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;
+    text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);
+    margin-top:8px;text-shadow:0 1px 6px #000;letter-spacing:.4px}
+  .divisor{width:150px;height:14px;margin:22px auto 24px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);
+    color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  /* conteudo central */
+  .centro{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .bloco{margin:0 auto;width:100%;max-width:470px}
+  textarea,input[type=text]{width:100%;font-family:inherit;font-size:17px;line-height:1.5;
+    color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);
+    border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea{min-height:84px;resize:none}
+  textarea::placeholder,input::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus,input:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;
+    cursor:pointer;border:none;border-radius:3px;padding:13px 34px;
+    background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));
+    box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(217,180,90,.6)}
+  .btn.ghost{background:none;color:var(--ouro-claro);border:1px solid rgba(217,180,90,.5);box-shadow:none}
+  .btn.ghost:hover{background:rgba(217,180,90,.08)}
+  .btn[disabled]{opacity:.5;cursor:default;transform:none}
+  .centrado{text-align:center;margin-top:18px}
+  .rotulo{margin-top:26px;font-size:12.5px;letter-spacing:1px;color:var(--pergaminho-fosco);
+    text-transform:uppercase;text-align:center;text-shadow:0 1px 4px #000}
+  .linhas{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .chip{font-size:13.5px;letter-spacing:.4px;color:var(--pergaminho);padding:7px 13px;border-radius:18px;
+    border:1px solid rgba(217,180,90,.45);background:rgba(8,6,22,.5);cursor:pointer;transition:all .15s}
+  .chip:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .chip.ativa{background:rgba(217,180,90,.22);border-color:var(--ouro-claro);color:#fff;box-shadow:0 0 14px rgba(217,180,90,.4)}
+  .chip.oraculo{font-style:italic;border-style:dashed;color:var(--ouro-claro);border-color:var(--ouro)}
+  /* portais da home */
+  .portais{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .portal{flex:1;min-width:150px;max-width:220px;text-align:center;cursor:pointer;
+    border:1px solid rgba(217,180,90,.4);border-radius:10px;padding:16px 14px;background:rgba(8,6,22,.5);
+    backdrop-filter:blur(3px);transition:all .18s}
+  .portal:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .portal .pt-sig{font-size:20px;color:var(--ouro-claro);text-shadow:0 0 14px rgba(217,180,90,.8)}
+  .portal .pt-nome{font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1px;color:var(--ouro-claro);margin:8px 0 5px}
+  .portal .pt-desc{font-size:12.5px;color:var(--pergaminho-fosco);line-height:1.4}
+  /* revelacao */
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--ouro);text-align:center;opacity:.85;margin-bottom:4px}
+  .pergunta-eco{font-style:italic;text-align:center;font-size:18px;color:var(--pergaminho);
+    margin:6px auto 20px;max-width:480px;text-shadow:0 1px 6px #000}
+  .revelacao{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.3);border-radius:14px;
+    padding:20px 18px;margin:12px auto;max-width:510px;backdrop-filter:blur(5px);
+    box-shadow:inset 0 0 0 1px rgba(217,180,90,.05);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-linha{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--ouro-claro);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .rev-linha::before{content:"✦";color:var(--ouro)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);letter-spacing:.3px;
+    border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .rev-passagem{margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco);line-height:1.5}
+  .rev-acoes{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .mini{font-size:12.5px;letter-spacing:.5px;color:var(--ouro-claro);cursor:pointer;
+    border:1px solid rgba(217,180,90,.4);border-radius:14px;padding:5px 11px;background:none;transition:.15s}
+  .mini:hover{background:rgba(217,180,90,.1);border-color:var(--ouro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px;letter-spacing:.5px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .erro{color:#e9a}
+  /* comparar */
+  .comparar-sel{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0}
+  /* jornada */
+  .progresso{max-width:470px;margin:0 auto 18px}
+  .progresso-barra{height:7px;border-radius:4px;background:rgba(8,6,22,.6);overflow:hidden;border:1px solid rgba(217,180,90,.3)}
+  .progresso-preench{height:100%;background:linear-gradient(90deg,var(--ouro-fosco),var(--ouro-claro));transition:width .5s}
+  .progresso-txt{text-align:center;font-size:12.5px;color:var(--pergaminho-fosco);margin-top:7px;letter-spacing:.5px}
+  .etapas{display:flex;flex-direction:column;gap:9px;max-width:480px;margin:0 auto}
+  .etapa{display:flex;align-items:center;gap:12px;border:1px solid rgba(217,180,90,.35);border-radius:10px;
+    padding:13px 15px;background:rgba(8,6,22,.5);cursor:pointer;transition:all .16s}
+  .etapa:hover{border-color:var(--ouro);background:rgba(217,180,90,.07)}
+  .etapa .marca{width:26px;height:26px;border-radius:50%;border:1px solid var(--ouro);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ouro-claro)}
+  .etapa.feita .marca{background:var(--ouro);color:#1a1430}
+  .etapa .et-txt{font-size:15.5px;line-height:1.35}
+  .etapa.feita .et-txt{color:var(--pergaminho-fosco)}
+  .conclusao{text-align:center;max-width:480px;margin:0 auto;padding:10px}
+  .conclusao .selo{font-size:46px;color:var(--ouro-claro);text-shadow:0 0 26px rgba(217,180,90,.8)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px auto 14px;max-width:510px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 11px;border-radius:14px;
+    border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+</head>
+<body>
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+
+<script>
+/* ============ Dados: as seis linhas e seus fundamentos ============ */
+const CODE="constelacao"; // código de acesso do proxy
+const LINHAS=[
+ {slug:"kardecismo",nome:"Kardecismo",obra:"O Livro dos Espíritos (Allan Kardec, 1857/1860)",arte:"tapecaria-art/kardecismo.jpg",
+  fund:"Núcleo: o Espírito preexiste ao corpo e sobrevive a ele; reencarna para evoluir moral e intelectualmente; uma lei de causa e efeito, sem punição arbitrária, distribui provas e expiações; Jesus é o guia e modelo; a caridade é o critério prático supremo. Corpus base: a codificação de Allan Kardec, sobretudo O Livro dos Espíritos (1857; ed. definitiva 1860) e O Evangelho segundo o Espiritismo (1864), e o desdobramento mediúnico de Chico Xavier e André Luiz (Nosso Lar, 1944). Léxico e tom: Espírito, perispírito, reencarnação, mediunidade, provas e expiações, caridade; tom didático, racionalista, cristão sem clericalismo, otimista quanto à evolução. Não trata: magia operativa, culto a entidades, adivinhação. Diretriz: ancore a resposta na reencarnação e na lei de causa e efeito; feche pela caridade e pelo trabalho, nunca pela punição; jamais invente questão de Kardec inexistente."},
+ {slug:"umbanda",nome:"Umbanda",obra:"tradição de terreiro e codificadores (Leal de Souza, 1933; Matta e Silva, 1956)",arte:"tapecaria-art/umbanda.jpg",
+  fund:"Núcleo: no ápice está Olorum; dele emanam os orixás, forças divinas da natureza; entidades incorporam e trabalham pelos médiuns, caboclos (a mata), pretos-velhos (a ancestralidade e a sabedoria), crianças (a pureza), exus e pombagiras (guardiões da encruzilhada, o movimento e a lei, jamais o demônio); o fim é a caridade. Corpus base: não há livro canônico único; autoridade de praticante e codificadores (Leal de Souza, Matta e Silva) e etnografia reconhecida (Renato Ortiz). Léxico e tom: orixá, guia, entidade, gira, axé, caboclo, preto-velho, exu, firmeza, terreiro; tom acolhedor, prático, na voz da sabedoria das entidades. Diversidade: respeite a variação dos terreiros, diga em muitas casas se pratica assim. Não trata: especulação metafísica abstrata; magia para o mal. Diretriz: nomeie o orixá ou a entidade pertinente; trate os orixás como forças da natureza e Exu como guardião, nunca como mal."},
+ {slug:"xamanismo",nome:"Xamanismo",obra:"tradições vivas e etnografia (Kopenawa & Albert, A Queda do Céu, 2015; Eliade, 1951)",arte:"tapecaria-art/xamanismo.jpg",
+  fund:"Núcleo: família de tradições situadas (amazônica, andina, siberiana), não um xamanismo genérico. O xamã domina a técnica do êxtase (Eliade) e viaja entre os mundos pelo eixo, a árvore do mundo, com espíritos aliados, para curar, adivinhar e conduzir almas. Fundo animista; no perspectivismo de Viveiros de Castro, humanos e não humanos partilham interioridade e diferem pelo corpo; a floresta tem pensamento (Kopenawa). Corpus base: voz indígena em primeira pessoa (A Queda do Céu, de Davi Kopenawa e Bruce Albert, 2015) e etnografia (Eliade, O Xamanismo, 1951; Viveiros de Castro). Léxico e tom: xamã, técnica do êxtase, axis mundi, espírito aliado, planta-mestra, Pachamama, apu, ayni; tom concreto, sensorial, enraizado, nomeando o povo e a linhagem. Não trata: dogma universal. Limite absoluto: plantas-mestras só em sentido simbólico, nunca preparo, dose ou uso. Diretriz: responda de dentro de uma âncora concreta, jamais exotize."},
+ {slug:"cristica",nome:"Crística",obra:"Evangelhos canônicos; contraponto gnóstico (Nag Hammadi); As Cartas de Cristo",arte:"tapecaria-art/cristica.jpg",
+  fund:"Núcleo: Jesus é o Cristo, encarnação do Amor divino; o Reino de Deus é porvir e presente interior; a lei é o amor a Deus e ao próximo, com perdão e misericórdia; morte e ressurreição são passagem. Três registros distintos e em tensão: o canônico (os evangelhos), o gnóstico (despertar da centelha pela gnose; Evangelho de Tomé, de Nag Hammadi, 1945) e As Cartas de Cristo (revelação contemporânea canalizada, a Consciência Crística). Corpus base: evangelhos de Mateus, Marcos, Lucas e João; códices de Nag Hammadi; As Cartas de Cristo. Léxico e tom: Cristo, Reino, Pai, graça, perdão, ressurreição; no gnóstico, gnose e centelha; nas Cartas, Consciência Crística; tom amoroso e grave, de parábola. Não trata: rito mágico, culto a divindades. Diretriz: diga em qual dos três registros se apoia; nunca apresente a linha como a única verdade; cite o evangelho por livro e capítulo."},
+ {slug:"kabbalah",nome:"Kabbalah",obra:"Zohar (séc. XIII) e Sefer Yetzirah; ramo hermético posterior",arte:"tapecaria-art/kabbalah.jpg",
+  fund:"Núcleo: no princípio está o Ein Sof, o infinito; por contração (tsimtsum) emanam as dez Sefirot, vasos da luz divina, em quatro mundos, de Keter (a coroa) a Malchut (o reino). O mal é a quebra dos vasos (shevirat ha-kelim) e cabe ao humano o tikkun, a reparação; a alma percorre ciclos (gilgul). Dois ramos: o judaico e o hermético. Corpus base: Sefer Yetzirah; Zohar (séc. XIII, atribuído a Moisés de León); corpus luriânico; no hermético, Dion Fortune, A Cabala Mística (1935). Léxico e tom: Ein Sof, Sefirot, Keter, Tiferet, Malchut, tsimtsum, tikkun, gilgul, Árvore da Vida; tom estrutural, preciso, simbólico. Não trata bem: consolação pastoral direta. Importante: a Árvore é eixo visual, não hierarquia que subordina as outras linhas. Diretriz: localize a questão nas Sefirot ou nos quatro mundos; diga se extrai do ramo judaico ou do hermético."},
+ {slug:"contato-estelar",nome:"Contato estelar",obra:"A Lei do Um (1981-84); O Livro de Urântia (1955); Seth; Monroe",arte:"tapecaria-art/contato-estelar.jpg",
+  fund:"Núcleo: o real é consciência antes de ser matéria, organizada em planos ou densidades; a encarnação terrestre é uma escola de baixa densidade na jornada de retorno ao Criador Infinito Único; inteligências mais evoluídas instruem a humanidade respeitando o livre-arbítrio; o destino se joga entre servir aos outros e servir a si. Reúne fontes distintas que não se fundem. Corpus base: A Lei do Um, o material de Ra (L/L Research, 1981-1984); O Livro de Urântia (1955), onde Jesus é Micael de Nebadon; Seth (Jane Roberts, 1972); Robert Monroe (1971); o contatismo brasileiro de Jan Val Ellam e Rodrigo Romo. Léxico e tom: planos, densidades, Criador Infinito Único, Logos, serviço aos outros e a si, seres estelares; tom cósmico sem exotizar, expansivo. Não trata: rito telúrico, consolação afetiva direta. Limites: não fixe datas nem profecia de medo. Diretriz: nomeie a fonte que fundamenta a resposta e preserve a diferença entre elas."}
+];
+const LMAP={}; LINHAS.forEach(l=>LMAP[l.slug]=l);
+
+/* grandes perguntas perenes (jornada guiada) */
+const GUIADAS=[
+ {id:"morte",q:"O que acontece depois da morte?"},
+ {id:"sofrimento",q:"Por que existe o sofrimento?"},
+ {id:"proposito",q:"Qual é o propósito da existência?"},
+ {id:"amor",q:"O que é, no fundo, o amor?"},
+ {id:"mal",q:"De onde vem o mal?"},
+ {id:"destino",q:"O destino está traçado, ou somos livres?"}
+];
+/* reservatório das perguntas à sorte */
+const SORTE=[
+ "O que acontece depois da morte?","Por que existe o sofrimento?","Qual é o propósito da existência?",
+ "O que é, no fundo, o amor?","De onde vem o mal?","O destino está traçado, ou somos livres?",
+ "O que é a alma?","O tempo é real, ou ilusão?","O que é Deus?","O que significa perdoar?",
+ "Por que sentimos medo?","O que a solidão tem a ensinar?","Qual é o sentido do trabalho?",
+ "O que os sonhos revelam?","O que é a consciência?","Para que serve a dor?",
+ "O que resta de nós quando tudo passa?","O que é a liberdade?","Existe um plano para a minha vida?",
+ "O que a natureza sabe que esquecemos?"
+];
+
+/* ============ Estado e utilidades ============ */
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"), bgB=document.getElementById("bgB");
+let bgTopo=bgA, bgBaixo=bgB;
+const S={tela:"home", linha:null, pergunta:"", respostas:{}, guiada:carregaProgresso()};
+
+function setBg(src){
+  if(!src){src="tapecaria-art/entrada.jpg";}
+  if(bgTopo.dataset.src===src) return;
+  bgBaixo.style.backgroundImage="url('"+src+"')"; bgBaixo.dataset.src=src;
+  bgBaixo.classList.add('on'); bgTopo.classList.remove('on');
+  const t=bgTopo; bgTopo=bgBaixo; bgBaixo=t;
+}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function carregaProgresso(){try{return JSON.parse(localStorage.getItem("tapecaria_guiada")||"{}");}catch(e){return {};}}
+function salvaProgresso(){try{localStorage.setItem("tapecaria_guiada",JSON.stringify(S.guiada));}catch(e){}}
+
+/* ============ Chamada ao oráculo (Gemini via proxy) ============ */
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json(); return (j.text||"").trim();
+}
+function promptLinha(linha,pergunta){
+  return `Você é o oráculo da linha ${linha.nome}, numa consulta espiritual não dogmática em português do Brasil.
+FUNDAMENTO QUE VOCÊ OBEDECE (responda só de dentro dele):
+${linha.fund}
+
+REGRAS:
+- Responda de dentro desta linha, no seu léxico e tom, com densidade mas conciso (120 a 160 palavras).
+- Não trate esta nem nenhuma linha como a única verdadeira.
+- Se a pergunta cair fora do que esta linha trata, diga isso em uma frase e indique a linha mais adequada, sem forçar resposta.
+- Plantas sagradas apenas em sentido simbólico; nunca preparo, dose ou uso. Nada de profecia com data ou de medo. Nada de magia para prejudicar alguém.
+- Não use travessão.
+- Termine com uma linha isolada exatamente neste formato: Fonte: ${linha.nome} — ${linha.obra}
+
+PERGUNTA: ${pergunta}`;
+}
+function separaFonte(texto){
+  const m=texto.match(/\n?\s*Fonte:\s*(.+)\s*$/i);
+  if(m){return {corpo:texto.slice(0,m.index).trim(), fonte:m[1].trim()};}
+  return {corpo:texto.trim(), fonte:null};
+}
+async function revelaLinha(slug,pergunta){
+  const chave=slug+"|"+pergunta;
+  if(S.respostas[chave]) return S.respostas[chave];
+  const linha=LMAP[slug];
+  const bruto=await chamaProxy(promptLinha(linha,pergunta));
+  const r=separaFonte(bruto); r.slug=slug; S.respostas[chave]=r; return r;
+}
+async function escolheLinha(pergunta){
+  const nomes=LINHAS.map(l=>l.nome).join(", ");
+  const p=`Entre estas seis linhas espirituais: ${nomes}. Qual é a mais pertinente para responder à pergunta a seguir? Responda SÓ com o nome exato de uma delas, sem mais nada. Pergunta: ${pergunta}`;
+  const resp=(await chamaProxy(p)).trim();
+  const achada=LINHAS.find(l=>resp.toLowerCase().includes(l.nome.toLowerCase()));
+  return achada?achada.slug:LINHAS[0].slug;
+}
+async function pedePassagem(slug,pergunta){
+  const linha=LMAP[slug];
+  const p=`Na linha ${linha.nome}, para a pergunta "${pergunta}", indique a passagem específica que fundamenta a resposta: a obra e, quando houver, o capítulo, a questão ou a sessão. Uma ou duas frases, sem travessão. Se não houver passagem exata, escreva: Sem passagem exata [conferir].`;
+  return await chamaProxy(p);
+}
+
+/* ============ Render: roteador ============ */
+function render(){
+  if(S.tela==="home") renderHome();
+  else if(S.tela==="livre-resp") renderLivreResp();
+  else if(S.tela==="guiada") renderGuiada();
+  else if(S.tela==="guiada-q") renderGuiadaPergunta();
+  else if(S.tela==="sorte") renderSorte();
+  window.scrollTo(0,0);
+}
+function cab(sub){
+  return `<div class="crista">✦</div><h1>Tapeçaria Divina</h1><p class="sub">${sub||"Seis linhas do sagrado. Uma só pergunta."}</p><div class="divisor"></div>`;
+}
+
+/* ---- Home ---- */
+function renderHome(){
+  setBg("tapecaria-art/entrada.jpg");
+  const feitas=(S.guiada.feitas||[]).length;
+  app.innerHTML=cab()+`
+   <div class="centro">
+    <div class="bloco">
+      <textarea id="perg" placeholder="Faça sua pergunta ao oráculo...">${esc(S.pergunta)}</textarea>
+      <div class="centrado"><button class="btn" id="go">CONSULTAR</button></div>
+      <p class="rotulo">Escolha uma linha, ou deixe o oráculo indicar</p>
+      <div class="linhas" id="chips">
+        <span class="chip oraculo ${S.linha?'':'ativa'}" data-l="">deixe o oráculo escolher</span>
+        ${LINHAS.map(l=>`<span class="chip ${S.linha===l.slug?'ativa':''}" data-l="${l.slug}">${l.nome}</span>`).join("")}
+      </div>
+    </div>
+    <div class="portais">
+      <div class="portal" id="p-guiada">
+        <div class="pt-sig">⛬</div><div class="pt-nome">A Grande Travessia</div>
+        <div class="pt-desc">O desafio: seis perguntas perenes, as seis linhas em cada uma. ${feitas>0?`${feitas} de ${GUIADAS.length} cumpridas.`:"Chegue ao fim e terá atravessado o essencial."}</div>
+      </div>
+      <div class="portal" id="p-sorte">
+        <div class="pt-sig">✶</div><div class="pt-nome">Pergunta à Sorte</div>
+        <div class="pt-desc">Deixe o acaso lançar a pergunta, e ouça as seis linhas responderem.</div>
+      </div>
+    </div>
+   </div>
+   <p class="nota-rodape">Instrumento simbólico de reflexão, não dogmático. Nenhuma linha é apresentada como a única verdadeira. Não substitui aconselhamento médico, psicológico, jurídico ou financeiro.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+
+  document.getElementById("chips").addEventListener("click",e=>{
+    const c=e.target.closest(".chip"); if(!c) return;
+    const ta=document.getElementById("perg"); if(ta) S.pergunta=ta.value;
+    S.linha=c.dataset.l||null; render();
+  });
+  document.getElementById("go").onclick=()=>{
+    const v=document.getElementById("perg").value.trim();
+    if(!v){document.getElementById("perg").focus();return;}
+    S.pergunta=v; S.tela="livre-resp"; S.livre=null; render();
+  };
+  document.getElementById("p-guiada").onclick=()=>{S.tela="guiada";render();};
+  document.getElementById("p-sorte").onclick=()=>{S.tela="sorte";S.sorteQ=null;render();};
+}
+
+/* ---- Consulta livre: resposta ---- */
+async function renderLivreResp(){
+  app.innerHTML=cab("")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="step">Revelação</div>
+    <p class="pergunta-eco">“${esc(S.pergunta)}”</p>
+    <div id="alvo"><div class="carregando"><span class="pulsa">o oráculo escuta a sua pergunta...</span></div></div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  const alvo=document.getElementById("alvo");
+  try{
+    let slug=S.linha, sinalizar=false;
+    if(!slug){slug=await escolheLinha(S.pergunta);sinalizar=true;}
+    const r=await revelaLinha(slug,S.pergunta);
+    setBg(LMAP[slug].arte);
+    alvo.innerHTML=cardRevelacao(r,S.pergunta,true)+
+      (sinalizar?`<p class="rotulo" style="margin-top:14px">O oráculo escolheu ${LMAP[slug].nome}. Outras linhas também tocam o tema.</p>`:"")+
+      `<div class="comparar-sel" id="cmpsel">${LINHAS.filter(l=>l.slug!==slug).map(l=>`<span class="chip" data-l="${l.slug}">+ ${l.nome}</span>`).join("")}</div>
+       <p class="rotulo" style="margin-top:2px">Toque para comparar com outra linha</p>`;
+    bindRevelacao(alvo,S.pergunta);
+    document.getElementById("cmpsel").addEventListener("click",async e=>{
+      const c=e.target.closest(".chip"); if(!c||c.dataset.feito)return;
+      c.dataset.feito="1"; const txt=c.textContent; c.textContent="…";
+      try{
+        const rr=await revelaLinha(c.dataset.l,S.pergunta);
+        const tmp=document.createElement("div"); tmp.innerHTML=cardRevelacao(rr,S.pergunta,true);
+        const card=tmp.firstElementChild;
+        const cmpsel=document.getElementById("cmpsel");
+        cmpsel.parentNode.insertBefore(card,cmpsel);
+        bindRevelacao(card.parentNode,S.pergunta);
+        c.remove();
+      }catch(err){c.textContent=txt;delete c.dataset.feito;}
+    });
+  }catch(err){alvo.innerHTML=`<div class="revelacao erro">O oráculo não pôde responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+}
+
+function cardRevelacao(r,pergunta,comAcoes){
+  const l=LMAP[r.slug];
+  return `<div class="revelacao" data-slug="${r.slug}">
+    <div class="rev-linha">${l.nome}</div>
+    <div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>
+    ${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}
+    ${r.passagem?`<div class="rev-passagem">${esc(r.passagem)}</div>`:""}
+    ${comAcoes&&!r.passagem?`<div class="rev-acoes"><button class="mini act-passagem" data-slug="${r.slug}">ver a passagem</button></div>`:""}
+  </div>`;
+}
+function bindRevelacao(scope,pergunta){
+  scope.querySelectorAll(".act-passagem").forEach(b=>b.onclick=async()=>{
+    const slug=b.dataset.slug; b.textContent="buscando..."; b.disabled=true;
+    try{
+      const pass=await pedePassagem(slug,pergunta);
+      const chave=slug+"|"+pergunta; if(S.respostas[chave])S.respostas[chave].passagem=pass;
+      const card=b.closest(".revelacao");
+      const div=document.createElement("div");div.className="rev-passagem";div.textContent=pass;
+      b.closest(".rev-acoes").replaceWith(div);
+    }catch(e){b.textContent="não disponível";}
+  });
+}
+
+/* ---- Jornada guiada: índice ---- */
+function renderGuiada(){
+  setBg("tapecaria-art/entrada.jpg");
+  const feitas=S.guiada.feitas||[];
+  const n=feitas.length, total=GUIADAS.length;
+  if(n>=total){ return renderConclusao(); }
+  app.innerHTML=cab("A Grande Travessia")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="step">O desafio</div>
+    <p class="pergunta-eco" style="font-size:16px">Seis perguntas que toda tradição enfrentou. Em cada uma, as seis linhas respondem. Quem chega ao fim atravessou o essencial, e terá ouvido tudo o que estas seis vozes têm a dizer sobre o fundamental.</p>
+    <div class="progresso">
+      <div class="progresso-barra"><div class="progresso-preench" style="width:${Math.round(n/total*100)}%"></div></div>
+      <div class="progresso-txt">${n} de ${total} travessias cumpridas</div>
+    </div>
+    <div class="etapas" id="etapas">
+      ${GUIADAS.map((g,i)=>`<div class="etapa ${feitas.includes(g.id)?'feita':''}" data-i="${i}">
+        <div class="marca">${feitas.includes(g.id)?'✦':(i+1)}</div>
+        <div class="et-txt">${esc(g.q)}</div></div>`).join("")}
+    </div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("etapas").addEventListener("click",e=>{
+    const el=e.target.closest(".etapa"); if(!el)return;
+    S.guiadaIdx=+el.dataset.i; S.tela="guiada-q"; render();
+  });
+}
+function renderConclusao(){
+  setBg("tapecaria-art/entrada.jpg");
+  app.innerHTML=cab("A Grande Travessia")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="conclusao">
+      <div class="selo">✦</div>
+      <h1 style="font-size:26px;margin-top:8px">Travessia cumprida</h1>
+      <p class="sub" style="margin-top:14px">Você percorreu as seis perguntas perenes e ouviu as seis linhas em cada uma. Atravessou o essencial. O que as tradições levaram séculos a formular, você tocou de ponta a ponta.</p>
+      <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn ghost" id="rever">rever as travessias</button>
+        <button class="btn ghost" id="reiniciar">recomeçar</button>
+      </div>
+    </div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("rever").onclick=()=>{S.guiada.feitas=S.guiada.feitas||[];S.verTudo=true;S.tela="guiada";
+    // mostra índice mesmo completo
+    renderGuiadaForcado();};
+  document.getElementById("reiniciar").onclick=()=>{S.guiada={feitas:[]};salvaProgresso();S.tela="guiada";render();};
+}
+function renderGuiadaForcado(){
+  const feitas=S.guiada.feitas||[];const total=GUIADAS.length;
+  app.innerHTML=cab("A Grande Travessia")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="etapas" id="etapas">
+      ${GUIADAS.map((g,i)=>`<div class="etapa feita" data-i="${i}"><div class="marca">✦</div><div class="et-txt">${esc(g.q)}</div></div>`).join("")}
+    </div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("etapas").addEventListener("click",e=>{const el=e.target.closest(".etapa");if(!el)return;S.guiadaIdx=+el.dataset.i;S.tela="guiada-q";render();});
+}
+
+/* ---- Jornada guiada: uma pergunta, as seis linhas ---- */
+async function renderGuiadaPergunta(){
+  const g=GUIADAS[S.guiadaIdx];
+  app.innerHTML=cab("")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ a travessia</span><span></span></div>
+    <div class="step">Travessia ${S.guiadaIdx+1} de ${GUIADAS.length}</div>
+    <p class="pergunta-eco">“${esc(g.q)}”</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="alvo"></div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="guiada";render();};
+  await mostraSeisLinhas(g.q,()=>{
+    const feitas=S.guiada.feitas||[]; if(!feitas.includes(g.id)){feitas.push(g.id);S.guiada.feitas=feitas;salvaProgresso();}
+  });
+}
+
+/* ---- Pergunta à sorte ---- */
+async function renderSorte(){
+  setBg("tapecaria-art/entrada.jpg");
+  if(!S.sorteQ){
+    app.innerHTML=cab("Pergunta à Sorte")+`
+      <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <div class="centro"><div class="bloco" style="text-align:center">
+        <p class="sub" style="margin-bottom:22px">Deixe o acaso lançar a pergunta. As seis linhas responderão.</p>
+        <button class="btn" id="sortear">✶ LANÇAR A PERGUNTA</button>
+      </div></div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+    document.getElementById("sortear").onclick=()=>{S.sorteQ=SORTE[Math.floor(Math.random()*SORTE.length)];render();};
+    return;
+  }
+  app.innerHTML=cab("")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="outra">sortear outra ›</span></div>
+    <div class="step">A sorte lançou</div>
+    <p class="pergunta-eco">“${esc(S.sorteQ)}”</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="alvo"></div>`;
+  document.getElementById("volta").onclick=()=>{S.tela="home";render();};
+  document.getElementById("outra").onclick=()=>{S.sorteQ=SORTE[Math.floor(Math.random()*SORTE.length)];render();};
+  await mostraSeisLinhas(S.sorteQ,null);
+}
+
+/* ---- motor comum: mostra as seis linhas com abas ---- */
+async function mostraSeisLinhas(pergunta,aoCompletar){
+  const tabs=document.getElementById("tabs"), alvo=document.getElementById("alvo");
+  tabs.innerHTML=LINHAS.map((l,i)=>`<span class="tab ${i===0?'ativa':''}" data-l="${l.slug}">${l.nome}</span>`).join("");
+  let atual=LINHAS[0].slug;
+  function pinta(){
+    setBg(LMAP[atual].arte);
+    tabs.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.l===atual));
+    const chave=atual+"|"+pergunta, r=S.respostas[chave];
+    if(r){alvo.innerHTML=cardRevelacao(r,pergunta,true);bindRevelacao(alvo,pergunta);}
+    else{alvo.innerHTML=`<div class="carregando"><span class="pulsa">a linha ${esc(LMAP[atual].nome)} medita...</span></div>`;}
+  }
+  tabs.addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;atual=t.dataset.l;pinta();});
+  pinta();
+  // gera todas em paralelo, pintando a atual quando chegar
+  await Promise.allSettled(LINHAS.map(async l=>{
+    try{await revelaLinha(l.slug,pergunta); if(l.slug===atual)pinta();}
+    catch(e){const chave=l.slug+"|"+pergunta;S.respostas[chave]={slug:l.slug,corpo:"Esta linha não pôde responder agora. Tente novamente em instantes.",fonte:null,erro:true};if(l.slug===atual)pinta();}
+  }));
+  if(aoCompletar)aoCompletar();
+}
+
+render();
+</script>
+</body>
+</html>
