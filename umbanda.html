@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gira de Luz — aprender Umbanda</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-align:center;opacity:.85;margin-bottom:10px}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 16px;max-width:520px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 13px;border-radius:14px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a; font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script>
+const CODE="constelacao";
+const ARTE="tapecaria-art/umbanda.jpg";
+const FUND="A Umbanda é uma religião brasileira do início do século XX, que reúne a herança africana (os orixás), o espiritismo kardecista (mediunidade, reencarnação, caridade), o catolicismo popular (santos) e a presença indígena (o caboclo). No ápice está Olorum; dele emanam os orixás, forças divinas da natureza. Entidades incorporam e trabalham pelos médiuns: caboclos (a mata e a força), pretos-velhos (a ancestralidade e a sabedoria), crianças (a pureza), exus e pombagiras (guardiões da encruzilhada, o movimento e a lei, jamais o demônio). O fim é a caridade, a prática do bem. Não há livro canônico único nem centro: varia de terreiro a terreiro. Trate os orixás como forças da natureza e Exu como guardião e operador da lei. Não há magia para prejudicar alguém. Os trabalhos de fato se fazem num terreiro, com um pai ou mãe de santo.";
+
+const DOUTRINA=[
+ {h:"O que é a Umbanda",p:"A Umbanda é uma religião genuinamente brasileira, nascida no início do século XX, que entrelaça quatro heranças: os orixás e o culto de matriz africana, a mediunidade e a caridade do espiritismo kardecista, os santos do catolicismo popular e o caboclo, espírito da terra e da mata. Dessa trama ela faz uma fé própria, voltada à prática do bem."},
+ {h:"De onde vem",p:"A narrativa mais contada marca o início em 15 de novembro de 1908, quando o Caboclo das Sete Encruzilhadas teria se manifestado no médium Zélio Fernandino de Moraes, em Niterói, anunciando uma religião de caridade sem distinção de cor ou credo. A pesquisa histórica relativiza esse marco e vê a Umbanda como fruto de um processo mais amplo de reorganização de práticas afro-religiosas. As duas leituras convivem: o mito funda, a história contextualiza."},
+ {h:"A cosmovisão",p:"No vértice está Olorum, também chamado Zambi, o Deus supremo e inatingível. Dele emanam os orixás, que não são deuses isolados, mas forças e vibrações divinas ligadas aos domínios da natureza: as águas, a mata, o fogo da justiça, os ventos, a terra. Abaixo deles trabalham as entidades, espíritos que incorporam nos médiuns para orientar, curar e amparar."},
+ {h:"Mediunidade e caridade",p:"A Umbanda herda do espiritismo a ideia de que o espírito reencarna e evolui, e de que a mediunidade é um dom a ser exercido com disciplina e amor. A incorporação não é posse assustadora: é o canal pelo qual uma entidade trabalha pelo médium em favor de quem procura. O critério de tudo é a caridade, a máxima de que a prática do bem é o verdadeiro culto."},
+ {h:"As sete linhas",p:"O trabalho se organiza em linhas e falanges, hierarquias de entidades sob a regência dos orixás. A contagem e os nomes das sete linhas variam de casa para casa, e é bom ter isso em mente: a Umbanda não tem uma ortodoxia central, e cada terreiro guarda a sua tradição. O que não muda é o eixo, Olorum no alto, os orixás como forças, as entidades no trabalho, a caridade como fim."}
+];
+const ORIXAS=[
+ {n:"Olorum (Zambi)",d:"O Deus supremo",t:"A origem inatingível de tudo. Não se cultua diretamente; dele emanam os orixás, suas forças no mundo."},
+ {n:"Oxalá",d:"A paz e a criação",t:"Pai maior, a luz branca da criação e da fé. Sincretizado a Cristo em muitas casas. Rege a serenidade e o recomeço."},
+ {n:"Iemanjá",d:"O mar e a maternidade",t:"Senhora das águas salgadas, mãe que acolhe e gera. A quem se pede amparo, família e a cura das emoções."},
+ {n:"Oxum",d:"As águas doces e o amor",t:"Dona dos rios e cachoeiras, do ouro, do amor e da fertilidade. Rege a doçura, a prosperidade e os laços."},
+ {n:"Ogum",d:"O ferro e os caminhos",t:"Guerreiro que abre e defende caminhos, senhor das batalhas e do trabalho. A quem se pede força e proteção."},
+ {n:"Oxóssi",d:"A mata e a fartura",t:"Caçador, senhor das matas e do conhecimento das folhas. Rege a fartura, o sustento e a busca."},
+ {n:"Xangô",d:"A pedreira e a justiça",t:"Senhor do trovão e da justiça, da pedreira e da lei. A quem se recorre por equilíbrio e causas justas."},
+ {n:"Iansã (Oyá)",d:"Os ventos e as tempestades",t:"Senhora dos ventos, dos raios e dos eguns. Rege a coragem, a mudança e a transformação súbita."},
+ {n:"Nanã",d:"A lama e a ancestralidade",t:"Mãe anciã, senhora da lama primordial e da sabedoria do tempo. Rege a ancestralidade e a serenidade do fim."},
+ {n:"Obaluaê / Omulu",d:"A terra, a doença e a cura",t:"Senhor da terra, da saúde e da transmutação da dor. A quem se pede cura e renovação."},
+ {n:"Oxumaré",d:"O arco-íris e a renovação",t:"A serpente e o arco-íris, o movimento entre o céu e a terra. Rege os ciclos e a transformação contínua."}
+];
+const GUIAS=[
+ {n:"Caboclos",d:"A força da mata",t:"Espíritos de índios e da natureza, altivos e firmes. Trazem energia, limpeza, cura pelas folhas e proteção. Ligados a Oxóssi e Ogum."},
+ {n:"Pretos-Velhos",d:"A ancestralidade e a caridade",t:"Espíritos de anciãos, muitos de africanos escravizados. Trazem paciência, conselho, humildade e a sabedoria do tempo. A voz mais serena do terreiro."},
+ {n:"Crianças (Erês)",d:"A pureza e a alegria",t:"Espíritos infantis, ligados a Cosme e Damião. Trazem leveza, alegria e a cura pela simplicidade."},
+ {n:"Exus e Pombagiras",d:"Os guardiões da encruzilhada",t:"Guardiões e operadores da lei, do movimento e da justiça. Abrem caminhos e desfazem demandas. Não são o demônio: são a força que faz a vida andar."},
+ {n:"Boiadeiros",d:"O campo e a lida",t:"Espíritos da lida do campo, rústicos e diretos. Trazem desobstrução, firmeza e trabalho duro."},
+ {n:"Baianos",d:"A desenvoltura e a virada",t:"Espíritos do sertão e da Bahia, alegres e destemidos. Trabalham a quebra de demanda e a virada de situações difíceis."},
+ {n:"Marinheiros",d:"O balanço e a cura emocional",t:"Espíritos do mar, ligados a Iemanjá. Trazem o balanço que acalma, a cura das mágoas e a leveza."}
+];
+const PRATICAS=[
+ {n:"A gira",t:"A sessão em que as entidades descem e trabalham, ao som dos pontos cantados e do atabaque. É o coração do terreiro, onde a caridade se exerce: consulta, passe, orientação."},
+ {n:"Defumação",t:"A limpeza pelo incenso e pelas ervas sagradas, que dispersa o que é denso e prepara o ambiente, os médiuns e quem chega. Abre o trabalho."},
+ {n:"Firmeza",t:"O ato de firmar uma vela, um ponto ou uma vibração, para estabelecer e sustentar a presença de uma força durante o trabalho."},
+ {n:"Pontos cantados",t:"O canto que chama e saúda a entidade, conduzido ao som do atabaque. Cada guia e cada momento da gira tem o seu ponto, que afina a casa e firma a vibração."},
+ {n:"Oferendas",t:"Elementos da natureza oferecidos aos orixás em gratidão ou pedido: flores, frutas, velas, água. É gesto de reciprocidade com as forças, não barganha."},
+ {n:"O passe",t:"A imposição de mãos pela qual o médium transmite força e equilíbrio a quem procura, limpando e reconfortando. Cuidado simples e central da caridade no terreiro."}
+];
+const MITOS=[
+ {n:"Exu não é o demônio",m:"Exu é o diabo da Umbanda.",t:"Exu é guardião e operador da lei, do movimento e da justiça; é quem abre caminhos e protege o terreiro. A confusão nasce da leitura cristã que traduziu toda figura de encruzilhada como demônio. Na Umbanda, Exu trabalha pela caridade como as demais entidades."},
+ {n:"Umbanda não é macumba no sentido pejorativo",m:"Umbanda é macumba, coisa do mal.",t:"Macumba era, na origem, um instrumento musical e um termo para práticas afro-brasileiras, que o preconceito transformou em xingamento. A Umbanda é uma religião de caridade, reconhecida e protegida como qualquer outra fé."},
+ {n:"Umbanda e Candomblé não são a mesma coisa",m:"Umbanda e Candomblé são iguais.",t:"As duas cultuam orixás, mas diferem. A Umbanda centra-se na incorporação de guias, como caboclos e pretos-velhos, e na caridade mediúnica, com forte influência espírita e católica. O Candomblé tem culto, iniciação e teologia próprios, mais próximos da matriz africana original."},
+ {n:"A Umbanda não faz o mal",m:"Vou ao terreiro fazer um trabalho para prejudicar alguém.",t:"A Umbanda define-se pela caridade. Pedir dano a outra pessoa está fora dela. O que se busca num terreiro é cura, proteção, orientação e a desobstrução dos próprios caminhos, nunca o prejuízo alheio."},
+ {n:"Incorporação não é possessão assustadora",m:"A pessoa fica possuída e perde o controle.",t:"A incorporação é mediunidade disciplinada: a entidade trabalha pelo médium para ajudar quem procura. É um dom exercido com preparo e responsabilidade, voltado ao bem, não um descontrole."},
+ {n:"Sobre o sacrifício de animais",m:"Toda Umbanda sacrifica animais.",t:"A Umbanda, em geral, trabalha com oferendas de elementos da natureza, como flores, frutas, velas e água. O sacrifício ritual é mais próprio de outras tradições de matriz africana, como o Candomblé, e o costume varia de casa para casa."}
+];
+const PBS=[
+ {n:"Pontos riscados",d:"A assinatura sagrada",t:"São desenhos traçados com pemba (um giz sagrado) que identificam e firmam a entidade no trabalho. Cada guia e cada orixá tem o seu, com elementos próprios: flechas e estrelas dos caboclos, cruzes e corações dos pretos-velhos, o tridente e a encruzilhada de Exu. Riscar ponto é ato ritual do médium, não enfeite: por isso, numa casa séria, o ponto é coisa do terreiro, aprendida com o pai ou mãe de santo."},
+ {n:"A pemba e o axé",d:"O giz que firma",t:"A pemba é o giz ritual com que se riscam os pontos e se firma a vibração. Carregada de axé, a força sagrada, ela sela no chão ou no congá a presença chamada. Entender isso ajuda a ver o ponto riscado como linguagem viva, não como símbolo solto."},
+ {n:"Banho de descarrego",d:"Tirar o peso",t:"Banho de ervas de limpeza, para dispersar o que está denso: arruda, guiné, espada-de-são-jorge, alecrim. Usa-se do pescoço para baixo, após o banho comum, deixando escorrer. É higiene espiritual, de uso externo; nunca se bebe. Para quem está muito carregado, o ideal é o amparo de um terreiro."},
+ {n:"Banho de atração e paz",d:"Chamar o bem",t:"Banho de ervas e flores doces, para atrair paz, prosperidade e equilíbrio: alfazema, manjericão, rosas brancas, folhas de louro. Mesmo uso externo, do pescoço para baixo, com intenção serena. É gesto de fé e autocuidado, não promessa de milagre."},
+ {n:"Pequenas simpatias de proteção",d:"Gestos de fé, sempre para o bem",t:"Hábitos simples de higiene espiritual da casa: um copo d'água atrás da porta para absorver cargas, trocado com frequência; sal grosso num cantinho; a defumação com ervas secas pelos cômodos; uma vela branca firmada a Oxalá ou ao seu anjo de guarda, com um pedido de paz. São cuidados de quem zela por si e pelo lar."},
+ {n:"O limite de tudo isso",d:"A caridade acima de tudo",t:"Na Umbanda, nada se faz para prejudicar, dominar a vontade de alguém ou prender uma pessoa. Toda prática é para o bem, para limpar, proteger e abrir os próprios caminhos. Os banhos são de uso externo e não substituem cuidado médico. Trabalho mais profundo pede um terreiro e um pai ou mãe de santo; aqui você aprende o sentido, a casa conduz a prática."}
+];
+const EXEMPLOS=["Quem é Exu de verdade?","O que acontece numa gira?","Qual a diferença entre Umbanda e Candomblé?","O que são os pretos-velhos?","Posso frequentar um terreiro sem ser da religião?"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA sobre a Umbanda, em português do Brasil, com clareza e respeito. Não é um oráculo e não dá consulta espiritual: você explica, apresenta e desmistifica.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e acolhedora, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Desfaça preconceitos quando couber, com serenidade; trate Exu como guardião, nunca como o demônio; os orixás como forças da natureza.
+- Respeite a diversidade: ao afirmar prática ou doutrina, diga que em muitas casas se faz assim, pois a Umbanda não tem centro único.
+- Se a pergunta pedir um trabalho ou consulta pessoal, explique o que a tradição ensina e oriente a procurar um terreiro e um pai ou mãe de santo; não prescreva trabalho nem magia para prejudicar alguém.
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: Umbanda — tradição de terreiro e estudo
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  const r={home:renderHome,doutrina:renderDoutrina,entidades:renderEntidades,praticas:renderPraticas,pontos:renderPBS,mitos:renderMitos,tutor:renderTutor}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">✦</div><h1>Gira de Luz</h1><p class="sub">${sub||"Conhecer e compreender a Umbanda"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>{S.tela="home";render();};}
+
+function renderHome(){
+  setBg(ARTE);
+  const M=[
+   ["doutrina","☀","A doutrina e a origem","O que é a Umbanda, de onde vem, a cosmovisão e as sete linhas."],
+   ["entidades","✶","As entidades","Os orixás e os guias que trabalham na gira, e o que cada um rege."],
+   ["praticas","◈","Práticas de terreiro","Gira, defumação, firmeza, oferendas e passe, explicados."],
+   ["pontos","✺","Pontos, banhos e simpatias","Pontos riscados, banhos de ervas e pequenas simpatias de proteção, sempre para o bem."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos sobre a Umbanda, esclarecidos com serenidade."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
+  ];
+  app.innerHTML=cab()+`
+   <div class="menu">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo e divulgação, com respeito à Umbanda e à diversidade dos terreiros. Os trabalhos de fato se fazem num terreiro, com um pai ou mãe de santo.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;render();});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("A doutrina e a origem")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderEntidades(){
+  setBg(ARTE);
+  if(!S.entAba)S.entAba="orixas";
+  app.innerHTML=cab("As entidades")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="tabs" id="tabs"><span class="tab" data-a="orixas">Orixás</span><span class="tab" data-a="guias">Guias e linhas</span></div>
+    <div id="lista"></div><div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lista=document.getElementById("lista");
+  function pinta(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.a===S.entAba));
+    const arr=S.entAba==="orixas"?ORIXAS:GUIAS;
+    lista.innerHTML=arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("");
+  }
+  document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.entAba=t.dataset.a;pinta();});
+  pinta();
+}
+function renderPraticas(){
+  setBg(ARTE);
+  app.innerHTML=cab("Práticas de terreiro")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PRATICAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Estas descrições são para compreender o que acontece num terreiro. O trabalho de fato se faz na gira, com um pai ou mãe de santo.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderPBS(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pontos, banhos e simpatias")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PBS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Tudo aqui é para o bem, para limpar, proteger e abrir os próprios caminhos. Os banhos são de uso externo. Trabalho mais profundo pede um terreiro e um pai ou mãe de santo.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre a Umbanda?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim(); if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{
+      const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>
