@@ -170,7 +170,7 @@ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:
 catch(e){location.replace('hub2d.html');throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
 cena.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 scene.fog=new THREE.FogExp2(0x0b0922,.018);
@@ -196,18 +196,18 @@ const TX_FOLHA=tela(64,96,(g,w,h)=>{
   g.strokeStyle='rgba(60,50,20,.55)';g.lineWidth=1.6;g.beginPath();g.moveTo(w/2,h-3);g.lineTo(w/2,6);g.stroke();
   g.lineWidth=.9;for(let k=1;k<6;k++){const y=h-6-k*13;g.beginPath();g.moveTo(w/2,y);g.lineTo(w/2-11,y-8);g.moveTo(w/2,y);g.lineTo(w/2+11,y-8);g.stroke();}});
 const TX_CHAO=tela(512,512,(g,w)=>{
-  const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(240,205,130,.55)');gr.addColorStop(.18,'rgba(160,120,70,.35)');
-  gr.addColorStop(.55,'rgba(60,40,70,.25)');gr.addColorStop(1,'rgba(20,14,40,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);
-  g.strokeStyle='rgba(240,213,138,.28)';[.42,.62,.8].forEach((r,k)=>{g.lineWidth=k===1?2:1.2;g.beginPath();g.arc(w/2,w/2,w/2*r,0,7);g.stroke();});
+  const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(250,215,140,.9)');gr.addColorStop(.18,'rgba(180,135,75,.55)');
+  gr.addColorStop(.55,'rgba(80,55,95,.35)');gr.addColorStop(1,'rgba(20,14,40,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);
+  g.strokeStyle='rgba(240,213,138,.5)';[.42,.62,.8].forEach((r,k)=>{g.lineWidth=k===1?2:1.2;g.beginPath();g.arc(w/2,w/2,w/2*r,0,7);g.stroke();});
   g.lineWidth=1;for(let k=0;k<12;k++){const a=k/12*Math.PI*2;g.beginPath();g.moveTo(w/2+Math.cos(a)*w/2*.62,w/2+Math.sin(a)*w/2*.62);
     g.lineTo(w/2+Math.cos(a)*w/2*.8,w/2+Math.sin(a)*w/2*.8);g.stroke();}});
-function texGlifo(s){return tela(128,128,(g)=>{g.font='76px "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif';g.textAlign='center';g.textBaseline='middle';
-  g.shadowColor='rgba(255,240,200,.9)';g.shadowBlur=10;g.fillStyle='#3a220c';g.fillText(s,64,68);});}
+function texGlifo(s){return tela(128,128,(g)=>{g.font='bold 86px "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif';g.textAlign='center';g.textBaseline='middle';
+  g.shadowColor='rgba(255,246,220,1)';g.shadowBlur=6;g.lineWidth=5;g.strokeStyle='rgba(255,244,214,.9)';g.strokeText(s,64,68);g.fillStyle='#2a1606';g.fillText(s,64,68);});}
 const aditivo=(map,op=1,cor=0xffffff)=>new THREE.SpriteMaterial({map,transparent:true,opacity:op,color:cor,blending:THREE.AdditiveBlending,depthWrite:false});
 
 // ---------- luz ----------
-scene.add(new THREE.HemisphereLight(0xb8a8ff,0x2a1a10,.9));
-const sol=new THREE.DirectionalLight(0xffe4b0,2.1);sol.position.set(6,11,7);scene.add(sol);
+scene.add(new THREE.HemisphereLight(0xc8b8ff,0x3a2a18,1.5));
+const sol=new THREE.DirectionalLight(0xffe4b0,2.8);sol.position.set(6,11,7);scene.add(sol);
 const contra=new THREE.DirectionalLight(0x8fb8ff,.9);contra.position.set(-7,6,-8);scene.add(contra);
 const luzCoracao=new THREE.PointLight(0xffd27a,9,9,1.6);luzCoracao.position.set(0,CENTRO_Y,0);scene.add(luzCoracao);
 
@@ -269,12 +269,12 @@ function monta(){
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(GB.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(GB.n,3));
   g.setAttribute('uv',new THREE.Float32BufferAttribute(GB.uv,2));g.setIndex(GB.i);
-  const casca=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xb08a66,roughness:.88,metalness:.05,emissive:0x1c1006});
+  const casca=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xd0a47a,roughness:.85,metalness:.05,emissive:0x2a1808});
   scene.add(new THREE.Mesh(g,casca));
 
   // folhas: tufos em volta das pontas, sem cobrir os frutos
   const NF=celular?1700:2600,folhas=new THREE.InstancedMesh(new THREE.PlaneGeometry(.2,.3),
-    new THREE.MeshStandardMaterial({map:TX_FOLHA,alphaTest:.45,side:THREE.DoubleSide,roughness:.6,metalness:.1,emissive:0x1a1405}),NF);
+    new THREE.MeshStandardMaterial({map:TX_FOLHA,alphaTest:.45,side:THREE.DoubleSide,roughness:.6,metalness:.1,emissive:0x221a08}),NF);
   const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),s=new THREE.Vector3(),cor=new THREE.Color();
   const tons=[0x2f5a3a,0x3f6b3c,0x5b7a34,0x7d8a3a,0xb59a45,0xd9b45a,0x4d6e5e];
   let n=0,tent=0;
@@ -295,7 +295,7 @@ function monta(){
   frutoPos.forEach((p,i)=>{
     const esf=new THREE.Mesh(geo,mat);esf.position.copy(p);scene.add(esf);
     const brilho=new THREE.Sprite(aditivo(TX_BRILHO,.4));brilho.scale.set(1.5,1.5,1);brilho.position.copy(p);brilho.renderOrder=2;
-    const glifo=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlifo(FRUTOS[i].sig),transparent:true,depthWrite:false}));glifo.scale.set(.36,.36,1);glifo.renderOrder=4;
+    const glifo=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlifo(FRUTOS[i].sig),transparent:true,depthWrite:false}));glifo.scale.set(.5,.5,1);glifo.renderOrder=4;
     const anel=new THREE.Sprite(aditivo(TX_ANEL,0));anel.scale.set(.95,.95,1);anel.renderOrder=5;
     scene.add(brilho,glifo,anel);fr.push({esf,brilho,glifo,anel,pos:p,aceso:0});
   });
@@ -339,7 +339,7 @@ const mede=()=>{LW=rots.map(r=>r.offsetWidth);LH=rots[0].offsetHeight||18;};
 
 // ---------- câmera ----------
 let VW=1,VH=1,TOP=110,BOT=70,ESQ=0,DFIT=30;
-const novo=()=>({t:V(0,ALVO_Y,0),d:30,yaw:0,pitch:.12,sh:0});
+const novo=()=>({t:V(0,ALVO_Y,0),d:30,yaw:0,pitch:.12,sh:0,ex:0});
 const cur=novo(),alvo=novo();
 let voo=null;
 const embrulha=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI;};
@@ -354,14 +354,14 @@ function medidas(){
   DFIT=vh/(2*TANH)+3.6;dica.style.bottom=(BOT+4)+'px';mede();
 }
 const shVisao=()=>(TOP-BOT)/2;
-const visao=()=>({t:V(0,ALVO_Y,0),d:DFIT,yaw:alvo.yaw,pitch:.12,sh:shVisao()});
+const visao=()=>({t:V(0,ALVO_Y,0),d:DFIT,yaw:alvo.yaw,pitch:.12,sh:shVisao(),ex:ESQ/2});
 function visaoFruto(i){
   const p=fr[i].pos,ph=portal.offsetHeight||230,util=VH-ph-30;
   const vh=Math.max(5.4*VH/Math.max(220,util),4.6/camera.aspect),d=vh/(2*TANH)+1.2;
-  const t=V(0,p.y,0).lerp(p,.6);
-  return{t,d,yaw:frutoAng[i]+(i%2?.18:-.18),pitch:.14+(p.y<COPA.y?.05:-.02),sh:-(ph+30)/2+6};
+  const t=V(0,p.y,0).lerp(p,.78);
+  return{t,d,yaw:frutoAng[i]+(i%2?.18:-.18),pitch:.14+(p.y<COPA.y?.05:-.02),sh:-(ph+30)/2+6,ex:0};
 }
-const copia=o=>({t:o.t.clone(),d:o.d,yaw:o.yaw,pitch:o.pitch,sh:o.sh});
+const copia=o=>({t:o.t.clone(),d:o.d,yaw:o.yaw,pitch:o.pitch,sh:o.sh,ex:o.ex||0});
 function aplica(o){const y=perto(o.yaw,cur.yaw);Object.assign(alvo,copia(o));alvo.yaw=y;}
 function voar(para,dur=1300,ti=null,tj=null,bump=.15){const p=copia(para);p.yaw=perto(p.yaw,cur.yaw);
   voo={de:copia(cur),para:p,t0:performance.now(),dur:reduz?1:dur,ti,tj,bump};Object.assign(alvo,copia(p));}
@@ -369,7 +369,7 @@ const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function posCamera(o,extraYaw=0,extraPitch=0){
   const y=o.yaw+extraYaw,pi=o.pitch+extraPitch;
   camera.position.set(o.t.x+Math.sin(y)*Math.cos(pi)*o.d,o.t.y+Math.sin(pi)*o.d,o.t.z+Math.cos(y)*Math.cos(pi)*o.d);
-  camera.lookAt(o.t);camera.setViewOffset(VW,VH,-ESQ/2,-o.sh,VW,VH);camera.updateProjectionMatrix();
+  camera.lookAt(o.t);camera.setViewOffset(VW,VH,-o.ex,-o.sh,VW,VH);camera.updateProjectionMatrix();
 }
 
 // ---------- estados ----------
@@ -478,8 +478,8 @@ function frame(now){
     rastro.forEach((r,k)=>{r.visible=cometa.visible;r.position.copy(cam.getPoint(Math.max(0,tc-(k+1)*.005)));});
     TF.forEach((tf,i)=>{if(tc>=tf-.003&&fr[i].aceso===0)fr[i].aceso=1;});
     const longe=visao(),w=pa*(1-pc),ang=angEm(tc);
-    const o={t:longe.t.clone().lerp(V(0,q.y,0),w),d:THREE.MathUtils.lerp(longe.d*1.05,Math.max(DFIT*.5,9),w),
-      yaw:THREE.MathUtils.lerp(angEm(0),ang,pa)+(pc>0?0:0),pitch:THREE.MathUtils.lerp(.12,.2,w),sh:THREE.MathUtils.lerp(longe.sh,0,w)};
+    const o={t:longe.t.clone().lerp(V(0,q.y,0),w),d:THREE.MathUtils.lerp(longe.d*1.05,Math.max(DFIT*.64,11.5),w),
+      yaw:THREE.MathUtils.lerp(angEm(0),ang,pa)+(pc>0?0:0),pitch:THREE.MathUtils.lerp(.12,.2,w),sh:THREE.MathUtils.lerp(longe.sh,0,w),ex:THREE.MathUtils.lerp(longe.ex,0,w)};
     Object.assign(cur,copia(o));alvo.yaw=cur.yaw;swayP=0;
     if(p>=1)fimIntro(true);
   }else if(voo){
@@ -489,13 +489,13 @@ function frame(now){
       cometa.visible=p<.97;cometa.position.copy(q);rastro.forEach((r,k)=>{r.visible=cometa.visible;r.position.copy(cam.getPoint(THREE.MathUtils.clamp(tt-(k+1)*.004*Math.sign(voo.tj-voo.ti),0,1)));});}
     else cur.t.copy(a.t).lerp(b.t,e);
     cur.d=THREE.MathUtils.lerp(a.d,b.d,e)*(1+voo.bump*Math.sin(Math.PI*e));
-    cur.yaw=THREE.MathUtils.lerp(a.yaw,b.yaw,e);cur.pitch=THREE.MathUtils.lerp(a.pitch,b.pitch,e);cur.sh=THREE.MathUtils.lerp(a.sh,b.sh,e);
+    cur.yaw=THREE.MathUtils.lerp(a.yaw,b.yaw,e);cur.pitch=THREE.MathUtils.lerp(a.pitch,b.pitch,e);cur.sh=THREE.MathUtils.lerp(a.sh,b.sh,e);cur.ex=THREE.MathUtils.lerp(a.ex,b.ex,e);
     if(p>=1){voo=null;cometa.visible=false;rastro.forEach(r=>r.visible=false);}
   }else{
     // depois de um tempo parada, a árvore volta a girar devagar; o arraste solto continua com inércia
     if(!toques.size){if(Math.abs(vel)>1e-4){alvo.yaw+=vel;vel*=Math.pow(.05,dt);}
       if(modo==='livre'&&!reduz&&now-parado>4000)alvo.yaw+=dt*.11;}
-    const k=1-Math.exp(-dt*5);cur.t.lerp(alvo.t,k);cur.d+=(alvo.d-cur.d)*k;cur.yaw+=(alvo.yaw-cur.yaw)*k;cur.pitch+=(alvo.pitch-cur.pitch)*k;cur.sh+=(alvo.sh-cur.sh)*k;
+    const k=1-Math.exp(-dt*5);cur.t.lerp(alvo.t,k);cur.d+=(alvo.d-cur.d)*k;cur.yaw+=(alvo.yaw-cur.yaw)*k;cur.pitch+=(alvo.pitch-cur.pitch)*k;cur.sh+=(alvo.sh-cur.sh)*k;cur.ex+=(alvo.ex-cur.ex)*k;
     if(modo==='livre'&&!toques.size&&now-parado>2500)alvo.pitch+=(.12-alvo.pitch)*Math.min(1,dt*.6);
   }
   posCamera(cur,0,swayP);
