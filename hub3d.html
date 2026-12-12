@@ -206,7 +206,7 @@ let VW,VH,S0,ALVO_Y;
 const camAt={cx:540,cy:880,s:.5},camTo={cx:540,cy:880,s:.5};
 function medidas(){
   VW=innerWidth;VH=innerHeight;const topH=Math.min(130,VH*.17);
-  S0=Math.min(VW*.98/820,(VH-topH-40)/720);
+  S0=Math.min(VW*.98/(VW<600?760:820),(VH-topH-40)/720);
   ALVO_Y=topH+(VH-topH)/2;
   document.documentElement.style.setProperty('--inv',(1/S0).toFixed(3));
 }
