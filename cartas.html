@@ -27,6 +27,9 @@
   .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
   .mcard .mt::before{content:attr(data-sig);font-size:18px}
   .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:2px auto 16px;max-width:500px}
+  .tab{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:.6px;color:var(--pergaminho-fosco);padding:8px 18px;border-radius:16px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
   .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
   .voltar:hover{opacity:1}
@@ -131,6 +134,95 @@ const LEN=[
  {n:"Cruz",ico:"✝️",kw:"fardo, provação, destino",c:"Um fardo ou uma provação.",l:"É a carta do destino e do peso necessário. Indica provação, fé e algo inevitável. Última carta, dá o tom de fechamento ao conjunto."}
 ];
 
+/* Tarô — 78 cartas, base Rider-Waite-Smith (Waite, The Pictorial Key to the Tarot, 1910), só ao direito. */
+const TARO=[
+ {n:"O Louco",g:"Maior",ico:"🃏",kw:"recomeço, salto de fé, espontaneidade",c:"Um recomeço e um salto no desconhecido.",l:"O número zero, puro potencial. Convida a confiar e seguir, livre de bagagem, com a leveza de quem começa."},
+ {n:"O Mago",g:"Maior",ico:"✨",kw:"vontade, habilidade, manifestação",c:"Vontade e recursos para realizar.",l:"Reúne os quatro elementos: tem tudo para agir. Fala de foco, talento e o poder de transformar ideia em feito."},
+ {n:"A Sacerdotisa",g:"Maior",ico:"🌙",kw:"intuição, mistério, saber oculto",c:"Intuição e o que ainda não se revela.",l:"Guarda o conhecimento interior e o silêncio. Pede escutar o que se pressente antes de agir."},
+ {n:"A Imperatriz",g:"Maior",ico:"🌹",kw:"fertilidade, abundância, cuidado",c:"Fertilidade, abundância e acolhimento.",l:"A força que gera e nutre, na criação, no afeto e na matéria. Fala de crescimento e prazer sensível."},
+ {n:"O Imperador",g:"Maior",ico:"🏛️",kw:"estrutura, autoridade, ordem",c:"Estrutura, ordem e autoridade.",l:"Estabelece limites e governo. Fala de disciplina, proteção e a firmeza que dá forma às coisas."},
+ {n:"O Hierofante",g:"Maior",ico:"🗝️",kw:"tradição, ensino, instituição",c:"Tradição, ensino e o caminho estabelecido.",l:"A sabedoria transmitida e as instituições. Fala de aprender pelo que já foi provado, de fé e pertencimento."},
+ {n:"Os Enamorados",g:"Maior",ico:"💞",kw:"escolha, união, valores",c:"Uma união e uma escolha de valor.",l:"Mais que amor: a decisão feita a partir do que se preza. Fala de vínculo e de alinhar o coração à consciência."},
+ {n:"O Carro",g:"Maior",ico:"🏇",kw:"vontade, vitória, direção",c:"Avançar com vontade e vencer.",l:"Conduzir forças opostas rumo a um fim. Fala de autodomínio, determinação e vitória pelo esforço dirigido."},
+ {n:"A Força",g:"Maior",ico:"🦁",kw:"coragem serena, domínio interior",c:"Coragem gentil que doma o ímpeto.",l:"Não a força bruta, mas a firmeza mansa. Fala de dominar o próprio instinto com paciência e amor."},
+ {n:"O Eremita",g:"Maior",ico:"🏮",kw:"introspecção, busca, orientação",c:"Recolhimento e busca interior.",l:"Afasta-se para encontrar a própria luz e depois guiar. Fala de reflexão, prudência e sabedoria conquistada a sós."},
+ {n:"A Roda da Fortuna",g:"Maior",ico:"🎡",kw:"ciclos, virada, destino",c:"Uma virada no ciclo.",l:"O movimento do destino que sobe e desce. Fala de mudança de sorte e do que escapa ao controle."},
+ {n:"A Justiça",g:"Maior",ico:"⚖️",kw:"equilíbrio, verdade, consequência",c:"Equilíbrio, verdade e consequência.",l:"Cada ato tem seu peso. Fala de decisão justa, responsabilidade e o acerto de contas com a realidade."},
+ {n:"O Enforcado",g:"Maior",ico:"🙃",kw:"suspensão, entrega, outra perspectiva",c:"Pausa e inversão do olhar.",l:"Suspender a ação para ver de outro ângulo. Fala de entrega, sacrifício voluntário e amadurecimento pela espera."},
+ {n:"A Morte",g:"Maior",ico:"💀",kw:"fim e transformação, renovação",c:"Um fim que abre renovação.",l:"Raramente morte literal: o encerramento necessário para o novo. Fala de transformação profunda e irreversível."},
+ {n:"A Temperança",g:"Maior",ico:"🕊️",kw:"equilíbrio, moderação, síntese",c:"Medida, moderação e síntese.",l:"Combina opostos na dose certa. Fala de paciência, cura e o fluxo sereno entre extremos."},
+ {n:"O Diabo",g:"Maior",ico:"⛓️",kw:"apego, ilusão, sombra",c:"Apego, ilusão e o que prende.",l:"As correntes que o próprio desejo forja. Fala de dependência, materialismo e a sombra que convém encarar."},
+ {n:"A Torre",g:"Maior",ico:"⚡",kw:"ruptura súbita, colapso revelador",c:"Uma ruptura súbita que revela.",l:"O que estava mal fundado desaba de repente. Fala de choque libertador e verdade que irrompe."},
+ {n:"A Estrela",g:"Maior",ico:"⭐",kw:"esperança, inspiração, cura",c:"Esperança, inspiração e cura.",l:"Depois da queda, a serenidade e a fé. Fala de renovação, confiança no futuro e paz interior."},
+ {n:"A Lua",g:"Maior",ico:"🌕",kw:"ilusão, medo, inconsciente",c:"Ilusão, medo e o inconsciente.",l:"A luz incerta que distorce. Fala de sonhos, ansiedade e o que vem à tona das profundezas."},
+ {n:"O Sol",g:"Maior",ico:"☀️",kw:"alegria, clareza, sucesso",c:"Alegria, clareza e sucesso.",l:"A luz plena que revela e aquece. Fala de vitalidade, verdade e realização luminosa."},
+ {n:"O Julgamento",g:"Maior",ico:"📯",kw:"chamado, despertar, balanço",c:"Um chamado e um despertar.",l:"O momento de avaliar e renascer para um novo patamar. Fala de perdão, vocação e recomeço consciente."},
+ {n:"O Mundo",g:"Maior",ico:"🌍",kw:"realização, inteireza, conclusão",c:"Realização e inteireza.",l:"O ciclo que se completa em plenitude. Fala de integração, conquista e um fim que é também abertura."},
+ {n:"Ás de Paus",g:"Paus",ico:"🔥",kw:"impulso, nova energia, inspiração",c:"A fagulha de um novo começo criativo.",l:"Um impulso ou projeto que nasce com força e entusiasmo."},
+ {n:"2 de Paus",g:"Paus",ico:"🔥",kw:"planejamento, visão, decisão",c:"Planejar e olhar além antes de agir.",l:"A primeira conquista e a escolha de expandir o horizonte."},
+ {n:"3 de Paus",g:"Paus",ico:"🔥",kw:"expansão, espera ativa, comércio",c:"Primeiros resultados e visão de longo alcance.",l:"Planos em marcha; o que foi semeado começa a circular."},
+ {n:"4 de Paus",g:"Paus",ico:"🔥",kw:"celebração, estabilidade, lar",c:"Comemoração e marco feliz.",l:"Um alicerce festivo: casa, união, conquista partilhada."},
+ {n:"5 de Paus",g:"Paus",ico:"🔥",kw:"conflito, competição, atrito",c:"Rivalidade e choque de forças.",l:"Disputas e desentendimentos; muita energia sem coordenação."},
+ {n:"6 de Paus",g:"Paus",ico:"🔥",kw:"vitória, reconhecimento",c:"Êxito público e reconhecimento.",l:"A vitória que se mostra; mérito reconhecido pelos outros."},
+ {n:"7 de Paus",g:"Paus",ico:"🔥",kw:"defesa, posição, perseverança",c:"Defender o terreno conquistado.",l:"Resistir à pressão e manter a posição diante de desafios."},
+ {n:"8 de Paus",g:"Paus",ico:"🔥",kw:"rapidez, movimento, notícias",c:"As coisas aceleram; mensagens a caminho.",l:"Ação rápida, progresso veloz e novidades que chegam."},
+ {n:"9 de Paus",g:"Paus",ico:"🔥",kw:"resiliência, cautela, último esforço",c:"Firmeza apesar do cansaço.",l:"Guardar-se e persistir; quase lá, mas em alerta."},
+ {n:"10 de Paus",g:"Paus",ico:"🔥",kw:"sobrecarga, fardo, responsabilidade",c:"Peso em excesso nos ombros.",l:"Assumir demais; hora de distribuir ou soltar parte da carga."},
+ {n:"Valete de Paus",g:"Paus",ico:"🔥",kw:"entusiasmo, notícia, exploração",c:"Mensageiro cheio de ímpeto.",l:"Curiosidade e vontade de começar; uma notícia que anima."},
+ {n:"Cavaleiro de Paus",g:"Paus",ico:"🔥",kw:"ação, aventura, impulso",c:"Avançar com ardor.",l:"Energia que parte para a ação, ousada e por vezes impaciente."},
+ {n:"Rainha de Paus",g:"Paus",ico:"🔥",kw:"confiança, carisma, calor",c:"Segurança criativa e magnetismo.",l:"Vitalidade e autoconfiança que inspiram e acolhem."},
+ {n:"Rei de Paus",g:"Paus",ico:"🔥",kw:"liderança, visão, empreender",c:"Liderar com visão e coragem.",l:"Autoridade criativa que empreende e conduz com naturalidade."},
+ {n:"Ás de Copas",g:"Copas",ico:"💧",kw:"amor, emoção nova, abertura",c:"Um sentimento que começa e transborda.",l:"Nova fonte de amor, intuição ou alegria emocional."},
+ {n:"2 de Copas",g:"Copas",ico:"💧",kw:"união, parceria, reciprocidade",c:"Encontro e troca afetiva.",l:"Vínculo que se forma, amor ou sociedade em equilíbrio."},
+ {n:"3 de Copas",g:"Copas",ico:"💧",kw:"celebração, amizade, comunidade",c:"Alegria partilhada entre amigos.",l:"Festa, gratidão e apoio mútuo; vínculos que celebram."},
+ {n:"4 de Copas",g:"Copas",ico:"💧",kw:"apatia, tédio, reavaliação",c:"Desinteresse; olhar para dentro.",l:"Insatisfação que pede reavaliar o que já se tem."},
+ {n:"5 de Copas",g:"Copas",ico:"💧",kw:"luto, pesar, foco na perda",c:"Tristeza pelo que se foi.",l:"Lamentar o derramado, esquecendo o que ainda resta em pé."},
+ {n:"6 de Copas",g:"Copas",ico:"💧",kw:"nostalgia, memória, inocência",c:"A doçura do passado e reencontros.",l:"Lembranças, afeto antigo e gestos de gentileza."},
+ {n:"7 de Copas",g:"Copas",ico:"💧",kw:"ilusão, opções, fantasia",c:"Muitas escolhas, nem todas reais.",l:"Sonhos e miragens; discernir o possível do ilusório."},
+ {n:"8 de Copas",g:"Copas",ico:"💧",kw:"partida, busca, desapego",c:"Deixar para trás em busca de mais.",l:"Abandonar o que não basta e seguir por um sentido maior."},
+ {n:"9 de Copas",g:"Copas",ico:"💧",kw:"satisfação, desejo realizado",c:"Contentamento e desejo atendido.",l:"A carta do bem-estar emocional e da gratidão."},
+ {n:"10 de Copas",g:"Copas",ico:"💧",kw:"harmonia, família, plenitude",c:"Felicidade afetiva plena.",l:"Realização nas relações; paz no lar e nos laços."},
+ {n:"Valete de Copas",g:"Copas",ico:"💧",kw:"sensibilidade, mensagem afetiva",c:"Convite emocional ou criativo.",l:"Intuição e ternura; uma notícia do coração."},
+ {n:"Cavaleiro de Copas",g:"Copas",ico:"💧",kw:"romance, proposta, idealismo",c:"Chega com uma oferta do coração.",l:"Movimento afetivo, convite romântico ou artístico."},
+ {n:"Rainha de Copas",g:"Copas",ico:"💧",kw:"empatia, intuição, cuidado",c:"Acolhimento e profundidade emocional.",l:"Sensibilidade madura que compreende e cuida."},
+ {n:"Rei de Copas",g:"Copas",ico:"💧",kw:"equilíbrio emocional, diplomacia",c:"Domínio sereno das emoções.",l:"Maturidade afetiva: firme e compassivo ao mesmo tempo."},
+ {n:"Ás de Espadas",g:"Espadas",ico:"⚔️",kw:"clareza, verdade, decisão",c:"Um corte de lucidez; a verdade exposta.",l:"Nova ideia ou verdade que traz clareza e poder de decidir."},
+ {n:"2 de Espadas",g:"Espadas",ico:"⚔️",kw:"impasse, indecisão, trégua",c:"Equilíbrio tenso; escolha adiada.",l:"Ver-se entre duas opções, de olhos vendados ao próprio sentir."},
+ {n:"3 de Espadas",g:"Espadas",ico:"⚔️",kw:"mágoa, dor, ruptura",c:"Coração ferido; desilusão.",l:"Sofrimento, separação ou verdade dolorosa que atravessa."},
+ {n:"4 de Espadas",g:"Espadas",ico:"⚔️",kw:"descanso, recolhimento, pausa",c:"Repouso necessário; recuperação.",l:"Trégua para restaurar forças antes de retomar."},
+ {n:"5 de Espadas",g:"Espadas",ico:"⚔️",kw:"conflito, derrota, orgulho",c:"Vitória vazia ou perda com atrito.",l:"Ganhar a qualquer custo, ou render-se; tensão e desgaste."},
+ {n:"6 de Espadas",g:"Espadas",ico:"⚔️",kw:"transição, travessia, alívio",c:"Afastar-se para águas mais calmas.",l:"Passagem de um estado difícil a outro mais sereno."},
+ {n:"7 de Espadas",g:"Espadas",ico:"⚔️",kw:"estratégia, furtividade, cautela",c:"Agir com astúcia, por vezes sozinho.",l:"Planos discretos; atenção a enganos, próprios ou alheios."},
+ {n:"8 de Espadas",g:"Espadas",ico:"⚔️",kw:"limitação, prisão mental, medo",c:"Sentir-se preso pelos próprios pensamentos.",l:"Restrição que é mais da mente que dos fatos."},
+ {n:"9 de Espadas",g:"Espadas",ico:"⚔️",kw:"angústia, insônia, ansiedade",c:"O peso das preocupações à noite.",l:"Aflição e ruminação; o temor costuma exceder o real."},
+ {n:"10 de Espadas",g:"Espadas",ico:"⚔️",kw:"fim doloroso, fundo do poço",c:"Um ciclo encerra no limite.",l:"O pior já passou; só resta recomeçar."},
+ {n:"Valete de Espadas",g:"Espadas",ico:"⚔️",kw:"vigilância, curiosidade, ideias",c:"Mente alerta à espreita de notícias.",l:"Inteligência curiosa; cautela com fofoca e palavras."},
+ {n:"Cavaleiro de Espadas",g:"Espadas",ico:"⚔️",kw:"ímpeto, lógica, pressa",c:"Avançar direto, movido pela razão.",l:"Ação veloz e incisiva, por vezes precipitada."},
+ {n:"Rainha de Espadas",g:"Espadas",ico:"⚔️",kw:"lucidez, independência, franqueza",c:"Clareza fria e honestidade.",l:"Discernimento que corta ilusões; autonomia de pensamento."},
+ {n:"Rei de Espadas",g:"Espadas",ico:"⚔️",kw:"autoridade intelectual, justiça",c:"Decidir pela razão e pela regra.",l:"Julgamento firme, ético e imparcial."},
+ {n:"Ás de Ouros",g:"Ouros",ico:"🪙",kw:"oportunidade material, prosperidade",c:"Semente concreta de abundância.",l:"Nova chance de dinheiro, trabalho ou saúde, com base sólida."},
+ {n:"2 de Ouros",g:"Ouros",ico:"🪙",kw:"equilíbrio, adaptação, malabarismo",c:"Gerir várias demandas ao mesmo tempo.",l:"Flexibilidade para equilibrar recursos e compromissos."},
+ {n:"3 de Ouros",g:"Ouros",ico:"🪙",kw:"colaboração, ofício, aprendizado",c:"Trabalho conjunto bem-feito.",l:"Competência reconhecida; construir com outros."},
+ {n:"4 de Ouros",g:"Ouros",ico:"🪙",kw:"segurança, controle, apego",c:"Guardar e proteger o que se tem.",l:"Estabilidade que pode virar rigidez ou medo de perder."},
+ {n:"5 de Ouros",g:"Ouros",ico:"🪙",kw:"falta, dificuldade, exclusão",c:"Aperto material ou desamparo.",l:"Período de carência; o apoio existe, mas é preciso vê-lo."},
+ {n:"6 de Ouros",g:"Ouros",ico:"🪙",kw:"generosidade, troca, equilíbrio",c:"Dar e receber em justa medida.",l:"Ajuda, partilha e o fluxo justo de recursos."},
+ {n:"7 de Ouros",g:"Ouros",ico:"🪙",kw:"paciência, avaliação, colheita futura",c:"Esperar o investimento maturar.",l:"Pausar para avaliar o cultivado antes de seguir."},
+ {n:"8 de Ouros",g:"Ouros",ico:"🪙",kw:"dedicação, ofício, aprimoramento",c:"Trabalho atento que aperfeiçoa.",l:"Empenho no detalhe; dominar um ofício."},
+ {n:"9 de Ouros",g:"Ouros",ico:"🪙",kw:"autossuficiência, conforto, mérito",c:"Desfrutar do que se construiu sozinho.",l:"Independência e bem-estar fruto do próprio esforço."},
+ {n:"10 de Ouros",g:"Ouros",ico:"🪙",kw:"patrimônio, família, legado",c:"Riqueza estável e herança.",l:"Segurança duradoura; o que se transmite e permanece."},
+ {n:"Valete de Ouros",g:"Ouros",ico:"🪙",kw:"estudo, oportunidade, foco",c:"Começar a aprender ou a empreender.",l:"Notícia prática; vontade de concretizar e estudar."},
+ {n:"Cavaleiro de Ouros",g:"Ouros",ico:"🪙",kw:"método, constância, trabalho",c:"Avançar com firmeza e rotina.",l:"Confiável e paciente; progresso lento e seguro."},
+ {n:"Rainha de Ouros",g:"Ouros",ico:"🪙",kw:"prosperidade, cuidado prático, acolhimento",c:"Nutrir o corpo, o lar e os recursos.",l:"Abundância generosa e pés no chão."},
+ {n:"Rei de Ouros",g:"Ouros",ico:"🪙",kw:"segurança, provisão, realização material",c:"Domínio do mundo concreto.",l:"Prosperidade consolidada; liderança estável e provedora."}
+];
+const ESCOLA_TARO=[
+ {h:"O que é o tarô",p:"São 78 cartas: 22 arcanos maiores, que marcam as grandes forças e etapas de um percurso, e 56 arcanos menores, repartidos em quatro naipes que tratam do cotidiano. A base de significados aqui é a escola Rider-Waite-Smith, de Arthur Edward Waite (The Pictorial Key to the Tarot, 1910)."},
+ {h:"Maiores e menores",p:"Os maiores apontam temas de fundo e viradas decisivas; os menores, as situações concretas do dia a dia. Nos menores, os numerais mostram o desenrolar de um assunto, e as figuras (valete, cavaleiro, rainha e rei) indicam pessoas ou posturas diante dele."},
+ {h:"Os quatro naipes",p:"Paus ligam-se ao fogo, à ação e à criação; copas, à água, ao afeto e às relações; espadas, ao ar, à mente, à verdade e aos conflitos; ouros, à terra, ao trabalho, ao corpo e à matéria."},
+ {h:"As tiradas",p:"A tiragem de três dá uma leitura rápida, como situação, caminho e conselho. A cruz de cinco abre um panorama: situação, desafio, base, futuro e conselho, lidos em conjunto."},
+ {h:"Leitura como espelho",p:"Cada carta descreve forças e tendências para a reflexão e a escolha, não um destino fixo. O valor está em ver o próprio momento com mais clareza e decidir com ele."}
+];
+
 const ESCOLA=[
  {h:"O que é o baralho cigano",p:"É um sistema de 36 cartas, também chamado Petit Lenormand, nome em homenagem à cartomante francesa Marie Anne Lenormand (1772-1843); o baralho de 36 cartas, porém, popularizou-se na Europa de língua alemã no século XIX, depois da morte dela. [conferir] Diferente do tarô, suas imagens são concretas e cotidianas, e a leitura é objetiva e direta."},
  {h:"A leitura por combinação",p:"Nenhuma carta fala sozinha. A carta seguinte qualifica a anterior, como um adjetivo ao substantivo: Peixes (dinheiro) mais Nuvens (confusão) sugere finança incerta; Coração mais Anel, amor que se firma. Ler o baralho é costurar as cartas umas às outras, não somar significados isolados."},
@@ -142,7 +234,10 @@ const ESCOLA=[
 const app=document.getElementById("app");
 const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
 let topo=bgA,baixo=bgB;
-const S={tela:"home",diario:carregaDiario()};
+const S={tela:"home",baralho:"cigano",diario:carregaDiario()};
+function deckArr(){return S.baralho==="taro"?TARO:LEN;}
+function deckNome(){return S.baralho==="taro"?"tarô":"baralho cigano";}
+function deckFonte(){return S.baralho==="taro"?"tarô (Rider-Waite-Smith) — Waite, The Pictorial Key to the Tarot, 1910":"baralho cigano (Petit Lenormand) — tradição de 36 cartas";}
 var _pop=false,_DENY={__h:1,diario:1};
 function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
 function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState(_snap(),"");}catch(e){}}else{S.__h=1;try{history.replaceState(_snap(),"");}catch(e){}}}
@@ -152,9 +247,9 @@ function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function carregaDiario(){try{return JSON.parse(localStorage.getItem("baralhovivo_diario")||"[]");}catch(e){return [];}}
 function salvaDiario(){try{localStorage.setItem("baralhovivo_diario",JSON.stringify(S.diario.slice(-120)));}catch(e){}}
-function registra(modo,cartas,pergunta){S.diario.push({ts:Date.now(),modo,cartas,pergunta:pergunta||""});salvaDiario();}
+function registra(modo,cartas,pergunta){S.diario.push({ts:Date.now(),modo,cartas,pergunta:pergunta||"",deck:S.baralho});salvaDiario();}
 
-function embaralha(n){const a=LEN.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return n?a.slice(0,n):a;}
+function embaralha(n){const a=deckArr().map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return n?a.slice(0,n):a;}
 
 async function chamaProxy(prompt){
   const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
@@ -162,22 +257,24 @@ async function chamaProxy(prompt){
   const j=await r.json();return (j.text||"").trim();
 }
 function promptLeitura(cartas,pergunta,contexto){
-  const lista=cartas.map((i,k)=>`${k+1}) ${LEN[i].n} (${LEN[i].kw})`).join("; ");
-  return `Você é um leitor experiente do baralho cigano (Petit Lenormand), em português do Brasil. Lê para o AUTOCONHECIMENTO e a reflexão, não para prever o futuro de modo determinista nem assustar.
+  const D=deckArr(),taro=S.baralho==="taro";
+  const lista=cartas.map((i,k)=>`${k+1}) ${D[i].n} (${D[i].kw})`).join("; ");
+  const combina=taro?"- Leia o conjunto: cada carta responde à sua posição e dialoga com as demais.":"- Leia por COMBINAÇÃO: a carta vizinha qualifica a anterior; não isole significados.";
+  return `Você é um leitor experiente do ${deckNome()}, em português do Brasil. Lê para o AUTOCONHECIMENTO e a reflexão, não para prever o futuro de modo determinista nem assustar.
 ${contexto||""}
 CARTAS NA MESA, em ordem: ${lista}.
 ${pergunta?("PERGUNTA: "+pergunta):"Sem pergunta definida: faça uma leitura geral do conjunto."}
 REGRAS:
-- Leia por COMBINAÇÃO: a carta vizinha qualifica a anterior; não isole significados.
+${combina}
 - Seja concreto e sóbrio, de 120 a 180 palavras, sem travessão.
 - Trate as cartas como espelho para reflexão e escolha, não como sentença fechada.
-- Termine com uma linha isolada: Fonte: baralho cigano (Petit Lenormand) — tradição de 36 cartas`;
+- Termine com uma linha isolada: Fonte: ${deckFonte()}`;
 }
 function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
 
 function render(){
   _pushHist();
-  ({home:renderHome,indice:renderIndice,carta:renderCarta,tiragem:renderTiragem,tableau:renderTableau,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
+  ({home:renderHome,indice:renderIndice,carta:renderCarta,tiragem:renderTiragem,cruz:renderTiragem,tableau:renderTableau,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
   window.scrollTo(0,0);
 }
 function cab(sub){return `<div class="crista">✦</div><h1>Baralho Vivo</h1><p class="sub">${sub||"o baralho cigano como espelho, não como sentença"}</p><div class="divisor"></div>`;}
@@ -185,7 +282,15 @@ function volta(){const v=document.getElementById("volta");if(v)v.onclick=()=>his
 
 function renderHome(){
   setBg(ARTE);
-  const M=[
+  const taro=S.baralho==="taro";
+  const M = taro ? [
+   ["tiragem3","🎴","Tiragem de três","Três cartas: situação, caminho e conselho."],
+   ["cruz","✚","A cruz","Cinco cartas: situação, desafio, base, futuro e conselho."],
+   ["indice","📇","As 78 cartas","Arcanos maiores e menores, com significado."],
+   ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
+   ["escola","📚","Escola do tarô","Estrutura, arcanos, naipes e tiradas."],
+   ["tutor","✦","Pergunte","Tire dúvidas sobre o tarô com um tutor."]
+  ] : [
    ["tiragem3","🎴","Tiragem de três","Três cartas lidas em combinação para uma pergunta."],
    ["tiragem5","🖐️","Linha de cinco","Cinco cartas, com o foco na do centro."],
    ["tableau","🗺️","Grand Tableau","As 36 cartas abertas como um mapa, lidas por casa."],
@@ -195,55 +300,62 @@ function renderHome(){
    ["tutor","✦","Pergunte","Tire dúvidas sobre o baralho com um tutor."]
   ];
   app.innerHTML=cab()+`
+   <div class="tabs"><span class="tab ${!taro?'ativa':''}" data-b="cigano">Baralho cigano</span><span class="tab ${taro?'ativa':''}" data-b="taro">Tarô</span></div>
    <div class="menu">${M.map(m=>`<div class="mcard" data-a="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
-   <p class="nota-rodape">Baralho cigano (Petit Lenormand), 36 cartas. O tarô entra numa próxima fase. As cartas aqui servem à reflexão e à escolha de quem consulta.</p>
+   <p class="nota-rodape">${taro?"Tarô de 78 cartas, base Rider-Waite-Smith, só ao direito.":"Baralho cigano (Petit Lenormand), 36 cartas."} As cartas aqui servem à reflexão e à escolha de quem consulta, não à previsão fechada.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.baralho=t.dataset.b;render();});
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;const a=c.dataset.a;
     if(a==="tiragem3"){S.modo=3;S.draw=embaralha(3);S.leitura=null;registra(3,S.draw,"");S.tela="tiragem";}
     else if(a==="tiragem5"){S.modo=5;S.draw=embaralha(5);S.leitura=null;registra(5,S.draw,"");S.tela="tiragem";}
-    else if(a==="tableau"){S.gt=embaralha(0);S.sel=null;S.leitura=null;registra("tableau",S.gt.slice(0,0),"");S.tela="tableau";}
+    else if(a==="cruz"){S.modo="cruz";S.draw=embaralha(5);S.leitura=null;registra("cruz",S.draw,"");S.tela="tiragem";}
+    else if(a==="tableau"){S.gt=embaralha(0);S.sel=null;S.leitura=null;registra("tableau",[],"");S.tela="tableau";}
     else S.tela=a;
     render();});
 }
 
 function renderIndice(){
-  setBg(ARTE);
-  app.innerHTML=cab("as 36 cartas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <div class="grade-ind">${LEN.map((c,i)=>`<div class="carta gi" data-i="${i}"><div class="cnum">${i+1}</div><div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`).join("")}</div>
+  setBg(ARTE);const D=deckArr(),taro=S.baralho==="taro";
+  app.innerHTML=cab(taro?"as 78 cartas do tarô":"as 36 cartas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="grade-ind">${D.map((c,i)=>`<div class="carta gi" data-i="${i}"><div class="cnum">${taro?esc(c.g):i+1}</div><div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`).join("")}</div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.querySelector(".grade-ind").addEventListener("click",e=>{const c=e.target.closest(".gi");if(!c)return;S.carta=+c.dataset.i;S.tela="carta";render();});
 }
 function renderCarta(){
-  setBg(ARTE);const c=LEN[S.carta];
+  setBg(ARTE);const D=deckArr(),c=D[S.carta],taro=S.baralho==="taro";
   app.innerHTML=cab(esc(c.n))+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${S.carta+1}</div><div class="ico" style="font-size:44px">${c.ico}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
-    <div class="item"><div class="dom">${esc(c.kw)}</div><p style="margin-bottom:8px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p>${esc(c.l)}</p><p style="margin-top:8px;font-size:13px;color:var(--pergaminho-fosco)">No Grand Tableau, a casa ${S.carta+1} carrega este mesmo tema.</p></div>
+    <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${taro?esc(c.g):S.carta+1}</div><div class="ico" style="font-size:44px">${c.ico}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
+    <div class="item"><div class="dom">${esc(c.kw)}</div><p style="margin-bottom:8px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p>${esc(c.l)}</p>${taro?"":`<p style="margin-top:8px;font-size:13px;color:var(--pergaminho-fosco)">No Grand Tableau, a casa ${S.carta+1} carrega este mesmo tema.</p>`}</div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
 }
 
 function renderTiragem(){
-  setBg(ARTE);const n=S.modo,d=S.draw;
-  const titulo=n===3?"Tiragem de três":"Linha de cinco";
-  const guia=n===3?"Leia da esquerda para a direita, ou como tema, obstáculo e conselho.":"A carta do centro é o foco; as demais a cercam e qualificam.";
+  setBg(ARTE);const D=deckArr(),taro=S.baralho==="taro",modo=S.modo,d=S.draw,n=(modo==="cruz"?5:modo);
+  const cruz=modo==="cruz";
+  const labels=cruz?["Situação","Desafio","Base","Futuro","Conselho"]:(taro&&modo===3?["Situação","Caminho","Conselho"]:null);
+  const titulo=cruz?"A cruz":(modo===3?"Tiragem de três":"Linha de cinco");
+  const guia=cruz?"Cinco posições lidas em conjunto; a carta de cada posição responde ao seu papel.":(modo===3?(taro?"Situação, caminho e conselho, da esquerda para a direita.":"Leia da esquerda para a direita, ou como tema, obstáculo e conselho."):"A carta do centro é o foco; as demais a cercam e qualificam.");
+  const nota=taro?"Cada carta conversa com a posição que ocupa e com as vizinhas; o sentido nasce do conjunto.":"Lembre: a carta ao lado qualifica a anterior; o sentido nasce da combinação, não de cada carta sozinha.";
   app.innerHTML=cab(titulo.toLowerCase())+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">tirar de novo ↻</span></div>
     <p class="sub" style="margin-bottom:10px">${guia}</p>
-    <div class="linha-cartas">${d.map((i,k)=>{const c=LEN[i];const foco=(n===5&&k===2);return `<div class="carta"${foco?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}><div class="cnum">${i+1}</div><div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
-    <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${k+1}. ${esc(LEN[i].n)}:</b> ${esc(LEN[i].c)}</p>`).join("")}
-      <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">Lembre: a carta ao lado qualifica a anterior; o sentido nasce da combinação, não de cada carta sozinha.</p></div>
+    <div class="linha-cartas">${d.map((i,k)=>{const c=D[i];const foco=(modo===5&&k===2);return `<div class="carta"${foco?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}>${labels?`<div class="cnum" style="color:var(--ouro-claro);font-size:9.5px">${esc(labels[k])}</div>`:`<div class="cnum">${taro?esc(c.g):i+1}</div>`}<div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
+    <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${labels?esc(labels[k]):(k+1)+"."} ${esc(D[i].n)}:</b> ${esc(D[i].c)}</p>`).join("")}
+      <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">${nota}</p></div>
     <textarea id="perg" placeholder="sua pergunta ou o tema em que está pensando (opcional)">${esc(S.pergunta||"")}</textarea>
     <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button></div>
     <div id="rev"></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
-  document.getElementById("denovo").onclick=()=>{S.draw=embaralha(n);S.leitura=null;S.pergunta=document.getElementById("perg").value;registra(n,S.draw,S.pergunta);render();};
+  document.getElementById("denovo").onclick=()=>{S.draw=embaralha(n);S.leitura=null;S.pergunta=document.getElementById("perg").value;registra(modo,S.draw,S.pergunta);render();};
   const rev=document.getElementById("rev");
   if(S.leitura){pintaLeitura(rev,S.leitura);}
   document.getElementById("aprof").onclick=async()=>{
     S.pergunta=document.getElementById("perg").value.trim();
     rev.innerHTML=`<div class="carregando"><span class="pulsa">lendo as cartas...</span></div>`;
-    try{const t=await chamaProxy(promptLeitura(d,S.pergunta,"Tiragem de "+n+" cartas."));S.leitura=separaFonte(t);pintaLeitura(rev,S.leitura);}
+    const ctx=cruz?("Cruz de cinco cartas, nas posições: "+d.map((i,k)=>labels[k]+" = "+D[i].n).join("; ")+"."):((taro&&labels)?("Tiragem de três nas posições: "+d.map((i,k)=>labels[k]+" = "+D[i].n).join("; ")+"."):("Tiragem de "+n+" cartas."));
+    try{const t=await chamaProxy(promptLeitura(d,S.pergunta,ctx));S.leitura=separaFonte(t);pintaLeitura(rev,S.leitura);}
     catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui gerar a síntese agora. A leitura das cartas acima continua valendo; tente de novo em instantes.</p></div>`;}
   };
 }
@@ -288,15 +400,16 @@ function renderTableau(){
 
 function renderDiario(){
   setBg(ARTE);const d=S.diario;
-  const cont={};d.forEach(e=>(e.cartas||[]).forEach(i=>cont[i]=(cont[i]||0)+1));
-  const top=Object.keys(cont).map(i=>[+i,cont[i]]).sort((a,b)=>b[1]-a[1]).slice(0,8).filter(x=>x[1]>1);
+  const arrDe=e=>(e&&e.deck==="taro")?TARO:LEN;
+  const cont={};d.forEach(e=>{const A=arrDe(e);(e.cartas||[]).forEach(i=>{const k=(e.deck||"cigano")+":"+i;cont[k]=cont[k]||{n:0,ico:A[i]?A[i].ico:"",nome:A[i]?A[i].n:""};cont[k].n++;});});
+  const top=Object.keys(cont).map(k=>cont[k]).sort((a,b)=>b.n-a.n).slice(0,8).filter(x=>x.n>1);
   const recent=d.slice().reverse().slice(0,30);
-  const nomeModo=m=>m===3?"Três":m===5?"Cinco":"Grand Tableau";
+  const nomeModo=m=>m===3?"Três":m===5?"Cinco":m==="cruz"?"Cruz":"Grand Tableau";
   app.innerHTML=cab("diário de tiragens")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span>${d.length?`<span class="voltar" id="limpar">limpar</span>`:"<span></span>"}</div>
     ${d.length?`
-     ${top.length?`<p class="sub" style="margin-bottom:6px">cartas que mais se repetem</p><div class="recorr">${top.map(x=>`<span class="rchip">${LEN[x[0]].ico} ${esc(LEN[x[0]].n)} <b>${x[1]}×</b></span>`).join("")}</div>`:`<p class="sub" style="margin-bottom:8px">ainda sem repetições; elas aparecem conforme você consulta</p>`}
+     ${top.length?`<p class="sub" style="margin-bottom:6px">cartas que mais se repetem</p><div class="recorr">${top.map(x=>`<span class="rchip">${x.ico} ${esc(x.nome)} <b>${x.n}×</b></span>`).join("")}</div>`:`<p class="sub" style="margin-bottom:8px">ainda sem repetições; elas aparecem conforme você consulta</p>`}
      <p class="sub" style="margin:14px 0 4px">leituras recentes</p>
-     ${recent.map(e=>`<div class="diario-e"><div class="dt">${new Date(e.ts).toLocaleString("pt-BR")} · ${nomeModo(e.modo)}</div>${e.pergunta?`<div class="dq">"${esc(e.pergunta)}"</div>`:""}${(e.cartas&&e.cartas.length)?`<div class="dc">${e.cartas.slice(0,12).map(i=>LEN[i].ico).join(" ")}${e.cartas.length>12?" …":""}</div>`:`<div class="dq">Grand Tableau</div>`}</div>`).join("")}
+     ${recent.map(e=>{const A=arrDe(e);const dk=e.deck==="taro"?"tarô":"cigano";return `<div class="diario-e"><div class="dt">${new Date(e.ts).toLocaleString("pt-BR")} · ${dk} · ${nomeModo(e.modo)}</div>${e.pergunta?`<div class="dq">"${esc(e.pergunta)}"</div>`:""}${(e.cartas&&e.cartas.length)?`<div class="dc">${e.cartas.slice(0,12).map(i=>A[i]?A[i].ico:"").join(" ")}${e.cartas.length>12?" …":""}</div>`:`<div class="dq">Grand Tableau</div>`}</div>`;}).join("")}
     `:`<p class="sub" style="margin-top:20px">Nenhuma tiragem ainda. Cada leitura que você fizer fica registrada aqui, e com o tempo o diário mostra o que se repete.</p>`}
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
@@ -304,9 +417,9 @@ function renderDiario(){
 }
 
 function renderEscola(){
-  setBg(ARTE);
-  app.innerHTML=cab("escola do baralho")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <div class="bloco-texto">${ESCOLA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+  setBg(ARTE);const taro=S.baralho==="taro",E=taro?ESCOLA_TARO:ESCOLA;
+  app.innerHTML=cab(taro?"escola do tarô":"escola do baralho")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${E.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
     <div class="centrado"><button class="btn ghost" id="irtutor">Perguntar ao tutor</button></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
@@ -315,9 +428,10 @@ function renderEscola(){
 
 function renderTutor(){
   setBg(ARTE);
+  const taro=S.baralho==="taro";
   app.innerHTML=cab("pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <p class="sub" style="margin-bottom:10px">dúvidas sobre o baralho cigano: cartas, combinações, tiradas, o tableau</p>
-    <textarea id="q" placeholder="ex.: o que significa Coração ao lado de Foice?"></textarea>
+    <p class="sub" style="margin-bottom:10px">${taro?"dúvidas sobre o tarô: arcanos, naipes, tiradas":"dúvidas sobre o baralho cigano: cartas, combinações, tiradas, o tableau"}</p>
+    <textarea id="q" placeholder="${taro?'ex.: o que significa A Torre ao lado do Sol?':'ex.: o que significa Coração ao lado de Foice?'}"></textarea>
     <div class="centrado"><button class="btn" id="perguntar">Perguntar</button></div>
     <div id="rev"></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
@@ -326,12 +440,12 @@ function renderTutor(){
   document.getElementById("perguntar").onclick=async()=>{
     const q=document.getElementById("q").value.trim();if(!q)return;
     rev.innerHTML=`<div class="carregando"><span class="pulsa">consultando...</span></div>`;
-    const prompt=`Você é um tutor que ENSINA o baralho cigano (Petit Lenormand), em português do Brasil, com clareza. Não dá consulta pessoal: explica o sistema.
+    const prompt=`Você é um tutor que ENSINA o ${deckNome()}, em português do Brasil, com clareza. Não dá consulta pessoal: explica o sistema.
 REGRAS:
 - Responda didático e conciso (120 a 170 palavras), sem travessão.
-- Ensine pela lógica de combinação quando couber.
+- Ensine pela lógica do sistema quando couber.
 - Deixe claro que a leitura serve à reflexão, não à previsão determinista.
-- Termine com uma linha isolada: Fonte: baralho cigano (Petit Lenormand) — tradição de 36 cartas
+- Termine com uma linha isolada: Fonte: ${deckFonte()}
 PERGUNTA: ${q}`;
     try{const t=await chamaProxy(prompt);const L=separaFonte(t);pintaLeitura(rev,L);}
     catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui responder agora. Tente novamente em instantes.</p></div>`;}
