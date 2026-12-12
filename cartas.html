@@ -56,7 +56,11 @@
   /* cartas */
   .linha-cartas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px auto 2px}
   .carta{width:92px;border:1px solid rgba(217,180,90,.5);border-radius:10px;background:rgba(10,8,22,.7);padding:10px 6px;text-align:center}
-  .carta .ico{font-size:30px;line-height:1.1}
+  .carta .ico{font-size:30px;line-height:1.1;position:relative}
+  .ico{position:relative}
+  .ico .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
+  .gtc .gi2{position:relative}
+  .gtc .gi2 .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px}
   .carta .cn{font-family:'Cinzel',Georgia,serif;font-size:12px;color:var(--ouro-claro);margin-top:4px;letter-spacing:.3px}
   .carta .ck{font-size:10.5px;color:var(--pergaminho-fosco);margin-top:2px;line-height:1.3}
   .carta .cnum{font-size:9px;color:var(--ouro);opacity:.7}
@@ -250,6 +254,9 @@ function salvaDiario(){try{localStorage.setItem("baralhovivo_diario",JSON.string
 function registra(modo,cartas,pergunta){S.diario.push({ts:Date.now(),modo,cartas,pergunta:pergunta||"",deck:S.baralho});salvaDiario();}
 
 function embaralha(n){const a=deckArr().map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return n?a.slice(0,n):a;}
+function sorteiaDe(arr,n){const a=arr.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
+function artSrc(deckKey,i){return (deckKey==="taro"?"taro-art":"cigano-art")+"/"+String(i).padStart(2,"0")+".jpg";}
+function icoHTML(deckKey,i,emoji){return '<span class="emo">'+emoji+'</span><img class="cimg" src="'+artSrc(deckKey,i)+'" alt="" loading="lazy" onerror="this.remove()">';}
 
 async function chamaProxy(prompt){
   const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
@@ -274,7 +281,7 @@ function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{
 
 function render(){
   _pushHist();
-  ({home:renderHome,indice:renderIndice,carta:renderCarta,tiragem:renderTiragem,cruz:renderTiragem,tableau:renderTableau,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
+  ({home:renderHome,indice:renderIndice,carta:renderCarta,tiragem:renderTiragem,cruz:renderTiragem,tableau:renderTableau,dialogo:renderDialogo,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
   window.scrollTo(0,0);
 }
 function cab(sub){return `<div class="crista">✦</div><h1>Baralho Vivo</h1><p class="sub">${sub||"o baralho cigano como espelho, não como sentença"}</p><div class="divisor"></div>`;}
@@ -289,6 +296,7 @@ function renderHome(){
    ["indice","📇","As 78 cartas","Arcanos maiores e menores, com significado."],
    ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
    ["escola","📚","Escola do tarô","Estrutura, arcanos, naipes e tiradas."],
+   ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["tutor","✦","Pergunte","Tire dúvidas sobre o tarô com um tutor."]
   ] : [
    ["tiragem3","🎴","Tiragem de três","Três cartas lidas em combinação para uma pergunta."],
@@ -297,6 +305,7 @@ function renderHome(){
    ["indice","📇","As 36 cartas","Cada carta com significado e palavras-chave."],
    ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
    ["escola","📚","Escola do baralho","Aprender o sistema: combinação, tiradas e tableau."],
+   ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["tutor","✦","Pergunte","Tire dúvidas sobre o baralho com um tutor."]
   ];
   app.innerHTML=cab()+`
@@ -310,6 +319,7 @@ function renderHome(){
     else if(a==="tiragem5"){S.modo=5;S.draw=embaralha(5);S.leitura=null;registra(5,S.draw,"");S.tela="tiragem";}
     else if(a==="cruz"){S.modo="cruz";S.draw=embaralha(5);S.leitura=null;registra("cruz",S.draw,"");S.tela="tiragem";}
     else if(a==="tableau"){S.gt=embaralha(0);S.sel=null;S.leitura=null;registra("tableau",[],"");S.tela="tableau";}
+    else if(a==="dialogo"){S.dCig=sorteiaDe(LEN,3);S.dTar=sorteiaDe(TARO,3);S.leitura=null;S.tela="dialogo";}
     else S.tela=a;
     render();});
 }
@@ -317,7 +327,7 @@ function renderHome(){
 function renderIndice(){
   setBg(ARTE);const D=deckArr(),taro=S.baralho==="taro";
   app.innerHTML=cab(taro?"as 78 cartas do tarô":"as 36 cartas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <div class="grade-ind">${D.map((c,i)=>`<div class="carta gi" data-i="${i}"><div class="cnum">${taro?esc(c.g):i+1}</div><div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`).join("")}</div>
+    <div class="grade-ind">${D.map((c,i)=>`<div class="carta gi" data-i="${i}"><div class="cnum">${taro?esc(c.g):i+1}</div><div class="ico">${icoHTML(S.baralho,i,c.ico)}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`).join("")}</div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.querySelector(".grade-ind").addEventListener("click",e=>{const c=e.target.closest(".gi");if(!c)return;S.carta=+c.dataset.i;S.tela="carta";render();});
@@ -325,7 +335,7 @@ function renderIndice(){
 function renderCarta(){
   setBg(ARTE);const D=deckArr(),c=D[S.carta],taro=S.baralho==="taro";
   app.innerHTML=cab(esc(c.n))+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-    <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${taro?esc(c.g):S.carta+1}</div><div class="ico" style="font-size:44px">${c.ico}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
+    <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${taro?esc(c.g):S.carta+1}</div><div class="ico" style="font-size:44px;height:150px">${icoHTML(S.baralho,S.carta,c.ico)}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
     <div class="item"><div class="dom">${esc(c.kw)}</div><p style="margin-bottom:8px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p>${esc(c.l)}</p>${taro?"":`<p style="margin-top:8px;font-size:13px;color:var(--pergaminho-fosco)">No Grand Tableau, a casa ${S.carta+1} carrega este mesmo tema.</p>`}</div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
@@ -340,7 +350,7 @@ function renderTiragem(){
   const nota=taro?"Cada carta conversa com a posição que ocupa e com as vizinhas; o sentido nasce do conjunto.":"Lembre: a carta ao lado qualifica a anterior; o sentido nasce da combinação, não de cada carta sozinha.";
   app.innerHTML=cab(titulo.toLowerCase())+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">tirar de novo ↻</span></div>
     <p class="sub" style="margin-bottom:10px">${guia}</p>
-    <div class="linha-cartas">${d.map((i,k)=>{const c=D[i];const foco=(modo===5&&k===2);return `<div class="carta"${foco?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}>${labels?`<div class="cnum" style="color:var(--ouro-claro);font-size:9.5px">${esc(labels[k])}</div>`:`<div class="cnum">${taro?esc(c.g):i+1}</div>`}<div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
+    <div class="linha-cartas">${d.map((i,k)=>{const c=D[i];const foco=(modo===5&&k===2);return `<div class="carta"${foco?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}>${labels?`<div class="cnum" style="color:var(--ouro-claro);font-size:9.5px">${esc(labels[k])}</div>`:`<div class="cnum">${taro?esc(c.g):i+1}</div>`}<div class="ico">${icoHTML(S.baralho,i,c.ico)}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
     <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${labels?esc(labels[k]):(k+1)+"."} ${esc(D[i].n)}:</b> ${esc(D[i].c)}</p>`).join("")}
       <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">${nota}</p></div>
     <textarea id="perg" placeholder="sua pergunta ou o tema em que está pensando (opcional)">${esc(S.pergunta||"")}</textarea>
@@ -365,7 +375,7 @@ function renderTableau(){
   setBg(ARTE);const g=S.gt;
   app.innerHTML=cab("grand tableau")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">abrir de novo ↻</span></div>
     <p class="sub" style="margin-bottom:8px">as 36 abertas; toque numa carta para ler pela casa. Cigano e Cigana, destacados, marcam a pessoa.</p>
-    <div class="gt">${g.map((i,pos)=>{const c=LEN[i];const sig=(i===27||i===28);return `<div class="gtc${sig?' sig':''}" data-pos="${pos}"><span class="gh">${pos+1}</span><div class="gi2">${c.ico}</div><div class="gn">${esc(c.n)}</div></div>`;}).join("")}</div>
+    <div class="gt">${g.map((i,pos)=>{const c=LEN[i];const sig=(i===27||i===28);return `<div class="gtc${sig?' sig':''}" data-pos="${pos}"><span class="gh">${pos+1}</span><div class="gi2">${icoHTML("cigano",i,c.ico)}</div><div class="gn">${esc(c.n)}</div></div>`;}).join("")}</div>
     <div class="painel-gt" id="painel"><p style="color:var(--pergaminho-fosco);font-style:italic">Toque numa carta para ver o que ela diz na casa em que caiu e o que a cerca.</p></div>
     <textarea id="perg" placeholder="sua pergunta ou o tema (opcional)">${esc(S.pergunta||"")}</textarea>
     <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button></div>
@@ -398,6 +408,44 @@ function renderTableau(){
   };
 }
 
+function renderDialogo(){
+  setBg(ARTE);
+  const linha=(deckKey,arr,draw)=>`<div class="linha-cartas">${draw.map(i=>{const c=arr[i];return `<div class="carta"><div class="ico">${icoHTML(deckKey,i,c.ico)}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>`;
+  app.innerHTML=cab("diálogo cigano ↔ tarô")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">tirar de novo ↻</span></div>
+    <p class="sub" style="margin-bottom:8px">a mesma pergunta nos dois sistemas; veja onde convergem e onde divergem</p>
+    <h3 style="font-family:'Cinzel',Georgia,serif;color:var(--ouro-claro);font-weight:400;font-size:15px;margin:10px 0 2px">Baralho cigano</h3>
+    ${linha("cigano",LEN,S.dCig)}
+    <div class="item" style="padding:10px 14px">${S.dCig.map(i=>`<p style="margin-bottom:4px;font-size:14px"><b style="color:var(--ouro-claro)">${esc(LEN[i].n)}:</b> ${esc(LEN[i].c)}</p>`).join("")}</div>
+    <h3 style="font-family:'Cinzel',Georgia,serif;color:var(--ouro-claro);font-weight:400;font-size:15px;margin:14px 0 2px">Tarô</h3>
+    ${linha("taro",TARO,S.dTar)}
+    <div class="item" style="padding:10px 14px">${S.dTar.map(i=>`<p style="margin-bottom:4px;font-size:14px"><b style="color:var(--ouro-claro)">${esc(TARO[i].n)}:</b> ${esc(TARO[i].c)}</p>`).join("")}</div>
+    <textarea id="perg" placeholder="sua pergunta ou o tema (opcional)">${esc(S.pergunta||"")}</textarea>
+    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button></div>
+    <div id="rev"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("denovo").onclick=()=>{S.dCig=sorteiaDe(LEN,3);S.dTar=sorteiaDe(TARO,3);S.leitura=null;S.pergunta=document.getElementById("perg").value;render();};
+  const rev=document.getElementById("rev");
+  if(S.leitura)pintaLeitura(rev,S.leitura);
+  document.getElementById("aprof").onclick=async()=>{
+    S.pergunta=document.getElementById("perg").value.trim();
+    rev.innerHTML=`<div class="carregando"><span class="pulsa">lendo os dois baralhos...</span></div>`;
+    const cig=S.dCig.map(i=>LEN[i].n+" ("+LEN[i].kw+")").join("; ");
+    const tar=S.dTar.map(i=>TARO[i].n+" ("+TARO[i].kw+")").join("; ");
+    const prompt=`Você lê o baralho cigano (Petit Lenormand) e o tarô (Rider-Waite-Smith), em português do Brasil, para o AUTOCONHECIMENTO e a reflexão, não para prever o futuro de modo determinista.
+A MESMA PERGUNTA foi tirada nos dois sistemas.
+CIGANO: ${cig}.
+TARÔ: ${tar}.
+${S.pergunta?("PERGUNTA: "+S.pergunta):"Sem pergunta definida: faça uma leitura geral."}
+REGRAS:
+- Leia cada sistema no seu modo (o cigano por combinação concreta; o tarô por arquétipos), depois aponte onde CONVERGEM e onde DIVERGEM, sem forçar concordância.
+- Seja concreto e sóbrio, de 150 a 220 palavras, sem travessão.
+- Trate as cartas como espelho para reflexão e escolha.
+- Termine com uma linha isolada: Fonte: baralho cigano (Petit Lenormand) e tarô (Rider-Waite-Smith)`;
+    try{const t=await chamaProxy(prompt);S.leitura=separaFonte(t);pintaLeitura(rev,S.leitura);}
+    catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui gerar a síntese agora. As cartas dos dois baralhos acima continuam válidas; tente de novo em instantes.</p></div>`;}
+  };
+}
 function renderDiario(){
   setBg(ARTE);const d=S.diario;
   const arrDe=e=>(e&&e.deck==="taro")?TARO:LEN;
