@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensagem do Dia</title>
+<meta name="claude:search" content="Página de oráculo diário: a cada dia revela um arcano maior do tarô, com sua mensagem, o caminho correspondente na Árvore da Vida cabalística, uma prática e uma pergunta para refletir. A pessoa toca a carta para virá-la e acompanha os caminhos já percorridos. Céu cósmico animado em índigo e dourado, estilo carta de tarô.">
+<meta name="description" content="Mensagem do Dia: um arcano maior por dia, o seu caminho na Árvore da Vida, uma prática e uma pergunta para levar.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  /* céu cósmico animado */
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1100px 650px at 50% -10%,#2a1a4d 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#123a4a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1330 0%,transparent 55%),
+     linear-gradient(180deg,#0a0820,#140b2b);animation:nebula 30s ease-in-out infinite alternate}
+  @keyframes nebula{0%{filter:hue-rotate(0deg) brightness(1)}100%{filter:hue-rotate(12deg) brightness(1.08)}}
+  .estrelas{position:fixed;inset:-60px;z-index:0;pointer-events:none;background-repeat:no-repeat}
+  .e1{background-image:radial-gradient(1.4px 1.4px at 14% 20%,#fff,transparent),radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),radial-gradient(1px 1px at 22% 46%,#fff,transparent),radial-gradient(1.3px 1.3px at 68% 78%,#fff,transparent);opacity:.55;animation:cintila 4.8s ease-in-out infinite,deriva1 95s linear infinite}
+  .e2{background-image:radial-gradient(1px 1px at 8% 72%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 28% 32%,#ffe9b8,transparent),radial-gradient(1px 1px at 52% 58%,#fff,transparent),radial-gradient(1.3px 1.3px at 82% 14%,#ffe9b8,transparent),radial-gradient(1px 1px at 94% 64%,#fff,transparent),radial-gradient(1.1px 1.1px at 40% 8%,#fff,transparent),radial-gradient(1px 1px at 16% 92%,#ffe9b8,transparent);opacity:.38;animation:cintila 6.6s ease-in-out .9s infinite,deriva2 150s linear infinite}
+  @keyframes cintila{0%,100%{opacity:.22}50%{opacity:.6}}
+  @keyframes deriva1{to{transform:translateY(46px)}}
+  @keyframes deriva2{to{transform:translateY(-54px)}}
+  .motes{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7;background-image:radial-gradient(2px 2px at 12% 20%,rgba(240,213,138,.85),transparent),radial-gradient(1.6px 1.6px at 32% 55%,rgba(217,180,90,.7),transparent),radial-gradient(2px 2px at 55% 80%,rgba(240,213,138,.6),transparent),radial-gradient(1.4px 1.4px at 72% 35%,rgba(217,180,90,.7),transparent),radial-gradient(1.8px 1.8px at 88% 65%,rgba(240,213,138,.6),transparent),radial-gradient(1.5px 1.5px at 44% 95%,rgba(240,213,138,.6),transparent);background-size:100% 72vh;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);animation:sobe 21s linear infinite}
+  @keyframes sobe{to{background-position:0 -72vh}}
+  @media (prefers-reduced-motion:reduce){.cosmos,.e1,.e2,.motes{animation:none}}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:26px 20px 46px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;letter-spacing:1px}
+  .topbar a,.topbar span{color:var(--ouro-claro);text-decoration:none;opacity:.85;cursor:pointer}
+  .topbar a:hover,.topbar span:hover{opacity:1}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:20px auto 18px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .dia{display:flex;align-items:center;justify-content:center;gap:16px;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1px;color:var(--ouro);text-transform:capitalize}
+  .dia button{background:none;border:1px solid rgba(217,180,90,.35);color:var(--ouro-claro);border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer}
+  .dia button:disabled{opacity:.2;cursor:default}
+  /* carta */
+  .palco{perspective:1400px;display:flex;justify-content:center;margin:18px 0 6px}
+  .carta{position:relative;width:min(62vw,250px);aspect-ratio:2/3.4;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+  .carta.virada{transform:rotateY(180deg);cursor:default}
+  .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid rgba(240,213,138,.7);box-shadow:0 0 34px rgba(217,180,90,.35),0 10px 30px rgba(0,0,0,.7)}
+  .verso{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:
+      radial-gradient(circle at 50% 42%,rgba(240,213,138,.28),transparent 46%),
+      repeating-linear-gradient(45deg,rgba(217,180,90,.07) 0 2px,transparent 2px 12px),
+      linear-gradient(180deg,#1b1240,#0c0824)}
+  .verso .sig{font-size:54px;color:var(--ouro-claro);text-shadow:0 0 26px rgba(240,213,138,.9);animation:pulsa 3.2s ease-in-out infinite}
+  .verso .tq{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:var(--ouro);text-transform:uppercase}
+  @keyframes pulsa{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+  .frente{transform:rotateY(180deg);background:#0c0824;display:flex;align-items:center;justify-content:center}
+  .frente img{width:100%;height:100%;object-fit:cover;display:block}
+  .frente .ico{font-size:64px}
+  .carta.virada .frente{animation:brilho 1.6s ease-out .9s 1 both}
+  @keyframes brilho{0%{box-shadow:0 0 0 rgba(240,213,138,0)}40%{box-shadow:0 0 70px rgba(240,213,138,.95)}100%{box-shadow:0 0 34px rgba(217,180,90,.35),0 10px 30px rgba(0,0,0,.7)}}
+  .toque{text-align:center;font-style:italic;color:var(--pergaminho-fosco);font-size:14px;margin-top:8px}
+  /* leitura */
+  .leitura{opacity:0;transform:translateY(10px);transition:opacity .8s .9s,transform .8s .9s}
+  .leitura.on{opacity:1;transform:none}
+  .nome{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(24px,6vw,32px);color:var(--ouro-claro);letter-spacing:1.5px;margin-top:14px;text-shadow:0 0 18px rgba(217,180,90,.55)}
+  .kw{text-align:center;font-size:13px;letter-spacing:.6px;color:var(--ouro);margin-top:4px;font-style:italic}
+  .essencia{text-align:center;font-size:19px;line-height:1.5;margin:14px auto 4px;max-width:500px;text-shadow:0 1px 6px #000}
+  .bloco{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.28);border-radius:14px;padding:15px 17px;margin:12px auto 0;max-width:560px;width:100%;backdrop-filter:blur(4px)}
+  .bloco h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin-bottom:7px}
+  .bloco p{font-size:16px;line-height:1.62}
+  .bloco .via{font-size:13.5px;color:var(--pergaminho-fosco);margin-top:6px;font-style:italic}
+  .mini-arvore{display:block;margin:10px auto 2px;width:120px;height:auto}
+  .pergunta{font-size:18px;font-style:italic;color:var(--ouro-claro);line-height:1.5}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:11px 20px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6);text-decoration:none;display:inline-block}
+  .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
+  .aviso{text-align:center;font-size:13px;color:var(--ouro-claro);min-height:18px;margin-top:10px}
+  .trilha{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .trilha span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Cinzel',Georgia,serif;border:1px solid rgba(200,205,235,.3);color:var(--pergaminho-fosco);background:rgba(38,30,66,.5)}
+  .trilha span.on{color:#1a1430;border-color:rgba(240,213,138,.85);background:radial-gradient(circle at 38% 32%,#fff7dc,var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 10px rgba(217,180,90,.6)}
+  .trilha-txt{text-align:center;font-size:13.5px;color:var(--pergaminho-fosco);margin-top:8px}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.55);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.35;margin-top:14px}
+  @media (prefers-reduced-motion:reduce){.carta{transition:none}.verso .sig,.carta.virada .frente{animation:none}.leitura{transition:none}}
+</style>
+</head>
+<body>
+<div class="cosmos"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== Arcanos maiores: base Rider-Waite-Smith (Waite, The Pictorial Key to the Tarot, 1910).
+   Caminhos e letras: atribuição da Golden Dawn, como em Robert Wang (The Qabalistic Tarot)
+   e Gareth Knight; títulos das Inteligências segundo o Sepher Yetzirah.
+   Textos curtos idênticos aos do Baralho Vivo e do Oráculo, para o ecossistema falar a mesma língua. */
+const ARCANOS=[
+ {n:"O Louco",ico:"🃏",kw:"recomeço, salto de fé, espontaneidade",c:"Um recomeço e um salto no desconhecido.",l:"O número zero, puro potencial. Convida a confiar e seguir, livre de bagagem, com a leveza de quem começa.",de:"Kether",para:"Chokmah",letra:"Aleph",cam:"Inteligência Cintilante (Aleph, Ar): o sopro primordial, o salto do não-manifesto ao impulso; partir sem chão",
+  pr:"Faça hoje uma coisa pequena pela primeira vez, sem planejar o resultado.",pg:"Que passo você adia porque quer, antes, ter certeza do chão?"},
+ {n:"O Mago",ico:"✨",kw:"vontade, habilidade, manifestação",c:"Vontade e recursos para realizar.",l:"Reúne os quatro elementos: tem tudo para agir. Fala de foco, talento e o poder de transformar ideia em feito.",de:"Kether",para:"Binah",letra:"Beth",cam:"Inteligência da Transparência (Beth, Mercúrio): a vontade que vira palavra e forma; canal da origem",
+  pr:"Escolha uma intenção e reúna, ainda hoje, os meios concretos para ela.",pg:"O que você já tem nas mãos e ainda não usou?"},
+ {n:"A Sacerdotisa",ico:"🌙",kw:"intuição, mistério, saber oculto",c:"Intuição e o que ainda não se revela.",l:"Guarda o conhecimento interior e o silêncio. Pede escutar o que se pressente antes de agir.",de:"Kether",para:"Tiphareth",letra:"Gimel",cam:"Inteligência Unificadora (Gimel, Lua): a ponte do pilar do meio sobre o abismo; o saber que une alto e baixo",
+  pr:"Guarde dez minutos de silêncio antes de responder ao que hoje te inquieta.",pg:"O que você já sabe e ainda não admitiu em voz alta?"},
+ {n:"A Imperatriz",ico:"🌹",kw:"fertilidade, abundância, cuidado",c:"Fertilidade, abundância e acolhimento.",l:"A força que gera e nutre, na criação, no afeto e na matéria. Fala de crescimento e prazer sensível.",de:"Chokmah",para:"Binah",letra:"Daleth",cam:"Inteligência Luminosa (Daleth, Vênus): a união do Pai e da Mãe, porta da fecundidade; amor que gera forma",
+  pr:"Cuide de algo vivo hoje: uma planta, o próprio corpo, uma relação.",pg:"O que em você pede para ser nutrido, e não cobrado?"},
+ {n:"O Imperador",ico:"🏛️",kw:"estrutura, autoridade, ordem",c:"Estrutura, ordem e autoridade.",l:"Estabelece limites e governo. Fala de disciplina, proteção e a firmeza que dá forma às coisas.",de:"Chokmah",para:"Tiphareth",letra:"Heh",cam:"Inteligência Constituinte (Heh, Áries): a força que ordena e constitui; estrutura que desce ao centro",
+  pr:"Ponha ordem num espaço concreto: uma gaveta, a agenda, uma conta.",pg:"Onde falta um limite claro na sua vida?"},
+ {n:"O Hierofante",ico:"🗝️",kw:"tradição, ensino, instituição",c:"Tradição, ensino e o caminho estabelecido.",l:"A sabedoria transmitida e as instituições. Fala de aprender pelo que já foi provado, de fé e pertencimento.",de:"Chokmah",para:"Chesed",letra:"Vav",cam:"Inteligência Triunfante e Eterna (Vav, Touro): a voz interior do mestre; a tradição que conduz à sabedoria",
+  pr:"Releia um ensinamento que já te serviu e veja o que ele diz a você hoje.",pg:"Que tradição você segue por convicção, e qual segue por hábito?"},
+ {n:"Os Enamorados",ico:"💞",kw:"escolha, união, valores",c:"Uma união e uma escolha de valor.",l:"Mais que amor: a decisão feita a partir do que se preza. Fala de vínculo e de alinhar o coração à consciência.",de:"Binah",para:"Tiphareth",letra:"Zayin",cam:"Inteligência Disponente (Zain, Gêmeos): a prova da escolha; discernir e unir os opostos",
+  pr:"Antes de uma escolha do dia, pergunte qual opção honra o que você mais preza.",pg:"Que escolha espera você alinhar desejo e consciência?"},
+ {n:"O Carro",ico:"🏇",kw:"vontade, vitória, direção",c:"Avançar com vontade e vencer.",l:"Conduzir forças opostas rumo a um fim. Fala de autodomínio, determinação e vitória pelo esforço dirigido.",de:"Binah",para:"Geburah",letra:"Cheth",cam:"Inteligência da Casa da Influência (Cheth, Câncer): o veículo da alma; conduzir forças contrárias com domínio",
+  pr:"Defina uma direção para o dia e recuse uma distração que a desvia.",pg:"Que forças opostas em você precisam aprender a puxar para o mesmo lado?"},
+ {n:"A Força",ico:"🦁",kw:"coragem serena, domínio interior",c:"Coragem gentil que doma o ímpeto.",l:"Não a força bruta, mas a firmeza mansa. Fala de dominar o próprio instinto com paciência e amor.",de:"Chesed",para:"Geburah",letra:"Teth",cam:"Inteligência de toda atividade espiritual (Teth, Leão): o domínio sereno da força; a coragem que não violenta",
+  pr:"Responda com mansidão a algo que normalmente te irrita.",pg:"Que impulso seu pede domínio pela paciência, e não pela repressão?"},
+ {n:"O Eremita",ico:"🏮",kw:"introspecção, busca, orientação",c:"Recolhimento e busca interior.",l:"Afasta-se para encontrar a própria luz e depois guiar. Fala de reflexão, prudência e sabedoria conquistada a sós.",de:"Chesed",para:"Tiphareth",letra:"Yod",cam:"Inteligência da Vontade (Yod, Virgem): a luz que guia no alto; a vontade que se recolhe para ver",
+  pr:"Fique um tempo a sós, sem tela, e observe o que surge.",pg:"De que luz própria você tem aberto mão para seguir a dos outros?"},
+ {n:"A Roda da Fortuna",ico:"🎡",kw:"ciclos, virada, destino",c:"Uma virada no ciclo.",l:"O movimento do destino que sobe e desce. Fala de mudança de sorte e do que escapa ao controle.",de:"Chesed",para:"Netzach",letra:"Kaph",cam:"Inteligência da Conciliação (Caph, Júpiter): o giro do destino; a graça que medeia expansão e desejo",
+  pr:"Note um ciclo que se repete na sua vida e em que ponto dele você está agora.",pg:"O que está fora do seu controle, e o que ainda cabe a você?"},
+ {n:"A Justiça",ico:"⚖️",kw:"equilíbrio, verdade, consequência",c:"Equilíbrio, verdade e consequência.",l:"Cada ato tem seu peso. Fala de decisão justa, responsabilidade e o acerto de contas com a realidade.",de:"Geburah",para:"Tiphareth",letra:"Lamed",cam:"Inteligência Fiel (Lamed, Libra): o ajuste e o equilíbrio; o ato que acerta as contas da alma",
+  pr:"Resolva uma pendência: uma resposta devida, um combinado ainda não cumprido.",pg:"Que consequência você tem evitado olhar de frente?"},
+ {n:"O Enforcado",ico:"🙃",kw:"suspensão, entrega, outra perspectiva",c:"Pausa e inversão do olhar.",l:"Suspender a ação para ver de outro ângulo. Fala de entrega, sacrifício voluntário e amadurecimento pela espera.",de:"Geburah",para:"Hod",letra:"Mem",cam:"Inteligência Estável (Mem, Água): a suspensão e o sacrifício; a entrega que inverte a visão",
+  pr:"Diante de um impasse, pare e descreva-o do ponto de vista do outro.",pg:"O que mudaria se você parasse de forçar e apenas esperasse?"},
+ {n:"A Morte",ico:"💀",kw:"fim e transformação, renovação",c:"Um fim que abre renovação.",l:"Raramente morte literal: o encerramento necessário para o novo. Fala de transformação profunda e irreversível.",de:"Tiphareth",para:"Netzach",letra:"Nun",cam:"Inteligência Imaginativa (Nun, Escorpião): a transformação; o fim que gera a forma seguinte",
+  pr:"Encerre algo que já terminou: um objeto guardado, um hábito, uma conversa pendente.",pg:"O que precisa acabar para que o novo tenha lugar?"},
+ {n:"A Temperança",ico:"🕊️",kw:"equilíbrio, moderação, síntese",c:"Medida, moderação e síntese.",l:"Combina opostos na dose certa. Fala de paciência, cura e o fluxo sereno entre extremos.",de:"Tiphareth",para:"Yesod",letra:"Samekh",cam:"Inteligência da Prova (Samekh, Sagitário): a mescla e a medida; a flecha que atravessa rumo ao centro",
+  pr:"Busque a medida em algo que hoje está em excesso ou em falta.",pg:"Que dois lados seus pedem conciliação, e não a vitória de um sobre o outro?"},
+ {n:"O Diabo",ico:"⛓️",kw:"apego, ilusão, sombra",c:"Apego, ilusão e o que prende.",l:"As correntes que o próprio desejo forja. Fala de dependência, materialismo e a sombra que convém encarar.",de:"Tiphareth",para:"Hod",letra:"Ayin",cam:"Inteligência Renovadora (Ayin, Capricórnio): a matéria e a sombra; a prova do apego que, vista, renova",
+  pr:"Observe um apego ao longo do dia sem julgá-lo, só notando quando ele te puxa.",pg:"Que corrente você mesmo segura e chama de prisão?"},
+ {n:"A Torre",ico:"⚡",kw:"ruptura súbita, colapso revelador",c:"Uma ruptura súbita que revela.",l:"O que estava mal fundado desaba de repente. Fala de choque libertador e verdade que irrompe.",de:"Netzach",para:"Hod",letra:"Peh",cam:"Inteligência Excitante (Peh, Marte): o raio que derruba o falso; ruptura que liberta",
+  pr:"Admita a si mesmo uma verdade incômoda que você vinha contornando.",pg:"O que na sua vida foi construído sobre base falsa?"},
+ {n:"A Estrela",ico:"⭐",kw:"esperança, inspiração, cura",c:"Esperança, inspiração e cura.",l:"Depois da queda, a serenidade e a fé. Fala de renovação, confiança no futuro e paz interior.",de:"Netzach",para:"Yesod",letra:"Tzaddi",cam:"Inteligência Natural (Tzaddi, Aquário): a esperança; a água vertida que religa desejo e fundamento",
+  pr:"Faça um gesto concreto de esperança: um plano, uma prece, um pedido.",pg:"O que renasce em você depois da última queda?"},
+ {n:"A Lua",ico:"🌕",kw:"ilusão, medo, inconsciente",c:"Ilusão, medo e o inconsciente.",l:"A luz incerta que distorce. Fala de sonhos, ansiedade e o que vem à tona das profundezas.",de:"Netzach",para:"Malkuth",letra:"Qoph",cam:"Inteligência Corporal (Qoph, Peixes): o caminho entre as torres; o corpo e o medo atravessados",
+  pr:"Anote um sonho, um medo ou um pressentimento, sem tentar resolvê-lo.",pg:"Que medo distorce a sua leitura do que está acontecendo?"},
+ {n:"O Sol",ico:"☀️",kw:"alegria, clareza, sucesso",c:"Alegria, clareza e sucesso.",l:"A luz plena que revela e aquece. Fala de vitalidade, verdade e realização luminosa.",de:"Hod",para:"Yesod",letra:"Resh",cam:"Inteligência Coletiva (Resh, Sol): a luz que reúne; a clareza que integra mente e fundamento",
+  pr:"Divida uma alegria com alguém, em voz alta.",pg:"O que em você quer ser visto à luz do dia?"},
+ {n:"O Julgamento",ico:"📯",kw:"chamado, despertar, balanço",c:"Um chamado e um despertar.",l:"O momento de avaliar e renascer para um novo patamar. Fala de perdão, vocação e recomeço consciente.",de:"Hod",para:"Malkuth",letra:"Shin",cam:"Inteligência Perpétua (Shin, Fogo): o chamado e o despertar; o fogo que ressuscita a forma",
+  pr:"Faça um balanço honesto de uma fase e perdoe o que ficou para trás.",pg:"Que chamado você ouve há tempos e ainda não atendeu?"},
+ {n:"O Mundo",ico:"🌍",kw:"realização, inteireza, conclusão",c:"Realização e inteireza.",l:"O ciclo que se completa em plenitude. Fala de integração, conquista e um fim que é também abertura.",de:"Yesod",para:"Malkuth",letra:"Tav",cam:"Inteligência Administrativa (Tav, Saturno): a conclusão; a manifestação plena, o fim que encarna",
+  pr:"Celebre algo que você concluiu, por menor que seja.",pg:"Que ciclo se fecha agora, e qual se abre a partir dele?"}
+];
+/* Posições das Sephiroth no diagrama (mesma geometria do Oráculo, em escala reduzida). */
+const SEPH={Kether:[50,8],Chokmah:[78,22],Binah:[22,22],Chesed:[78,48],Geburah:[22,48],Tiphareth:[50,62],Netzach:[78,84],Hod:[22,84],Yesod:[50,102],Malkuth:[50,126]};
+const PT={Kether:"Coroa",Chokmah:"Sabedoria",Binah:"Entendimento",Chesed:"Misericórdia",Geburah:"Rigor",Tiphareth:"Beleza",Netzach:"Vitória",Hod:"Esplendor",Yesod:"Fundamento",Malkuth:"Reino"};
+
+const LINKS={arvore:"https://arvoredavida.vercel.app",tapecaria:"https://tapecaria-divina.vercel.app",sonhos:"https://oraculo-arvore-vida.vercel.app/sonhos.html",oraculo:"https://oraculo-arvore-vida.vercel.app/"};
+const HKEY="mensagem_do_dia_v1";
+
+/* ===== O arcano de cada dia =====
+   Todos que abrem o app no mesmo dia recebem o mesmo arcano (a mensagem pode ser partilhada).
+   A cada bloco de 22 dias os arcanos são embaralhados sem repetição, de modo que quem volta
+   todo dia percorre os 22 caminhos da Árvore. */
+function diaNum(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function permBloco(b){const p=[...Array(22).keys()],r=rng(b*7919+20261212);for(let i=21;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;}
+function arcanoDo(n){return permBloco(Math.floor(n/22))[n%22];}
+
+function hist(){try{return JSON.parse(localStorage.getItem(HKEY)||"{}");}catch(e){return{};}}
+function salvaHist(h){try{localStorage.setItem(HKEY,JSON.stringify(h));}catch(e){}}
+function marca(n,a){const h=hist();if(h[n]===undefined){h[n]=a;salvaHist(h);}}
+function sequencia(hoje){const h=hist();let s=0;for(let n=hoje;h[n]!==undefined;n--)s++;return s;}
+function caminhosVistos(){const h=hist(),v=new Set();for(const k in h)v.add(h[k]);return v;}
+
+const HOJE=diaNum(new Date());
+const S={n:HOJE};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function dataDe(n){return new Date(n*86400000).toLocaleDateString("pt-BR",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});}
+function img(a){return "taro-art/"+String(a).padStart(2,"0")+".jpg";}
+
+function arvoreSVG(A){
+  const linhas=[["Kether","Chokmah"],["Kether","Binah"],["Kether","Tiphareth"],["Chokmah","Binah"],["Chokmah","Tiphareth"],["Chokmah","Chesed"],["Binah","Tiphareth"],["Binah","Geburah"],["Chesed","Geburah"],["Chesed","Tiphareth"],["Chesed","Netzach"],["Geburah","Tiphareth"],["Geburah","Hod"],["Tiphareth","Netzach"],["Tiphareth","Yesod"],["Tiphareth","Hod"],["Netzach","Hod"],["Netzach","Yesod"],["Netzach","Malkuth"],["Hod","Yesod"],["Hod","Malkuth"],["Yesod","Malkuth"]];
+  let s='<svg class="mini-arvore" viewBox="10 0 80 136" aria-hidden="true">';
+  linhas.forEach(([a,b])=>{const on=(a===A.de&&b===A.para);const p=SEPH[a],q=SEPH[b];
+    s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(on?'#f0d58a':'rgba(200,205,235,.22)')+'" stroke-width="'+(on?2.6:1)+'"'+(on?' style="filter:drop-shadow(0 0 3px #f0d58a)"':'')+'/>';});
+  for(const k in SEPH){const on=(k===A.de||k===A.para);const p=SEPH[k];
+    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?5.4:4)+'" fill="'+(on?'#f0d58a':'rgba(60,50,100,.9)')+'" stroke="'+(on?'#fff7dc':'rgba(200,205,235,.4)')+'" stroke-width="1"/>';}
+  return s+'</svg>';
+}
+
+function render(){
+  const n=S.n,a=arcanoDo(n),A=ARCANOS[a],ehHoje=(n===HOJE);
+  const h=hist(),jaViu=h[n]!==undefined||!ehHoje;
+  const app=document.getElementById("app");
+  app.innerHTML=`
+    <div class="topbar"><a href="${LINKS.arvore}">← Árvore da Vida</a><span id="sobre">sobre</span></div>
+    <div class="crista">✧ ☉ ✧</div>
+    <h1>Mensagem do Dia</h1>
+    <p class="sub">um arcano por dia, um caminho da Árvore percorrido</p>
+    <div class="divisor"></div>
+    <div class="dia"><button id="ant" aria-label="Dia anterior">‹</button><span>${ehHoje?"hoje, ":""}${esc(dataDe(n))}</span><button id="prox" aria-label="Dia seguinte" ${ehHoje?"disabled":""}>›</button></div>
+    <div class="palco"><div class="carta${jaViu?" virada":""}" id="carta">
+      <div class="face verso"><div class="sig">✧</div><div class="tq">toque para revelar</div></div>
+      <div class="face frente"><img src="${img(a)}" alt="${esc(A.n)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ico',textContent:'${A.ico}'}))"></div>
+    </div></div>
+    ${jaViu?"":'<p class="toque" id="toque">Respire, pense no seu dia e toque a carta.</p>'}
+    <div class="leitura${jaViu?" on":""}" id="leitura">
+      <div class="nome">${esc(A.n)}</div>
+      <div class="kw">${esc(A.kw)}</div>
+      <p class="essencia">${esc(A.c)}</p>
+      <div class="bloco"><h2>A mensagem</h2><p>${esc(A.l)}</p></div>
+      <div class="bloco"><h2>O caminho na Árvore</h2>
+        ${arvoreSVG(A)}
+        <p>Hoje você atravessa o caminho de <b>${A.de}</b> (${PT[A.de]}) a <b>${A.para}</b> (${PT[A.para]}), sob a letra <b>${A.letra}</b>.</p>
+        <p class="via">${esc(A.cam)}.</p></div>
+      <div class="bloco"><h2>Para viver hoje</h2><p>${esc(A.pr)}</p></div>
+      <div class="bloco"><h2>Pergunta para levar</h2><p class="pergunta">${esc(A.pg)}</p></div>
+      <div class="acoes">
+        <a class="btn" id="tap" href="${LINKS.tapecaria}" target="_blank" rel="noopener">Levar à Tapeçaria</a>
+        <button class="btn ghost" id="part">Partilhar</button>
+        <a class="btn ghost" href="${LINKS.sonhos}">Anotar um sinal</a>
+      </div>
+      <div class="aviso" id="aviso"></div>
+      <div class="bloco"><h2>Seus caminhos percorridos</h2>
+        <div class="trilha">${ARCANOS.map((x,i)=>'<span title="'+esc(x.n)+'" class="'+(caminhosVistos().has(i)?"on":"")+'">'+i+'</span>').join("")}</div>
+        <p class="trilha-txt" id="trilha-txt"></p></div>
+    </div>
+    <p class="nota-rodape">Uma mensagem para reflexão e autoconhecimento. Não substitui orientação médica, psicológica ou jurídica.<br>Base: Waite, <i>The Pictorial Key to the Tarot</i> (1910); Robert Wang, <i>The Qabalistic Tarot</i>; Gareth Knight.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("ant").onclick=()=>{S.n--;render();};
+  document.getElementById("prox").onclick=()=>{if(S.n<HOJE){S.n++;render();}};
+  document.getElementById("sobre").onclick=()=>avisa("Cada dia traz um dos 22 arcanos maiores. Quem volta todo dia percorre, em 22 dias, todos os caminhos da Árvore da Vida.",7000);
+  const carta=document.getElementById("carta");
+  if(!jaViu){carta.onclick=()=>{carta.classList.add("virada");carta.onclick=null;marca(n,a);
+      const t=document.getElementById("toque");if(t)t.remove();
+      document.getElementById("leitura").classList.add("on");atualizaTrilha(a);};}
+  else if(ehHoje)marca(n,a);
+  document.getElementById("tap").addEventListener("click",()=>copiaPergunta(A.pg));
+  document.getElementById("part").onclick=()=>partilha(A);
+  atualizaTrilha(a);
+}
+function atualizaTrilha(a){
+  const v=caminhosVistos(),seq=sequencia(HOJE);
+  document.querySelectorAll(".trilha span").forEach((s,i)=>s.classList.toggle("on",v.has(i)));
+  const t=document.getElementById("trilha-txt");if(!t)return;
+  t.textContent=v.size+" de 22 caminhos"+(seq>1?" · "+seq+" dias seguidos":"")+(v.size===22?" · a Árvore inteira acesa":"");
+}
+let tAviso;
+function avisa(m,ms){const el=document.getElementById("aviso");if(!el)return;el.textContent=m;clearTimeout(tAviso);tAviso=setTimeout(()=>{el.textContent="";},ms||3500);}
+async function copia(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}}
+async function copiaPergunta(pg){const ok=await copia(pg);avisa(ok?"Pergunta copiada. Cole na Tapeçaria Divina.":"Faça a pergunta do dia na Tapeçaria Divina.");}
+async function partilha(A){
+  const texto="Mensagem do Dia: "+A.n+"\n"+A.c+"\n\nPara viver hoje: "+A.pr+"\nPergunta para levar: "+A.pg;
+  const url=location.href.split("#")[0];
+  if(navigator.share){try{await navigator.share({title:"Mensagem do Dia",text:texto,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  const ok=await copia(texto+"\n"+url);avisa(ok?"Mensagem copiada para partilhar.":"Não consegui copiar neste aparelho.");
+}
+render();
+</script>
+</body>
+</html>

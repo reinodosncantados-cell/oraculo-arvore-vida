@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caminho Espiritual</title>
+<meta name="claude:search" content="Página de jornadas guiadas que ligam vários aplicativos espirituais numa trilha: a pessoa escolhe uma trilha, segue as estações em ordem, abre o app de cada etapa, anota o que viveu e marca a estação como percorrida. Traz um diário da jornada com todas as anotações. Visual de céu cósmico animado, índigo e dourado, com um caminho de esferas que se acendem.">
+<meta name="description" content="Caminho Espiritual: trilhas que atravessam os frutos da Árvore da Vida, com anotações e progresso guardados no seu aparelho.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  /* céu cósmico animado */
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1100px 650px at 50% -10%,#2a1a4d 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#123a4a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1330 0%,transparent 55%),
+     linear-gradient(180deg,#0a0820,#140b2b);animation:nebula 30s ease-in-out infinite alternate}
+  @keyframes nebula{0%{filter:hue-rotate(0deg) brightness(1)}100%{filter:hue-rotate(12deg) brightness(1.08)}}
+  .estrelas{position:fixed;inset:-60px;z-index:0;pointer-events:none;background-repeat:no-repeat}
+  .e1{background-image:radial-gradient(1.4px 1.4px at 14% 20%,#fff,transparent),radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),radial-gradient(1px 1px at 22% 46%,#fff,transparent),radial-gradient(1.3px 1.3px at 68% 78%,#fff,transparent);opacity:.55;animation:cintila 4.8s ease-in-out infinite,deriva1 95s linear infinite}
+  .e2{background-image:radial-gradient(1px 1px at 8% 72%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 28% 32%,#ffe9b8,transparent),radial-gradient(1px 1px at 52% 58%,#fff,transparent),radial-gradient(1.3px 1.3px at 82% 14%,#ffe9b8,transparent),radial-gradient(1px 1px at 94% 64%,#fff,transparent),radial-gradient(1.1px 1.1px at 40% 8%,#fff,transparent),radial-gradient(1px 1px at 16% 92%,#ffe9b8,transparent);opacity:.38;animation:cintila 6.6s ease-in-out .9s infinite,deriva2 150s linear infinite}
+  @keyframes cintila{0%,100%{opacity:.22}50%{opacity:.6}}
+  @keyframes deriva1{to{transform:translateY(46px)}}
+  @keyframes deriva2{to{transform:translateY(-54px)}}
+  .motes{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7;background-image:radial-gradient(2px 2px at 12% 20%,rgba(240,213,138,.85),transparent),radial-gradient(1.6px 1.6px at 32% 55%,rgba(217,180,90,.7),transparent),radial-gradient(2px 2px at 55% 80%,rgba(240,213,138,.6),transparent),radial-gradient(1.4px 1.4px at 72% 35%,rgba(217,180,90,.7),transparent),radial-gradient(1.8px 1.8px at 88% 65%,rgba(240,213,138,.6),transparent),radial-gradient(1.5px 1.5px at 44% 95%,rgba(240,213,138,.6),transparent);background-size:100% 72vh;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);animation:sobe 21s linear infinite}
+  @keyframes sobe{to{background-position:0 -72vh}}
+  @media (prefers-reduced-motion:reduce){.cosmos,.e1,.e2,.motes{animation:none}}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:26px 20px 46px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;letter-spacing:1px}
+  .topbar a,.topbar span{color:var(--ouro-claro);text-decoration:none;opacity:.85;cursor:pointer}
+  .topbar a:hover,.topbar span:hover{opacity:1}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000;line-height:1.45}
+  .divisor{width:150px;height:14px;margin:20px auto 18px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  /* trilhas */
+  .trilhas{display:flex;flex-direction:column;gap:12px;max-width:540px;margin:0 auto;width:100%}
+  .tcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:14px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s;color:inherit;font:inherit;width:100%}
+  .tcard:hover,.tcard:focus-visible{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px);outline:none}
+  .tcard .tt{font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:10px}
+  .tcard .tt b{font-weight:400;font-size:19px}
+  .tcard .td{font-size:14.5px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .barra{height:4px;border-radius:2px;background:rgba(200,205,235,.15);margin-top:11px;overflow:hidden}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--ouro-fosco),var(--ouro-claro));box-shadow:0 0 8px rgba(240,213,138,.7)}
+  .tmeta{font-size:12px;color:var(--ouro);margin-top:6px;letter-spacing:.4px}
+  /* caminho */
+  .intro-trilha{text-align:center;font-size:16px;line-height:1.55;max-width:520px;margin:0 auto 8px}
+  .percurso{position:relative;max-width:540px;margin:14px auto 0;width:100%;padding-left:56px}
+  .percurso::before{content:"";position:absolute;left:26px;top:20px;bottom:20px;width:2px;background:linear-gradient(180deg,rgba(240,213,138,.55),rgba(200,205,235,.18))}
+  .est{position:relative;margin-bottom:14px}
+  .no{position:absolute;left:-50px;top:10px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',Georgia,serif;font-size:14px;
+      color:var(--pergaminho);background:radial-gradient(circle at 38% 32%,rgba(222,226,245,.8),rgba(120,112,170,.5) 46%,rgba(38,30,66,.6) 100%);border:1px solid rgba(200,205,235,.32);box-shadow:0 0 10px rgba(120,130,200,.3)}
+  .est.atual .no{box-shadow:0 0 0 3px rgba(240,213,138,.35),0 0 18px rgba(240,213,138,.55);animation:chama 2.6s ease-in-out infinite}
+  @keyframes chama{0%,100%{box-shadow:0 0 0 3px rgba(240,213,138,.25),0 0 14px rgba(240,213,138,.4)}50%{box-shadow:0 0 0 5px rgba(240,213,138,.45),0 0 26px rgba(240,213,138,.75)}}
+  .est.feita .no{color:#1a1430;background:radial-gradient(circle at 38% 32%,#fff7dc,var(--ouro) 55%,var(--ouro-fosco));border-color:rgba(240,213,138,.85);box-shadow:0 0 18px rgba(217,180,90,.75)}
+  .est.acende .no{animation:acende 1.2s ease-out}
+  @keyframes acende{0%{transform:scale(.8);box-shadow:0 0 0 rgba(240,213,138,0)}40%{transform:scale(1.25);box-shadow:0 0 50px rgba(240,213,138,1)}100%{transform:scale(1)}}
+  .ecard{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.26);border-radius:14px;backdrop-filter:blur(4px);overflow:hidden}
+  .ecab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;cursor:pointer;width:100%;background:none;border:none;color:inherit;font:inherit;text-align:left}
+  .ecab:focus-visible{outline:1px solid var(--ouro)}
+  .ecab .et{font-family:'Cinzel',Georgia,serif;font-size:15.5px;color:var(--ouro-claro);letter-spacing:.5px}
+  .ecab .ea{font-size:12.5px;color:var(--ouro);font-style:italic;margin-top:2px}
+  .ecab .seta{color:var(--ouro);font-size:14px;transition:transform .2s}
+  .est.aberta .ecab .seta{transform:rotate(90deg)}
+  .ecorpo{display:none;padding:0 16px 15px}
+  .est.aberta .ecorpo{display:block}
+  .ecorpo p{font-size:15.5px;line-height:1.6;margin-bottom:9px}
+  .ecorpo .q{font-style:italic;color:var(--ouro-claro)}
+  textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-size:16px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.45);border-radius:8px;padding:11px 13px;outline:none}
+  textarea:focus{border-color:var(--ouro)}
+  textarea::placeholder{color:rgba(195,180,144,.55);font-style:italic}
+  .linha-acoes{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;align-items:center}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.3px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:11px 18px;min-height:44px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 18px rgba(217,180,90,.35),0 2px 6px rgba(0,0,0,.6);text-decoration:none;display:inline-flex;align-items:center}
+  .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
+  .salvo{font-size:12.5px;color:var(--pergaminho-fosco);font-style:italic}
+  .cuidado{max-width:540px;margin:14px auto 0;font-size:13.5px;line-height:1.55;color:var(--pergaminho-fosco);background:rgba(8,6,22,.45);border:1px solid rgba(217,180,90,.22);border-radius:10px;padding:10px 14px}
+  .fim{max-width:540px;margin:18px auto 0;text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  /* diário */
+  .reg{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:13px 16px;margin:10px auto;max-width:560px;width:100%}
+  .reg h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:15px;color:var(--ouro-claro)}
+  .reg .rd{font-size:12px;color:var(--ouro);margin:2px 0 7px}
+  .reg p{font-size:15.5px;line-height:1.6;white-space:pre-wrap}
+  .vazio{text-align:center;color:var(--pergaminho-fosco);font-style:italic;margin-top:20px;line-height:1.6}
+  .aviso{text-align:center;font-size:13px;color:var(--ouro-claro);min-height:18px;margin-top:10px}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.55);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.35;margin-top:14px}
+  @media (prefers-reduced-motion:reduce){.est.atual .no,.est.acende .no{animation:none}}
+</style>
+</head>
+<body>
+<div class="cosmos"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
+<div class="wrap" id="app"></div>
+<script>
+{
+/* ===== Os frutos da Árvore por onde as trilhas passam ===== */
+const APPS={
+  mensagem:{nome:"Mensagem do Dia",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
+  oraculo:{nome:"Oráculo da Árvore",href:"https://oraculo-arvore-vida.vercel.app/"},
+  tapecaria:{nome:"Tapeçaria Divina",href:"https://tapecaria-divina.vercel.app"},
+  animais:{nome:"Animais do Poder",href:"https://animais-do-poder.vercel.app"},
+  ervas:{nome:"Ervas e Cristais",href:"https://ervas-e-cristais.vercel.app"},
+  sonhos:{nome:"Diário de Sonhos e Sinais",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
+  gira:{nome:"Gira de Luz",href:"https://gira-de-luz.vercel.app"},
+  razao:{nome:"Luz da Razão",href:"https://luz-da-razao.vercel.app"},
+  constelacao:{nome:"Constelação Familiar",href:"https://constelacao-hellinger.vercel.app"},
+  baralho:{nome:"Baralho Vivo",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
+  circulo:{nome:"Círculo da Floresta",href:"https://circulo-da-floresta.vercel.app"},
+  aqui:{nome:"Aqui mesmo",href:""}
+};
+
+/* ===== Trilhas ===== */
+const TRILHAS=[
+ {id:"primeiros",sig:"☉",nome:"Primeiros passos na Árvore",dur:"7 estações · cerca de uma semana",
+  desc:"Uma volta inteira pelos frutos da Árvore, do arcano do dia à síntese do que você descobriu.",
+  intro:"Escolha uma questão da sua vida que você quer olhar nesta semana. Ela será o fio de todas as estações.",
+  est:[
+   {app:"mensagem",t:"O arcano do dia",f:"Abra a Mensagem do Dia, toque a carta e leia a mensagem, o caminho na Árvore e a prática.",q:"Que frase da mensagem ficou com você, e o que ela diz sobre a sua questão?"},
+   {app:"oraculo",t:"A pergunta à Árvore",f:"Leve a sua questão ao Oráculo da Árvore e percorra as portas até o encerramento nos Quatro Mundos. O Oráculo pede um código de acesso.",q:"Em qual Sephirah a leitura mais tocou você, e por quê?"},
+   {app:"animais",t:"O animal que acompanha",f:"No Animais do Poder, sorteie um animal e leia as leituras das diferentes tradições.",q:"Que qualidade desse animal você quer trazer para os próximos dias?"},
+   {app:"ervas",t:"O banho da intenção",f:"Em Ervas e Cristais, use Montar banho de ervas com a intenção que apareceu até aqui.",q:"Que banho saiu, e como você se sentiu depois dele?"},
+   {app:"sonhos",t:"Três dias de escuta",f:"No Diário de Sonhos e Sinais, registre por três dias os sonhos e os sinais que surgirem.",q:"Que imagem, sinal ou sensação se repetiu?"},
+   {app:"tapecaria",t:"As seis linhas",f:"Leve à Tapeçaria Divina a pergunta que a jornada deixou mais clara.",q:"Onde as linhas concordaram, e onde divergiram, para você?"},
+   {app:"aqui",t:"Integração",f:"Releia as suas anotações no Diário da jornada e escreva a síntese.",q:"Que mudança concreta você assume a partir desta trilha?"}
+  ]},
+ {id:"tarocabala",sig:"✦",nome:"Iniciação ao Tarô e à Cabala",dur:"6 estações · duas semanas sem pressa",
+  desc:"Aprender o tarô como mapa da Árvore da Vida, da estrutura do baralho ao diálogo com o baralho cigano.",
+  intro:"Não é preciso saber nada de tarô. Vá devagar: cada estação pede uns dias de convivência com as cartas.",
+  est:[
+   {app:"baralho",t:"A estrutura do baralho",f:"No Baralho Vivo, aba Tarô, abra a Escola do tarô e leia a estrutura, os arcanos e os naipes.",q:"O que mudou na forma como você enxergava o tarô?"},
+   {app:"mensagem",t:"Sete dias, sete arcanos",f:"Abra a Mensagem do Dia por sete dias seguidos e viva a prática de cada um.",q:"Qual dos sete arcanos mais conversou com a sua semana?"},
+   {app:"baralho",t:"As 78 cartas",f:"No Baralho Vivo, percorra As 78 cartas e escolha três que ainda são um mistério para você.",q:"Quais são as três, e o que cada uma esconde?"},
+   {app:"oraculo",t:"O tarô na Árvore",f:"Faça uma consulta no Oráculo da Árvore e observe como cada carta abre uma porta numa Sephirah. O Oráculo pede um código de acesso.",q:"Que caminho da Árvore a consulta percorreu?"},
+   {app:"baralho",t:"Diálogo de baralhos",f:"No Baralho Vivo, faça a mesma pergunta no Diálogo cigano e tarô.",q:"O que o baralho cigano disse que o tarô não disse?"},
+   {app:"aqui",t:"Integração",f:"Releia o percurso e registre o que você leva desta iniciação.",q:"Qual arcano você sente como o seu guia agora, e por quê?"}
+  ]},
+ {id:"protecao",sig:"☽",nome:"Limpeza e proteção",dur:"5 estações · uma semana",
+  desc:"Fundamentos de defumação, banhos, pedras e firmeza, ligados ao que a Umbanda e o saber das ervas ensinam.",
+  intro:"Esta trilha é de estudo e de cuidado pessoal. Os trabalhos de terreiro pedem a orientação da sua casa e dos seus guias.",
+  est:[
+   {app:"gira",t:"Os fundamentos",f:"Na Gira de Luz, leia Práticas de terreiro: gira, defumação, firmeza e passe.",q:"Qual dessas práticas você sente que falta na sua rotina?"},
+   {app:"gira",t:"Banhos e pontos",f:"Ainda na Gira de Luz, abra Pontos, banhos e simpatias.",q:"Que banho ou ponto fez sentido para o seu momento?"},
+   {app:"ervas",t:"Ervas e pedras",f:"Em Ervas e Cristais, monte um banho de ervas e consulte uma pedra ou cristal para energizar o seu espaço.",q:"Quais ervas e qual pedra você escolheu, e para quê?"},
+   {app:"sonhos",t:"Os sinais depois",f:"Nos dias seguintes ao banho, registre no Diário de Sonhos e Sinais o que mudar no sono e no dia.",q:"O que você percebeu de diferente?"},
+   {app:"aqui",t:"Integração",f:"Escreva como esta semana de cuidado mudou a sua percepção.",q:"Que prática de proteção você mantém daqui para a frente?"}
+  ]},
+ {id:"raizes",sig:"✶",nome:"Raízes e ancestralidade",dur:"6 estações · uma a duas semanas",
+  desc:"Olhar para o lugar que você ocupa no seu sistema familiar e para o que vem antes de você.",
+  intro:"Escolha uma questão ligada à família. Se algum passo pesar, pare, respire e volte quando quiser.",
+  est:[
+   {app:"constelacao",t:"O campo",f:"Na Constelação Familiar, conte a sua questão, monte a imagem e olhe o campo de fora.",q:"Quem estava no campo, e quem faltava?"},
+   {app:"sonhos",t:"Os sonhos da família",f:"No Diário de Sonhos e Sinais, registre por alguns dias os sonhos com familiares e antepassados.",q:"Quem apareceu, e o que essa presença trouxe?"},
+   {app:"razao",t:"A visão espírita",f:"Na Luz da Razão, leia Os princípios: imortalidade, reencarnação e causa e efeito.",q:"Como esses princípios iluminam a sua história familiar?"},
+   {app:"mensagem",t:"O arcano do dia",f:"Abra a Mensagem do Dia e leia a carta pensando na sua linhagem.",q:"O que a carta diz sobre o que você herdou?"},
+   {app:"tapecaria",t:"As seis linhas",f:"Pergunte à Tapeçaria Divina sobre ancestralidade e veja como cada linha responde.",q:"Qual linha falou mais perto do seu coração?"},
+   {app:"aqui",t:"Integração",f:"Escreva o que você honra e o que você deixa com os que vieram antes.",q:"O que você toma da sua origem, e o que devolve?"}
+  ]},
+ {id:"floresta",sig:"🜂",nome:"Integração depois de um trabalho",dur:"5 estações · os dias depois de um trabalho com a medicina",
+  desc:"Para os dias seguintes a um trabalho de ayahuasca: registrar, partilhar e integrar o que veio.",
+  intro:"Siga no seu ritmo. O que veio no trabalho continua se revelando nos dias seguintes.",
+  cuidado:"Se algo pesado ficou depois do trabalho, procure a casa que conduziu e a rede de apoio do Círculo da Floresta. Em sofrimento intenso, busque ajuda profissional; no Brasil, o CVV atende de graça pelo número 188.",
+  est:[
+   {app:"sonhos",t:"As visões e os sonhos",f:"No Diário de Sonhos e Sinais, registre as visões do trabalho e os sonhos dos dias seguintes.",q:"Qual imagem do trabalho volta à sua mente?"},
+   {app:"circulo",t:"Partilha",f:"No Círculo da Floresta, leia as Experiências e relatos e, se quiser, partilhe o seu.",q:"O que você reconheceu no relato de outra pessoa?"},
+   {app:"circulo",t:"Rede de apoio",f:"No Círculo da Floresta, veja a Rede de apoio, para pedir ou oferecer acolhimento.",q:"Do que você precisa nestes dias, e quem pode ajudar?"},
+   {app:"tapecaria",t:"As seis linhas",f:"Leve à Tapeçaria Divina a pergunta que o trabalho deixou.",q:"O que o Xamanismo respondeu, e o que as outras linhas acrescentaram?"},
+   {app:"aqui",t:"Integração",f:"Escreva como você leva o ensinamento do trabalho para a vida comum.",q:"Que gesto do dia a dia vai manter vivo o que você recebeu?"}
+  ]}
+];
+
+/* ===== Estado guardado no aparelho ===== */
+const KEY="caminho_espiritual_v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){return{};}}
+let DB=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function reg(tid){return DB[tid]||(DB[tid]={feitas:{},notas:{},quando:{}});}
+function feitas(T){const r=DB[T.id];return r?T.est.filter((_,i)=>r.feitas[i]).length:0;}
+function proxima(T){const r=DB[T.id]||{feitas:{}};const i=T.est.findIndex((_,k)=>!r.feitas[k]);return i<0?T.est.length:i;}
+
+const S={tela:"home",tid:null,aberta:null,acende:null};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function dataBR(ts){return new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"long"});}
+function trilha(){return TRILHAS.find(t=>t.id===S.tid);}
+function go(o){Object.assign(S,o);try{history.pushState({...S},"");}catch(e){}render();window.scrollTo(0,0);}
+window.addEventListener("popstate",ev=>{Object.assign(S,ev.state||{tela:"home",tid:null,aberta:null});render();});
+try{history.replaceState({...S},"");}catch(e){}
+
+function cab(sub){return `<div class="topbar"><a href="https://arvoredavida.vercel.app">← Árvore da Vida</a>${S.tela!=="home"?'<span id="volta">voltar</span>':'<span></span>'}</div>
+  <div class="crista">✧ ☉ ✧</div><h1>Caminho Espiritual</h1><p class="sub">${sub}</p><div class="divisor"></div>`;}
+
+function renderHome(){
+  const app=document.getElementById("app");
+  app.innerHTML=cab("trilhas que atravessam os frutos da mesma Árvore")+
+   `<div class="trilhas">${TRILHAS.map(T=>{const f=feitas(T),n=T.est.length;
+     return `<button class="tcard" data-t="${T.id}"><div class="tt"><b>${T.sig}</b>${esc(T.nome)}</div>
+       <div class="td">${esc(T.desc)}</div>
+       <div class="barra"><i style="width:${Math.round(100*f/n)}%"></i></div>
+       <div class="tmeta">${f===0?esc(T.dur):f===n?"trilha percorrida":f+" de "+n+" estações"}</div></button>`;}).join("")}</div>
+   <div class="fim"><button class="btn ghost" id="diario">Diário da jornada</button></div>
+   <p class="nota-rodape">Suas anotações e o progresso ficam só neste aparelho.<br>Um caminho de reflexão e autoconhecimento. Não substitui orientação médica, psicológica ou da sua casa espiritual.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  app.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>{const T=TRILHAS.find(t=>t.id===b.dataset.t);go({tela:"trilha",tid:T.id,aberta:Math.min(proxima(T),T.est.length-1)});});
+  document.getElementById("diario").onclick=()=>go({tela:"diario",tid:null});
+}
+
+function renderTrilha(){
+  const T=trilha();if(!T)return go({tela:"home"});
+  const r=reg(T.id),prox=proxima(T),n=T.est.length;
+  const app=document.getElementById("app");
+  app.innerHTML=cab(esc(T.nome))+
+   `<p class="intro-trilha">${esc(T.intro)}</p>
+    <div class="percurso">${T.est.map((e,i)=>{const A=APPS[e.app],feito=!!r.feitas[i];
+      const cls=["est",feito?"feita":"",i===prox?"atual":"",S.aberta===i?"aberta":"",S.acende===i?"acende":""].join(" ");
+      const link=A.href?`<a class="btn ghost" href="${A.href}" target="_blank" rel="noopener">Abrir ${esc(A.nome)}</a>`:"";
+      return `<div class="${cls}" data-i="${i}"><div class="no">${feito?"✓":i+1}</div><div class="ecard">
+        <button class="ecab" data-i="${i}" aria-expanded="${S.aberta===i}"><div><div class="et">${esc(e.t)}</div><div class="ea">${esc(A.nome)}</div></div><span class="seta">›</span></button>
+        <div class="ecorpo"><p>${esc(e.f)}</p><p class="q">${esc(e.q)}</p>
+          <textarea data-i="${i}" placeholder="Anote aqui o que veio...">${esc(r.notas[i]||"")}</textarea>
+          <div class="linha-acoes">${link}<button class="btn" data-feito="${i}">${feito?"Desmarcar":"Percorri esta estação"}</button><span class="salvo" id="salvo-${i}"></span></div>
+        </div></div></div>`;}).join("")}</div>
+    ${T.cuidado?`<div class="cuidado">${esc(T.cuidado)}</div>`:""}
+    <div class="fim">${feitas(T)===n?'<span class="sub" style="width:100%">Trilha percorrida. As estações ficam acesas.</span>':""}
+      <button class="btn ghost" id="diario">Diário da jornada</button>
+      <button class="btn ghost" id="recomecar">Recomeçar a trilha</button></div>
+    <div class="aviso" id="aviso"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  S.acende=null;
+  document.getElementById("volta").onclick=()=>history.back();
+  app.querySelectorAll(".ecab").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.aberta=(S.aberta===i?null:i);render();});
+  app.querySelectorAll("textarea").forEach(ta=>{let t;ta.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const i=+ta.dataset.i;r.notas[i]=ta.value;r.quando[i]=Date.now();save();
+    const s=document.getElementById("salvo-"+i);if(s)s.textContent="anotação guardada";},500);};});
+  app.querySelectorAll("[data-feito]").forEach(b=>b.onclick=()=>{const i=+b.dataset.feito;
+    const ta=app.querySelector('textarea[data-i="'+i+'"]');if(ta&&ta.value!==(r.notas[i]||"")){r.notas[i]=ta.value;r.quando[i]=Date.now();}
+    if(r.feitas[i]){delete r.feitas[i];S.aberta=i;}else{r.feitas[i]=Date.now();S.acende=i;const p=proxima(T);S.aberta=p<n?p:null;}
+    save();render();});
+  document.getElementById("diario").onclick=()=>go({tela:"diario"});
+  const rc=document.getElementById("recomecar");let armado=false;
+  rc.onclick=()=>{if(!armado){armado=true;rc.textContent="Toque de novo para apagar";avisa("Isso apaga o progresso e as anotações desta trilha.");setTimeout(()=>{armado=false;if(rc.isConnected)rc.textContent="Recomeçar a trilha";},4000);return;}
+    delete DB[T.id];save();S.aberta=0;render();};
+}
+
+function renderDiario(){
+  const itens=[];
+  TRILHAS.forEach(T=>{const r=DB[T.id];if(!r)return;T.est.forEach((e,i)=>{if((r.notas[i]||"").trim())itens.push({T,e,i,txt:r.notas[i],ts:r.quando[i]||r.feitas[i]||0});});});
+  itens.sort((a,b)=>b.ts-a.ts);
+  const app=document.getElementById("app");
+  app.innerHTML=cab("o que você anotou pelo caminho")+
+   (itens.length?itens.map(x=>`<div class="reg"><h3>${esc(x.e.t)}</h3><div class="rd">${esc(x.T.nome)}${x.ts?" · "+esc(dataBR(x.ts)):""}</div><p>${esc(x.txt)}</p></div>`).join("")+
+     `<div class="fim"><button class="btn ghost" id="copiar">Copiar o diário</button></div><div class="aviso" id="aviso"></div>`
+    :`<p class="vazio">Ainda não há anotações.<br>Escolha uma trilha e escreva na primeira estação.</p>`)+
+   `<div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>history.back();
+  const c=document.getElementById("copiar");
+  if(c)c.onclick=async()=>{const txt=itens.map(x=>x.T.nome+" · "+x.e.t+(x.ts?" ("+dataBR(x.ts)+")":"")+"\n"+x.txt).join("\n\n");
+    try{await navigator.clipboard.writeText(txt);avisa("Diário copiado.");}catch(e){avisa("Não consegui copiar neste aparelho.");}};
+}
+
+let tAviso;
+function avisa(m){const el=document.getElementById("aviso");if(!el)return;el.textContent=m;clearTimeout(tAviso);tAviso=setTimeout(()=>{if(el.isConnected)el.textContent="";},4000);}
+function render(){({home:renderHome,trilha:renderTrilha,diario:renderDiario}[S.tela]||renderHome)();}
+render();
+}
+</script>
+</body>
+</html>
