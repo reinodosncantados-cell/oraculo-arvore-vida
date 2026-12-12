@@ -48,6 +48,20 @@
   .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
   .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
   .vazio{text-align:center;color:var(--pergaminho-fosco);font-style:italic;margin-top:24px;line-height:1.6}
+  .expl{max-width:560px;margin:4px auto 10px;background:rgba(8,6,22,.4);border:1px solid rgba(217,180,90,.25);border-radius:10px;padding:4px 14px}
+  .expl summary{cursor:pointer;color:var(--ouro-claro);font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:.5px;padding:8px 0;list-style:none}
+  .expl summary::-webkit-details-marker{display:none}
+  .expl summary::before{content:"❧ ";color:var(--ouro)}
+  .expl p{font-size:14px;line-height:1.55;margin:4px 0 10px;color:var(--pergaminho)}
+  .expl p b{color:var(--ouro-claro)}
+  .linha-esp{margin-top:14px;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:.5px;color:var(--ouro-claro)}
+  .linha-esp::before{content:"✦ Linha espiritual: ";color:var(--ouro);font-size:12px}
+  .interp{margin-top:14px;border-top:1px solid rgba(217,180,90,.22);padding-top:12px}
+  .interp h3{font-family:'Cinzel',Georgia,serif;font-weight:400;color:var(--ouro-claro);font-size:15px;margin-bottom:6px}
+  .interp p{font-size:15px;line-height:1.6;white-space:pre-wrap}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:14px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .salvo{text-align:center;font-size:11.5px;color:var(--ouro);font-style:italic;margin-top:6px}
 </style>
 </head>
 <body>
@@ -70,7 +84,15 @@ function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState
 window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
 
 function dataBR(ts){const d=new Date(ts);return d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});}
-function sigTipo(t){return t==="sinal"?"✦":"☾";}
+function sigTipo(t){return t==="sinal"?"✦":t==="projecao"?"✶":"☾";}
+function nomeTipo(t){return t==="sinal"?"Sinal":t==="projecao"?"Projeção astral":"Sonho";}
+const CODE="constelacao";
+async function chamaProxy(prompt){const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}const j=await r.json();return (j.text||"").trim();}
+function separaLinha(t){const m=t.match(/\n?\s*Linha(?:\s+espiritual)?:\s*(.+?)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),linha:m[1].trim()};return{corpo:t.trim(),linha:null};}
+function explicador(){return `<details class="expl"><summary>Entenda a diferença</summary>
+    <p><b>Sonho</b>: experiência vivida durante o sono, em geral simbólica, fragmentada e logo esquecida ao acordar.</p>
+    <p><b>Projeção astral</b> (desdobramento): relato de deixar o corpo físico com consciência, com lucidez, sensação de deslocamento e memória contínua ao retornar. Na leitura espírita, é o desdobramento do perispírito durante o sono ou o transe; outras linhas lhe dão nomes próprios.</p>
+    <p><b>Sinal</b>: um acontecimento do mundo desperto que você sentiu como mensagem, um número, um animal, um encontro.</p></details>`;}
 
 function render(){_pushHist();({home:renderHome,novo:renderNovo,registro:renderRegistro}[S.tela]||renderHome)();window.scrollTo(0,0);}
 function cab(sub){return `<div class="crista">☾ ✦ ☾</div><h1>Diário de Sonhos e Sinais</h1><p class="sub">${sub||"o que o sono e o dia sussurram, guardado em ordem"}</p><div class="divisor"></div>`;}
@@ -88,6 +110,7 @@ function renderHome(){
     <div class="seg">
       <span data-f="todos" class="${S.filtro==="todos"?"on":""}">Todos</span>
       <span data-f="sonho" class="${S.filtro==="sonho"?"on":""}">☾ Sonhos</span>
+      <span data-f="projecao" class="${S.filtro==="projecao"?"on":""}">✶ Projeções</span>
       <span data-f="sinal" class="${S.filtro==="sinal"?"on":""}">✦ Sinais</span>
     </div>
     <div id="lista">${lista.length?lista.map(r=>`<div class="reg" data-id="${r.id}"><div class="rt">${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</div><div class="rd">${dataBR(r.ts)}</div><div class="rx">${esc(r.texto)}</div>${(r.tags&&r.tags.length)?`<div class="tags">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>`).join(""):`<p class="vazio">${S.regs.length?"Nada encontrado com esse filtro.":"Ainda não há registros. Ao acordar de um sonho, ou quando um sinal chamar sua atenção, registre aqui enquanto está vivo na memória."}</p>`}</div>
@@ -106,8 +129,10 @@ function renderNovo(){
   app.innerHTML=cab("registrar")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
     <div class="seg" id="segtipo">
       <span data-t="sonho" class="${r.tipo==="sonho"?"on":""}">☾ Sonho</span>
+      <span data-t="projecao" class="${r.tipo==="projecao"?"on":""}">✶ Projeção astral</span>
       <span data-t="sinal" class="${r.tipo==="sinal"?"on":""}">✦ Sinal</span>
     </div>
+    ${explicador()}
     <label>Título</label><input id="f-tit" value="${esc(r.titulo)}" placeholder="uma palavra ou frase que resuma">
     <label>Relato</label><textarea id="f-tex" placeholder="descreva o sonho ou o sinal, com o máximo de detalhe que lembrar: imagens, pessoas, sensações, o que estava sentindo">${esc(r.texto)}</textarea>
     <label>Tags (separadas por vírgula)</label><input id="f-tag" value="${esc(r.tags)}" placeholder="água, falecido, recorrente...">
@@ -129,10 +154,29 @@ function renderRegistro(){
   setBg(ARTE);const r=S.regs.find(x=>x.id===S.sel);
   if(!r){S.tela="home";render();return;}
   app.innerHTML=cab(" ")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="apagar">apagar</span></div>
-    <div class="det"><h2>${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</h2><div class="rd">${dataBR(r.ts)} · ${r.tipo==="sinal"?"Sinal":"Sonho"}</div><p>${esc(r.texto)}</p>${(r.tags&&r.tags.length)?`<div class="tags" style="margin-top:14px">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>
+    <div class="det"><h2>${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</h2><div class="rd">${dataBR(r.ts)} · ${nomeTipo(r.tipo)}</div><p>${esc(r.texto)}</p>${(r.tags&&r.tags.length)?`<div class="tags" style="margin-top:14px">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+      ${r.linha?`<div class="linha-esp">${esc(r.linha)}</div>`:""}
+      ${r.interpretacao?`<div class="interp"><h3>Interpretação</h3><p>${esc(r.interpretacao)}</p></div>`:""}</div>
+    <div class="centrado"><button class="btn" id="interpretar">${r.interpretacao?"Interpretar de novo":"Interpretar e achar a linha"}</button></div>
+    ${r.interpretacao?`<p class="salvo">interpretação e linha ficam gravadas neste registro</p>`:""}
+    <div id="rev"></div>
+    ${explicador()}
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.getElementById("apagar").onclick=()=>{if(confirm("Apagar este registro? Não há como desfazer.")){S.regs=S.regs.filter(x=>x.id!==r.id);salva();history.back();}};
+  document.getElementById("interpretar").onclick=async()=>{
+    const rev=document.getElementById("rev");
+    rev.innerHTML=`<div class="carregando"><span class="pulsa">interpretando e buscando a linha...</span></div>`;
+    const prompt=`Você interpreta relatos de ${nomeTipo(r.tipo).toLowerCase()} para o AUTOCONHECIMENTO, em português do Brasil, com respeito e cuidado, sem determinismo nem medo.
+RELATO (${nomeTipo(r.tipo)})${r.titulo?(" — "+r.titulo):""}: ${r.texto}${(r.tags&&r.tags.length)?(" [temas: "+r.tags.join(", ")+"]"):""}
+TAREFA:
+- Dê uma interpretação simbólica e cuidadosa, de 130 a 200 palavras, sem travessão, tratando o relato como espelho para reflexão, não como previsão fechada.
+${r.tipo==="projecao"?"- Considere a hipótese do desdobramento (projeção astral): lucidez, sensação de deslocamento e memória contínua; distinga do sonho comum quando fizer sentido.":""}
+- Ao final, numa linha isolada, classifique a LINHA ESPIRITUAL predominante do relato, escolhendo uma entre: Espírita, Umbandista/mediúnica, Xamânica, Cabalística, Estelar, Junguiana/psicológica, ou outra que descreva melhor em uma ou duas palavras.
+- Termine exatamente com uma linha no formato: Linha: <nome da linha>`;
+    try{const t=await chamaProxy(prompt);const L=separaLinha(t);r.interpretacao=L.corpo;if(L.linha)r.linha=L.linha;salva();renderRegistro();}
+    catch(e){rev.innerHTML=`<div class="interp"><p>Não consegui interpretar agora. O registro está salvo; tente de novo em instantes.</p></div>`;}
+  };
 }
 
 render();
