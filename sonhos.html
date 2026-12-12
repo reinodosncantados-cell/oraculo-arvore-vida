@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Sonhos e Sinais</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.45) 22%,rgba(7,6,22,.55) 50%,rgba(7,6,22,.82) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(26px,6.5vw,38px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.1;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:2px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:12px 26px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
+  .centrado{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  input,textarea,select{width:100%;font-family:inherit;font-size:16px;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.5);border-radius:6px;padding:11px 13px;outline:none;margin-bottom:10px}
+  textarea{min-height:150px;line-height:1.55;resize:vertical}
+  input:focus,textarea:focus,select:focus{border-color:var(--ouro)}
+  label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ouro);margin:4px 0 4px}
+  .seg{display:flex;gap:8px;margin-bottom:12px}
+  .seg span{flex:1;text-align:center;font-family:'Cinzel',Georgia,serif;font-size:13px;padding:9px;border-radius:8px;border:1px solid rgba(217,180,90,.35);cursor:pointer;color:var(--pergaminho-fosco);background:rgba(8,6,22,.4)}
+  .seg span.on{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.14)}
+  .reg{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:14px 16px;margin:10px auto;max-width:560px;cursor:pointer;backdrop-filter:blur(4px);transition:all .15s}
+  .reg:hover{border-color:var(--ouro);transform:translateY(-1px)}
+  .reg .rt{font-family:'Cinzel',Georgia,serif;color:var(--ouro-claro);font-size:16px;display:flex;align-items:center;gap:8px}
+  .reg .rd{font-size:11px;color:var(--ouro);letter-spacing:.5px;margin-top:2px}
+  .reg .rx{font-size:14px;color:var(--pergaminho-fosco);margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11.5px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:12px;padding:3px 9px;background:rgba(8,6,22,.4)}
+  .det{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:18px 18px;margin:10px auto;max-width:560px}
+  .det h2{font-family:'Cinzel',Georgia,serif;font-weight:400;color:var(--ouro-claro);font-size:20px;margin-bottom:4px}
+  .det .rd{font-size:12px;color:var(--ouro);margin-bottom:12px}
+  .det p{font-size:16px;line-height:1.65;white-space:pre-wrap}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+  .vazio{text-align:center;color:var(--pergaminho-fosco);font-style:italic;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script>
+const ARTE="tapecaria-art/contato-estelar.jpg";
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function carrega(){try{return JSON.parse(localStorage.getItem("diario_sonhos")||"[]");}catch(e){return [];}}
+function salva(){try{localStorage.setItem("diario_sonhos",JSON.stringify(S.regs));}catch(e){}}
+const S={tela:"home",regs:carrega(),q:"",filtro:"todos",sel:null,rascunho:null};
+var _pop=false,_DENY={__h:1,regs:1,rascunho:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState(_snap(),"");}catch(e){}}else{S.__h=1;try{history.replaceState(_snap(),"");}catch(e){}}}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+
+function dataBR(ts){const d=new Date(ts);return d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});}
+function sigTipo(t){return t==="sinal"?"✦":"☾";}
+
+function render(){_pushHist();({home:renderHome,novo:renderNovo,registro:renderRegistro}[S.tela]||renderHome)();window.scrollTo(0,0);}
+function cab(sub){return `<div class="crista">☾ ✦ ☾</div><h1>Diário de Sonhos e Sinais</h1><p class="sub">${sub||"o que o sono e o dia sussurram, guardado em ordem"}</p><div class="divisor"></div>`;}
+function volta(){const v=document.getElementById("volta");if(v)v.onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const q=S.q.toLowerCase();
+  let lista=S.regs.slice().sort((a,b)=>b.ts-a.ts);
+  if(S.filtro!=="todos")lista=lista.filter(r=>r.tipo===S.filtro);
+  if(q)lista=lista.filter(r=>(r.titulo+" "+r.texto+" "+(r.tags||[]).join(" ")).toLowerCase().includes(q));
+  app.innerHTML=cab()+`
+    <div class="centrado" style="margin-top:0;margin-bottom:14px"><button class="btn" id="novo">✚ Novo registro</button></div>
+    <input id="busca" placeholder="buscar por palavra ou tag..." value="${esc(S.q)}">
+    <div class="seg">
+      <span data-f="todos" class="${S.filtro==="todos"?"on":""}">Todos</span>
+      <span data-f="sonho" class="${S.filtro==="sonho"?"on":""}">☾ Sonhos</span>
+      <span data-f="sinal" class="${S.filtro==="sinal"?"on":""}">✦ Sinais</span>
+    </div>
+    <div id="lista">${lista.length?lista.map(r=>`<div class="reg" data-id="${r.id}"><div class="rt">${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</div><div class="rd">${dataBR(r.ts)}</div><div class="rx">${esc(r.texto)}</div>${(r.tags&&r.tags.length)?`<div class="tags">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>`).join(""):`<p class="vazio">${S.regs.length?"Nada encontrado com esse filtro.":"Ainda não há registros. Ao acordar de um sonho, ou quando um sinal chamar sua atenção, registre aqui enquanto está vivo na memória."}</p>`}</div>
+    <p class="nota-rodape">Os registros ficam guardados apenas neste navegador, neste aparelho. São seus, privados, e não saem daqui.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("novo").onclick=()=>{S.rascunho={tipo:"sonho",titulo:"",texto:"",tags:""};S.sel=null;S.tela="novo";render();};
+  const bu=document.getElementById("busca");bu.addEventListener("input",()=>{S.q=bu.value;const l=document.getElementById("lista");
+    let ls=S.regs.slice().sort((a,b)=>b.ts-a.ts);if(S.filtro!=="todos")ls=ls.filter(r=>r.tipo===S.filtro);const qq=bu.value.toLowerCase();if(qq)ls=ls.filter(r=>(r.titulo+" "+r.texto+" "+(r.tags||[]).join(" ")).toLowerCase().includes(qq));
+    l.innerHTML=ls.length?ls.map(r=>`<div class="reg" data-id="${r.id}"><div class="rt">${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</div><div class="rd">${dataBR(r.ts)}</div><div class="rx">${esc(r.texto)}</div>${(r.tags&&r.tags.length)?`<div class="tags">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>`).join(""):`<p class="vazio">Nada encontrado.</p>`;});
+  document.querySelector(".seg").addEventListener("click",e=>{const s=e.target.closest("span");if(!s)return;S.filtro=s.dataset.f;render();});
+  document.getElementById("lista").addEventListener("click",e=>{const c=e.target.closest(".reg");if(!c)return;S.sel=c.dataset.id;S.tela="registro";render();});
+}
+
+function renderNovo(){
+  setBg(ARTE);let r=S.rascunho;if(!r){r={tipo:"sonho",titulo:"",texto:"",tags:""};S.rascunho=r;}
+  app.innerHTML=cab("registrar")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="seg" id="segtipo">
+      <span data-t="sonho" class="${r.tipo==="sonho"?"on":""}">☾ Sonho</span>
+      <span data-t="sinal" class="${r.tipo==="sinal"?"on":""}">✦ Sinal</span>
+    </div>
+    <label>Título</label><input id="f-tit" value="${esc(r.titulo)}" placeholder="uma palavra ou frase que resuma">
+    <label>Relato</label><textarea id="f-tex" placeholder="descreva o sonho ou o sinal, com o máximo de detalhe que lembrar: imagens, pessoas, sensações, o que estava sentindo">${esc(r.texto)}</textarea>
+    <label>Tags (separadas por vírgula)</label><input id="f-tag" value="${esc(r.tags)}" placeholder="água, falecido, recorrente...">
+    <div class="centrado"><button class="btn" id="salvar">Guardar</button></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("segtipo").addEventListener("click",e=>{const s=e.target.closest("span");if(!s)return;S.rascunho.tipo=s.dataset.t;document.querySelectorAll("#segtipo span").forEach(x=>x.classList.toggle("on",x.dataset.t===s.dataset.t));});
+  document.getElementById("salvar").onclick=()=>{
+    const titulo=document.getElementById("f-tit").value.trim();
+    const texto=document.getElementById("f-tex").value.trim();
+    const tags=document.getElementById("f-tag").value.split(",").map(t=>t.trim()).filter(Boolean);
+    if(!texto&&!titulo)return;
+    S.regs.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),ts:Date.now(),tipo:S.rascunho.tipo,titulo,texto,tags});
+    salva();S.rascunho=null;history.back();
+  };
+}
+
+function renderRegistro(){
+  setBg(ARTE);const r=S.regs.find(x=>x.id===S.sel);
+  if(!r){S.tela="home";render();return;}
+  app.innerHTML=cab(" ")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="apagar">apagar</span></div>
+    <div class="det"><h2>${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</h2><div class="rd">${dataBR(r.ts)} · ${r.tipo==="sinal"?"Sinal":"Sonho"}</div><p>${esc(r.texto)}</p>${(r.tags&&r.tags.length)?`<div class="tags" style="margin-top:14px">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("apagar").onclick=()=>{if(confirm("Apagar este registro? Não há como desfazer.")){S.regs=S.regs.filter(x=>x.id!==r.id);salva();history.back();}};
+}
+
+render();
+</script>
+</body>
+</html>
