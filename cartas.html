@@ -281,7 +281,7 @@ function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{
 
 function render(){
   _pushHist();
-  ({home:renderHome,indice:renderIndice,carta:renderCarta,tiragem:renderTiragem,cruz:renderTiragem,tableau:renderTableau,dialogo:renderDialogo,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
+  ({home:renderHome,indice:renderIndice,carta:renderCarta,pergunta:renderPergunta,tiragem:renderTiragem,cruz:renderTiragem,tableau:renderTableau,dialogo:renderDialogo,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
   window.scrollTo(0,0);
 }
 function cab(sub){return `<div class="crista">✦</div><h1>Baralho Vivo</h1><p class="sub">${sub||"o baralho cigano como espelho, não como sentença"}</p><div class="divisor"></div>`;}
@@ -327,7 +327,7 @@ function renderHome(){
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.baralho=t.dataset.b;render();});
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;const a=c.dataset.a;
-    if(a.slice(0,2)==="t:"){const id=a.slice(2),T=TIRAGENS[id];S.tir=id;S.draw=embaralha(T.n);S.leitura=null;S.pergunta="";registra(id,S.draw,"");S.tela="tiragem";}
+    if(a.slice(0,2)==="t:"){S.tir=a.slice(2);S.leitura=null;S.pergunta="";S.tela="pergunta";}
     else if(a==="tableau"){S.gt=embaralha(0);S.sel=null;S.leitura=null;registra("tableau",[],"");S.tela="tableau";}
     else if(a==="dialogo"){S.dCig=sorteiaDe(LEN,3);S.dTar=sorteiaDe(TARO,3);S.leitura=null;S.tela="dialogo";}
     else S.tela=a;
@@ -351,6 +351,24 @@ function renderCarta(){
   volta();
 }
 
+function renderPergunta(){
+  setBg(ARTE);
+  const T=TIRAGENS[S.tir]||TIRAGENS.tres;
+  app.innerHTML=cab(T.nome.toLowerCase())+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:14px">${esc(T.guia)}</p>
+    <div class="item" style="text-align:center">
+      <p style="margin-bottom:10px;color:var(--ouro-claro);font-family:'Cinzel',Georgia,serif;letter-spacing:.5px">Pergunte ao ${deckNome()}</p>
+      <textarea id="perg" placeholder="escreva sua pergunta ou o tema em que está pensando">${esc(S.pergunta||"")}</textarea>
+      <p style="margin-top:9px;font-size:12.5px;color:var(--pergaminho-fosco)">Concentre-se na pergunta e então tire as cartas. Pode deixar em branco para uma leitura geral.</p>
+    </div>
+    <div class="centrado"><button class="btn" id="tirar">Tirar as cartas ✦</button></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("tirar").onclick=()=>{
+    S.pergunta=document.getElementById("perg").value.trim();
+    S.draw=embaralha(T.n);S.leitura=null;registra(S.tir,S.draw,S.pergunta);S.tela="tiragem";render();
+  };
+}
 function renderTiragem(){
   setBg(ARTE);const D=deckArr(),taro=S.baralho==="taro";
   const T=TIRAGENS[S.tir]||TIRAGENS.tres,d=S.draw,n=T.n,labels=tirLabels(T),foco=(T.foco!=null?T.foco:-1);
