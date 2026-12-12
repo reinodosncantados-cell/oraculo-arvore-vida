@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baralho Vivo — baralho cigano</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:18px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:560px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  textarea{width:100%;min-height:70px;resize:none;font-family:inherit;font-size:16px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:13px 14px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:2px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:12px 26px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
+  .centrado{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:18px 16px;margin:16px auto;max-width:560px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62;white-space:pre-wrap}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+  /* cartas */
+  .linha-cartas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px auto 2px}
+  .carta{width:92px;border:1px solid rgba(217,180,90,.5);border-radius:10px;background:rgba(10,8,22,.7);padding:10px 6px;text-align:center}
+  .carta .ico{font-size:30px;line-height:1.1}
+  .carta .cn{font-family:'Cinzel',Georgia,serif;font-size:12px;color:var(--ouro-claro);margin-top:4px;letter-spacing:.3px}
+  .carta .ck{font-size:10.5px;color:var(--pergaminho-fosco);margin-top:2px;line-height:1.3}
+  .carta .cnum{font-size:9px;color:var(--ouro);opacity:.7}
+  .grade-ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;max-width:600px;margin:4px auto}
+  .gi{cursor:pointer}
+  /* grand tableau */
+  .gt{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:560px;margin:6px auto}
+  .gtc{position:relative;border:1px solid rgba(217,180,90,.35);border-radius:7px;background:rgba(10,8,22,.7);padding:6px 2px 4px;text-align:center;cursor:pointer;transition:all .15s}
+  .gtc:hover{border-color:var(--ouro);background:rgba(217,180,90,.1)}
+  .gtc.sig{border-color:var(--ouro-claro);box-shadow:0 0 10px rgba(217,180,90,.6)}
+  .gtc.sel{background:rgba(217,180,90,.2);border-color:var(--ouro-claro)}
+  .gtc .gi2{font-size:19px;line-height:1}
+  .gtc .gn{font-size:8.5px;color:var(--pergaminho-fosco);margin-top:2px;line-height:1.1}
+  .gtc .gh{position:absolute;top:1px;left:3px;font-size:8px;color:var(--ouro);opacity:.55}
+  .painel-gt{background:rgba(8,6,22,.6);border:1px solid rgba(217,180,90,.3);border-radius:12px;padding:14px 15px;margin:12px auto;max-width:560px;min-height:40px}
+  .painel-gt h3{font-family:'Cinzel',Georgia,serif;font-weight:400;color:var(--ouro-claro);font-size:16px;margin-bottom:4px}
+  .painel-gt .casa{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:6px}
+  .painel-gt p{font-size:14.5px;line-height:1.5}
+  .vizinhos{margin-top:8px;font-size:12.5px;color:var(--pergaminho-fosco)}
+  .diario-e{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.22);border-radius:10px;padding:11px 13px;margin:9px auto;max-width:560px}
+  .diario-e .dt{font-size:11px;color:var(--ouro);letter-spacing:.5px}
+  .diario-e .dq{font-size:13.5px;font-style:italic;color:var(--pergaminho-fosco);margin:3px 0}
+  .diario-e .dc{font-size:18px;letter-spacing:2px}
+  .recorr{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px auto 4px;max-width:560px}
+  .rchip{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:5px 11px;background:rgba(8,6,22,.4)}
+  .rchip b{color:var(--ouro-claro)}
+</style>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script>
+const CODE="constelacao";
+const ARTE="tapecaria-art/kabbalah.jpg";
+
+/* As 36 cartas do baralho cigano (Petit Lenormand). A casa de cada posição no Grand Tableau
+   herda o tema da carta de mesmo número. */
+const LEN=[
+ {n:"Cavaleiro",ico:"🐎",kw:"notícia, chegada, movimento",c:"Notícia a caminho; algo ou alguém se aproxima.",l:"A primeira carta anuncia novidade e movimento, uma mensagem ou uma visita, o início de algo que vem de fora. A carta vizinha diz de onde vem."},
+ {n:"Trevo",ico:"🍀",kw:"sorte breve, acaso, oportunidade",c:"Uma sorte pequena e passageira.",l:"O trevo traz leveza e um golpe de sorte, mas de curta duração. Pede aproveitar a chance enquanto dura; perto de cartas difíceis, alivia."},
+ {n:"Navio",ico:"🚢",kw:"viagem, distância, saudade",c:"Viagem, distância e o que vem de longe.",l:"Fala de deslocamento, negócios à distância e também de saudade e busca. Pode ser viagem concreta ou um movimento interior rumo ao desconhecido."},
+ {n:"Casa",ico:"🏠",kw:"lar, família, estabilidade",c:"O lar, a família e a segurança.",l:"Representa o ambiente doméstico, a família e a sensação de estabilidade. Indica assuntos do lar, patrimônio e vínculos firmes."},
+ {n:"Árvore",ico:"🌳",kw:"saúde, raízes, tempo lento",c:"Saúde, raízes e o que amadurece devagar.",l:"Liga-se à saúde física e à vitalidade, e ao que cresce com o tempo. Pede paciência: o que ela rege tem raiz e maturação lenta."},
+ {n:"Nuvens",ico:"☁️",kw:"confusão, dúvida, instabilidade",c:"Confusão e um período instável.",l:"Trazem névoa e incerteza. O lado claro e o escuro indicam de onde vem a clareza e para onde vai a sombra. Pede cautela antes de decidir."},
+ {n:"Cobra",ico:"🐍",kw:"desvio, astúcia, complicação",c:"Um desvio, uma complicação ou alguém ardiloso.",l:"Adverte sobre caminhos tortuosos, complicações e, por vezes, uma rival ou traição. Pede atenção para não cair em cilada."},
+ {n:"Caixão",ico:"⚰️",kw:"fim, perda, transformação",c:"Um fim ou uma transformação profunda.",l:"Marca o encerramento de um ciclo. Nem sempre é perda literal: é o fim que abre espaço ao novo. Perto da chave ou do sol, o fim é alívio."},
+ {n:"Buquê",ico:"💐",kw:"alegria, presente, convite",c:"Alegria, um presente ou um convite.",l:"Uma das cartas mais felizes: beleza, gratidão, convites e bons momentos. Suaviza as cartas ao redor."},
+ {n:"Foice",ico:"🌾",kw:"corte, ruptura, decisão súbita",c:"Um corte ou uma decisão repentina.",l:"Separa de forma abrupta. Pode ser decisão rápida, colheita ou um perigo que exige cuidado. A direção da lâmina diz quem corta quem."},
+ {n:"Chicote",ico:"🧹",kw:"conflito, repetição, desgaste",c:"Conflito ou algo que se repete e cansa.",l:"Também chamado vassoura, fala de atritos, repetição e esforço físico. Indica discussões ou um padrão que volta e desgasta."},
+ {n:"Pássaros",ico:"🐦",kw:"conversas, ansiedade, dupla",c:"Conversas, ansiedade e assuntos a dois.",l:"Trazem diálogos, ligações e também nervosismo e falatório. Em pares, falam de um casal ou de dois envolvidos."},
+ {n:"Criança",ico:"🧒",kw:"começo, novo, pequeno",c:"Um começo pequeno, algo novo.",l:"Indica início, novidade e ingenuidade. Reduz o tamanho do que acompanha: um assunto recente, pequeno ou em estágio inicial."},
+ {n:"Raposa",ico:"🦊",kw:"trabalho, astúcia, cautela",c:"Trabalho, esperteza e cautela.",l:"Liga-se ao emprego e à astúcia. Pede atenção a enganos e agir com inteligência. Pode apontar o próprio trabalho ou alguém pouco confiável."},
+ {n:"Urso",ico:"🐻",kw:"força, poder, finanças",c:"Força, poder e figura protetora.",l:"Representa poder e recursos, chefias e proteção. Fala de finanças, de alguém influente e da força para sustentar o que se tem."},
+ {n:"Estrelas",ico:"✨",kw:"esperança, orientação, fé",c:"Esperança e orientação.",l:"Trazem fé, bons caminhos e inspiração. Indicam que há orientação e que o rumo tende a se iluminar. Uma das cartas mais positivas."},
+ {n:"Cegonha",ico:"🕊️",kw:"mudança, renovação",c:"Mudança e renovação.",l:"Anuncia transformação e movimento para melhor, incluindo mudança de casa, de fase ou de hábitos."},
+ {n:"Cão",ico:"🐕",kw:"amizade, lealdade, confiança",c:"Amizade leal e confiança.",l:"Representa o amigo fiel e os vínculos de confiança. Perto do consulente, fala de quem o apoia de verdade."},
+ {n:"Torre",ico:"🗼",kw:"instituições, autoridade, isolamento",c:"Instituições, autoridade e, por vezes, solidão.",l:"Liga-se a órgãos, empresas e estruturas oficiais, e também ao recolhimento. Pede olhar para regras e distância."},
+ {n:"Jardim",ico:"🌷",kw:"público, eventos, rede",c:"A vida pública e os encontros.",l:"É o espaço social: festas, encontros, exposição e contatos. Fala do que acontece diante dos outros."},
+ {n:"Montanha",ico:"⛰️",kw:"obstáculo, bloqueio, atraso",c:"Um obstáculo ou um atraso.",l:"É a barreira a vencer. Indica dificuldade, demora e, às vezes, um adversário firme. Pede fôlego para contornar."},
+ {n:"Caminhos",ico:"🛤️",kw:"escolha, decisão, alternativas",c:"Uma escolha entre caminhos.",l:"Apresenta opções e a necessidade de decidir. As cartas ao redor mostram para onde cada caminho leva."},
+ {n:"Ratos",ico:"🐁",kw:"perda, desgaste, estresse",c:"Perda e desgaste que corroem.",l:"Roem aos poucos o que a carta vizinha representa. Falam de perdas pequenas, cansaço e preocupações que consomem."},
+ {n:"Coração",ico:"❤️",kw:"amor, afeto, sentimento",c:"O amor e os sentimentos.",l:"É a carta do afeto e das emoções. Perto do anel, fala de amor comprometido; perto de cartas difíceis, de mágoa."},
+ {n:"Anel",ico:"💍",kw:"compromisso, contrato, ciclo",c:"Compromisso, acordo ou aliança.",l:"Representa vínculos firmados: namoro, casamento, sociedade ou contrato. Fala de continuidade e do que se repete em ciclo."},
+ {n:"Livro",ico:"📖",kw:"segredo, estudo, oculto",c:"Um segredo ou um estudo.",l:"Guarda o que ainda não se revelou: segredos, projetos, aprendizado. Fechado, esconde; aberto, revela."},
+ {n:"Carta",ico:"✉️",kw:"documento, mensagem escrita",c:"Um documento ou mensagem escrita.",l:"Fala de comunicações formais, papéis, notícias escritas e resultados. Concretiza em documento o que a carta vizinha trata."},
+ {n:"Cigano",ico:"🧑",kw:"o homem, figura masculina",c:"O homem da questão, ou o consulente.",l:"Figura masculina central: o consulente homem ou a pessoa por quem se pergunta. As cartas ao redor dizem de seu estado."},
+ {n:"Cigana",ico:"👩",kw:"a mulher, figura feminina",c:"A mulher da questão, ou a consulente.",l:"Figura feminina central: a consulente mulher ou a pessoa por quem se pergunta. As cartas ao redor dizem de seu estado."},
+ {n:"Lírio",ico:"⚜️",kw:"paz, maturidade, família",c:"Paz, maturidade e harmonia.",l:"Fala de serenidade, maturidade e laços duradouros. Em alguns contextos toca a vida íntima e a virtude; a leitura varia conforme a escola. [conferir]"},
+ {n:"Sol",ico:"☀️",kw:"sucesso, energia, vitória",c:"Sucesso, energia e vitória.",l:"É força e realização. Ilumina e aquece as cartas ao redor, trazendo êxito, vitalidade e bom ânimo. Carta de grande positividade."},
+ {n:"Lua",ico:"🌙",kw:"emoção, intuição, reconhecimento",c:"Emoção, intuição e reconhecimento.",l:"Liga-se ao mundo interior, à sensibilidade e à honra pública. Fala de reconhecimento, criatividade e do que se sente mais do que se vê."},
+ {n:"Chave",ico:"🗝️",kw:"solução, abertura, sim",c:"A solução, a abertura, o sim.",l:"Abre portas e confirma: indica que algo se resolve ou acontece. Perto de uma pergunta, costuma afirmar. Carta de destino e êxito."},
+ {n:"Peixes",ico:"🐟",kw:"dinheiro, abundância, negócios",c:"Dinheiro, abundância e negócios.",l:"Falam de recursos financeiros, fartura e empreendimentos. Ligados ao urso e à âncora, firmam prosperidade."},
+ {n:"Âncora",ico:"⚓",kw:"estabilidade, trabalho firme, porto",c:"Estabilidade e trabalho firme.",l:"Fixa e segura: fala de estabilidade, perseverança e um porto seguro, no trabalho ou no afeto. O que ela toca tende a durar."},
+ {n:"Cruz",ico:"✝️",kw:"fardo, provação, destino",c:"Um fardo ou uma provação.",l:"É a carta do destino e do peso necessário. Indica provação, fé e algo inevitável. Última carta, dá o tom de fechamento ao conjunto."}
+];
+
+const ESCOLA=[
+ {h:"O que é o baralho cigano",p:"É um sistema de 36 cartas, também chamado Petit Lenormand, nome em homenagem à cartomante francesa Marie Anne Lenormand (1772-1843); o baralho de 36 cartas, porém, popularizou-se na Europa de língua alemã no século XIX, depois da morte dela. [conferir] Diferente do tarô, suas imagens são concretas e cotidianas, e a leitura é objetiva e direta."},
+ {h:"A leitura por combinação",p:"Nenhuma carta fala sozinha. A carta seguinte qualifica a anterior, como um adjetivo ao substantivo: Peixes (dinheiro) mais Nuvens (confusão) sugere finança incerta; Coração mais Anel, amor que se firma. Ler o baralho é costurar as cartas umas às outras, não somar significados isolados."},
+ {h:"As tiradas",p:"A tiragem de três dá uma resposta rápida, lida da esquerda para a direita ou como tema, obstáculo e conselho. A linha de cinco põe o foco na carta central, cercada pelo que a influencia. O Grand Tableau abre as 36 de uma vez, para um panorama completo."},
+ {h:"O Grand Tableau",p:"As 36 cartas são dispostas em posições fixas, e cada posição é uma casa com um tema próprio, herdado da carta de mesmo número. Lê-se cada carta pelo seu significado, pela casa em que caiu, pela proximidade com o significador e pelo espelhamento entre posições."},
+ {h:"Os significadores",p:"O Cigano, carta 28, representa o homem; a Cigana, carta 29, a mulher. Um deles marca o consulente no tableau. O que cai ao redor do significador, acima, abaixo e aos lados, mostra o que o cerca e o afeta no momento."}
+];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home",diario:carregaDiario()};
+var _pop=false,_DENY={__h:1,diario:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState(_snap(),"");}catch(e){}}else{S.__h=1;try{history.replaceState(_snap(),"");}catch(e){}}}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function carregaDiario(){try{return JSON.parse(localStorage.getItem("baralhovivo_diario")||"[]");}catch(e){return [];}}
+function salvaDiario(){try{localStorage.setItem("baralhovivo_diario",JSON.stringify(S.diario.slice(-120)));}catch(e){}}
+function registra(modo,cartas,pergunta){S.diario.push({ts:Date.now(),modo,cartas,pergunta:pergunta||""});salvaDiario();}
+
+function embaralha(n){const a=LEN.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return n?a.slice(0,n):a;}
+
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptLeitura(cartas,pergunta,contexto){
+  const lista=cartas.map((i,k)=>`${k+1}) ${LEN[i].n} (${LEN[i].kw})`).join("; ");
+  return `Você é um leitor experiente do baralho cigano (Petit Lenormand), em português do Brasil. Lê para o AUTOCONHECIMENTO e a reflexão, não para prever o futuro de modo determinista nem assustar.
+${contexto||""}
+CARTAS NA MESA, em ordem: ${lista}.
+${pergunta?("PERGUNTA: "+pergunta):"Sem pergunta definida: faça uma leitura geral do conjunto."}
+REGRAS:
+- Leia por COMBINAÇÃO: a carta vizinha qualifica a anterior; não isole significados.
+- Seja concreto e sóbrio, de 120 a 180 palavras, sem travessão.
+- Trate as cartas como espelho para reflexão e escolha, não como sentença fechada.
+- Termine com uma linha isolada: Fonte: baralho cigano (Petit Lenormand) — tradição de 36 cartas`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  _pushHist();
+  ({home:renderHome,indice:renderIndice,carta:renderCarta,tiragem:renderTiragem,tableau:renderTableau,diario:renderDiario,escola:renderEscola,tutor:renderTutor}[S.tela]||renderHome)();
+  window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">✦</div><h1>Baralho Vivo</h1><p class="sub">${sub||"o baralho cigano como espelho, não como sentença"}</p><div class="divisor"></div>`;}
+function volta(){const v=document.getElementById("volta");if(v)v.onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const M=[
+   ["tiragem3","🎴","Tiragem de três","Três cartas lidas em combinação para uma pergunta."],
+   ["tiragem5","🖐️","Linha de cinco","Cinco cartas, com o foco na do centro."],
+   ["tableau","🗺️","Grand Tableau","As 36 cartas abertas como um mapa, lidas por casa."],
+   ["indice","📇","As 36 cartas","Cada carta com significado e palavras-chave."],
+   ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
+   ["escola","📚","Escola do baralho","Aprender o sistema: combinação, tiradas e tableau."],
+   ["tutor","✦","Pergunte","Tire dúvidas sobre o baralho com um tutor."]
+  ];
+  app.innerHTML=cab()+`
+   <div class="menu">${M.map(m=>`<div class="mcard" data-a="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Baralho cigano (Petit Lenormand), 36 cartas. O tarô entra numa próxima fase. As cartas aqui servem à reflexão e à escolha de quem consulta.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;const a=c.dataset.a;
+    if(a==="tiragem3"){S.modo=3;S.draw=embaralha(3);S.leitura=null;registra(3,S.draw,"");S.tela="tiragem";}
+    else if(a==="tiragem5"){S.modo=5;S.draw=embaralha(5);S.leitura=null;registra(5,S.draw,"");S.tela="tiragem";}
+    else if(a==="tableau"){S.gt=embaralha(0);S.sel=null;S.leitura=null;registra("tableau",S.gt.slice(0,0),"");S.tela="tableau";}
+    else S.tela=a;
+    render();});
+}
+
+function renderIndice(){
+  setBg(ARTE);
+  app.innerHTML=cab("as 36 cartas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="grade-ind">${LEN.map((c,i)=>`<div class="carta gi" data-i="${i}"><div class="cnum">${i+1}</div><div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.querySelector(".grade-ind").addEventListener("click",e=>{const c=e.target.closest(".gi");if(!c)return;S.carta=+c.dataset.i;S.tela="carta";render();});
+}
+function renderCarta(){
+  setBg(ARTE);const c=LEN[S.carta];
+  app.innerHTML=cab(esc(c.n))+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${S.carta+1}</div><div class="ico" style="font-size:44px">${c.ico}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
+    <div class="item"><div class="dom">${esc(c.kw)}</div><p style="margin-bottom:8px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p>${esc(c.l)}</p><p style="margin-top:8px;font-size:13px;color:var(--pergaminho-fosco)">No Grand Tableau, a casa ${S.carta+1} carrega este mesmo tema.</p></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+
+function renderTiragem(){
+  setBg(ARTE);const n=S.modo,d=S.draw;
+  const titulo=n===3?"Tiragem de três":"Linha de cinco";
+  const guia=n===3?"Leia da esquerda para a direita, ou como tema, obstáculo e conselho.":"A carta do centro é o foco; as demais a cercam e qualificam.";
+  app.innerHTML=cab(titulo.toLowerCase())+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">tirar de novo ↻</span></div>
+    <p class="sub" style="margin-bottom:10px">${guia}</p>
+    <div class="linha-cartas">${d.map((i,k)=>{const c=LEN[i];const foco=(n===5&&k===2);return `<div class="carta"${foco?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}><div class="cnum">${i+1}</div><div class="ico">${c.ico}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
+    <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${k+1}. ${esc(LEN[i].n)}:</b> ${esc(LEN[i].c)}</p>`).join("")}
+      <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">Lembre: a carta ao lado qualifica a anterior; o sentido nasce da combinação, não de cada carta sozinha.</p></div>
+    <textarea id="perg" placeholder="sua pergunta ou o tema em que está pensando (opcional)">${esc(S.pergunta||"")}</textarea>
+    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button></div>
+    <div id="rev"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("denovo").onclick=()=>{S.draw=embaralha(n);S.leitura=null;S.pergunta=document.getElementById("perg").value;registra(n,S.draw,S.pergunta);render();};
+  const rev=document.getElementById("rev");
+  if(S.leitura){pintaLeitura(rev,S.leitura);}
+  document.getElementById("aprof").onclick=async()=>{
+    S.pergunta=document.getElementById("perg").value.trim();
+    rev.innerHTML=`<div class="carregando"><span class="pulsa">lendo as cartas...</span></div>`;
+    try{const t=await chamaProxy(promptLeitura(d,S.pergunta,"Tiragem de "+n+" cartas."));S.leitura=separaFonte(t);pintaLeitura(rev,S.leitura);}
+    catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui gerar a síntese agora. A leitura das cartas acima continua valendo; tente de novo em instantes.</p></div>`;}
+  };
+}
+function pintaLeitura(el,L){el.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(L.corpo)}</div>${L.fonte?`<div class="rev-fonte">${esc(L.fonte)}</div>`:""}</div>`;}
+
+function renderTableau(){
+  setBg(ARTE);const g=S.gt;
+  app.innerHTML=cab("grand tableau")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">abrir de novo ↻</span></div>
+    <p class="sub" style="margin-bottom:8px">as 36 abertas; toque numa carta para ler pela casa. Cigano e Cigana, destacados, marcam a pessoa.</p>
+    <div class="gt">${g.map((i,pos)=>{const c=LEN[i];const sig=(i===27||i===28);return `<div class="gtc${sig?' sig':''}" data-pos="${pos}"><span class="gh">${pos+1}</span><div class="gi2">${c.ico}</div><div class="gn">${esc(c.n)}</div></div>`;}).join("")}</div>
+    <div class="painel-gt" id="painel"><p style="color:var(--pergaminho-fosco);font-style:italic">Toque numa carta para ver o que ela diz na casa em que caiu e o que a cerca.</p></div>
+    <textarea id="perg" placeholder="sua pergunta ou o tema (opcional)">${esc(S.pergunta||"")}</textarea>
+    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button></div>
+    <div id="rev"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("denovo").onclick=()=>{S.gt=embaralha(0);S.sel=null;S.leitura=null;S.pergunta=document.getElementById("perg").value;render();};
+  const painel=document.getElementById("painel"),rev=document.getElementById("rev");
+  const gtEl=document.querySelector(".gt");
+  function pinta(pos){
+    gtEl.querySelectorAll(".gtc").forEach(x=>x.classList.remove("sel"));
+    const cell=gtEl.querySelector(`.gtc[data-pos="${pos}"]`);if(cell)cell.classList.add("sel");
+    const i=g[pos],c=LEN[i],casa=LEN[pos];
+    const col=pos%6,row=Math.floor(pos/6);
+    const viz=[];if(row>0)viz.push(["acima",g[pos-6]]);if(row<5&&pos+6<36)viz.push(["abaixo",g[pos+6]]);if(col>0)viz.push(["à esquerda",g[pos-1]]);if(col<5)viz.push(["à direita",g[pos+1]]);
+    painel.innerHTML=`<h3>${c.ico} ${esc(c.n)} <span style="font-size:12px;color:var(--ouro)">casa ${pos+1}</span></h3>
+      <div class="casa">na casa de ${esc(casa.n)} (${esc(casa.kw)})</div>
+      <p>${esc(c.c)} Aqui, fala de <b>${esc(c.kw)}</b> no campo de <b>${esc(casa.kw)}</b>.</p>
+      <div class="vizinhos"><b style="color:var(--ouro-claro)">Ao redor:</b> ${viz.map(v=>`${v[0]}, ${LEN[v[1]].ico} ${esc(LEN[v[1]].n)}`).join(" · ")}</div>`;
+  }
+  gtEl.addEventListener("click",e=>{const c=e.target.closest(".gtc");if(!c)return;S.sel=+c.dataset.pos;pinta(S.sel);});
+  if(S.sel!=null)pinta(S.sel);
+  if(S.leitura)pintaLeitura(rev,S.leitura);
+  document.getElementById("aprof").onclick=async()=>{
+    S.pergunta=document.getElementById("perg").value.trim();
+    rev.innerHTML=`<div class="carregando"><span class="pulsa">lendo o tableau...</span></div>`;
+    const layout=g.map((i,pos)=>`casa ${pos+1} (${LEN[pos].n}): ${LEN[i].n}`).join("; ");
+    try{const t=await chamaProxy(promptLeitura(g,S.pergunta,"Grand Tableau completo. Posição de cada carta por casa: "+layout+". Dê atenção às cartas em torno do Cigano e da Cigana, que marcam a pessoa."));S.leitura=separaFonte(t);pintaLeitura(rev,S.leitura);}
+    catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui gerar a síntese agora. O tableau acima continua válido; tente de novo em instantes.</p></div>`;}
+  };
+}
+
+function renderDiario(){
+  setBg(ARTE);const d=S.diario;
+  const cont={};d.forEach(e=>(e.cartas||[]).forEach(i=>cont[i]=(cont[i]||0)+1));
+  const top=Object.keys(cont).map(i=>[+i,cont[i]]).sort((a,b)=>b[1]-a[1]).slice(0,8).filter(x=>x[1]>1);
+  const recent=d.slice().reverse().slice(0,30);
+  const nomeModo=m=>m===3?"Três":m===5?"Cinco":"Grand Tableau";
+  app.innerHTML=cab("diário de tiragens")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span>${d.length?`<span class="voltar" id="limpar">limpar</span>`:"<span></span>"}</div>
+    ${d.length?`
+     ${top.length?`<p class="sub" style="margin-bottom:6px">cartas que mais se repetem</p><div class="recorr">${top.map(x=>`<span class="rchip">${LEN[x[0]].ico} ${esc(LEN[x[0]].n)} <b>${x[1]}×</b></span>`).join("")}</div>`:`<p class="sub" style="margin-bottom:8px">ainda sem repetições; elas aparecem conforme você consulta</p>`}
+     <p class="sub" style="margin:14px 0 4px">leituras recentes</p>
+     ${recent.map(e=>`<div class="diario-e"><div class="dt">${new Date(e.ts).toLocaleString("pt-BR")} · ${nomeModo(e.modo)}</div>${e.pergunta?`<div class="dq">"${esc(e.pergunta)}"</div>`:""}${(e.cartas&&e.cartas.length)?`<div class="dc">${e.cartas.slice(0,12).map(i=>LEN[i].ico).join(" ")}${e.cartas.length>12?" …":""}</div>`:`<div class="dq">Grand Tableau</div>`}</div>`).join("")}
+    `:`<p class="sub" style="margin-top:20px">Nenhuma tiragem ainda. Cada leitura que você fizer fica registrada aqui, e com o tempo o diário mostra o que se repete.</p>`}
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lp=document.getElementById("limpar");if(lp)lp.onclick=()=>{if(confirm("Apagar todo o diário de tiragens?")){S.diario=[];salvaDiario();render();}};
+}
+
+function renderEscola(){
+  setBg(ARTE);
+  app.innerHTML=cab("escola do baralho")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${ESCOLA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="centrado"><button class="btn ghost" id="irtutor">Perguntar ao tutor</button></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("irtutor").onclick=()=>{S.tela="tutor";render();};
+}
+
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">dúvidas sobre o baralho cigano: cartas, combinações, tiradas, o tableau</p>
+    <textarea id="q" placeholder="ex.: o que significa Coração ao lado de Foice?"></textarea>
+    <div class="centrado"><button class="btn" id="perguntar">Perguntar</button></div>
+    <div id="rev"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const rev=document.getElementById("rev");
+  document.getElementById("perguntar").onclick=async()=>{
+    const q=document.getElementById("q").value.trim();if(!q)return;
+    rev.innerHTML=`<div class="carregando"><span class="pulsa">consultando...</span></div>`;
+    const prompt=`Você é um tutor que ENSINA o baralho cigano (Petit Lenormand), em português do Brasil, com clareza. Não dá consulta pessoal: explica o sistema.
+REGRAS:
+- Responda didático e conciso (120 a 170 palavras), sem travessão.
+- Ensine pela lógica de combinação quando couber.
+- Deixe claro que a leitura serve à reflexão, não à previsão determinista.
+- Termine com uma linha isolada: Fonte: baralho cigano (Petit Lenormand) — tradição de 36 cartas
+PERGUNTA: ${q}`;
+    try{const t=await chamaProxy(prompt);const L=separaFonte(t);pintaLeitura(rev,L);}
+    catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui responder agora. Tente novamente em instantes.</p></div>`;}
+  };
+}
+
+render();
+</script>
+</body>
+</html>
