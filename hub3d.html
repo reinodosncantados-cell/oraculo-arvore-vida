@@ -49,6 +49,12 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 .trilha::-webkit-scrollbar{display:none}
 .trilha.oculto{opacity:0;transform:translateY(20px);pointer-events:none}
 @media (min-width:760px){.trilha{flex-wrap:wrap;justify-content:center;overflow:visible;padding-left:8%;padding-right:8%}}
+@media (min-aspect-ratio:11/10) and (min-width:980px){
+  .trilha{left:clamp(14px,4vw,64px);right:auto;bottom:auto;top:52%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;gap:8px;
+    background:none;padding:0;overflow:visible}
+  .trilha.oculto{transform:translate(-20px,-50%)}
+  .chip{text-align:left}
+}
 .chip{flex:none;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3px;color:var(--perg);background:rgba(20,14,48,.78);
   border:1px solid rgba(217,180,90,.35);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .chip b{color:var(--ouro-claro);font-weight:400;margin-right:5px}
@@ -250,7 +256,7 @@ const cur={t:new THREE.Vector3(0,0,.4),d:40,yaw:0,pitch:0,sh:0},alvo={t:new THRE
 let voo=null;   // {de,para,t0,dur,ti,tj,bump}
 function medidas(){
   VW=innerWidth;VH=innerHeight;renderer.setSize(VW,VH,false);camera.aspect=VW/VH;
-  TOP=topo.offsetHeight+6;BOT=(trilha.offsetHeight||64)+8;
+  TOP=topo.offsetHeight+6;const rt=trilha.getBoundingClientRect();BOT=(rt.top>VH*.55)?Math.max(24,VH-rt.top+8):26;
   const disp=Math.max(200,VH-TOP-BOT),vh=Math.max(20.2*VH/disp,(11.6/camera.aspect));
   DFIT=vh/(2*TANH)+.4;dica.style.bottom=(BOT+4)+'px';mede();
 }
