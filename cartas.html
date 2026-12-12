@@ -287,37 +287,47 @@ function render(){
 function cab(sub){return `<div class="crista">✦</div><h1>Baralho Vivo</h1><p class="sub">${sub||"o baralho cigano como espelho, não como sentença"}</p><div class="divisor"></div>`;}
 function volta(){const v=document.getElementById("volta");if(v)v.onclick=()=>history.back();}
 
+const TIRAGENS={
+  um:{nome:"Sim ou não",sig:"🪙",n:1,deck:"both",desc:"Uma carta para uma pergunta objetiva.",labels:["A resposta"],guia:"Uma carta para uma pergunta direta; leia a inclinação que ela aponta, não um veredito fechado."},
+  tres:{nome:"Tiragem de três",sig:"🎴",n:3,deck:"both",desc:"Três cartas: situação, caminho e conselho.",labels:["Situação","Caminho","Conselho"],guia:"Situação, caminho e conselho, da esquerda para a direita."},
+  cinco:{nome:"Linha de cinco",sig:"🖐️",n:5,deck:"both",foco:2,desc:"Cinco cartas, com o foco na do centro.",labels:null,guia:"A carta do centro é o foco; as demais a cercam e qualificam."},
+  cruz:{nome:"A cruz",sig:"✚",n:5,deck:"both",desc:"Cinco cartas: situação, desafio, base, futuro e conselho.",labels:["Situação","Desafio","Base","Futuro","Conselho"],guia:"Cinco posições lidas em conjunto; cada carta responde ao seu papel."},
+  amor:{nome:"Amor e vínculo",sig:"❤",n:5,deck:"both",desc:"Você, o outro, o vínculo, o desafio e o rumo.",labels:["Você","O outro","O vínculo","O desafio","Para onde vai"],guia:"Cinco posições sobre uma relação; o vínculo fica no centro."},
+  decisao:{nome:"A decisão",sig:"⚖",n:5,deck:"both",desc:"A questão e o que pesa em cada um dos dois caminhos.",labels:["A questão","Caminho A","Caminho B","O que pesa em A","O que pesa em B"],guia:"Dois caminhos pesados lado a lado, a partir da questão central."},
+  celta:{nome:"Cruz Celta",sig:"✸",n:10,deck:"taro",desc:"Dez cartas: o panorama completo da questão.",labels:["Situação","Desafio","Base","Passado","Consciente","Futuro próximo","Você","Ambiente","Esperanças e medos","Desfecho"],guia:"Dez posições, a leitura clássica de panorama; leia em conjunto, não isolada."},
+  ano:{nome:"Os doze meses",sig:"☼",n:12,deck:"taro",desc:"Doze cartas, uma para cada mês à frente.",labels:"meses",guia:"Uma carta por mês do ciclo à frente, na ordem."}
+};
+function tirLabels(T){if(T.labels==="meses")return Array.from({length:12},(_,k)=>"Mês "+(k+1));return T.labels||null;}
+
 function renderHome(){
   setBg(ARTE);
-  const taro=S.baralho==="taro";
-  const M = taro ? [
-   ["tiragem3","🎴","Tiragem de três","Três cartas: situação, caminho e conselho."],
-   ["cruz","✚","A cruz","Cinco cartas: situação, desafio, base, futuro e conselho."],
+  const taro=S.baralho==="taro",dk=taro?"taro":"cigano";
+  const spreads=Object.keys(TIRAGENS).filter(id=>{const d=TIRAGENS[id].deck;return d==="both"||d===dk;});
+  const fixos= taro ? [
    ["indice","📇","As 78 cartas","Arcanos maiores e menores, com significado."],
+   ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
    ["escola","📚","Escola do tarô","Estrutura, arcanos, naipes e tiradas."],
-   ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["tutor","✦","Pergunte","Tire dúvidas sobre o tarô com um tutor."]
   ] : [
-   ["tiragem3","🎴","Tiragem de três","Três cartas lidas em combinação para uma pergunta."],
-   ["tiragem5","🖐️","Linha de cinco","Cinco cartas, com o foco na do centro."],
    ["tableau","🗺️","Grand Tableau","As 36 cartas abertas como um mapa, lidas por casa."],
    ["indice","📇","As 36 cartas","Cada carta com significado e palavras-chave."],
+   ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
    ["escola","📚","Escola do baralho","Aprender o sistema: combinação, tiradas e tableau."],
-   ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["tutor","✦","Pergunte","Tire dúvidas sobre o baralho com um tutor."]
   ];
+  const cardsTir=spreads.map(id=>{const T=TIRAGENS[id];return `<div class="mcard" data-a="t:${id}"><div class="mt" data-sig="${T.sig}">${esc(T.nome)}</div><div class="md">${esc(T.desc)}</div></div>`;}).join("");
+  const cardsFix=fixos.map(m=>`<div class="mcard" data-a="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("");
   app.innerHTML=cab()+`
    <div class="tabs"><span class="tab ${!taro?'ativa':''}" data-b="cigano">Baralho cigano</span><span class="tab ${taro?'ativa':''}" data-b="taro">Tarô</span></div>
-   <div class="menu">${M.map(m=>`<div class="mcard" data-a="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="sub" style="margin:-8px 0 12px;font-size:12.5px;letter-spacing:.5px">tiragens de ${deckNome()}</p>
+   <div class="menu">${cardsTir}<div class="divisor" style="margin:12px auto 10px"></div>${cardsFix}</div>
    <p class="nota-rodape">${taro?"Tarô de 78 cartas, base Rider-Waite-Smith, só ao direito.":"Baralho cigano (Petit Lenormand), 36 cartas."} As cartas aqui servem à reflexão e à escolha de quem consulta, não à previsão fechada.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.baralho=t.dataset.b;render();});
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;const a=c.dataset.a;
-    if(a==="tiragem3"){S.modo=3;S.draw=embaralha(3);S.leitura=null;registra(3,S.draw,"");S.tela="tiragem";}
-    else if(a==="tiragem5"){S.modo=5;S.draw=embaralha(5);S.leitura=null;registra(5,S.draw,"");S.tela="tiragem";}
-    else if(a==="cruz"){S.modo="cruz";S.draw=embaralha(5);S.leitura=null;registra("cruz",S.draw,"");S.tela="tiragem";}
+    if(a.slice(0,2)==="t:"){const id=a.slice(2),T=TIRAGENS[id];S.tir=id;S.draw=embaralha(T.n);S.leitura=null;S.pergunta="";registra(id,S.draw,"");S.tela="tiragem";}
     else if(a==="tableau"){S.gt=embaralha(0);S.sel=null;S.leitura=null;registra("tableau",[],"");S.tela="tableau";}
     else if(a==="dialogo"){S.dCig=sorteiaDe(LEN,3);S.dTar=sorteiaDe(TARO,3);S.leitura=null;S.tela="dialogo";}
     else S.tela=a;
@@ -342,15 +352,12 @@ function renderCarta(){
 }
 
 function renderTiragem(){
-  setBg(ARTE);const D=deckArr(),taro=S.baralho==="taro",modo=S.modo,d=S.draw,n=(modo==="cruz"?5:modo);
-  const cruz=modo==="cruz";
-  const labels=cruz?["Situação","Desafio","Base","Futuro","Conselho"]:(taro&&modo===3?["Situação","Caminho","Conselho"]:null);
-  const titulo=cruz?"A cruz":(modo===3?"Tiragem de três":"Linha de cinco");
-  const guia=cruz?"Cinco posições lidas em conjunto; a carta de cada posição responde ao seu papel.":(modo===3?(taro?"Situação, caminho e conselho, da esquerda para a direita.":"Leia da esquerda para a direita, ou como tema, obstáculo e conselho."):"A carta do centro é o foco; as demais a cercam e qualificam.");
-  const nota=taro?"Cada carta conversa com a posição que ocupa e com as vizinhas; o sentido nasce do conjunto.":"Lembre: a carta ao lado qualifica a anterior; o sentido nasce da combinação, não de cada carta sozinha.";
-  app.innerHTML=cab(titulo.toLowerCase())+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">tirar de novo ↻</span></div>
-    <p class="sub" style="margin-bottom:10px">${guia}</p>
-    <div class="linha-cartas">${d.map((i,k)=>{const c=D[i];const foco=(modo===5&&k===2);return `<div class="carta"${foco?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}>${labels?`<div class="cnum" style="color:var(--ouro-claro);font-size:9.5px">${esc(labels[k])}</div>`:`<div class="cnum">${taro?esc(c.g):i+1}</div>`}<div class="ico">${icoHTML(S.baralho,i,c.ico)}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
+  setBg(ARTE);const D=deckArr(),taro=S.baralho==="taro";
+  const T=TIRAGENS[S.tir]||TIRAGENS.tres,d=S.draw,n=T.n,labels=tirLabels(T),foco=(T.foco!=null?T.foco:-1);
+  const nota=n<2?"Uma carta para refletir sobre a pergunta; leia a inclinação que ela aponta, não uma sentença.":(taro?"Cada carta conversa com a posição que ocupa e com as vizinhas; o sentido nasce do conjunto.":"Lembre: a carta ao lado qualifica a anterior; o sentido nasce da combinação, não de cada carta sozinha.");
+  app.innerHTML=cab(T.nome.toLowerCase())+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="denovo">tirar de novo ↻</span></div>
+    <p class="sub" style="margin-bottom:10px">${esc(T.guia)}</p>
+    <div class="linha-cartas">${d.map((i,k)=>{const c=D[i];const isf=(k===foco);return `<div class="carta"${isf?' style="border-color:var(--ouro-claro);box-shadow:0 0 12px rgba(217,180,90,.5)"':''}>${labels?`<div class="cnum" style="color:var(--ouro-claro);font-size:9.5px">${esc(labels[k])}</div>`:`<div class="cnum">${taro?esc(c.g):i+1}</div>`}<div class="ico">${icoHTML(S.baralho,i,c.ico)}</div><div class="cn">${esc(c.n)}</div><div class="ck">${esc(c.kw)}</div></div>`;}).join("")}</div>
     <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${labels?esc(labels[k]):(k+1)+"."} ${esc(D[i].n)}:</b> ${esc(D[i].c)}</p>`).join("")}
       <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">${nota}</p></div>
     <textarea id="perg" placeholder="sua pergunta ou o tema em que está pensando (opcional)">${esc(S.pergunta||"")}</textarea>
@@ -358,13 +365,13 @@ function renderTiragem(){
     <div id="rev"></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
-  document.getElementById("denovo").onclick=()=>{S.draw=embaralha(n);S.leitura=null;S.pergunta=document.getElementById("perg").value;registra(modo,S.draw,S.pergunta);render();};
+  document.getElementById("denovo").onclick=()=>{S.draw=embaralha(n);S.leitura=null;S.pergunta=document.getElementById("perg").value;registra(S.tir,S.draw,S.pergunta);render();};
   const rev=document.getElementById("rev");
   if(S.leitura){pintaLeitura(rev,S.leitura);}
   document.getElementById("aprof").onclick=async()=>{
     S.pergunta=document.getElementById("perg").value.trim();
     rev.innerHTML=`<div class="carregando"><span class="pulsa">lendo as cartas...</span></div>`;
-    const ctx=cruz?("Cruz de cinco cartas, nas posições: "+d.map((i,k)=>labels[k]+" = "+D[i].n).join("; ")+"."):((taro&&labels)?("Tiragem de três nas posições: "+d.map((i,k)=>labels[k]+" = "+D[i].n).join("; ")+"."):("Tiragem de "+n+" cartas."));
+    const ctx=labels?(T.nome+", nas posições: "+d.map((i,k)=>labels[k]+" = "+D[i].n).join("; ")+"."):("Tiragem de "+n+" cartas em linha.");
     try{const t=await chamaProxy(promptLeitura(d,S.pergunta,ctx));S.leitura=separaFonte(t);pintaLeitura(rev,S.leitura);}
     catch(e){rev.innerHTML=`<div class="revelacao"><p class="rev-texto">Não consegui gerar a síntese agora. A leitura das cartas acima continua valendo; tente de novo em instantes.</p></div>`;}
   };
@@ -452,7 +459,7 @@ function renderDiario(){
   const cont={};d.forEach(e=>{const A=arrDe(e);(e.cartas||[]).forEach(i=>{const k=(e.deck||"cigano")+":"+i;cont[k]=cont[k]||{n:0,ico:A[i]?A[i].ico:"",nome:A[i]?A[i].n:""};cont[k].n++;});});
   const top=Object.keys(cont).map(k=>cont[k]).sort((a,b)=>b.n-a.n).slice(0,8).filter(x=>x.n>1);
   const recent=d.slice().reverse().slice(0,30);
-  const nomeModo=m=>m===3?"Três":m===5?"Cinco":m==="cruz"?"Cruz":"Grand Tableau";
+  const nomeModo=m=>TIRAGENS[m]?TIRAGENS[m].nome:(m===3?"Três":m===5?"Cinco":m==="cruz"?"A cruz":"Grand Tableau");
   app.innerHTML=cab("diário de tiragens")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span>${d.length?`<span class="voltar" id="limpar">limpar</span>`:"<span></span>"}</div>
     ${d.length?`
      ${top.length?`<p class="sub" style="margin-bottom:6px">cartas que mais se repetem</p><div class="recorr">${top.map(x=>`<span class="rchip">${x.ico} ${esc(x.nome)} <b>${x.n}×</b></span>`).join("")}</div>`:`<p class="sub" style="margin-bottom:8px">ainda sem repetições; elas aparecem conforme você consulta</p>`}
