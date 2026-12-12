@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árvore da Vida</title>
+  <meta name="description" content="Árvore da Vida — portal dos aplicativos espirituais: ayahuasca, constelação familiar, mesa para constelador, ervas e cristais, o oráculo do Tarô e a Tapeçaria Divina." />
+  <style>
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+    :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);min-height:100%;
+      background:
+        radial-gradient(1100px 650px at 50% -8%, #2a1a4d 0%, transparent 60%),
+        radial-gradient(900px 560px at 12% 112%, #12324a 0%, transparent 55%),
+        radial-gradient(900px 560px at 88% 115%, #3a1330 0%, transparent 55%),
+        linear-gradient(180deg,#0a0820,#140b2b);
+      display:flex;flex-direction:column;align-items:center;padding:30px 22px 46px;overflow-x:hidden}
+    .estrelas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+      background-image:
+        radial-gradient(1.3px 1.3px at 14% 20%,#fff,transparent),
+        radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),
+        radial-gradient(1px 1px at 60% 12%,#fff,transparent),
+        radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),
+        radial-gradient(1px 1px at 88% 28%,#fff,transparent),
+        radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),
+        radial-gradient(1px 1px at 22% 46%,#fff,transparent);
+      animation:cintila 5.5s ease-in-out infinite}
+    @keyframes cintila{0%,100%{opacity:.32}50%{opacity:.62}}
+    .topo{position:relative;z-index:2;text-align:center;margin-bottom:6px}
+    .eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro)}
+    h1{font-family:'Cinzel','Trajan Pro',serif;font-weight:400;font-size:clamp(30px,7vw,46px);letter-spacing:2px;
+      color:var(--ouro-claro);text-shadow:0 0 24px rgba(217,180,90,.55);margin-top:6px}
+    .subtitle{font-style:italic;color:var(--pergaminho-fosco);margin-top:6px;font-size:15px}
+    .hint{font-size:12px;color:var(--pergaminho-fosco);opacity:.7;margin-top:4px;letter-spacing:.3px}
+    .orbita{position:relative;z-index:2;width:min(92vw,580px);aspect-ratio:1;margin:6px auto 0}
+    .arvore{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;
+      filter:drop-shadow(0 0 26px rgba(217,180,90,.3));border-radius:10px}
+    #orbita-cv{position:absolute;inset:0;z-index:2;pointer-events:none}
+    .fruto{position:absolute;transform:translate(-50%,-50%);z-index:3;text-decoration:none;
+      display:flex;flex-direction:column;align-items:center;gap:6px;width:94px;text-align:center}
+    .orbe{position:relative;width:clamp(52px,14vw,70px);height:clamp(52px,14vw,70px);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:21px;
+      /* estado adormecido (ainda não visitado): frio e apagado */
+      color:var(--pergaminho);
+      background:radial-gradient(circle at 38% 32%, rgba(222,226,245,.85), rgba(120,112,170,.5) 46%, rgba(38,30,66,.55) 100%);
+      border:1px solid rgba(200,205,235,.32);
+      box-shadow:0 0 12px rgba(120,130,200,.28),inset 0 0 10px rgba(220,225,245,.22);
+      transition:transform .25s ease,box-shadow .3s,background .5s,color .5s}
+    .orbe::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+      border:2px solid rgba(240,213,138,.9);opacity:0;pointer-events:none}
+    /* ignição quando o ponto de luz passa */
+    .fruto.acesa .orbe{transform:scale(1.18)}
+    .fruto.acesa .orbe::after{animation:flare .75s ease-out}
+    @keyframes flare{0%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(1.75)}}
+    /* estado visitado: dourado, aceso e pulsando */
+    .fruto.visitado .orbe{color:#1a1430;
+      background:radial-gradient(circle at 38% 32%, rgba(255,247,220,.98), rgba(217,180,90,.72) 45%, rgba(122,74,30,.55) 100%);
+      border:1px solid rgba(240,213,138,.85);
+      box-shadow:0 0 24px rgba(217,180,90,.8),0 0 0 2px rgba(240,213,138,.5),inset 0 0 14px rgba(255,245,210,.55);
+      animation:respira 4.3s ease-in-out infinite}
+    @keyframes respira{0%,100%{box-shadow:0 0 18px rgba(217,180,90,.6),0 0 0 2px rgba(240,213,138,.42),inset 0 0 14px rgba(255,245,210,.5)}
+      50%{box-shadow:0 0 34px rgba(217,180,90,.95),0 0 0 2px rgba(240,213,138,.65),inset 0 0 16px rgba(255,245,210,.65)}}
+    .fruto:hover .orbe{transform:scale(1.12);box-shadow:0 0 36px rgba(217,180,90,.9)}
+    .fr-nome{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);
+      line-height:1.2;text-shadow:0 1px 6px #000,0 0 10px #000;background:rgba(10,8,32,.4);padding:2px 6px;border-radius:8px;transition:color .5s}
+    .fruto.visitado .fr-nome{color:var(--ouro-claro)}
+    footer{position:relative;z-index:2;margin-top:28px;text-align:center;color:var(--pergaminho-fosco);font-size:13px}
+    footer a{color:var(--ouro);text-decoration:none}
+    @media (prefers-reduced-motion:reduce){.estrelas,.fruto.visitado .orbe{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="estrelas"></div>
+  <div class="topo">
+    <div class="eyebrow">Ecossistema espiritual</div>
+    <h1>Árvore da Vida</h1>
+    <p class="subtitle">Cada caminho, um fruto da mesma árvore.</p>
+    <p class="hint">Os caminhos que você já percorreu permanecem acesos.</p>
+  </div>
+
+  <div class="orbita" id="orbita">
+    <img class="arvore" src="hub-art/arvore.jpg" alt="Árvore da Vida" />
+    <canvas id="orbita-cv"></canvas>
+  </div>
+
+  <footer>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></footer>
+
+<script>
+  const FRUTOS=[
+    {nome:"Círculo da Floresta",sig:"🜂",href:"https://circulo-da-floresta.vercel.app"},
+    {nome:"Constelação Familiar",sig:"✶",href:"https://constelacao-hellinger.vercel.app"},
+    {nome:"Mesa para Constelador",sig:"◈",href:"https://mesa-do-constelador.vercel.app"},
+    {nome:"Ervas e Cristais",sig:"❧",href:"https://ervas-e-cristais.vercel.app"},
+    {nome:"Oráculo da Árvore",sig:"☉",href:"https://oraculo-arvore-vida.vercel.app/"},
+    {nome:"Tapeçaria Divina",sig:"✦",href:"https://tapecaria-divina.vercel.app"},
+    {nome:"Gira de Luz",sig:"☽",href:"https://gira-de-luz.vercel.app"},
+    {nome:"Luz da Razão",sig:"☼",href:"https://luz-da-razao.vercel.app"},
+    {nome:"Animais do Poder",sig:"✵",href:"https://animais-do-poder.vercel.app"},
+    {nome:"Baralho Vivo",sig:"❖",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
+    {nome:"Diário de Sonhos e Sinais",sig:"☾",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
+    {nome:"Mensagem do Dia",sig:"✧",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
+    {nome:"Caminho Espiritual",sig:"⟡",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
+    {nome:"Livros",sig:"❂",href:"https://linktr.ee/thiagocrodrigues.livros"}
+  ];
+  const VKEY='arvore_visitados_v1';
+  function getVis(){try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}}
+  function marcaVis(href){try{const v=getVis();if(v.indexOf(href)<0){v.push(href);localStorage.setItem(VKEY,JSON.stringify(v));}}catch(e){}}
+
+  const orb=document.getElementById("orbita");
+  const cv=document.getElementById("orbita-cv");
+  const ctx=cv.getContext("2d");
+  const n=FRUTOS.length;
+  const RX=0.40, RY=0.48;               // raios da elipse (fração do box)
+  const START=-90;                       // ângulo inicial (topo)
+  const vis=getVis();
+  const els=[];
+
+  FRUTOS.forEach(f=>{
+    const a=document.createElement("a");
+    a.className="fruto"+(vis.indexOf(f.href)>=0?" visitado":"");
+    a.href=f.href;a.target="_blank";a.rel="noopener";
+    a.innerHTML='<span class="orbe">'+f.sig+'</span><span class="fr-nome">'+f.nome+'</span>';
+    a.addEventListener("click",()=>{marcaVis(f.href);a.classList.add("visitado");});
+    orb.appendChild(a);els.push(a);
+  });
+
+  function angDe(i){return START + i*(360/n);}      // graus
+  function posiciona(){
+    els.forEach((el,i)=>{
+      const a=angDe(i)*Math.PI/180;
+      el.style.left=(50+RX*100*Math.cos(a))+"%";
+      el.style.top=(50+RY*100*Math.sin(a))+"%";
+    });
+  }
+
+  let W=0,H=0,cx=0,cy=0,rx=0,ry=0,DPR=1;
+  function dims(){
+    const r=orb.getBoundingClientRect();W=r.width;H=r.height;
+    cx=W/2;cy=H/2;rx=RX*W;ry=RY*H;
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+    cv.style.width=W+"px";cv.style.height=H+"px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  function pto(deg){const a=deg*Math.PI/180;return [cx+rx*Math.cos(a), cy+ry*Math.sin(a)];}
+
+  function elipse(a0,a1,alpha,glow){
+    ctx.save();
+    ctx.strokeStyle="rgba(240,213,138,"+alpha+")";ctx.lineWidth=2;
+    if(glow){ctx.shadowColor="rgba(217,180,90,.85)";ctx.shadowBlur=9;}
+    ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,a0*Math.PI/180,a1*Math.PI/180);ctx.stroke();
+    ctx.restore();
+  }
+  function cometa(x,y,trail){
+    for(let k=0;k<trail.length;k++){const t=k/trail.length,p=trail[k];
+      ctx.beginPath();ctx.arc(p[0],p[1],1+2.3*t,0,7);ctx.fillStyle="rgba(240,213,138,"+(0.10*t)+")";ctx.fill();}
+    const g=ctx.createRadialGradient(x,y,0,x,y,24);
+    g.addColorStop(0,"rgba(255,248,224,.98)");g.addColorStop(.3,"rgba(240,213,138,.72)");g.addColorStop(1,"rgba(240,213,138,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();
+    ctx.fillStyle="#fff8dc";ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
+  }
+  function estatico(){ctx.clearRect(0,0,W,H);elipse(0,360,0.12,false);}
+
+  function igni(i){const el=els[i];if(!el)return;el.classList.add("acesa");setTimeout(()=>el.classList.remove("acesa"),760);}
+
+  const reduz=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function intro(){
+    const DUR=3400, END=START+360, lit=new Array(n).fill(false);
+    let t0=null, trail=[];
+    function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+    function frame(ts){
+      if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR);const ang=START+(END-START)*ease(p);
+      ctx.clearRect(0,0,W,H);
+      elipse(0,360,0.10,false);          // órbita latente
+      elipse(START,ang,0.55,true);       // anel desenhado pela luz
+      for(let i=0;i<n;i++){if(!lit[i]&&ang>=angDe(i)){lit[i]=true;igni(i);}}
+      const p2=pto(ang);trail.push(p2);if(trail.length>18)trail.shift();
+      cometa(p2[0],p2[1],trail);
+      if(p<1)requestAnimationFrame(frame);else estatico();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function init(){
+    posiciona();dims();
+    if(reduz){estatico();return;}
+    requestAnimationFrame(()=>requestAnimationFrame(intro));
+  }
+  if(document.readyState==="complete")init();
+  else window.addEventListener("load",init);
+
+  let rt;
+  window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{posiciona();dims();estatico();},160);});
+</script>
+</body>
+</html>

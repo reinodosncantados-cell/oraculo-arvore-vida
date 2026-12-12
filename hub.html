@@ -1,200 +1,287 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Árvore da Vida</title>
-  <meta name="description" content="Árvore da Vida — portal dos aplicativos espirituais: ayahuasca, constelação familiar, mesa para constelador, ervas e cristais, o oráculo do Tarô e a Tapeçaria Divina." />
-  <style>
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
-    :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html,body{height:100%}
-    body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);min-height:100%;
-      background:
-        radial-gradient(1100px 650px at 50% -8%, #2a1a4d 0%, transparent 60%),
-        radial-gradient(900px 560px at 12% 112%, #12324a 0%, transparent 55%),
-        radial-gradient(900px 560px at 88% 115%, #3a1330 0%, transparent 55%),
-        linear-gradient(180deg,#0a0820,#140b2b);
-      display:flex;flex-direction:column;align-items:center;padding:30px 22px 46px;overflow-x:hidden}
-    .estrelas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
-      background-image:
-        radial-gradient(1.3px 1.3px at 14% 20%,#fff,transparent),
-        radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),
-        radial-gradient(1px 1px at 60% 12%,#fff,transparent),
-        radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),
-        radial-gradient(1px 1px at 88% 28%,#fff,transparent),
-        radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),
-        radial-gradient(1px 1px at 22% 46%,#fff,transparent);
-      animation:cintila 5.5s ease-in-out infinite}
-    @keyframes cintila{0%,100%{opacity:.32}50%{opacity:.62}}
-    .topo{position:relative;z-index:2;text-align:center;margin-bottom:6px}
-    .eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro)}
-    h1{font-family:'Cinzel','Trajan Pro',serif;font-weight:400;font-size:clamp(30px,7vw,46px);letter-spacing:2px;
-      color:var(--ouro-claro);text-shadow:0 0 24px rgba(217,180,90,.55);margin-top:6px}
-    .subtitle{font-style:italic;color:var(--pergaminho-fosco);margin-top:6px;font-size:15px}
-    .hint{font-size:12px;color:var(--pergaminho-fosco);opacity:.7;margin-top:4px;letter-spacing:.3px}
-    .orbita{position:relative;z-index:2;width:min(92vw,580px);aspect-ratio:1;margin:6px auto 0}
-    .arvore{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;
-      filter:drop-shadow(0 0 26px rgba(217,180,90,.3));border-radius:10px}
-    #orbita-cv{position:absolute;inset:0;z-index:2;pointer-events:none}
-    .fruto{position:absolute;transform:translate(-50%,-50%);z-index:3;text-decoration:none;
-      display:flex;flex-direction:column;align-items:center;gap:6px;width:94px;text-align:center}
-    .orbe{position:relative;width:clamp(52px,14vw,70px);height:clamp(52px,14vw,70px);border-radius:50%;
-      display:flex;align-items:center;justify-content:center;font-size:21px;
-      /* estado adormecido (ainda não visitado): frio e apagado */
-      color:var(--pergaminho);
-      background:radial-gradient(circle at 38% 32%, rgba(222,226,245,.85), rgba(120,112,170,.5) 46%, rgba(38,30,66,.55) 100%);
-      border:1px solid rgba(200,205,235,.32);
-      box-shadow:0 0 12px rgba(120,130,200,.28),inset 0 0 10px rgba(220,225,245,.22);
-      transition:transform .25s ease,box-shadow .3s,background .5s,color .5s}
-    .orbe::after{content:"";position:absolute;inset:-6px;border-radius:50%;
-      border:2px solid rgba(240,213,138,.9);opacity:0;pointer-events:none}
-    /* ignição quando o ponto de luz passa */
-    .fruto.acesa .orbe{transform:scale(1.18)}
-    .fruto.acesa .orbe::after{animation:flare .75s ease-out}
-    @keyframes flare{0%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(1.75)}}
-    /* estado visitado: dourado, aceso e pulsando */
-    .fruto.visitado .orbe{color:#1a1430;
-      background:radial-gradient(circle at 38% 32%, rgba(255,247,220,.98), rgba(217,180,90,.72) 45%, rgba(122,74,30,.55) 100%);
-      border:1px solid rgba(240,213,138,.85);
-      box-shadow:0 0 24px rgba(217,180,90,.8),0 0 0 2px rgba(240,213,138,.5),inset 0 0 14px rgba(255,245,210,.55);
-      animation:respira 4.3s ease-in-out infinite}
-    @keyframes respira{0%,100%{box-shadow:0 0 18px rgba(217,180,90,.6),0 0 0 2px rgba(240,213,138,.42),inset 0 0 14px rgba(255,245,210,.5)}
-      50%{box-shadow:0 0 34px rgba(217,180,90,.95),0 0 0 2px rgba(240,213,138,.65),inset 0 0 16px rgba(255,245,210,.65)}}
-    .fruto:hover .orbe{transform:scale(1.12);box-shadow:0 0 36px rgba(217,180,90,.9)}
-    .fr-nome{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);
-      line-height:1.2;text-shadow:0 1px 6px #000,0 0 10px #000;background:rgba(10,8,32,.4);padding:2px 6px;border-radius:8px;transition:color .5s}
-    .fruto.visitado .fr-nome{color:var(--ouro-claro)}
-    footer{position:relative;z-index:2;margin-top:28px;text-align:center;color:var(--pergaminho-fosco);font-size:13px}
-    footer a{color:var(--ouro);text-decoration:none}
-    @media (prefers-reduced-motion:reduce){.estrelas,.fruto.visitado .orbe{animation:none}}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Árvore da Vida — constelação</title>
+<meta name="description" content="A Árvore da Vida em 3D: os aplicativos como sefirot de uma constelação viva. Aproxime-se de cada mundo e entre." />
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#04030f;color:var(--pergaminho);-webkit-font-smoothing:antialiased}
+  #cena{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}
+  #cena.arrastando{cursor:grabbing}
+  #rotulos{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .rot{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Cinzel',Georgia,serif;
+    font-size:11.5px;letter-spacing:.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000,0 0 10px #000;
+    background:rgba(8,6,26,.38);padding:2px 7px;border-radius:9px;transition:color .5s,opacity .35s;will-change:transform,opacity}
+  .rot.vis{color:var(--ouro-claro)}
+  .topo{position:fixed;top:0;left:0;right:0;z-index:3;text-align:center;padding:26px 20px 0;pointer-events:none;transition:opacity .6s}
+  .topo.oculto{opacity:0}
+  .eyebrow{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro);opacity:.85}
+  h1{font-family:'Cinzel','Trajan Pro',serif;font-weight:400;font-size:clamp(26px,6.5vw,42px);letter-spacing:2px;color:var(--ouro-claro);text-shadow:0 0 24px rgba(217,180,90,.55);margin-top:5px}
+  .dica{font-style:italic;color:var(--pergaminho-fosco);margin-top:6px;font-size:13.5px;opacity:.8}
+  .portal{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(circle at 50% 50%,rgba(6,5,22,.35),rgba(4,3,15,.78));opacity:0;pointer-events:none;transition:opacity .5s}
+  .portal.on{opacity:1;pointer-events:auto}
+  .portal-in{width:min(380px,100%);text-align:center;background:rgba(10,8,30,.72);border:1px solid rgba(240,213,138,.4);
+    border-radius:16px;padding:28px 26px 24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 0 50px rgba(217,180,90,.25),inset 0 0 30px rgba(217,180,90,.06);
+    transform:translateY(14px) scale(.97);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .portal.on .portal-in{transform:none}
+  .portal .sig{font-size:34px;line-height:1;color:var(--ouro-claro);text-shadow:0 0 22px rgba(217,180,90,.8)}
+  .portal .nome{font-family:'Cinzel',Georgia,serif;font-size:20px;letter-spacing:1px;color:var(--ouro-claro);margin:12px 0 2px}
+  .portal .q{font-style:italic;font-size:15px;color:var(--pergaminho);margin:6px 0 20px}
+  .portal .acoes{display:flex;gap:10px;justify-content:center}
+  .bt{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.5px;cursor:pointer;border-radius:4px;padding:12px 22px;transition:transform .15s,box-shadow .2s,background .2s}
+  .bt:active{transform:scale(.96)}
+  .bt.entrar{color:#1a1430;border:none;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.5)}
+  .bt.voltar{color:var(--ouro-claro);background:none;border:1px solid var(--ouro-fosco)}
+  .marca{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0));z-index:3;text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;pointer-events:none}
+  .marca a{color:inherit;text-decoration:none;pointer-events:auto}
+  .veu{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#04030f;color:var(--pergaminho-fosco);
+    font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:24px;transition:opacity 1s}
+  .veu.sumiu{opacity:0;pointer-events:none}
+  .veu a{color:var(--ouro-claro)}
+  @media (max-width:640px){ .rot{font-size:10px} .dica{font-size:12px} }
+</style>
+<script>
+// aparelhos sem WebGL2 vão para a constelação 2D
+(function(){try{var c=document.createElement('canvas');if(!window.WebGL2RenderingContext||!c.getContext('webgl2')){location.replace('hub2d.html');}}catch(e){location.replace('hub2d.html');}})();
+</script>
 </head>
 <body>
-  <div class="estrelas"></div>
-  <div class="topo">
+  <canvas id="cena"></canvas>
+  <div id="rotulos"></div>
+
+  <div class="topo" id="topo">
     <div class="eyebrow">Ecossistema espiritual</div>
     <h1>Árvore da Vida</h1>
-    <p class="subtitle">Cada caminho, um fruto da mesma árvore.</p>
-    <p class="hint">Os caminhos que você já percorreu permanecem acesos.</p>
+    <p class="dica">arraste para girar · aproxime-se de um mundo e entre</p>
   </div>
 
-  <div class="orbita" id="orbita">
-    <img class="arvore" src="hub-art/arvore.jpg" alt="Árvore da Vida" />
-    <canvas id="orbita-cv"></canvas>
+  <div class="portal" id="portal" aria-hidden="true">
+    <div class="portal-in">
+      <div class="sig" id="pSig">✦</div>
+      <div class="nome" id="pNome">—</div>
+      <p class="q">Entrar neste universo?</p>
+      <div class="acoes">
+        <button class="bt voltar" id="pVoltar">Voltar</button>
+        <button class="bt entrar" id="pEntrar">Entrar</button>
+      </div>
+    </div>
   </div>
 
-  <footer>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></footer>
+  <div class="marca">Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></div>
+  <div class="veu" id="veu">Abrindo a constelação…</div>
 
-<script>
-  const FRUTOS=[
-    {nome:"Círculo da Floresta",sig:"🜂",href:"https://circulo-da-floresta.vercel.app"},
-    {nome:"Constelação Familiar",sig:"✶",href:"https://constelacao-hellinger.vercel.app"},
-    {nome:"Mesa para Constelador",sig:"◈",href:"https://mesa-do-constelador.vercel.app"},
-    {nome:"Ervas e Cristais",sig:"❧",href:"https://ervas-e-cristais.vercel.app"},
-    {nome:"Oráculo da Árvore",sig:"☉",href:"https://oraculo-arvore-vida.vercel.app/"},
-    {nome:"Tapeçaria Divina",sig:"✦",href:"https://tapecaria-divina.vercel.app"},
-    {nome:"Gira de Luz",sig:"☽",href:"https://gira-de-luz.vercel.app"},
-    {nome:"Luz da Razão",sig:"☼",href:"https://luz-da-razao.vercel.app"},
-    {nome:"Animais do Poder",sig:"✵",href:"https://animais-do-poder.vercel.app"},
-    {nome:"Baralho Vivo",sig:"❖",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
-    {nome:"Diário de Sonhos e Sinais",sig:"☾",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
-    {nome:"Mensagem do Dia",sig:"✧",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
-    {nome:"Caminho Espiritual",sig:"⟡",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
-    {nome:"Livros",sig:"❂",href:"https://linktr.ee/thiagocrodrigues.livros"}
-  ];
-  const VKEY='arvore_visitados_v1';
-  function getVis(){try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}}
-  function marcaVis(href){try{const v=getVis();if(v.indexOf(href)<0){v.push(href);localStorage.setItem(VKEY,JSON.stringify(v));}}catch(e){}}
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
 
-  const orb=document.getElementById("orbita");
-  const cv=document.getElementById("orbita-cv");
-  const ctx=cv.getContext("2d");
-  const n=FRUTOS.length;
-  const RX=0.40, RY=0.48;               // raios da elipse (fração do box)
-  const START=-90;                       // ângulo inicial (topo)
-  const vis=getVis();
-  const els=[];
+const FRUTOS=[
+  {nome:"Círculo da Floresta",sig:"🜂",href:"https://circulo-da-floresta.vercel.app"},
+  {nome:"Constelação Familiar",sig:"✶",href:"https://constelacao-hellinger.vercel.app"},
+  {nome:"Mesa para Constelador",sig:"◈",href:"https://mesa-do-constelador.vercel.app"},
+  {nome:"Ervas e Cristais",sig:"❧",href:"https://ervas-e-cristais.vercel.app"},
+  {nome:"Oráculo da Árvore",sig:"☉",href:"https://oraculo-arvore-vida.vercel.app/"},
+  {nome:"Tapeçaria Divina",sig:"✦",href:"https://tapecaria-divina.vercel.app"},
+  {nome:"Gira de Luz",sig:"☽",href:"https://gira-de-luz.vercel.app"},
+  {nome:"Luz da Razão",sig:"☼",href:"https://luz-da-razao.vercel.app"},
+  {nome:"Animais do Poder",sig:"✵",href:"https://animais-do-poder.vercel.app"},
+  {nome:"Baralho Vivo",sig:"❖",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
+  {nome:"Diário de Sonhos e Sinais",sig:"☾",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
+  {nome:"Mensagem do Dia",sig:"✧",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
+  {nome:"Caminho Espiritual",sig:"⟡",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
+  {nome:"Livros",sig:"❂",href:"https://linktr.ee/thiagocrodrigues.livros"}
+];
+const VKEY='arvore_visitados_v1';
+const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
+const marcaVis=h=>{try{const v=getVis();if(v.indexOf(h)<0){v.push(h);localStorage.setItem(VKEY,JSON.stringify(v));}}catch(e){}};
 
-  FRUTOS.forEach(f=>{
-    const a=document.createElement("a");
-    a.className="fruto"+(vis.indexOf(f.href)>=0?" visitado":"");
-    a.href=f.href;a.target="_blank";a.rel="noopener";
-    a.innerHTML='<span class="orbe">'+f.sig+'</span><span class="fr-nome">'+f.nome+'</span>';
-    a.addEventListener("click",()=>{marcaVis(f.href);a.classList.add("visitado");});
-    orb.appendChild(a);els.push(a);
-  });
+const veu=document.getElementById('veu');
+const canvas=document.getElementById('cena');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'}); }
+catch(e){ veu.innerHTML='Seu navegador não abriu o 3D.<br><br><a href="hub2d.html">Entrar pela constelação clássica →</a>'; throw e; }
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setSize(innerWidth,innerHeight);
 
-  function angDe(i){return START + i*(360/n);}      // graus
-  function posiciona(){
-    els.forEach((el,i)=>{
-      const a=angDe(i)*Math.PI/180;
-      el.style.left=(50+RX*100*Math.cos(a))+"%";
-      el.style.top=(50+RY*100*Math.sin(a))+"%";
-    });
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x04030f,0.015);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,400);
+const PI=Math.PI;
+
+function glowTex(stops){
+  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);stops.forEach(s=>gr.addColorStop(s[0],s[1]));
+  g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const texGlow=glowTex([[0,'rgba(255,255,255,1)'],[0.25,'rgba(255,245,210,0.85)'],[1,'rgba(255,240,200,0)']]);
+const texNeb=glowTex([[0,'rgba(255,255,255,0.5)'],[1,'rgba(255,255,255,0)']]);
+
+function starfield(n,radius){
+  const g=new THREE.BufferGeometry(),pos=new Float32Array(n*3),col=new Float32Array(n*3);const cor=new THREE.Color();
+  for(let i=0;i<n;i++){const u=Math.random(),v=Math.random(),th=Math.acos(2*u-1),ph=2*PI*v,r=radius*(0.7+0.3*Math.random());
+    pos[i*3]=r*Math.sin(th)*Math.cos(ph);pos[i*3+1]=r*Math.sin(th)*Math.sin(ph);pos[i*3+2]=r*Math.cos(th);
+    cor.setHSL(0.09+0.04*Math.random(),0.5,0.6+0.4*Math.random());col[i*3]=cor.r;col[i*3+1]=cor.g;col[i*3+2]=cor.b;}
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const m=new THREE.PointsMaterial({size:0.9,sizeAttenuation:true,map:texNeb,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.9});
+  return new THREE.Points(g,m);
+}
+const estrelas=starfield(1500,160);scene.add(estrelas);
+const estrelas2=starfield(700,90);scene.add(estrelas2);
+
+const nebGrp=new THREE.Group();scene.add(nebGrp);
+[['#2a1a4d',70,[-30,10,-50]],['#123a4a',64,[40,-20,-40]],['#3a1330',60,[10,30,-60]],['#241046',52,[-10,-30,20]]].forEach(([c,s,p])=>{
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texNeb,color:new THREE.Color(c),transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+  sp.scale.setScalar(s);sp.position.set(...p);nebGrp.add(sp);
+});
+
+scene.add(new THREE.AmbientLight(0x5a5a7a,0.62));
+const luzNucleo=new THREE.PointLight(0xffdf9e,1.8,120,1.6);scene.add(luzNucleo);
+const luzFria=new THREE.PointLight(0x5e74c8,0.5,160,1.5);luzFria.position.set(30,20,30);scene.add(luzFria);
+
+// ---- disposição: Árvore da Vida (as sefirot), 14 nós ----
+const NODES=[[0,4.8],[1.2,3.9],[-1.2,3.9],[0,3.1],[1.2,2.3],[-1.2,2.3],[0,1.5],[1.2,0.6],[-1.2,0.6],[0,-0.2],[1.2,-1.0],[-1.2,-1.0],[0.6,-2.0],[-0.6,-2.0]];
+const EDGES=[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3],[1,4],[2,5],[3,4],[3,5],[4,5],[3,6],[4,6],[5,6],[4,7],[5,8],[6,7],[6,8],[7,8],[6,9],[7,10],[8,11],[7,9],[8,9],[9,10],[9,11],[10,11],[9,12],[9,13],[10,12],[11,13],[12,13]];
+const SC=1.3, MY=1.4, HEART=6;
+const nodePos=NODES.map((p,i)=>new THREE.Vector3(p[0]*SC,(p[1]-MY)*SC,0.5*Math.sin(i*1.3)));
+luzNucleo.position.copy(nodePos[HEART]);
+
+// as vias (caminhos) entre as sefirot, em linhas douradas
+const linePos=[];EDGES.forEach(([a,b])=>{linePos.push(nodePos[a].x,nodePos[a].y,nodePos[a].z,nodePos[b].x,nodePos[b].y,nodePos[b].z);});
+const lineGeo=new THREE.BufferGeometry();lineGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePos,3));
+const vias=new THREE.LineSegments(lineGeo,new THREE.LineBasicMaterial({color:0xd9b45a,transparent:true,opacity:0.26,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(vias);
+
+// coração luminoso, suave, atrás de Tiferet
+const coracao=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlow,color:0xffdf9e,transparent:true,opacity:.62,depthWrite:false,blending:THREE.AdditiveBlending}));
+coracao.scale.setScalar(5);coracao.position.copy(nodePos[HEART]).add(new THREE.Vector3(0,0,-1.4));scene.add(coracao);
+
+// ---- planetas (os apps) nos nós ----
+const planetas=[], pickables=[];
+const COR_FRIA=new THREE.Color(0x8f9bd6), COR_FRIA_EM=new THREE.Color(0x2b3570);
+const COR_OURO=new THREE.Color(0xf0d58a), COR_OURO_EM=new THREE.Color(0xd9a94a);
+const vis0=getVis();
+FRUTOS.forEach((f,i)=>{
+  const pos=(nodePos[i]||new THREE.Vector3(0,0,0)).clone();
+  const visitado=vis0.indexOf(f.href)>=0;
+  const sz=(i===HEART?0.58:0.44);
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(sz,36,36),new THREE.MeshStandardMaterial({roughness:.45,metalness:.35}));
+  mesh.position.copy(pos);scene.add(mesh);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlow,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  glow.scale.setScalar(sz*5);mesh.add(glow);
+  const hit=new THREE.Mesh(new THREE.SphereGeometry(sz*2.7,8,8),new THREE.MeshBasicMaterial({visible:false}));
+  mesh.add(hit);
+  const rot=document.createElement('div');rot.className='rot';rot.textContent=f.nome;document.getElementById('rotulos').appendChild(rot);
+  const P={...f,mesh,glow,hit,pos,visitado,rot,base:sz,foco:0};
+  hit.userData.p=P;mesh.userData.p=P;aplicaEstado(P);planetas.push(P);pickables.push(hit);
+});
+function aplicaEstado(P){
+  const m=P.mesh.material;
+  if(P.visitado){m.color.copy(COR_OURO.clone().multiplyScalar(.5));m.emissive.copy(COR_OURO_EM);m.emissiveIntensity=1.25;P.glow.material.color.copy(COR_OURO);P.glow.material.opacity=.95;P.rot.classList.add('vis');}
+  else{m.color.copy(COR_FRIA.clone().multiplyScalar(.5));m.emissive.copy(COR_FRIA_EM);m.emissiveIntensity=.65;P.glow.material.color.copy(COR_FRIA);P.glow.material.opacity=.6;P.rot.classList.remove('vis');}
+}
+
+// ---- câmera: órbita limitada + voo ----
+const sph={r:19,theta:1.42,phi:PI/2};
+const PHI0=PI/2, PHI_LIM=0.85, TH_LO=0.95, TH_HI=2.0;
+const target=new THREE.Vector3(0,0,0);
+function sphToCart(s){return new THREE.Vector3(s.r*Math.sin(s.theta)*Math.cos(s.phi),s.r*Math.cos(s.theta),s.r*Math.sin(s.theta)*Math.sin(s.phi));}
+camera.position.copy(sphToCart(sph));camera.lookAt(target);
+
+let modo='orbit';let foco=null;
+const fly={t:0,dur:1.2,fromP:new THREE.Vector3(),toP:new THREE.Vector3(),fromT:new THREE.Vector3(),toT:new THREE.Vector3(),done:null};
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+let ultimoInput=performance.now(), autoPhi=0;
+
+function voarPara(toP,toT,dur,done){fly.t=0;fly.dur=dur;fly.fromP.copy(camera.position);fly.toP.copy(toP);fly.fromT.copy(target);fly.toT.copy(toT);fly.done=done;modo='flying';}
+function aproximar(P){
+  foco=P;document.getElementById('topo').classList.add('oculto');
+  const dir=camera.position.clone().sub(P.pos).normalize();const dist=P.base*5.5+1.7;
+  voarPara(P.pos.clone().add(dir.multiplyScalar(dist)),P.pos.clone(),1.2,()=>{modo='focused';abrePortal(P);});
+}
+function voltar(){
+  fechaPortal();foco=null;document.getElementById('topo').classList.remove('oculto');
+  voarPara(sphToCart(sph),new THREE.Vector3(0,0,0),1.1,()=>{modo='orbit';});
+}
+
+const portal=document.getElementById('portal');
+function abrePortal(P){document.getElementById('pSig').textContent=P.sig;document.getElementById('pNome').textContent=P.nome;portal.classList.add('on');portal.setAttribute('aria-hidden','false');}
+function fechaPortal(){portal.classList.remove('on');portal.setAttribute('aria-hidden','true');}
+document.getElementById('pVoltar').onclick=()=>voltar();
+document.getElementById('pEntrar').onclick=()=>{if(foco){marcaVis(foco.href);foco.visitado=true;aplicaEstado(foco);window.open(foco.href,'_blank','noopener');}voltar();};
+
+const ndc=new THREE.Vector2();const ray=new THREE.Raycaster();
+let arrastando=false,movido=0,pid=null,lx=0,ly=0,tdown=0,pinch0=0;
+canvas.addEventListener('pointerdown',e=>{if(modo==='focused')return;canvas.setPointerCapture(e.pointerId);pid=e.pointerId;arrastando=true;movido=0;lx=e.clientX;ly=e.clientY;tdown=performance.now();canvas.classList.add('arrastando');ultimoInput=performance.now();});
+canvas.addEventListener('pointermove',e=>{
+  if(!arrastando||e.pointerId!==pid)return;
+  const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;movido+=Math.abs(dx)+Math.abs(dy);ultimoInput=performance.now();
+  if(modo==='orbit'){
+    sph.phi=Math.min(PHI0+PHI_LIM,Math.max(PHI0-PHI_LIM,sph.phi-dx*0.005));
+    sph.theta=Math.min(TH_HI,Math.max(TH_LO,sph.theta-dy*0.005));
   }
+});
+function solta(e){if(e.pointerId!==pid)return;arrastando=false;canvas.classList.remove('arrastando');const dt=performance.now()-tdown;if(modo==='orbit'&&movido<8&&dt<500)clique(e);pid=null;}
+canvas.addEventListener('pointerup',solta);
+canvas.addEventListener('pointercancel',e=>{arrastando=false;pid=null;canvas.classList.remove('arrastando');});
+canvas.addEventListener('wheel',e=>{e.preventDefault();sph.r=Math.min(30,Math.max(9,sph.r*Math.exp(e.deltaY*0.0012)));ultimoInput=performance.now();},{passive:false});
+const toques=new Map();
+canvas.addEventListener('pointerdown',e=>toques.set(e.pointerId,e));
+canvas.addEventListener('pointermove',e=>{if(!toques.has(e.pointerId))return;toques.set(e.pointerId,e);if(toques.size===2){const[a,b]=[...toques.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch0>0&&modo==='orbit')sph.r=Math.min(30,Math.max(9,sph.r*pinch0/d));pinch0=d;}});
+canvas.addEventListener('pointerup',e=>{toques.delete(e.pointerId);if(toques.size<2)pinch0=0;});
+canvas.addEventListener('pointercancel',e=>{toques.delete(e.pointerId);pinch0=0;});
+function clique(e){ndc.x=(e.clientX/innerWidth)*2-1;ndc.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(ndc,camera);const hits=ray.intersectObjects(pickables,false);if(hits.length)aproximar(hits[0].object.userData.p);}
 
-  let W=0,H=0,cx=0,cy=0,rx=0,ry=0,DPR=1;
-  function dims(){
-    const r=orb.getBoundingClientRect();W=r.width;H=r.height;
-    cx=W/2;cy=H/2;rx=RX*W;ry=RY*H;
-    DPR=Math.min(2,window.devicePixelRatio||1);
-    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-    cv.style.width=W+"px";cv.style.height=H+"px";
-    ctx.setTransform(DPR,0,0,DPR,0,0);
+const v=new THREE.Vector3();
+function atualizaRotulos(){
+  const mostra=(modo==='orbit');
+  for(const P of planetas){
+    if(!mostra){P.rot.style.opacity='0';continue;}
+    P.mesh.getWorldPosition(v);v.project(camera);
+    if(v.z>1){P.rot.style.opacity='0';continue;}
+    const x=(v.x*0.5+0.5)*innerWidth, y=(-v.y*0.5+0.5)*innerHeight;
+    P.rot.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${(y+22).toFixed(1)}px)`;
+    const dist=camera.position.distanceTo(P.pos);
+    P.rot.style.opacity=String(Math.max(0.15,Math.min(1,1.7-dist/24)));
   }
-  function pto(deg){const a=deg*Math.PI/180;return [cx+rx*Math.cos(a), cy+ry*Math.sin(a)];}
+}
 
-  function elipse(a0,a1,alpha,glow){
-    ctx.save();
-    ctx.strokeStyle="rgba(240,213,138,"+alpha+")";ctx.lineWidth=2;
-    if(glow){ctx.shadowColor="rgba(217,180,90,.85)";ctx.shadowBlur=9;}
-    ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,a0*Math.PI/180,a1*Math.PI/180);ctx.stroke();
-    ctx.restore();
+let t0=performance.now();
+function frame(now){
+  const dt=Math.min((now-t0)/1000,0.05);t0=now;const idle=(now-ultimoInput)/1000;
+  if(modo==='orbit'&&!reduz&&idle>2.5){autoPhi+=dt*0.12;const tp=PHI0+0.5*Math.sin(autoPhi);sph.phi+=(tp-sph.phi)*(1-Math.exp(-dt*0.7));sph.theta+=(1.4-sph.theta)*(1-Math.exp(-dt*0.5));}
+  if(modo==='flying'){
+    fly.t=Math.min(1,fly.t+dt/fly.dur);const e=ease(fly.t);
+    camera.position.lerpVectors(fly.fromP,fly.toP,e);target.lerpVectors(fly.fromT,fly.toT,e);camera.lookAt(target);
+    if(fly.t>=1){const d=fly.done;fly.done=null;if(d)d();}
+  }else if(modo==='orbit'){camera.position.copy(sphToCart(sph));camera.lookAt(target);}
+  const pulso=1+0.06*Math.sin(now*0.0016);
+  coracao.scale.setScalar(5*pulso);
+  luzNucleo.intensity=1.8*(0.92+0.08*Math.sin(now*0.0016));
+  vias.material.opacity=0.2+0.08*Math.sin(now*0.0011);
+  estrelas.rotation.y+=dt*0.004;estrelas2.rotation.y-=dt*0.006;nebGrp.rotation.y+=dt*0.008;
+  for(const P of planetas){
+    P.mesh.rotation.y+=dt*0.3;
+    const alvo=(foco===P)?1:0;P.foco+=(alvo-P.foco)*(1-Math.exp(-dt*5));
+    P.mesh.scale.setScalar(1+0.25*P.foco);
+    P.glow.material.opacity=(P.visitado?0.95:0.6)+0.5*P.foco;
   }
-  function cometa(x,y,trail){
-    for(let k=0;k<trail.length;k++){const t=k/trail.length,p=trail[k];
-      ctx.beginPath();ctx.arc(p[0],p[1],1+2.3*t,0,7);ctx.fillStyle="rgba(240,213,138,"+(0.10*t)+")";ctx.fill();}
-    const g=ctx.createRadialGradient(x,y,0,x,y,24);
-    g.addColorStop(0,"rgba(255,248,224,.98)");g.addColorStop(.3,"rgba(240,213,138,.72)");g.addColorStop(1,"rgba(240,213,138,0)");
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();
-    ctx.fillStyle="#fff8dc";ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
-  }
-  function estatico(){ctx.clearRect(0,0,W,H);elipse(0,360,0.12,false);}
+  atualizaRotulos();
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 
-  function igni(i){const el=els[i];if(!el)return;el.classList.add("acesa");setTimeout(()=>el.classList.remove("acesa"),760);}
-
-  const reduz=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function intro(){
-    const DUR=3400, END=START+360, lit=new Array(n).fill(false);
-    let t0=null, trail=[];
-    function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
-    function frame(ts){
-      if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR);const ang=START+(END-START)*ease(p);
-      ctx.clearRect(0,0,W,H);
-      elipse(0,360,0.10,false);          // órbita latente
-      elipse(START,ang,0.55,true);       // anel desenhado pela luz
-      for(let i=0;i<n;i++){if(!lit[i]&&ang>=angDe(i)){lit[i]=true;igni(i);}}
-      const p2=pto(ang);trail.push(p2);if(trail.length>18)trail.shift();
-      cometa(p2[0],p2[1],trail);
-      if(p<1)requestAnimationFrame(frame);else estatico();
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function init(){
-    posiciona();dims();
-    if(reduz){estatico();return;}
-    requestAnimationFrame(()=>requestAnimationFrame(intro));
-  }
-  if(document.readyState==="complete")init();
-  else window.addEventListener("load",init);
-
-  let rt;
-  window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{posiciona();dims();estatico();},160);});
+sph.r=36;
+requestAnimationFrame(now=>{t0=now;frame(now);});
+setTimeout(()=>{veu.classList.add('sumiu');},350);
+(function introZoom(){const alvo=19,ini=sph.r,t=performance.now();function z(){const p=Math.min(1,(performance.now()-t)/2200);sph.r=ini+(alvo-ini)*ease(p);if(p<1)requestAnimationFrame(z);}if(!reduz)requestAnimationFrame(z);else sph.r=alvo;})();
 </script>
 </body>
 </html>
