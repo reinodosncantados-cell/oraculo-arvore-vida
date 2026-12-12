@@ -103,10 +103,14 @@
   .recorr{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px auto 4px;max-width:560px}
   .rchip{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:5px 11px;background:rgba(8,6,22,.4)}
   .rchip b{color:var(--ouro-claro)}
+  .arte{position:fixed;inset:-5%;z-index:0;pointer-events:none;background:#07061a url('entradas/baralho.jpg') center top/cover no-repeat;opacity:.7;animation:arteDeriva 70s ease-in-out infinite alternate}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.30) 0%,rgba(7,6,22,.50) 45%,rgba(7,6,22,.78) 100%)}
+  @keyframes arteDeriva{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1.6%)}}
+  @media (prefers-reduced-motion:reduce){.arte{animation:none}}
 </style>
 </head>
 <body>
-  <div class="cosmos"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
+  <div class="cosmos"></div><div class="arte" aria-hidden="true"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
 <script>
