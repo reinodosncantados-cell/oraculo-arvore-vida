@@ -157,14 +157,15 @@ function renderRegistro(){
     <div class="det"><h2>${sigTipo(r.tipo)} ${esc(r.titulo||"(sem título)")}</h2><div class="rd">${dataBR(r.ts)} · ${nomeTipo(r.tipo)}</div><p>${esc(r.texto)}</p>${(r.tags&&r.tags.length)?`<div class="tags" style="margin-top:14px">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
       ${r.linha?`<div class="linha-esp">${esc(r.linha)}</div>`:""}
       ${r.interpretacao?`<div class="interp"><h3>Interpretação</h3><p>${esc(r.interpretacao)}</p></div>`:""}</div>
-    <div class="centrado"><button class="btn" id="interpretar">${r.interpretacao?"Interpretar de novo":"Interpretar e achar a linha"}</button></div>
-    ${r.interpretacao?`<p class="salvo">interpretação e linha ficam gravadas neste registro</p>`:""}
+    ${r.tipo==="projecao"?`<p class="salvo">a projeção astral é guardada como experiência vivida, não interpretada</p>`:`<div class="centrado"><button class="btn" id="interpretar">${r.interpretacao?"Interpretar de novo":"Interpretar e achar a linha"}</button></div>
+    ${r.interpretacao?`<p class="salvo">interpretação e linha ficam gravadas neste registro</p>`:""}`}
     <div id="rev"></div>
     ${explicador()}
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.getElementById("apagar").onclick=()=>{if(confirm("Apagar este registro? Não há como desfazer.")){S.regs=S.regs.filter(x=>x.id!==r.id);salva();history.back();}};
-  document.getElementById("interpretar").onclick=async()=>{
+  const btnInt=document.getElementById("interpretar");
+  if(btnInt)btnInt.onclick=async()=>{
     const rev=document.getElementById("rev");
     rev.innerHTML=`<div class="carregando"><span class="pulsa">interpretando e buscando a linha...</span></div>`;
     const prompt=`Você interpreta relatos de ${nomeTipo(r.tipo).toLowerCase()} para o AUTOCONHECIMENTO, em português do Brasil, com respeito e cuidado, sem determinismo nem medo.
