@@ -275,7 +275,7 @@ function registra(modo,cartas,pergunta){S.diario.push({ts:Date.now(),modo,cartas
 
 function embaralha(n){const a=deckArr().map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return n?a.slice(0,n):a;}
 function sorteiaDe(arr,n){const a=arr.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
-function artSrc(deckKey,i){return (deckKey==="taro"?"taro-art":"cigano-art")+"/"+String(i).padStart(2,"0")+".jpg";}
+function artSrc(deckKey,i){return (deckKey==="taro"?"taro-art-leve":"cigano-art")+"/"+String(i).padStart(2,"0")+".jpg";}
 function icoHTML(deckKey,i,emoji){return '<span class="emo">'+emoji+'</span><img class="cimg" src="'+artSrc(deckKey,i)+'" alt="" loading="lazy" onerror="this.remove()">';}
 
 async function chamaProxy(prompt){

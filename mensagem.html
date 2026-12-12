@@ -170,7 +170,7 @@ const S={n:HOJE};
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function dataDe(n){return new Date(n*86400000).toLocaleDateString("pt-BR",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});}
-function img(a){return "taro-art/"+String(a).padStart(2,"0")+".jpg";}
+function img(a){return "taro-art-leve/"+String(a).padStart(2,"0")+".jpg";}
 
 function arvoreSVG(A){
   const linhas=[["Kether","Chokmah"],["Kether","Binah"],["Kether","Tiphareth"],["Chokmah","Binah"],["Chokmah","Tiphareth"],["Chokmah","Chesed"],["Binah","Tiphareth"],["Binah","Geburah"],["Chesed","Geburah"],["Chesed","Tiphareth"],["Chesed","Netzach"],["Geburah","Tiphareth"],["Geburah","Hod"],["Tiphareth","Netzach"],["Tiphareth","Yesod"],["Tiphareth","Hod"],["Netzach","Hod"],["Netzach","Yesod"],["Netzach","Malkuth"],["Hod","Yesod"],["Hod","Malkuth"],["Yesod","Malkuth"]];
