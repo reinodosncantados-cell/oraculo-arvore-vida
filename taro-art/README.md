@@ -3,6 +3,7 @@
 Coloque aqui a imagem de cada carta como NN.jpg (ex.: 00.jpg), onde NN é o número abaixo.
 O app usa estes arquivos automaticamente; sem eles, mostra o ícone provisório.
 Fonte das imagens: geradas no Gemini (78 imagens já geradas, na pasta Downloads do PC).
+As 19 cartas que faltavam (43, 44, 46 a 56, 71 a 74, 76 e 77) foram geradas no Gemini em 12/12/2026, com a mesma moldura, em 640 px.
 
 | arquivo | carta |
 |---|---|
