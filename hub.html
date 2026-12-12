@@ -62,6 +62,8 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
   background:rgba(10,8,32,.66);padding:calc(2px * var(--inv)) calc(7px * var(--inv));border-radius:calc(9px * var(--inv));
   text-shadow:0 1px 4px #000;border:1px solid rgba(217,180,90,.22);transition:opacity .5s,color .5s}
 .fruto.cima .rot{top:auto;bottom:84px}
+.fruto.esq .rot{transform:translateX(-78%)}
+.fruto.dir .rot{transform:translateX(-22%)}
 .fruto.visitado .rot{color:var(--ouro-claro);border-color:rgba(240,213,138,.55)}
 .palco.focado .rot{opacity:0}
 
@@ -162,6 +164,7 @@ const FRUTOS=[
 // frutos pintados na arte (px da imagem 1080x1920), na ordem do percurso: das raízes à copa
 const POS=[[266,1101],[420,1030],[663,1024],[812,1102],[843,920],[650,895],[424,885],[230,918],[309,781],[362,648],[469,695],[610,708],[718,648],[769,781]];
 const CIMA=new Set([9,12]);           // rótulo acima do fruto
+const LADO={10:'esq',11:'dir'};       // rótulos que abrem para um lado, para não se tocarem
 const CENTRO=[540,820], BASE=[540,1330], MEIO=[540,880];
 
 const VKEY='arvore_visitados_v1';
@@ -178,7 +181,7 @@ let modo='intro',foco=-1,t0=0,arrastando=false,arrastou=false;
 // frutos
 const els=FRUTOS.map((f,i)=>{
   const b=document.createElement('button');
-  b.className='fruto'+(vis.indexOf(f.href)>=0?' visitado':'')+(CIMA.has(i)?' cima':'');
+  b.className='fruto'+(vis.indexOf(f.href)>=0?' visitado':'')+(CIMA.has(i)?' cima':'')+(LADO[i]?' '+LADO[i]:'');
   b.style.left=POS[i][0]+'px';b.style.top=POS[i][1]+'px';
   b.setAttribute('aria-label',f.nome);
   const au=document.createElement('span');au.className='aura';
@@ -244,7 +247,7 @@ function acende(i){const el=els[i];el.classList.add('acesa');setTimeout(()=>el.c
 function focar(i){
   modo='foco';foco=i;palco.classList.add('focado');topo.classList.add('oculto');dica.classList.add('oculto');
   els.forEach((el,k)=>el.classList.toggle('foco',k===i));
-  const s=S0*2.6, yAlvo=Math.max(110,(VH-portal.offsetHeight-40)/2+10);
+  const s=Math.min(S0*2.2,1.6), yAlvo=Math.max(110,(VH-portal.offsetHeight-40)/2+10);
   camTo.s=s;camTo.cx=POS[i][0];camTo.cy=POS[i][1]-(yAlvo-ALVO_Y)/s;
   cometaTo=L_FRUTO[i];if(!cometaOn){cometaL=cometaTo;cometaOn=true;poeCometa(cometaL);}cometa.style.opacity=1;
   const f=FRUTOS[i];
