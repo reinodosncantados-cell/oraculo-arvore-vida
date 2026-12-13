@@ -64,6 +64,8 @@
   <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
+<script src="estudo/umbanda-dados.js?v=1"></script>
+<script src="estudo/estudo.js?v=1"></script>
 <script>
 const CODE="constelacao";
 const ARTE="tapecaria-art/umbanda.jpg";
@@ -245,14 +247,14 @@ REGRAS:
 - Respeite a diversidade: ao afirmar prática ou doutrina, diga que em muitas casas se faz assim, pois a Umbanda não tem centro único.
 - Se a pergunta pedir um trabalho ou consulta pessoal, explique o que a tradição ensina e oriente a procurar um terreiro e um pai ou mãe de santo; não prescreva trabalho nem magia para prejudicar alguém.
 - Não use travessão.
-- Termine com uma linha isolada no formato: Fonte: Umbanda — tradição de terreiro e estudo
+- Termine com uma linha isolada no formato: Fonte: Umbanda, tradição de terreiro e estudo
 PERGUNTA: ${q}`;
 }
 function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
 
 function render(){
   _pushHist();
-  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor}[S.tela];
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor,...(window.ESTUDO_TELAS||{})}[S.tela];
   r(); window.scrollTo(0,0);
 }
 function cab(sub){return `<div class="crista">✦</div><h1>Gira de Luz <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Umbanda)</span></h1><p class="sub">${sub||"Conhecer e compreender a Umbanda"}</p><div class="divisor"></div>`;}
@@ -260,7 +262,7 @@ function volta(){document.getElementById("volta").onclick=()=>history.back();}
 
 function renderHome(){
   setBg(ARTE);
-  const M=[
+  const M0=[
    ["doutrina","☀","A doutrina e a origem","O que é a Umbanda, de onde vem e a sua cosmovisão."],
    ["historia","✦","História da Umbanda","A origem, o marco de 1908 e a diversidade das casas."],
    ["linhas","✺","As sete linhas","As grandes vibrações que organizam o trabalho."],
@@ -275,12 +277,13 @@ function renderHome(){
    ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
    ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
   ];
+  const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
   app.innerHTML=cab()+`
    <input id="qbusca" placeholder="buscar: orixá, termo, prática..." style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
    <div class="menu" style="margin-top:14px">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
    <p class="nota-rodape">Material de estudo e divulgação, com respeito à Umbanda e à diversidade dos terreiros. Os trabalhos de fato se fazem num terreiro, com um pai ou mãe de santo.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
-  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;render();});
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
   const qb=document.getElementById("qbusca");
   qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
 }
@@ -398,7 +401,7 @@ function renderQuiz(){setBg(ARTE);
     const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
 function renderAZ(){setBg(ARTE);
   const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
-  const arr=indiceBusca().slice().sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const arr=indiceBusca().filter(x=>!x.fonte).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
   const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
   const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
   app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
@@ -418,6 +421,7 @@ function indiceBusca(){const idx=[];
   GLOSSARIO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Glossário",tela:"glossario"}));
   MITOS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Mito",tela:"mitos"}));
   HISTORIA.forEach(it=>idx.push({n:it.h,t:it.p,rot:"História",tela:"historia"}));
+  (window.ESTUDO?window.ESTUDO.fontes:[]).forEach(G=>G.itens.forEach(it=>idx.push({n:it.tema,t:it.ref+" "+(it.cit||"")+" "+it.t+" "+(it.i||""),rot:it.ref,tela:"fontes",ref:it.ref,fonte:true})));
   return idx;}
 function renderBusca(){setBg(ARTE);
   app.innerHTML=cab("Busca")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
@@ -429,7 +433,7 @@ function renderBusca(){setBg(ARTE);
   function pinta(){const q=(bf.value||"").trim().toLowerCase();if(!q){br.innerHTML=`<p class="nota-rodape">Digite para buscar em orixás, guias, linhas, práticas, estrutura, glossário, mitos e história.</p>`;return;}
     res=idx.filter(x=>x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
     br.innerHTML=res.length?res.map((x,i)=>`<div class="item bres-item" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.7em;opacity:.85">${esc(x.rot)}</span></h3><p style="margin:.2em 0 0">${esc(x.t.slice(0,150))}${x.t.length>150?"...":""}</p></div>`).join(""):`<p class="nota-rodape">Nada encontrado para "${esc(q)}".</p>`;
-    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;render();}));}
+    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;if(x.ref){S.fonteRef=x.ref;S.fonteG=null;}render();}));}
   bf.addEventListener("input",()=>{S.q=bf.value;pinta();});pinta();}
 function renderTutor(){
   setBg(ARTE);
