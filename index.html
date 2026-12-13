@@ -774,6 +774,23 @@ async function baixarDossie(){
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0;
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){d++;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+const LEIT={};let emLeitura=false;
+const _renderBase=render;render=function(){emLeitura=false;_renderBase();VOLTAR.marca();};
+const _leituraBase=mostrarLeitura;mostrarLeitura=function(data){LEIT[S.portas.length]=data;emLeitura=true;_leituraBase(data);VOLTAR.marca();};
+VOLTAR.liga(()=>({fase:S.fase,sub:S.sub,atual:S.atual,np:S.portas.length,lei:emLeitura}),st=>{
+  const pt=document.getElementById("portal");if(pt)pt.classList.remove("show");
+  if(st.np<S.portas.length){S.portas.length=st.np;S.sephAtivas=new Set(S.portas.map(x=>x.sephirah));S.camAtivos=new Set();
+    S.portas.forEach(x=>{const c=x.entrada&&CAMINHOS.find(k=>k.arcano===x.entrada);if(c)S.camAtivos.add(c.de+">"+c.para);});}
+  S.fase=st.fase;S.sub=st.sub;S.atual=st.atual;
+  if(st.lei&&LEIT[st.np])mostrarLeitura(LEIT[st.np]);else render();scrollTo(0,0);});
 render();
 </script>
 </body>

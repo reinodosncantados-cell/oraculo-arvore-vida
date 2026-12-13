@@ -173,8 +173,8 @@ let bgTopo=bgA, bgBaixo=bgB;
 const S={tela:"home", linha:null, pergunta:"", respostas:{}, guiada:carregaProgresso()};
 var _pop=false,_DENY={__h:1,respostas:1,guiada:1};
 function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
-function _pushHist(){if(_pop){_pop=false;return;}if(S.__h){try{history.pushState(_snap(),"");}catch(e){}}else{S.__h=1;try{history.replaceState(_snap(),"");}catch(e){}}}
-window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
 
 function setBg(src){
   if(!src){src="tapecaria-art/entrada.jpg";}

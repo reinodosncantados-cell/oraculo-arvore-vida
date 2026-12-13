@@ -1910,19 +1910,41 @@
     }
 
     /* Abas */
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0;
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){d++;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+    let abaAtual = "agenda";
+    function ativaAba(target) {
+      abaAtual = target;
+      el.tabs.forEach((b) => {
+        const active = b.getAttribute("data-tab") === target;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      el.panels.forEach((p) => {
+        p.classList.toggle("active", p.id === "tab-" + target);
+      });
+    }
     el.tabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        el.tabs.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        el.panels.forEach((p) => {
-          p.classList.toggle("active", p.id === "tab-" + target);
-        });
+        ativaAba(btn.getAttribute("data-tab"));
+        VOLTAR.marca();
       });
     });
+    VOLTAR.liga(
+      () => ({ aba: abaAtual, modal: el.reportModal.classList.contains("open") }),
+      (st) => {
+        ativaAba(st.aba);
+        if (st.modal && state.pendingReport) el.reportModal.classList.add("open");
+        else { el.reportModal.classList.remove("open"); state.pendingReport = null; }
+      }
+    );
+    VOLTAR.marca();
 
     /* Galeria visionária com efeito Ken Burns (obras do livro Diário de um Médium) */
     (function initArtHero() {
@@ -2793,17 +2815,18 @@
         };
         el.denDetalhes.value = "";
         el.reportModal.classList.add("open");
+        VOLTAR.marca();
       }
     });
 
     el.btnCancelDenuncia.addEventListener("click", () => {
-      el.reportModal.classList.remove("open");
+      el.reportModal.classList.remove("open"); VOLTAR.volta();
       state.pendingReport = null;
     });
 
     el.reportModal.addEventListener("click", (evt) => {
       if (evt.target === el.reportModal) {
-        el.reportModal.classList.remove("open");
+        el.reportModal.classList.remove("open"); VOLTAR.volta();
         state.pendingReport = null;
       }
     });
@@ -2837,7 +2860,7 @@
             criadoEm: serverTimestamp()
           });
         }
-        el.reportModal.classList.remove("open");
+        el.reportModal.classList.remove("open"); VOLTAR.volta();
         state.pendingReport = null;
         showToast("Denúncia registrada para revisão da moderação. Obrigado por cuidar da comunidade.");
       } catch (err) {

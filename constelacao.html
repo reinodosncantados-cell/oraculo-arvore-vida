@@ -592,6 +592,18 @@ function baixarPDF(titulo,blocos,showNames,nomeArq){if(!window.jspdf){return fal
       pdf.splitTextToSize(b.t,pageW-2*M).forEach(ln=>{if(y>pageH-48){pdf.addPage();y=50;}pdf.text(ln,M,y);y+=15;});y+=10;}});
   pdf.save((nomeArq||'registro')+'.pdf');return true;}
 
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0;
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){d++;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+const FASE_IA={entrevista:1,elenco:1,leitura:1,encerramento:1};
+const _renderBase=render;render=function(){_renderBase();if(!FASE_IA[S.fase])VOLTAR.marca();};
+VOLTAR.liga(()=>({fase:S.fase,v:S.fase==="vozes"?S.vozIdx:0,f:S.fase==="fraseteste"?S.ftRound:0}),st=>{
+  if(FASE_IA[st.fase])return;S.fase=st.fase;if(st.fase==="vozes")S.vozIdx=st.v;if(st.fase==="fraseteste")S.ftRound=st.f;_renderBase();scrollTo(0,0);});
 render();
 </script>
 </body>

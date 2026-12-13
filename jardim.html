@@ -276,7 +276,16 @@ function cartaEm(el,i){el.innerHTML="";const c=document.createElement('div');c.c
   im.onerror=()=>{c.style.display='flex';c.style.alignItems='center';c.style.justifyContent='center';c.style.fontSize='64px';c.textContent='❀';};c.append(im);el.append(c);}
 
 const telas=["telaEscrever","telaPlantada","telaFlor","telaJardim","telaDetalhe"];
-function mostra(id){telas.forEach(t=>$(t).classList.toggle('oculto',t!==id));scrollTo({top:0,behavior:'smooth'});}
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0;
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){d++;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+let telaAtual='telaEscrever';
+function mostra(id){telaAtual=id;if(id!=='telaDetalhe')detalheId=null;telas.forEach(t=>$(t).classList.toggle('oculto',t!==id));scrollTo({top:0,behavior:'smooth'});VOLTAR.marca();}
 function conta(){$('qtd').textContent=carrega().length;}
 
 $('relato').addEventListener('input',()=>{$('plantar').disabled=$('relato').value.trim().length<3;});
@@ -293,7 +302,7 @@ $('ressignificar').onclick=()=>{
 $('outra').onclick=()=>{atual=null;mostra('telaEscrever');};
 $('novaSemente').onclick=()=>{atual=null;mostra('telaEscrever');};
 $('verJardim').onclick=$('irJardim').onclick=abreJardim;
-$('voltaJardim').onclick=abreJardim;
+$('voltaJardim').onclick=()=>VOLTAR.volta(abreJardim);
 
 function dataBR(iso){try{return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}catch(e){return ''}}
 function abreJardim(){const l=carrega(),g=$('grade');g.innerHTML="";$('vazio').classList.toggle('oculto',l.length>0);
@@ -311,8 +320,13 @@ $('arrancar').onclick=()=>{if(detalheId==null)return;if(!confirm('Tirar esta pla
   salva(carrega().filter(r=>r.id!==detalheId));detalheId=null;conta();abreJardim();};
 
 if(HISTORIA.trim()){$('painelHistoria').classList.remove('oculto');const t=$('textoHistoria');HISTORIA.trim().split(/\n\s*\n/).forEach(par=>{const p=document.createElement('p');p.textContent=par.trim();t.append(p);});}
+VOLTAR.liga(()=>({tela:telaAtual,det:detalheId}),st=>{
+  if(st.tela==='telaJardim')abreJardim();
+  else if(st.tela==='telaDetalhe'&&st.det!=null)abreDetalhe(st.det);
+  else if((st.tela==='telaPlantada'||st.tela==='telaFlor')&&atual&&(st.tela==='telaFlor')===(atual.planta!=null))mostra(st.tela);
+  else{atual=null;mostra('telaEscrever');}});
 conta();
-if(location.hash==='#jardim')abreJardim();
+if(location.hash==='#jardim')abreJardim();else VOLTAR.marca();
 </script>
 </body>
 </html>

@@ -2159,19 +2159,42 @@
       }
 
       /* Navegação entre abas */
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0;
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){d++;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+      let abaAtual = "ervas";
+      function ativaAba(target) {
+        abaAtual = target;
+        el.tabs.forEach((b) => {
+          const isActive = b.getAttribute("data-tab") === target;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        el.panels.forEach((p) => {
+          p.classList.toggle("active", p.id === "tab-" + target);
+        });
+      }
       el.tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-tab");
-          el.tabs.forEach((b) => {
-            const isActive = b === btn;
-            b.classList.toggle("active", isActive);
-            b.setAttribute("aria-selected", String(isActive));
-          });
-          el.panels.forEach((p) => {
-            p.classList.toggle("active", p.id === "tab-" + target);
-          });
+          ativaAba(btn.getAttribute("data-tab"));
+          VOLTAR.marca();
         });
       });
+      VOLTAR.liga(
+        () => ({ aba: abaAtual, e: state.selectedErvaId, p: state.selectedPedraId }),
+        (st) => {
+          ativaAba(st.aba);
+          if (st.e && st.e !== state.selectedErvaId) selectErva(st.e);
+          if (st.p && st.p !== state.selectedPedraId) selectPedra(st.p);
+          const lista = st.aba === "pedras" ? el.listPedras : st.aba === "ervas" ? el.listErvas : null;
+          setTimeout(() => { if (lista && window.innerWidth <= 860) lista.scrollIntoView({ block: "start" }); else scrollTo(0, 0); }, 30);
+        }
+      );
 
       /* Filtragem por nome e sinônimos */
       function matchesQuery(item, query) {
@@ -2214,6 +2237,7 @@
         el.listErvas.querySelectorAll("[data-erva-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
             selectErva(btn.getAttribute("data-erva-id"));
+            VOLTAR.marca();
           });
         });
       }
@@ -2246,6 +2270,7 @@
         el.listPedras.querySelectorAll("[data-pedra-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
             selectPedra(btn.getAttribute("data-pedra-id"));
+            VOLTAR.marca();
           });
         });
       }
@@ -2623,6 +2648,7 @@
 
         if (state.ervas.length) selectErva(state.ervas[0].id);
         if (state.pedras.length) selectPedra(state.pedras[0].id);
+        VOLTAR.marca();
       }
 
       init();

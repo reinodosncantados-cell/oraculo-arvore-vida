@@ -265,8 +265,8 @@ function abreInst(id){
    <div class="painel"><div class="rotulo">Nas linhas</div>
    ${x.linhas.map(l=>`<div class="linha"><b>${esc(l.l)}</b><p>${esc(l.t)}</p><span class="selo">${l.f===LA?LA:'com fonte'}</span></div>`).join('')}</div>
    ${refs.length?`<div class="painel"><div class="rotulo">Fontes</div><ul class="fontes">${refs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}`;
-  $('instLista').classList.add('oculto');$('instDet').classList.remove('oculto');scrollTo(0,0);
-  $('instVolta').onclick=()=>{$('instDet').classList.add('oculto');$('instLista').classList.remove('oculto');};
+  $('instLista').classList.add('oculto');$('instDet').classList.remove('oculto');scrollTo(0,0);NAV.inst=id;VOLTAR.marca();
+  $('instVolta').onclick=()=>VOLTAR.volta(fechaInst);
   if($('irAulas'))$('irAulas').onclick=()=>mostraAba('aulas');
 }
 
@@ -318,8 +318,8 @@ function abreAula(id){
    ${r?`<h3>Exercício: ${esc(r.nome)}</h3><div class="grade" id="gradeAula"></div>${r.fonte?`<p class="nota">${esc(r.fonte)}</p>`:''}`:''}
    <div class="botoes">${r?'<button class="btn ouro" id="aulaPrat">Praticar este exercício</button>':''}<button class="btn" id="aulaFeita">${f?'Desmarcar':'Marcar como feita'}</button>${i<AULAS.length-1?'<button class="btn" id="aulaProx">Próxima lição →</button>':''}</div></div>`;
   if(r)desenhaGrade($('gradeAula'),r);
-  $('aulasLista').classList.add('oculto');$('aulaDet').classList.remove('oculto');scrollTo(0,0);
-  $('aulaVolta').onclick=()=>{$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');};
+  $('aulasLista').classList.add('oculto');$('aulaDet').classList.remove('oculto');scrollTo(0,0);NAV.aula=id;VOLTAR.marca();
+  $('aulaVolta').onclick=()=>VOLTAR.volta(fechaAula);
   $('aulaFeita').onclick=()=>{marca(id,!f);abreAula(id);};
   if($('aulaProx'))$('aulaProx').onclick=()=>abreAula(AULAS[i+1].id);
   if($('aulaPrat'))$('aulaPrat').onclick=()=>{escolheRitmo(a.ex);mostraAba('prat');};
@@ -455,13 +455,28 @@ $('micTreinar').onclick=()=>{
 function fimTreino(){mic.treino=false;mic.alvos=[];$('micTreinar').textContent='Treinar este ritmo';
   const tot=placar.no+placar.ad+placar.at+placar.pe;if(tot)$('micMsg').textContent=`Treino encerrado: ${Math.round(100*placar.no/tot)}% das ${tot} notas no tempo.`;}
 
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0;
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){d++;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+const NAV={aba:'inst',inst:null,aula:null};
 /* ───────── Abas ───────── */
-function mostraAba(a){document.querySelectorAll('.aba').forEach(b=>b.classList.toggle('on',b.dataset.aba===a));
+function fechaInst(){$('instDet').classList.add('oculto');$('instLista').classList.remove('oculto');NAV.inst=null;VOLTAR.marca();}
+function fechaAula(){$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');NAV.aula=null;VOLTAR.marca();}
+function mostraAba(a){NAV.aba=a;document.querySelectorAll('.aba').forEach(b=>b.classList.toggle('on',b.dataset.aba===a));
   ['inst','aulas','prat'].forEach(x=>$('aba-'+x).classList.toggle('oculto',x!==a));
-  if(a!=='prat'&&tocando)para();scrollTo(0,0);try{history.replaceState(null,'','#'+a);}catch(e){}}
+  if(a!=='prat'&&tocando)para();scrollTo(0,0);VOLTAR.marca();}
 document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>mostraAba(b.dataset.aba));
+VOLTAR.liga(()=>({aba:NAV.aba,inst:NAV.inst,aula:NAV.aula}),st=>{
+  mostraAba(st.aba||'inst');
+  if(st.inst)abreInst(st.inst);else{$('instDet').classList.add('oculto');$('instLista').classList.remove('oculto');NAV.inst=null;}
+  if(st.aula)abreAula(st.aula);else{$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');NAV.aula=null;}});
 listaInst();listaAulas();escolheRitmo('pulso');
-if(['aulas','prat'].includes(location.hash.slice(1)))mostraAba(location.hash.slice(1));
+mostraAba(['aulas','prat'].includes(location.hash.slice(1))?location.hash.slice(1):'inst');
 </script>
 </body>
 </html>
