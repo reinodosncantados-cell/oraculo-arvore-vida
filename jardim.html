@@ -37,7 +37,10 @@
   .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
   p{line-height:1.55}
   p+p{margin-top:10px}
-  details.historia summary{cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1.5px;color:var(--ouro-claro);list-style:none}
+  .mestra{display:block;width:min(56vw,220px);aspect-ratio:9/16;object-fit:cover;margin:2px auto 0;border-radius:12px;border:1px solid rgba(240,213,138,.6);box-shadow:0 0 30px rgba(217,180,90,.3),0 8px 24px rgba(0,0,0,.6)}
+  .tituloConto{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:20px;letter-spacing:1.5px;color:var(--ouro-claro);margin:2px 0 12px}
+  details.historia{text-align:left}
+  details.historia summary{text-align:center;cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1.5px;color:var(--ouro-claro);list-style:none}
   details.historia summary::before{content:"✦ ";color:var(--ouro)}
   details.historia[open] summary{margin-bottom:10px}
   textarea,input[type=text]{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(217,180,90,.35);border-radius:12px;color:var(--perg);font:inherit;font-size:18px;padding:12px 14px;outline:none;resize:vertical}
@@ -102,7 +105,10 @@
   <!-- 1. escrever -->
   <section id="telaEscrever">
     <div class="painel oculto" id="painelHistoria">
-      <details class="historia" id="detHistoria"><summary>A história da Mestra Nanda</summary><div id="textoHistoria"></div></details>
+      <img class="mestra" src="jardim-art/mestra.jpg" alt="A Mestra Nanda plantando uma semente de luz no seu jardim" onerror="this.remove()">
+      <div class="rotulo" style="text-align:center;margin-top:12px">Um conto</div>
+      <div class="tituloConto">O jardim da Mestra Nanda</div>
+      <details class="historia" id="detHistoria"><summary>Ler o conto</summary><div id="textoHistoria"></div></details>
     </div>
     <div class="painel">
       <div class="rotulo">O que dói em você</div>
@@ -170,8 +176,25 @@
 </div>
 
 <script>
-// A história é a do Thiago; fica vazia até ele mandar o texto.
-const HISTORIA = ``;
+// O conto que abre a semente. Para trocar o texto, edite só o que está entre as crases.
+// Parágrafos separados por uma linha em branco.
+const HISTORIA = `
+Conta-se, como se contam as parábolas, que a Mestra Nanda tinha um jardim no alto de uma colina, e que ninguém se lembrava de tê-lo visto vazio.
+
+Quem chegava ali perguntava onde ela comprava as sementes. Ela sorria e dizia que não comprava: recebia.
+
+Cada vez que alguém a feria, com uma palavra dura, uma traição, uma porta fechada na cara, ela voltava para casa, sentava na terra e escrevia num pedaço de papel o nome da dor. Não o nome da pessoa: o nome da dor. Depois cavava um buraco pequeno, colocava o papel ali, cobria com terra e regava com as lágrimas que ainda tinha.
+
+Os discípulos estranhavam. Um deles perguntou se aquilo não era guardar mágoa. Ela respondeu: "Guardar é esconder no peito, onde a dor apodrece. Plantar é entregar à terra, onde ela vira outra coisa."
+
+Na primavera, do lugar da calúnia nasceu uma lavanda, que só perfuma quando é tocada. Do abandono brotou um girassol, que aprendeu sozinho a procurar a luz. Da inveja de uma irmã cresceu uma oliveira, e as azeitonas, prensadas, davam o azeite que acendia as lamparinas da casa.
+
+Muitos anos depois, uma das pessoas que mais a tinham ferido subiu a colina. Vinha pedir perdão e não sabia por onde começar. A Mestra a levou até a oliveira e disse apenas: "Senta. Esta sombra também é sua."
+
+Dizem que não é o que fazemos com as mãos, mas o que fazemos com o coração, que conta. As mãos de Nanda só cavavam. Quem transformava era o coração.
+
+Agora é a sua vez. Escreva a sua dor e entregue à terra.
+`;
 
 const PLANTAS=[
  {nome:"Flor de Lótus",lema:"Nasce do lodo e abre limpa",ensina:"A lótus tem raiz no fundo escuro e lamacento e é dali que tira força para abrir sobre a água sem se sujar. O que aconteceu com você não precisa ser negado nem limpo à força: pode virar o chão de onde você sobe.",afirma:"Do que me feriu eu tiro força para abrir."},
