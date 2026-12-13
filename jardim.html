@@ -39,7 +39,7 @@
   p+p{margin-top:10px}
   .mestra{display:block;width:min(56vw,220px);aspect-ratio:9/16;object-fit:cover;margin:2px auto 0;border-radius:12px;border:1px solid rgba(240,213,138,.6);box-shadow:0 0 30px rgba(217,180,90,.3),0 8px 24px rgba(0,0,0,.6)}
   .tituloConto{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:20px;letter-spacing:1.5px;color:var(--ouro-claro);margin:2px 0 12px}
-  details.historia{text-align:left}
+  .historia{text-align:left;margin-top:10px}
   details.historia summary{text-align:center;cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1.5px;color:var(--ouro-claro);list-style:none}
   details.historia summary::before{content:"✦ ";color:var(--ouro)}
   details.historia[open] summary{margin-bottom:10px}
@@ -108,7 +108,7 @@
       <img class="mestra" src="jardim-art/mestra.jpg" alt="A Mestra Nada plantando uma semente de luz no seu jardim" onerror="this.remove()">
       <div class="rotulo" style="text-align:center;margin-top:12px">Uma história</div>
       <div class="tituloConto">O jardim da Mestra Nada</div>
-      <details class="historia" id="detHistoria"><summary>Ler a história</summary><div id="textoHistoria"></div></details>
+      <div class="historia" id="detHistoria"><div id="textoHistoria"></div></div>
     </div>
     <div class="painel">
       <div class="rotulo">O que dói em você</div>
@@ -310,8 +310,7 @@ function abreDetalhe(id){const reg=carrega().find(r=>r.id===id);if(!reg)return a
 $('arrancar').onclick=()=>{if(detalheId==null)return;if(!confirm('Tirar esta planta do seu jardim? O relato e a leitura serão apagados deste aparelho.'))return;
   salva(carrega().filter(r=>r.id!==detalheId));detalheId=null;conta();abreJardim();};
 
-if(HISTORIA.trim()){$('painelHistoria').classList.remove('oculto');const t=$('textoHistoria');HISTORIA.trim().split(/\n\s*\n/).forEach(par=>{const p=document.createElement('p');p.textContent=par.trim();t.append(p);});
-  if(!carrega().length)$('detHistoria').open=true;}
+if(HISTORIA.trim()){$('painelHistoria').classList.remove('oculto');const t=$('textoHistoria');HISTORIA.trim().split(/\n\s*\n/).forEach(par=>{const p=document.createElement('p');p.textContent=par.trim();t.append(p);});}
 conta();
 if(location.hash==='#jardim')abreJardim();
 </script>
