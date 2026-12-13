@@ -356,7 +356,7 @@ function medidas(){
   VW=innerWidth;VH=innerHeight;renderer.setSize(VW,VH,false);camera.aspect=VW/VH;
   TOP=topo.offsetHeight+6;const rt=trilha.getBoundingClientRect();
   const lado=rt.width>0&&rt.right<VW*.45&&rt.height<VH*.9&&rt.top>TOP-40&&rt.top<VH*.5;
-  ESQ=lado?rt.right+10:0;BOT=lado?26:((rt.top>VH*.55)?Math.max(24,VH-rt.top+8):26);
+  ESQ=lado?rt.right+10:0;BOT=lado?40:((rt.top>VH*.55)?Math.max(24,VH-rt.top+8):40);
   const disp=Math.max(200,VH-TOP-BOT),larg=Math.max(260,VW-ESQ),asp=larg/VH;
   const vh=Math.max(10.2*VH/disp,7.5/asp);
   DFIT=vh/(2*TANH)+3.6;dica.style.bottom=(BOT+4)+'px';mede();
