@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instrumentos do Poder</title>
+<meta name="description" content="Instrumentos do Poder: tambores, chocalhos, flautas e tigelas nas tradições xamânicas e em outras linhas, com aulas de djembe, metrônomo e treino de tempo pelo microfone.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--perg:#ece0c8;--perg-f:#c3b490;--painel:rgba(10,8,28,.74);--terra:#c9804a;--verde:#8fd49a;--ambar:#f0c060;--verm:#f08a7a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--perg);overflow-x:hidden;font-size:18px}
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1000px 600px at 50% -10%,#3a1f14 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#123a2a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#2a1a4d 0%,transparent 55%),
+     linear-gradient(180deg,#0c0818,#0d1020)}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('instr-art/fundo.jpg') center/cover no-repeat;opacity:.26;filter:blur(1px)}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,26,.5),rgba(7,6,26,.82) 55%,#07061a)}
+  .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;min-height:100vh;padding:22px 16px 60px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
+  .topbar a{color:var(--ouro-claro);text-decoration:none;opacity:.85}
+  .crista{font-size:26px;color:var(--ouro-claro);text-align:center;text-shadow:0 0 16px rgba(217,180,90,.8)}
+  h1{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(26px,7.2vw,40px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.1;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px #000}
+  .sub{font-style:italic;text-align:center;font-size:17px;margin-top:6px}
+  .abas{display:flex;gap:6px;justify-content:center;margin:18px 0 14px;flex-wrap:wrap}
+  .aba{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.2px;padding:10px 14px;border-radius:999px;border:1px solid rgba(217,180,90,.45);background:rgba(20,14,48,.75);color:var(--perg);cursor:pointer}
+  .aba.on{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a}
+  .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .painel+.painel{margin-top:14px}
+  .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:22px;color:var(--ouro-claro);letter-spacing:1px;margin-bottom:8px}
+  h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);letter-spacing:1px;margin:14px 0 6px}
+  p{line-height:1.55}
+  p+p{margin-top:9px}
+  ul.lst{margin:6px 0 0 20px;line-height:1.5}
+  ul.lst li+li{margin-top:5px}
+  .oculto{display:none!important}
+  .nota{font-size:15px;color:var(--perg-f);font-style:italic;margin-top:10px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.3px;padding:11px 18px;border-radius:999px;border:1px solid rgba(217,180,90,.55);background:rgba(20,14,48,.85);color:var(--ouro-claro);cursor:pointer}
+  .btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 18px rgba(217,180,90,.4)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  /* instrumentos */
+  .grade-inst{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .cartao{text-align:left;padding:14px 12px;border-radius:14px;border:1px solid rgba(217,180,90,.35);background:rgba(16,12,40,.78);color:var(--perg);cursor:pointer;font:inherit}
+  .cartao .s{font-size:26px;color:var(--ouro-claro);display:block;margin-bottom:4px}
+  .cartao b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:15px;color:var(--ouro-claro);display:block}
+  .cartao i{font-size:14px;color:var(--perg-f)}
+  .foto{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:12px;border:1px solid rgba(240,213,138,.45);margin:4px 0 12px}
+  .linha{border-left:2px solid rgba(217,180,90,.5);padding:2px 0 2px 12px;margin-top:10px}
+  .linha b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:13px;letter-spacing:1.5px;color:var(--ouro);display:block;text-transform:uppercase}
+  .selo{display:inline-block;font-size:12px;letter-spacing:1px;padding:2px 8px;border-radius:999px;border:1px solid rgba(240,213,138,.4);color:var(--perg-f);margin-top:4px}
+  .fontes{font-size:15px;line-height:1.45;margin-top:6px}
+  .fontes li{margin-left:18px}
+  .voltar{background:none;border:0;color:var(--ouro-claro);font:inherit;font-size:15px;cursor:pointer;margin-bottom:8px}
+  /* aulas */
+  .licao{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(217,180,90,.28);background:rgba(16,12,40,.7);color:var(--perg);cursor:pointer;font:inherit}
+  .licao+.licao{margin-top:8px}
+  .licao .n{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(217,180,90,.5);font-family:'Cinzel',serif;font-size:14px;color:var(--ouro-claro)}
+  .licao.feita .n{background:rgba(143,212,154,.2);border-color:var(--verde);color:var(--verde)}
+  .licao small{display:block;color:var(--perg-f);font-size:14px}
+  .barra{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 14px}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#c99a3c,#f0d58a)}
+  .toques{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .toque{text-align:center;padding:10px 6px;border-radius:12px;border:1px solid rgba(217,180,90,.3);background:rgba(16,12,40,.7)}
+  .toque svg{width:100%;max-width:120px}
+  .toque b{display:block;font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro);font-size:14px}
+  .toque button{margin-top:6px;font-size:12px;padding:7px 12px}
+  /* grade de ritmo */
+  .grade{display:grid;gap:4px;margin:10px 0}
+  .casa{aspect-ratio:1/1.15;border-radius:8px;border:1px solid rgba(217,180,90,.25);background:rgba(255,255,255,.04);display:grid;place-items:center;font-family:'Cinzel',serif;font-size:clamp(13px,3.6vw,18px);color:var(--perg);position:relative;transition:background .06s}
+  .casa.tempo{border-color:rgba(217,180,90,.6)}
+  .casa.G{color:#f0b070}.casa.T{color:#f0d58a}.casa.P{color:#ffffff}
+  .casa.agora{background:rgba(240,213,138,.35);box-shadow:0 0 14px rgba(240,213,138,.55)}
+  .casa .mao{position:absolute;bottom:2px;font-size:10px;color:var(--perg-f);font-family:'EB Garamond',serif}
+  .casa .ok{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%}
+  .cont{display:grid;gap:4px;font-size:11px;color:var(--perg-f);text-align:center}
+  .legenda{font-size:14px;color:var(--perg-f);margin-top:4px}
+  /* praticar */
+  .ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  select,input[type=range]{font:inherit;color:var(--perg)}
+  select{background:rgba(20,14,48,.9);border:1px solid rgba(217,180,90,.45);border-radius:10px;padding:8px 10px;max-width:100%}
+  input[type=range]{flex:1;min-width:140px;accent-color:#d9b45a}
+  .bpm{font-family:'Cinzel',serif;font-size:22px;color:var(--ouro-claro);min-width:92px}
+  .chk{display:flex;align-items:center;gap:6px;font-size:16px}
+  .chk input{accent-color:#d9b45a;width:18px;height:18px}
+  .pulso{width:54px;height:54px;border-radius:50%;border:2px solid rgba(217,180,90,.5);margin:6px auto;transition:background .05s,box-shadow .05s}
+  .pulso.on{background:#f0d58a;box-shadow:0 0 26px #f0d58a}
+  .pulso.um{background:#ffb070;box-shadow:0 0 30px #ffb070}
+  .placar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:10px}
+  .placar div{padding:8px 2px;border-radius:10px;background:rgba(255,255,255,.05)}
+  .placar b{display:block;font-family:'Cinzel',serif;font-weight:400;font-size:22px}
+  .placar small{font-size:12px;color:var(--perg-f)}
+  .medidor{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+  .medidor i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fd49a,#f0d58a,#f08a7a)}
+  .aviso{border:1px solid rgba(143,212,154,.45);background:rgba(143,212,154,.08);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+  .msg{font-size:17px;margin-top:10px;min-height:1.4em;color:var(--ouro-claro)}
+  footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
+  footer a{color:var(--perg-f)}
+</style>
+</head>
+<body>
+<div class="cosmos"></div><div class="arte"></div>
+<div class="wrap">
+  <div class="topbar"><a href="hub.html">← Árvore da Vida</a><span id="topoProg"></span></div>
+  <div class="crista">♪</div>
+  <h1>Instrumentos do Poder</h1>
+  <div class="sub">o som que abre caminho</div>
+  <div class="abas" role="tablist">
+    <button class="aba on" data-aba="inst">Instrumentos</button>
+    <button class="aba" data-aba="aulas">Aulas de djembe</button>
+    <button class="aba" data-aba="prat">Praticar</button>
+  </div>
+
+  <section id="aba-inst">
+    <div id="instLista">
+      <div class="painel">
+        <p>Tambores, chocalhos, flautas e tigelas acompanham ritos em quase todas as tradições. Aqui cada instrumento aparece com a origem, o modo de tocar e o uso em cada linha. O que vem de livro traz a referência; o que é síntese do próprio app aparece marcado como <i>Leitura do app</i>.</p>
+      </div>
+      <div class="grade-inst" id="gradeInst" style="margin-top:14px"></div>
+    </div>
+    <div id="instDet" class="oculto"></div>
+  </section>
+
+  <section id="aba-aulas" class="oculto">
+    <div id="aulasLista">
+      <div class="painel">
+        <div class="rotulo">Aulas de djembe</div>
+        <p>Um caminho curto, do primeiro toque ao primeiro ritmo tradicional. Cada lição tem um exercício que abre em <i>Praticar</i>, com metrônomo e o ritmo tocando junto.</p>
+        <div class="barra"><i id="barraAulas" style="width:0"></i></div>
+        <div id="listaAulas"></div>
+      </div>
+    </div>
+    <div id="aulaDet" class="oculto"></div>
+  </section>
+
+  <section id="aba-prat" class="oculto">
+    <div class="painel">
+      <div class="rotulo">Praticar</div>
+      <div class="ctrl"><select id="selRitmo" aria-label="Ritmo"></select></div>
+      <div id="infoRitmo" class="legenda"></div>
+      <div id="contagem" class="cont"></div>
+      <div id="gradePrat" class="grade"></div>
+      <div class="legenda">G grave · T tom · P tapa · ponto é pausa · D e E indicam a mão</div>
+      <div class="ctrl"><span class="bpm" id="bpmTxt">80 bpm</span><input type="range" id="bpm" min="40" max="160" step="1" value="80" aria-label="Velocidade"></div>
+      <div class="ctrl">
+        <label class="chk"><input type="checkbox" id="ouveMetro" checked> metrônomo</label>
+        <label class="chk"><input type="checkbox" id="ouveRitmo" checked> ouvir o ritmo</label>
+        <label class="chk"><input type="checkbox" id="contaAntes" checked> 1 compasso de entrada</label>
+      </div>
+      <div class="pulso" id="pulso"></div>
+      <div class="botoes" style="justify-content:center"><button class="btn ouro" id="tocar">Tocar</button></div>
+    </div>
+
+    <div class="painel">
+      <div class="rotulo">Treino de tempo com microfone</div>
+      <p>O app escuta as suas batidas e mostra se caíram no tempo de cada nota do ritmo. Ele julga o tempo, não a qualidade do toque: um grave e um tapa no mesmo instante contam igual.</p>
+      <div class="aviso">O som do microfone é analisado só no seu aparelho. Nada é gravado nem enviado para fora.</div>
+      <p class="nota">Funciona melhor com fone de ouvido. Sem fone, o ajuste inicial mede o som que sai do próprio celular para não confundir com as suas batidas.</p>
+      <div class="botoes"><button class="btn ouro" id="micAtivar">Ativar microfone e ajustar</button><button class="btn" id="micTreinar" disabled>Treinar este ritmo</button><button class="btn oculto" id="micParar">Parar o microfone</button></div>
+      <div class="medidor"><i id="nivel"></i></div>
+      <div class="msg" id="micMsg"></div>
+      <div class="placar oculto" id="placar">
+        <div><b id="pNo" style="color:var(--verde)">0</b><small>no tempo</small></div>
+        <div><b id="pAd" style="color:var(--ambar)">0</b><small>adiantadas</small></div>
+        <div><b id="pAt" style="color:var(--verm)">0</b><small>atrasadas</small></div>
+        <div><b id="pPerdi">0</b><small>não ouvidas</small></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
+</div>
+
+<script>
+const VERSAO='2026.12.13-a';document.getElementById('ver').textContent=VERSAO;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ───────── Instrumentos ───────── */
+const LA='Leitura do app';
+const INSTR=[
+ {id:'tambor',sig:'◎',nome:'Tambor xamânico',tipo:'tambor de moldura',
+  origem:'Aro de madeira coberto de um lado por couro esticado, tocado com uma baqueta acolchoada. Aparece em povos da Sibéria, da Ásia Central, da Escandinávia (sámi) e das Américas, cada um com formas e pinturas próprias.',
+  tocar:'Segure pela trama de trás, deixe o couro livre e bata com a baqueta perto da borda para um som mais aberto, ou no centro para um som mais grave. A batida regular e contínua é a base de quase todo uso ritual.',
+  linhas:[
+   {l:'Xamanismo siberiano',t:'O tambor é descrito como a montaria do xamã na viagem aos outros mundos, e sua pele e seu aro recebem desenhos do cosmos.',f:'ELIADE, Mircea. O xamanismo e as técnicas arcaicas do êxtase. São Paulo: Martins Fontes, 1998, cap. sobre o simbolismo do tambor [conferir página].'},
+   {l:'Xamanismo contemporâneo',t:'A jornada xamânica é feita ao som de uma batida rápida e monótona, por volta de quatro batidas por segundo, que ajuda a sustentar o estado de viagem.',f:'HARNER, Michael. O caminho do xamã. São Paulo: Cultrix [conferir edição e página].'},
+   {l:'Rodas de tambor',t:'Em círculos atuais, o tambor marca o início e o fim do trabalho, acompanha cantos e conduz meditações guiadas.',f:LA}
+  ]},
+ {id:'maraca',sig:'❂',nome:'Maracá',tipo:'chocalho de cabaça',
+  origem:'Cabaça seca com sementes ou pedrinhas dentro, presa a um cabo. Instrumento indígena sul-americano, descrito pelos cronistas que conviveram com os Tupinambá no século XVI.',
+  tocar:'Movimento curto do punho, não do braço. Sacudir em pulso regular, ou girar devagar para um som contínuo.',
+  linhas:[
+   {l:'Povos indígenas do Brasil',t:'Os cronistas descrevem o maracá nas mãos dos pajés, tratado como objeto sagrado pelo qual os espíritos falavam.',f:'STADEN, Hans. Duas viagens ao Brasil (1557) [conferir edição e página]; LÉRY, Jean de. Viagem à terra do Brasil (1578) [conferir edição e página].'},
+   {l:'Ayahuasca',t:'Nos trabalhos com ayahuasca, o maracá marca o ritmo dos hinos e dos ícaros e ajuda a firmar a corrente.',f:LA},
+   {l:'Umbanda',t:'Chocalhos e maracás aparecem nas giras de caboclos, junto dos atabaques, acompanhando os pontos cantados.',f:LA}
+  ]},
+ {id:'djembe',sig:'♪',nome:'Djembe',tipo:'tambor de cálice',
+  origem:'Tambor esculpido num só tronco, em forma de cálice, com pele de cabra presa por cordas. Vem dos povos mandinga (malinké) da África Ocidental, na região do antigo Império do Mali: Guiné, Mali, Costa do Marfim e Burkina Faso.',
+  tocar:'Três toques formam a base: o grave no centro, o tom e o tapa na borda. A aba Aulas de djembe ensina cada um.',
+  linhas:[
+   {l:'Tradição mandinga',t:'Tocado com os dunduns (tambores graves de baqueta) em festas, casamentos, colheitas e ritos de passagem; cada ritmo tem ocasião e dança próprias.',f:'CHARRY, Eric. Mande Music. Chicago: University of Chicago Press, 2000 [conferir página]; KEÏTA, Mamady; BILLMEIER, Uschi. A Life for the Djembé: Traditional Rhythms of the Malinké. Kirchhasel: Arun, 1999 [conferir página].'},
+   {l:'Difusão no mundo',t:'Ganhou o mundo a partir das companhias nacionais de balé da Guiné nos anos 1950 e 1960 e hoje é o tambor de mão mais tocado em oficinas.',f:'CHARRY, Eric. Mande Music, 2000 [conferir página].'},
+   {l:'Rodas e cerimônias atuais',t:'Em rodas de tambor, círculos de cura e encontros xamânicos, o djembe sustenta o pulso coletivo.',f:LA}
+  ]},
+ {id:'atabaque',sig:'✶',nome:'Atabaque',tipo:'tambor de pé',
+  origem:'Tambor alto, de uma pele, afinado por cordas ou cunhas. Chegou ao Brasil com os povos africanos escravizados e se tornou o coração sonoro das religiões afro-brasileiras.',
+  tocar:'Toca-se com as mãos ou com aguidavis (varetas), conforme a nação e a casa. Cada toque chama um orixá ou uma linha.',
+  linhas:[
+   {l:'Candomblé',t:'O trio rum, rumpi e lê conduz os toques; o rum, o maior, dialoga com a dança. Quem toca é o ogã, iniciado para essa função.',f:LA},
+   {l:'Umbanda',t:'Os atabaques sustentam os pontos cantados e a vibração da gira. Em muitas casas, só o ogã consagrado toca os atabaques do terreiro.',f:LA}
+  ]},
+ {id:'tigela',sig:'◌',nome:'Tigela tibetana',tipo:'tigela de metal',
+  origem:'Tigela de liga metálica que soa quando percutida ou friccionada na borda com uma baqueta de madeira. A origem do uso ritual é discutida: o uso atual para meditação e relaxamento é em boa parte moderno.',
+  tocar:'Apoie a tigela na palma aberta, bata de leve na lateral e depois deslize a baqueta pela borda com pressão constante até o som crescer.',
+  linhas:[
+   {l:'Meditação',t:'O som longo serve de âncora para a atenção: ouvir até o som sumir é o exercício.',f:LA},
+   {l:'Terapias sonoras',t:'Usada em práticas de relaxamento e banhos de som. São práticas complementares, sem efeito clínico comprovado.',f:LA}
+  ]},
+ {id:'flauta',sig:'❦',nome:'Flauta nativa',tipo:'flauta de bloco',
+  origem:'Flauta de madeira com duas câmaras e um bloco que dirige o ar, ligada a povos indígenas da América do Norte. Teve renascimento a partir dos anos 1980 com músicos como R. Carlos Nakai.',
+  tocar:'Sopro suave e constante; a afinação pentatônica deixa qualquer sequência de notas soar bem, o que favorece a improvisação.',
+  linhas:[
+   {l:'Povos das planícies',t:'Associada ao cortejo amoroso e à expressão pessoal, tocada sozinha.',f:LA},
+   {l:'Cerimônias atuais',t:'Abre e fecha meditações e rodas, e acompanha momentos de silêncio interior.',f:LA}
+  ]},
+ {id:'didgeridoo',sig:'∿',nome:'Didgeridoo',tipo:'trompa de madeira',
+  origem:'Tronco de eucalipto escavado naturalmente por cupins, dos povos aborígenes do norte da Austrália, em especial os Yolŋu da Terra de Arnhem, onde se chama yidaki.',
+  tocar:'Lábios vibrando soltos no bocal; a respiração circular permite manter o som sem pausa.',
+  linhas:[
+   {l:'Povos aborígenes',t:'Acompanha cantos e danças cerimoniais. Em algumas comunidades há regras sobre quem pode tocar e em que ocasião.',f:'NEUENFELDT, Karl (org.). The Didjeridu: From Arnhem Land to Internet. Sydney: John Libbey, 1997 [conferir página].'},
+   {l:'Rodas e meditação',t:'O zumbido contínuo é usado em meditações e vivências de som.',f:LA}
+  ]},
+ {id:'mbira',sig:'✧',nome:'Mbira',tipo:'lamelofone',
+  origem:'Lâminas de metal sobre uma tábua, tocadas com os polegares, muitas vezes dentro de uma cabaça que amplia o som. Dos povos shona do Zimbábue; a kalimba é uma parente moderna.',
+  tocar:'Os polegares tocam as lâminas para baixo; o indicador direito alcança algumas por baixo. As frases se repetem e se sobrepõem.',
+  linhas:[
+   {l:'Tradição shona',t:'Tocada nas cerimônias bira, que reúnem a família durante a noite para chamar e ouvir os espíritos dos ancestrais.',f:'BERLINER, Paul F. The Soul of Mbira: Music and Traditions of the Shona People of Zimbabwe. Berkeley: University of California Press, 1978 [conferir página].'},
+   {l:'Rodas atuais',t:'A kalimba acompanha meditações e momentos de recolhimento.',f:LA}
+  ]},
+ {id:'pau',sig:'⁂',nome:'Pau de chuva',tipo:'idiofone de sementes',
+  origem:'Tubo seco de cacto com os espinhos virados para dentro e sementes que escorrem ao virar. Associado a povos andinos e do norte do Chile; a ideia de chamar a chuva vem da tradição oral e é pouco documentada.',
+  tocar:'Vire devagar para um som longo de chuva, ou em ângulos curtos para pingos.',
+  linhas:[
+   {l:'Tradições andinas',t:'Ligado à água e à fertilidade da terra.',f:LA},
+   {l:'Rodas e meditação',t:'Marca a passagem entre momentos da cerimônia e convida ao silêncio.',f:LA}
+  ]}
+];
+function listaInst(){
+  $('gradeInst').innerHTML=INSTR.map(x=>`<button class="cartao" data-i="${x.id}"><span class="s">${x.sig}</span><b>${esc(x.nome)}</b><i>${esc(x.tipo)}</i></button>`).join('');
+  $('gradeInst').querySelectorAll('.cartao').forEach(b=>b.onclick=()=>abreInst(b.dataset.i));
+}
+function abreInst(id){
+  const x=INSTR.find(i=>i.id===id);if(!x)return;
+  const refs=[...new Set(x.linhas.map(l=>l.f).filter(f=>f!==LA))];
+  $('instDet').innerHTML=`<button class="voltar" id="instVolta">← todos os instrumentos</button>
+   <div class="painel"><img class="foto" src="instr-art/${x.id}.jpg" alt="" onerror="this.remove()">
+   <div class="rotulo">${esc(x.tipo)}</div><h2>${x.sig} ${esc(x.nome)}</h2>
+   <h3>Origem</h3><p>${esc(x.origem)}</p><h3>Como se toca</h3><p>${esc(x.tocar)}</p>
+   ${x.id==='djembe'?'<div class="botoes"><button class="btn ouro" id="irAulas">Ir para as aulas</button></div>':''}</div>
+   <div class="painel"><div class="rotulo">Nas linhas</div>
+   ${x.linhas.map(l=>`<div class="linha"><b>${esc(l.l)}</b><p>${esc(l.t)}</p><span class="selo">${l.f===LA?LA:'com fonte'}</span></div>`).join('')}</div>
+   ${refs.length?`<div class="painel"><div class="rotulo">Fontes</div><ul class="fontes">${refs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}`;
+  $('instLista').classList.add('oculto');$('instDet').classList.remove('oculto');scrollTo(0,0);
+  $('instVolta').onclick=()=>{$('instDet').classList.add('oculto');$('instLista').classList.remove('oculto');};
+  if($('irAulas'))$('irAulas').onclick=()=>mostraAba('aulas');
+}
+
+/* ───────── Ritmos ───────── */
+// cada casa: G grave, T tom, P tapa, . pausa. "maos" opcional (D/E). "passo" = casas por tempo do metrônomo.
+const RITMOS={
+ pulso:{nome:'Pulso grave',passo:2,notas:'G.G.G.G.',maos:'D.E.D.E.',bpm:60},
+ tons:{nome:'Tons alternados',passo:2,notas:'TTTTTTTT',maos:'DEDEDEDE',bpm:66},
+ tapas:{nome:'Tapas alternados',passo:2,notas:'PPPPPPPP',maos:'DEDEDEDE',bpm:60},
+ gtt:{nome:'Grave e dois tons',passo:2,notas:'GTTGTTGT',maos:'DEDEDEDE',bpm:66},
+ mistura:{nome:'Os três toques',passo:2,notas:'G.T.P.T.',maos:'D.E.D.E.',bpm:60},
+ pata:{nome:'Pa Ta go do',passo:4,notas:'PTTTPT..PTTTPT..',maos:'DEDEDE..DEDEDE..',bpm:60,fonte:'Exercício de iniciação descrito em djemberhythms.com, lição “Rhythm Notation and Djembe Rhythms for Beginners”.'},
+ kuku:{nome:'Kuku, acompanhamento 1',passo:2,notas:'G.TTP.TT',maos:'D.DEE.DE',bpm:90,fonte:'Acompanhamento 1 na forma em que costuma ser ensinado em oficinas. KEÏTA; BILLMEIER, A Life for the Djembé, 1999 [conferir página].'}
+};
+
+/* ───────── Aulas ───────── */
+const AULAS=[
+ {id:'a1',t:'O djembe e a postura',r:'Sentar, inclinar e respirar',html:`<p>Sente na ponta da cadeira, com o djembe entre os joelhos e levemente inclinado para a frente, para que o som saia pela boca de baixo. Se tocar em pé, use a alça e deixe o tambor na altura do quadril.</p><p>Tire anéis e relógio. Ombros soltos, cotovelos afastados do corpo, mãos caindo pelo peso do braço, não pela força do punho.</p><p>Antes de tocar, aqueça abrindo e fechando as mãos e girando os punhos. O djembe é alto: se tocar muito tempo em lugar fechado, use protetor auricular.</p>`},
+ {id:'a2',t:'O grave',r:'G · mão espalmada no centro',toque:'G',html:`<p>A mão inteira, plana, cai no centro da pele e sai logo, como se a pele estivesse quente. O som é profundo e sai por baixo do tambor.</p><p>Erro comum: deixar a mão apoiada depois da batida, o que abafa o som.</p>`,ex:'pulso'},
+ {id:'a3',t:'O tom',r:'T · dedos juntos na borda',toque:'T',html:`<p>A base dos dedos encosta na borda e os quatro dedos, juntos e esticados, batem na pele. O polegar fica para fora. O som é redondo e cheio.</p><p>Alterne as mãos: direita, esquerda, sempre no mesmo volume.</p>`,ex:'tons'},
+ {id:'a4',t:'O tapa',r:'P · dedos soltos estalando',toque:'P',html:`<p>A mão chega um pouco mais para dentro da borda, com os dedos relaxados e levemente abertos, que estalam na pele como um chicote. O som é agudo e seco.</p><p>O tapa sai da soltura, não da força. Se doer, a mão está dura.</p>`,ex:'tapas'},
+ {id:'a5',t:'Lendo a grade',r:'Casas, tempos e pausas',html:`<p>Cada ritmo aparece numa fila de casas. As casas com borda mais forte são os tempos, onde cai o clique do metrônomo; as outras ficam entre eles. Conte em voz alta: <i>1 e 2 e 3 e 4 e</i>.</p><p>Na casa vai a letra do toque (G, T ou P) e embaixo a mão (D ou E). O ponto é pausa: a mão espera no ar.</p>`,ex:'gtt'},
+ {id:'a6',t:'Os três toques juntos',r:'Grave, tom e tapa num mesmo compasso',html:`<p>Agora as três vozes se encontram. Comece devagar, a 50 ou 60 bpm, e só suba a velocidade quando conseguir tocar quatro voltas seguidas sem errar.</p>`,ex:'mistura'},
+ {id:'a7',t:'Pa Ta go do',r:'Frase de iniciação com pausa',html:`<p>Uma frase de iniciação que se diz enquanto toca: <i>Pa Ta go do, Pa Ta</i>, e silêncio. Tapa, tom, tom, tom, tapa, tom, pausa. Falar ajuda a fixar o desenho do ritmo.</p>`,ex:'pata'},
+ {id:'a8',t:'Kuku',r:'Primeiro ritmo tradicional',html:`<p>Kuku é um ritmo festivo da Guiné. Conta-se que as mulheres o dançavam ao voltar da pesca. O acompanhamento 1 cabe num compasso e se repete: grave, pausa, dois tons, tapa, pausa, dois tons.</p><p>Toque junto com o metrônomo até o ritmo ficar no corpo. Depois desligue o som do ritmo e toque sozinho só com o clique.</p>`,ex:'kuku'}
+];
+const PKEY='instrumentos_aulas_v1';
+const feitas=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'[]')}catch(e){return[]}};
+function marca(id,v){const f=feitas().filter(x=>x!==id);if(v)f.push(id);try{localStorage.setItem(PKEY,JSON.stringify(f))}catch(e){}listaAulas();}
+function listaAulas(){
+  const f=feitas();
+  $('listaAulas').innerHTML=AULAS.map((a,i)=>`<button class="licao${f.includes(a.id)?' feita':''}" data-a="${a.id}"><span class="n">${f.includes(a.id)?'✓':i+1}</span><span><b>${esc(a.t)}</b><small>${esc(a.r)}</small></span></button>`).join('');
+  $('listaAulas').querySelectorAll('.licao').forEach(b=>b.onclick=()=>abreAula(b.dataset.a));
+  const p=Math.round(100*f.filter(id=>AULAS.some(a=>a.id===id)).length/AULAS.length);
+  $('barraAulas').style.width=p+'%';$('topoProg').textContent=p?`aulas ${p}%`:'';
+}
+const SVGTOQUE={
+ G:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#3a2614" stroke="#d9b45a" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#e9d6ae"/><ellipse cx="60" cy="62" rx="20" ry="26" fill="#c98a5a" opacity=".9"/><circle cx="60" cy="60" r="12" fill="none" stroke="#7a3d14" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+ T:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#3a2614" stroke="#d9b45a" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#e9d6ae"/><rect x="44" y="76" width="32" height="30" rx="8" fill="#c98a5a"/><rect x="45" y="62" width="30" height="18" rx="6" fill="#d89b6a"/></svg>',
+ P:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#3a2614" stroke="#d9b45a" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#e9d6ae"/><rect x="45" y="80" width="30" height="26" rx="8" fill="#c98a5a"/><g fill="#d89b6a"><rect x="42" y="58" width="7" height="24" rx="3" transform="rotate(-10 45 80)"/><rect x="51" y="55" width="7" height="26" rx="3"/><rect x="60" y="55" width="7" height="26" rx="3"/><rect x="69" y="58" width="7" height="24" rx="3" transform="rotate(10 72 80)"/></g></svg>'
+};
+const NOMET={G:'Grave',T:'Tom',P:'Tapa'};
+function abreAula(id){
+  const i=AULAS.findIndex(a=>a.id===id),a=AULAS[i];const f=feitas().includes(id);
+  const r=a.ex&&RITMOS[a.ex];
+  $('aulaDet').innerHTML=`<button class="voltar" id="aulaVolta">← todas as aulas</button>
+   <div class="painel"><div class="rotulo">Lição ${i+1} de ${AULAS.length}</div><h2>${esc(a.t)}</h2>${a.html}
+   ${a.toque?`<div class="toques">${['G','T','P'].map(k=>`<div class="toque" style="${k===a.toque?'border-color:#f0d58a':'opacity:.55'}">${SVGTOQUE[k]}<b>${NOMET[k]}</b><button class="btn" data-ouve="${k}">ouvir</button></div>`).join('')}</div>`:''}
+   ${r?`<h3>Exercício: ${esc(r.nome)}</h3><div class="grade" id="gradeAula"></div>${r.fonte?`<p class="nota">${esc(r.fonte)}</p>`:''}`:''}
+   <div class="botoes">${r?'<button class="btn ouro" id="aulaPrat">Praticar este exercício</button>':''}<button class="btn" id="aulaFeita">${f?'Desmarcar':'Marcar como feita'}</button>${i<AULAS.length-1?'<button class="btn" id="aulaProx">Próxima lição →</button>':''}</div></div>`;
+  if(r)desenhaGrade($('gradeAula'),r);
+  $('aulasLista').classList.add('oculto');$('aulaDet').classList.remove('oculto');scrollTo(0,0);
+  $('aulaVolta').onclick=()=>{$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');};
+  $('aulaFeita').onclick=()=>{marca(id,!f);abreAula(id);};
+  if($('aulaProx'))$('aulaProx').onclick=()=>abreAula(AULAS[i+1].id);
+  if($('aulaPrat'))$('aulaPrat').onclick=()=>{escolheRitmo(a.ex);mostraAba('prat');};
+  $('aulaDet').querySelectorAll('[data-ouve]').forEach(b=>b.onclick=()=>{garanteAudio();som(b.dataset.ouve,ctx.currentTime+.02);});
+}
+
+/* ───────── Grade ───────── */
+function desenhaGrade(el,r){
+  const n=r.notas.length;el.style.gridTemplateColumns=`repeat(${n},1fr)`;
+  el.innerHTML=[...r.notas].map((c,k)=>`<div class="casa ${c!=='.'?c:''}${k%r.passo===0?' tempo':''}" data-k="${k}">${c==='.'?'·':c}${r.maos&&r.maos[k]!=='.'?`<span class="mao">${r.maos[k]}</span>`:''}<span class="ok"></span></div>`).join('');
+}
+function contagem(r){
+  const n=r.notas.length;const el=$('contagem');el.style.gridTemplateColumns=`repeat(${n},1fr)`;
+  el.innerHTML=Array.from({length:n},(_,k)=>`<span>${k%r.passo===0?(k/r.passo+1):(r.passo===4?['','·','e','·'][k%4]:'e')}</span>`).join('');
+}
+
+/* ───────── Áudio ───────── */
+let ctx=null,mestre=null;
+function garanteAudio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();mestre=ctx.createGain();mestre.gain.value=.9;mestre.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();}
+let ruidoBuf=null;
+function ruido(){if(ruidoBuf)return ruidoBuf;const b=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return ruidoBuf=b;}
+function env(g,t,pico,dur){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pico,t+.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);}
+function osc(tipo,f0,f1,t,pico,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);env(g,t,pico,dur);o.connect(g).connect(mestre);o.start(t);o.stop(t+dur+.02);}
+function chiado(fq,q,t,pico,dur,tipo='bandpass'){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=ruido();f.type=tipo;f.frequency.value=fq;f.Q.value=q;env(g,t,pico,dur);s.connect(f).connect(g).connect(mestre);s.start(t);s.stop(t+dur+.02);}
+function som(k,t){
+  if(k==='G'){osc('sine',110,58,t,.95,.42);chiado(180,.8,t,.35,.08,'lowpass');}
+  else if(k==='T'){osc('sine',330,250,t,.55,.2);osc('triangle',520,430,t,.18,.1);chiado(900,1.2,t,.22,.05);}
+  else if(k==='P'){chiado(2600,.9,t,.75,.09);chiado(5200,.7,t,.25,.05,'highpass');osc('sine',420,360,t,.22,.06);}
+  else if(k==='C1'){osc('square',2000,2000,t,.22,.03);}
+  else if(k==='C'){osc('square',1400,1400,t,.15,.025);}
+}
+
+/* ───────── Praticar ───────── */
+let ritmo='pulso',tocando=false,proxT=0,proxK=0,timer=null,fila=[],entrada=0,volta=0;
+const sel=$('selRitmo');
+sel.innerHTML=Object.entries(RITMOS).map(([k,r])=>`<option value="${k}">${esc(r.nome)}</option>`).join('');
+sel.onchange=()=>escolheRitmo(sel.value);
+function escolheRitmo(k){if(tocando)para();ritmo=k;sel.value=k;const r=RITMOS[k];desenhaGrade($('gradePrat'),r);contagem(r);
+  $('bpm').value=r.bpm;$('bpmTxt').textContent=r.bpm+' bpm';
+  $('infoRitmo').textContent=(r.passo===4?'4 casas por tempo':'2 casas por tempo')+(r.fonte?' · '+r.fonte:'');}
+$('bpm').oninput=()=>{$('bpmTxt').textContent=$('bpm').value+' bpm';};
+const dCasa=()=>60/(+$('bpm').value)/RITMOS[ritmo].passo;
+function agenda(){
+  const r=RITMOS[ritmo],n=r.notas.length;
+  while(proxT<ctx.currentTime+.14){
+    const k=proxK%n,emEntrada=proxK<entrada;
+    if(k%r.passo===0&&($('ouveMetro').checked||emEntrada))som(k===0?'C1':'C',proxT);
+    if(!emEntrada&&$('ouveRitmo').checked&&r.notas[k]!=='.'&&!(mic.treino&&!mic.ouveRitmo))som(r.notas[k],proxT);
+    fila.push({t:proxT,k,emEntrada,tempo:k%r.passo===0,um:k===0});
+    if(mic.treino&&!emEntrada&&r.notas[k]!=='.')mic.alvos.push({t:proxT,k,ok:null});
+    proxT+=dCasa();proxK++;
+  }
+}
+function toca(){garanteAudio();const r=RITMOS[ritmo];tocando=true;fila=[];proxK=0;entrada=$('contaAntes').checked?r.notas.length:0;
+  if(entrada&&r.notas.length/r.passo<4)entrada=r.passo*4;
+  proxT=ctx.currentTime+.12;agenda();timer=setInterval(agenda,25);$('tocar').textContent='Parar';$('tocar').classList.remove('ouro');requestAnimationFrame(quadro);}
+function para(){tocando=false;clearInterval(timer);$('tocar').textContent='Tocar';$('tocar').classList.add('ouro');
+  document.querySelectorAll('#gradePrat .casa.agora').forEach(c=>c.classList.remove('agora'));$('pulso').className='pulso';if(mic.treino)fimTreino();}
+$('tocar').onclick=()=>tocando?para():toca();
+function quadro(){
+  if(!tocando)return;const agora=ctx.currentTime;
+  while(fila.length&&fila[0].t<=agora){const e=fila.shift();
+    const cs=$('gradePrat').children;for(const c of cs)c.classList.remove('agora');
+    if(!e.emEntrada&&cs[e.k])cs[e.k].classList.add('agora');
+    if(e.tempo){$('pulso').className='pulso '+(e.um?'um':'on');setTimeout(()=>{$('pulso').className='pulso';},90);}
+  }
+  if(mic.treino)avaliaPerdidas();
+  requestAnimationFrame(quadro);
+}
+
+/* ───────── Microfone ───────── */
+const mic={st:null,no:null,on:false,lat:0,limiar:.02,treino:false,alvos:[],ouveRitmo:false,eventos:[],calib:null};
+const WORKLET=`class Batidas extends AudioWorkletProcessor{constructor(){super();this.med=1e-4;this.ult=-1;this.lim=.02;this.n=0;this.port.onmessage=e=>{if(e.data.lim!=null)this.lim=e.data.lim;};}
+process(ins){const c=ins[0]&&ins[0][0];if(!c)return true;let s=0,pk=0;for(let i=0;i<c.length;i++){const v=c[i]*c[i];s+=v;if(v>pk)pk=v;}const e=Math.sqrt(s/c.length);
+const t=currentTime;if(e>this.lim&&e>this.med*3.2&&t-this.ult>.085){this.ult=t;this.port.postMessage({t,e});}
+this.med=this.med*.97+e*.03;if(++this.n%8===0)this.port.postMessage({nivel:e});return true;}}
+registerProcessor('batidas',Batidas);`;
+async function ativaMic(){
+  garanteAudio();if(tocando)para();
+  $('micMsg').textContent='Pedindo permissão do microfone…';
+  try{mic.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});}
+  catch(e){$('micMsg').textContent='Sem acesso ao microfone. Libere a permissão no navegador e tente de novo.';return;}
+  const src=ctx.createMediaStreamSource(mic.st);
+  try{const url=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));await ctx.audioWorklet.addModule(url);
+    mic.no=new AudioWorkletNode(ctx,'batidas');src.connect(mic.no);const mudo=ctx.createGain();mudo.gain.value=0;mic.no.connect(mudo).connect(ctx.destination);
+    mic.no.port.onmessage=e=>{if(e.data.nivel!=null){$('nivel').style.width=Math.min(100,e.data.nivel*400)+'%';return;}batida(e.data.t,e.data.e);};
+  }catch(e){$('micMsg').textContent='Este navegador não permite a análise do microfone. Tente no Chrome atualizado.';paraMic();return;}
+  mic.on=true;$('micAtivar').classList.add('oculto');$('micParar').classList.remove('oculto');
+  await calibra();
+}
+function paraMic(){if(mic.st)mic.st.getTracks().forEach(t=>t.stop());mic.st=null;if(mic.no){mic.no.disconnect();mic.no=null;}mic.on=false;
+  if(mic.treino)fimTreino();$('micAtivar').classList.remove('oculto');$('micParar').classList.add('oculto');$('micTreinar').disabled=true;$('nivel').style.width='0';$('micMsg').textContent='Microfone desligado.';}
+$('micAtivar').onclick=ativaMic;$('micParar').onclick=paraMic;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function batida(t,e){if(mic.calib){mic.calib.push({t,e});return;}if(mic.treino)registra(t);}
+async function calibra(){
+  // 1) silêncio com 4 cliques: mede o som que o próprio aparelho devolve ao microfone
+  mic.no.port.postMessage({lim:.004});
+  $('micMsg').textContent='Ajuste 1 de 2: fique em silêncio enquanto o app toca 4 cliques.';await espera(1300);
+  mic.calib=[];let t0=ctx.currentTime+.3;for(let i=0;i<4;i++)som('C1',t0+i*.6);await espera(2900);
+  const eco=mic.calib.reduce((m,x)=>Math.max(m,x.e),0);mic.calib=null;
+  mic.limiar=Math.max(.02,eco*2.2);mic.no.port.postMessage({lim:mic.limiar});
+  // 2) oito graves junto com o clique: mede o atraso do aparelho
+  $('micMsg').textContent='Ajuste 2 de 2: toque um grave junto com cada um dos 8 cliques.';await espera(1500);
+  mic.calib=[];t0=ctx.currentTime+.4;const cl=[];for(let i=0;i<8;i++){cl.push(t0+i*.75);som(i%4===0?'C1':'C',t0+i*.75);}await espera(6800);
+  const difs=[];for(const c of cl){let m=null;for(const x of mic.calib){const d=x.t-c;if(d>-.2&&d<.35&&(m===null||Math.abs(d-.08)<Math.abs(m-.08)))m=d;}if(m!==null)difs.push(m);}
+  mic.calib=null;
+  if(difs.length<4){$('micMsg').textContent='Não ouvi as batidas o bastante. Toque mais perto do celular e tente de novo.';mic.lat=0;$('micAtivar').classList.remove('oculto');$('micAtivar').textContent='Ajustar de novo';return;}
+  difs.sort((a,b)=>a-b);mic.lat=difs[Math.floor(difs.length/2)];
+  $('micMsg').textContent=`Pronto. Ouvi ${difs.length} de 8 batidas. Agora escolha o ritmo e toque “Treinar este ritmo”.`;
+  $('micTreinar').disabled=false;$('micAtivar').classList.remove('oculto');$('micAtivar').textContent='Ajustar de novo';
+}
+let placar={no:0,ad:0,at:0,pe:0};
+function janela(){return Math.min(.07,dCasa()*.3);}
+function registra(t){
+  const tc=t-mic.lat;let best=null,bd=1;
+  for(const a of mic.alvos){if(a.ok!==null)continue;const d=tc-a.t;if(Math.abs(d)<bd&&Math.abs(d)<dCasa()*.5){bd=Math.abs(d);best=a;}}
+  if(!best)return;const d=tc-best.t,j=janela();
+  best.ok=Math.abs(d)<=j?'no':(d<0?'ad':'at');placar[best.ok]++;pinta(best.k,best.ok);atualizaPlacar(d);
+}
+function avaliaPerdidas(){const lim=ctx.currentTime-mic.lat-dCasa()*.5;for(const a of mic.alvos){if(a.ok===null&&a.t<lim){a.ok='pe';placar.pe++;pinta(a.k,'pe');atualizaPlacar();}}
+  mic.alvos=mic.alvos.filter(a=>a.ok===null||a.t>ctx.currentTime-4);}
+function pinta(k,s){const c=$('gradePrat').children[k];if(!c)return;const o=c.querySelector('.ok');o.style.background={no:'#8fd49a',ad:'#f0c060',at:'#f08a7a',pe:'rgba(255,255,255,.25)'}[s];}
+function atualizaPlacar(d){$('pNo').textContent=placar.no;$('pAd').textContent=placar.ad;$('pAt').textContent=placar.at;$('pPerdi').textContent=placar.pe;
+  const tot=placar.no+placar.ad+placar.at+placar.pe;if(tot)$('micMsg').textContent=`${Math.round(100*placar.no/tot)}% das notas no tempo`+(d!=null?` · última ${d<0?'adiantada':'atrasada'} ${Math.abs(Math.round(d*1000))} ms`:'');}
+$('micTreinar').onclick=()=>{
+  if(mic.treino){para();return;}
+  placar={no:0,ad:0,at:0,pe:0};atualizaPlacar();$('placar').classList.remove('oculto');
+  mic.treino=true;mic.alvos=[];mic.ouveRitmo=false;$('micTreinar').textContent='Encerrar treino';
+  $('micMsg').textContent='Ouça o compasso de entrada e comece no 1. O app toca só o metrônomo para não confundir com as suas batidas.';
+  $('contaAntes').checked=true;document.querySelectorAll('#gradePrat .ok').forEach(o=>o.style.background='');toca();scrollTo({top:$('gradePrat').getBoundingClientRect().top+scrollY-120,behavior:'smooth'});
+};
+function fimTreino(){mic.treino=false;mic.alvos=[];$('micTreinar').textContent='Treinar este ritmo';
+  const tot=placar.no+placar.ad+placar.at+placar.pe;if(tot)$('micMsg').textContent=`Treino encerrado: ${Math.round(100*placar.no/tot)}% das ${tot} notas no tempo.`;}
+
+/* ───────── Abas ───────── */
+function mostraAba(a){document.querySelectorAll('.aba').forEach(b=>b.classList.toggle('on',b.dataset.aba===a));
+  ['inst','aulas','prat'].forEach(x=>$('aba-'+x).classList.toggle('oculto',x!==a));
+  if(a!=='prat'&&tocando)para();scrollTo(0,0);try{history.replaceState(null,'','#'+a);}catch(e){}}
+document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>mostraAba(b.dataset.aba));
+listaInst();listaAulas();escolheRitmo('pulso');
+if(['aulas','prat'].includes(location.hash.slice(1)))mostraAba(location.hash.slice(1));
+</script>
+</body>
+</html>
