@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-g" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-g" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-h" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-h" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -150,7 +150,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 <div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-g</span></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.13-h</span></div>
 </div>
 
 
@@ -181,9 +181,9 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='2026.12.13-g';
+const VERSAO='2026.12.13-h';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VKEY='arvore_visitados_v1';
+const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
 const marcaVis=h=>{try{const v=getVis();if(v.indexOf(h)<0){v.push(h);localStorage.setItem(VKEY,JSON.stringify(v));}}catch(e){}};
 
@@ -390,6 +390,9 @@ async function monta(){
   requestAnimationFrame(frame);
 }
 monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
+
+{const rb=document.getElementById('recomeca');if(rb)rb.addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem(VKEY);}catch(_){}
+  rots.forEach(r=>r.classList.remove('visitado'));chips.forEach(c=>c.classList.remove('visitado'));rb.textContent='caminho recomeçado';setTimeout(()=>{rb.textContent='recomeçar o caminho';},2500);});}
 
 </script>
 </body>
