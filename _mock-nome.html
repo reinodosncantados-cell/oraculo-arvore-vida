@@ -160,7 +160,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 
 <script>
 const c=document.getElementById('carta');const im=new Image();im.src='hub-art/arvore14.jpg';im.style.cssText='position:absolute;inset:0;width:100%;height:100%';c.prepend(im);
-const q=new URLSearchParams(location.search);const n=document.getElementById('nomeFruto');n.querySelector('.nt').textContent=q.get('t')||'☉  Oráculo da Árvore';n.querySelector('.nd').textContent=q.get('d')||'Pergunte e receba uma carta';n.classList.add('on');
+const q=new URLSearchParams(location.search);const n=document.getElementById('nomeFruto');n.querySelector('.nt').textContent=q.get('t')||'☉  Oráculo da Árvore';n.querySelector('.nd').textContent=q.get('d')||'Pergunte e receba uma carta';n.classList.add('on');document.getElementById('veu').remove();
 </script>
 </body>
 </html>
