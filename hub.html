@@ -101,6 +101,10 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 @keyframes respira{from{transform:scale(1) translate(0,0)}to{transform:scale(1.06) translate(-1%,1%)}}
 .estrelas{z-index:0;opacity:.8}
 .cena{cursor:crosshair}
+.ouro{position:fixed;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;z-index:20;pointer-events:none;
+  background:radial-gradient(circle,#fffaf0 0%,#fff1c4 22%,#f0d58a 45%,#d9a842 66%,rgba(217,168,66,0) 72%);
+  transform:scale(0);opacity:0;transition:transform 1s cubic-bezier(.55,0,.85,.4),opacity .35s}
+.ouro.on{transform:scale(60);opacity:1}
 .credito{line-height:1.45}.credito .outras{font-size:10.5px;opacity:.75}
 .trilha{padding-bottom:calc(42px + env(safe-area-inset-bottom))}
 @media (min-aspect-ratio:11/10) and (min-width:980px){.topo{left:clamp(14px,4vw,64px);right:auto;text-align:left;padding-top:calc(22px + env(safe-area-inset-top))}
@@ -180,12 +184,12 @@ precision highp float;
 precision mediump float;
 #endif
 
-uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec4 uCard;uniform vec4 uLuz[16];
+uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec4 uCard;uniform mat3 uH;uniform vec2 uTilt;uniform vec4 uLuz[16];
 uniform vec3 uFr[15];uniform float uRf,uT;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
-  vec2 uv=(p-uCard.xy)/uCard.zw;
+  vec3 hh=uH*vec3(p,1.);vec2 uv=hh.xy/hh.z;
   float dentro=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
   vec3 warm=vec3(1.,.8,.48);
   float acc=0.,accS=0.,halo=0.;
@@ -213,6 +217,9 @@ void main(){
   c*=1.+.32*tw*ceu*smoothstep(.45,.85,lu);
   // raios de luz atrás da copa respiram devagar
   vec2 q=(uv-vec2(.5,.29))*vec2(1.,1.8);c+=base*.10*(.5+.5*sin(uT*.6))*exp(-dot(q,q)*28.)*ceu;
+  // reflexo que corre pelo dourado quando a carta inclina
+  float banda=exp(-pow(uv.x*.8+uv.y*.6-(.7+uTilt.x*3.2+uTilt.y*2.4),2.)*22.);
+  c+=warm*banda*.16*smoothstep(.35,.8,lu)*(1.-ceu*.6)*min(1.,length(uTilt)*9.);
   // luz do dedo realçando o relevo
   c=c*(1.+acc*1.15*warm)+accS*.6*warm+halo*(.04+.05*ceu)*warm;
   // frutos acesos
@@ -227,7 +234,7 @@ function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShade
 let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');gl.useProgram(prog);}catch(e){console.error(e);location.replace('hub2d.html');throw e;}
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const aLoc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
-const U={};['uArte','uRel','uRes','uCard','uRf','uT'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');
+const U={};['uArte','uRel','uRes','uCard','uRf','uT','uH','uTilt'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');
 function textura(img,un){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(gl.TEXTURE_2D,t);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));
@@ -238,7 +245,7 @@ const carrega=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);
 const vis=getVis();
 const rots=FRUTOS.map((f,i)=>{const r=document.createElement('div');r.className='rot'+(vis.includes(f.href)?' visitado':'');r.textContent=f.curto;rotulos.appendChild(r);return r;});
 const chips=FRUTOS.map((f,i)=>{const b=document.createElement('button');b.className='chip'+(vis.includes(f.href)?' visitado':'');
-  const s=document.createElement('b');s.textContent=f.sig;b.append(s,document.createTextNode(f.curto));b.onclick=()=>{acorda(i,1.2);focar(i);};
+  const s=document.createElement('b');s.textContent=f.sig;b.append(s,document.createTextNode(f.curto));b.onclick=()=>{acorda(i,1.2);mergulhar(i);};
   trilha.appendChild(b);return b;});
 
 // ---------- enquadramento ----------
@@ -260,7 +267,19 @@ function cardFoco(i){
   const w=cardBase.w*s,h=cardBase.h*s,fx=POS[i][0]/IW*w,fy=POS[i][1]/IH*h;
   return{x:VW/2-fx,y:Math.max(10,util*.5)-fy,w,h};
 }
-const naTela=i=>[card.x+POS[i][0]/IW*card.w,card.y+POS[i][1]/IH*card.h];
+const tilt={x:0,y:0};let HM=[1,0,0,0,1,0,0,0,1];
+function quadro(){ // cantos da carta inclinada (poucos graus) em perspectiva
+  const cx=card.x+card.w/2,cy=card.y+card.h/2,D=2.6*Math.max(card.w,card.h),ry=tilt.x,rx=tilt.y;
+  const pt=(u,v)=>{const X=(u-.5)*card.w,Y=(v-.5)*card.h;const X1=X*Math.cos(ry),Z1=X*Math.sin(ry);const Y2=Y*Math.cos(rx),Z2=Z1+Y*Math.sin(rx);const f=D/(D+Z2);return[cx+X1*f,cy+Y2*f];};
+  const[p0,p1,p2,p3]=[pt(0,0),pt(1,0),pt(1,1),pt(0,1)];
+  const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1];
+  const den=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/den,h=(dx1*dy3-dx3*dy1)/den;
+  HM=[p1[0]-p0[0]+g*p1[0],p3[0]-p0[0]+h*p3[0],p0[0],p1[1]-p0[1]+g*p1[1],p3[1]-p0[1]+h*p3[1],p0[1],g,h,1];
+}
+function inversa(m){const[a,b,c,d,e,f,g,h,i]=m;const A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C;
+  return[A/det,-(b*i-c*h)/det,(b*f-c*e)/det,B/det,(a*i-c*g)/det,-(a*f-c*d)/det,C/det,-(a*h-b*g)/det,(a*e-b*d)/det];}
+const projeta=(u,v)=>{const m=HM,w=m[6]*u+m[7]*v+m[8];return[(m[0]*u+m[1]*v+m[2])/w,(m[3]*u+m[4]*v+m[5])/w];};
+const naTela=i=>projeta(POS[i][0]/IW,POS[i][1]/IH);
 const naArte=(x,y)=>[(x-card.x)/card.w*IW,(y-card.y)/card.h*IH];
 
 // ---------- luz e frutos ----------
@@ -273,6 +292,21 @@ function addRastro(x,y){const u=rastro[rastro.length-1];if(!u||Math.hypot(u.x-x,
 
 // ---------- estados ----------
 let modo='intro',foco=-1,ultimaAcao=performance.now();
+const ouro=document.createElement('div');ouro.className='ouro';document.body.appendChild(ouro);
+let mg=null; // {i,t0,de}
+const easeIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+function mergulhar(i){
+  if(mg)return;if(modo==='intro')fimIntro(true);
+  modo='mergulho';foco=i;mg={i,t0:performance.now(),de:{...card}};acorda(i,1.4);
+  topo.classList.add('oculto');trilha.classList.add('oculto');dica.classList.add('oculto');rots.forEach(r=>r.classList.remove('on'));
+  const S=reduz?1:5.5,w=cardBase.w*S,h=cardBase.h*S;
+  Object.assign(alvoCard,{x:VW/2-POS[i][0]/IW*w,y:VH*.46-POS[i][1]/IH*h,w,h});
+  const f=FRUTOS[i];marcaVis(f.href);rots[i].classList.add('visitado');chips[i].classList.add('visitado');
+  setTimeout(()=>{ouro.style.left=(VW/2)+'px';ouro.style.top=(VH*.46)+'px';ouro.classList.add('on');},reduz?0:850);
+  setTimeout(()=>{location.href=f.href;},reduz?500:1900);
+}
+addEventListener('pageshow',e=>{if(!mg&&!e.persisted)return;mg=null;ouro.classList.remove('on');modo='livre';foco=-1;
+  topo.classList.remove('oculto');trilha.classList.remove('oculto');Object.assign(alvoCard,cardBase);Object.assign(card,cardBase);ultimaAcao=performance.now();});
 function focar(i){
   if(modo==='intro')fimIntro(true);
   modo='foco';foco=i;topo.classList.add('oculto');trilha.classList.add('oculto');dica.classList.add('oculto');
@@ -311,7 +345,7 @@ cena.addEventListener('pointermove',e=>{
 function solta(e){if(!baixo)return;const b=baixo;baixo=null;cursor.alvo=e.pointerType==='mouse'?.85:0;
   if(b.mov<14&&performance.now()-b.t<500){let m=-1,md=1e9;const r=Math.max(RF/IW*card.w*1.5,24);
     for(let i=0;i<POS.length;i++){const[fx,fy]=naTela(i),d=Math.hypot(fx-e.clientX,fy-e.clientY);if(d<r&&d<md){md=d;m=i;}}
-    if(m>=0)focar(m);else if(modo==='foco')voltar();}}
+    if(m>=0)mergulhar(m);}}
 cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',solta);
 cena.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!baixo)cursor.alvo=0;});
 
@@ -321,13 +355,21 @@ let tAnt=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-tAnt)/1000);tAnt=now;
   // cartão desliza até o alvo
-  const k=1-Math.exp(-dt*(reduz?60:5.5));for(const c of['x','y','w','h'])card[c]+=(alvoCard[c]-card[c])*k;
+  const k=1-Math.exp(-dt*(reduz?60:5.5));if(mg){const p=easeIO(Math.min(1,(now-mg.t0)/(reduz?1:1500)));for(const c of['x','y','w','h'])card[c]=mg.de[c]+(alvoCard[c]-mg.de[c])*p;}
+  else for(const c of['x','y','w','h'])card[c]+=(alvoCard[c]-card[c])*k;
+  // a carta inclina alguns graus para o lado do dedo
+  {let ax=0,ay=0;const ativo=(baixo||cursor.alvo>.5)&&!mg&&modo!=='intro';
+   if(ativo){ax=Math.max(-1,Math.min(1,(cursor.x-(card.x+card.w/2))/(card.w/2)))*.13;ay=Math.max(-1,Math.min(1,(cursor.y-(card.y+card.h/2))/(card.h/2)))*.09;}
+   else if(!mg&&!reduz){ax=Math.sin(now/2600)*.018;ay=Math.cos(now/3300)*.012;}
+   const kt=1-Math.exp(-dt*(ativo?7:2.5));tilt.x+=(ax-tilt.x)*kt;tilt.y+=(ay-tilt.y)*kt;}
+  quadro();
   // intro: a luz nasce na semente e sobe pelo tronco acendendo os frutos
   if(modo==='intro'){const f=DUR?Math.min(1,(now-t0Intro)/DUR):1;const[ax,ay]=noPercurso(f);const x=card.x+ax/IW*card.w,y=card.y+ay/IH*card.h;
     cursor.x=x;cursor.y=y;cursor.alvo=1.1;addRastro(x,y);if(f>=1)fimIntro();}
   // vaga-lume convida depois de um tempo parado
   else if(modo==='livre'&&!baixo&&now-ultimaAcao>9000&&!reduz){const f=((now-ultimaAcao-9000)/14000)%1;const[ax,ay]=noPercurso(f);
     const x=card.x+ax/IW*card.w,y=card.y+ay/IH*card.h;cursor.x=x;cursor.y=y;cursor.alvo=.55;addRastro(x,y);}
+  else if(mg){const[fx,fy]=naTela(mg.i);cursor.x=fx;cursor.y=fy;cursor.alvo=1.6;}
   else if(modo==='foco'&&!baixo){const[fx,fy]=naTela(foco);cursor.x+=(fx-cursor.x)*k;cursor.y+=(fy-cursor.y)*k;cursor.alvo=.9;}
   cursor.s+=(cursor.alvo-cursor.s)*(1-Math.exp(-dt*8));
   const esc=card.w/IW,R=Math.max(80,240*esc)*DPR;
@@ -339,11 +381,15 @@ function frame(now){
   for(let i=0;i<POS.length;i++){const b=brilho[i],rep=rots[i].classList.contains('visitado')?.22:0;
     if(b.alvo>rep&&now-b.t>(i===foco?1e9:4500))b.alvo=Math.max(rep,b.alvo-dt*.35);
     b.g+=(b.alvo-b.g)*(1-Math.exp(-dt*(b.alvo>b.g?9:2.5)));
-    const[fx,fy]=naTela(i),pul=1+.08*Math.sin(now/520+i);fr[i*3]=fx*DPR;fr[i*3+1]=fy*DPR;fr[i*3+2]=b.g*pul;
-    const r=rots[i];r.classList.toggle('on',(b.g>.45&&modo!=='intro')||i===foco);
+    const[fx,fy]=naTela(i),pul=1+.08*Math.sin(now/520+i);fr[i*3]=fx*DPR;fr[i*3+1]=fy*DPR;fr[i*3+2]=b.g*pul*(mg&&mg.i===i?1+2.5*Math.min(1,(now-mg.t0)/1400):1);
+    const r=rots[i];r.classList.toggle('on',!mg&&((b.g>.45&&modo!=='intro')||i===foco));
     r.style.transform=`translate(${Math.round(fx-r.offsetWidth/2)}px,${Math.round(fy-RF*esc-r.offsetHeight-4)}px)`;}
   gl.uniform1i(U.uArte,0);gl.uniform1i(U.uRel,1);gl.uniform2f(U.uRes,cv.width,cv.height);
-  gl.uniform4f(U.uCard,card.x*DPR,card.y*DPR,card.w*DPR,card.h*DPR);gl.uniform4fv(U.uLuz,luz);gl.uniform3fv(U.uFr,fr);
+  gl.uniform4f(U.uCard,card.x*DPR,card.y*DPR,card.w*DPR,card.h*DPR);
+  {const iv=inversa(HM.map((v,n)=>(n===2||n===5)?v*DPR:(n===6||n===7)?v:v));const sc=1/DPR;
+   // a inversa leva tela(px css)→uv; o shader trabalha em px do aparelho
+   gl.uniformMatrix3fv(U.uH,false,[iv[0]*sc,iv[3]*sc,iv[6]*sc,iv[1]*sc,iv[4]*sc,iv[7]*sc,iv[2],iv[5],iv[8]]);}
+  gl.uniform2f(U.uTilt,tilt.x,tilt.y);gl.uniform4fv(U.uLuz,luz);gl.uniform3fv(U.uFr,fr);
   gl.uniform1f(U.uRf,RF*esc*DPR);gl.uniform1f(U.uT,now/1000);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   requestAnimationFrame(frame);
