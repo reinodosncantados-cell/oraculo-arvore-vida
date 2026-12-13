@@ -252,8 +252,8 @@ const chips=FRUTOS.map((f,i)=>{const b=document.createElement('button');b.classN
 let VW=1,VH=1,DPR=1,TOP=100,BOT=70,ESQ=0;
 const card={x:0,y:0,w:1,h:1},alvoCard={x:0,y:0,w:1,h:1},cardBase={x:0,y:0,w:1,h:1};
 function medidas(){
-  DPR=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
-  cv.style.width=VW+'px';cv.style.height=VH+'px';gl.viewport(0,0,cv.width,cv.height);
+  DPR=Math.min(devicePixelRatio||1,2);const dE=document.documentElement;VW=(dE&&dE.clientWidth)||innerWidth;VH=(dE&&dE.clientHeight)||innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
+  cv.style.width='100%';cv.style.height='100%';gl.viewport(0,0,cv.width,cv.height);
   const rt0=trilha.getBoundingClientRect(),cs=trilha.classList.contains('oculto');const rt={left:rt0.left,right:rt0.right,width:rt0.width,height:rt0.height,top:trilha.offsetTop||rt0.top-(cs?20:0)};if(cs&&!(trilha.offsetTop>0)&&rt0.width>=VW*.9)rt.top=rt0.top-20;
   const lado=rt.width>0&&rt.right<VW*.45&&rt.height<VH*.9;TOP=lado?14:topo.offsetHeight+2;
   ESQ=lado?Math.max(rt.right,topo.getBoundingClientRect().right||0)+16:0;BOT=lado?44:Math.max(40,VH-rt.top+4);
