@@ -222,15 +222,16 @@ const TX_CEU=tela(1024,512,(g,w,h)=>{
   const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#04051a');gr.addColorStop(.45,'#0b0f33');gr.addColorStop(.62,'#11123a');gr.addColorStop(1,'#050414');g.fillStyle=gr;g.fillRect(0,0,w,h);
   const cores=['rgba(110,50,150,','rgba(150,40,110,','rgba(40,80,170,','rgba(60,40,140,','rgba(190,90,120,'];
   for(let k=0;k<70;k++){const x=rnd()*w,y=h*(.18+rnd()*.5),r=30+rnd()*110,c=cores[(rnd()*cores.length)|0];
-    for(const dx of[0,-w,w]){const rg=g.createRadialGradient(x+dx,y,0,x+dx,y,r);rg.addColorStop(0,c+(.05+rnd()*.08)+')');rg.addColorStop(1,c+'0)');g.fillStyle=rg;g.fillRect(x+dx-r,y-r,r*2,r*2);}}
-  for(let k=0;k<900;k++){const x=rnd()*w,y=rnd()*h*.85,b=rnd();g.fillStyle=`rgba(255,${235+(b*20)|0},${200+(b*55)|0},${.3+b*.7})`;g.fillRect(x,y,b>.97?2:1,b>.97?2:1);}
+    for(const dx of[0,-w,w]){const rg=g.createRadialGradient(x+dx,y,0,x+dx,y,r);rg.addColorStop(0,c+(.05+rnd()*.08)+')');rg.addColorStop(1,c+'0)');g.fillStyle=rg;g.beginPath();g.arc(x+dx,y,r,0,7);g.fill();}}
 });
+TX_CEU.generateMipmaps=false;TX_CEU.minFilter=THREE.LinearFilter;
 // terra escura do monte de raízes
 const TX_TERRA=tela(256,256,(g,w)=>{g.fillStyle='#24170e';g.fillRect(0,0,w,w);
   for(let k=0;k<2500;k++){const b=rnd();g.fillStyle=b<.5?`rgba(10,6,3,${.3+rnd()*.4})`:`rgba(120,85,50,${.15+rnd()*.25})`;g.fillRect(rnd()*w,rnd()*w,1+rnd()*2,1+rnd()*2);}});
 TX_TERRA.wrapS=TX_TERRA.wrapT=THREE.RepeatWrapping;TX_TERRA.repeat.set(5,5);
 function texGlifo(s){return tela(128,128,(g)=>{g.font='bold 80px "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif';g.textAlign='center';g.textBaseline='middle';
   g.fillStyle='rgba(150,100,30,.85)';g.fillText(s,64,68);});}
+const redondo=m=>{m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_particle_fragment>','{float d=length(gl_PointCoord-.5)*2.;float a=clamp(1.-d,0.,1.);diffuseColor.a*=a*a;}');};return m;};
 const aditivo=(map,op=1,cor=0xffffff)=>new THREE.SpriteMaterial({map,transparent:true,opacity:op,color:cor,blending:THREE.AdditiveBlending,depthWrite:false});
 
 // ---------- luz ----------
@@ -245,7 +246,7 @@ ceu.renderOrder=-10;scene.add(ceu);
 function estrelas(n,r0,r1,tam,op){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);
   for(let i=0;i<n;i++){const u=rnd()*2-1,a=rnd()*Math.PI*2,r=r0+rnd()*(r1-r0),s=Math.sqrt(1-u*u);p[i*3]=Math.cos(a)*s*r;p[i*3+1]=Math.abs(u)*r*.9+2;p[i*3+2]=Math.sin(a)*s*r;}
   g.setAttribute('position',new THREE.BufferAttribute(p,3));
-  const m=new THREE.PointsMaterial({size:tam,map:TX_PONTO,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending,color:0xfff3d6,fog:false});
+  const m=redondo(new THREE.PointsMaterial({size:tam,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending,color:0xfff3d6,fog:false}));
   return new THREE.Points(g,m);}
 scene.add(estrelas(500,45,90,.32,.9));scene.add(estrelas(150,18,40,.12,.6));
 
@@ -318,14 +319,14 @@ function monta(){
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(GB.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(GB.n,3));
   g.setAttribute('uv',new THREE.Float32BufferAttribute(GB.uv,2));g.setIndex(GB.i);
-  const ouro=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xffe0a8,roughness:.42,metalness:.55,emissive:0x3a2408,emissiveIntensity:.8});
+  const ouro=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xffd98e,roughness:.38,metalness:.62,emissive:0x5a3a10,emissiveIntensity:.9});
   scene.add(new THREE.Mesh(g,ouro));
 
   // folhas de joia, dobradas na nervura, presas às pontas dos ramos e viradas para fora da copa
   const fg=new THREE.PlaneGeometry(.25,.37,2,3);fg.translate(0,.185,0);
   const pa=fg.attributes.position;for(let k=0;k<pa.count;k++){const x=pa.getX(k),y=pa.getY(k);pa.setZ(k,Math.abs(x)*.55-Math.sin(y/.4*Math.PI)*.03);}
   fg.computeVertexNormals();
-  const NF=celular?1700:2200,folhas=new THREE.InstancedMesh(fg,
+  const NF=celular?2600:3600,folhas=new THREE.InstancedMesh(fg,
     new THREE.MeshStandardMaterial({map:TX_FOLHA,alphaTest:.5,side:THREE.DoubleSide,roughness:.38,metalness:.2,emissive:0xffffff,emissiveIntensity:.15}),NF);
   folhas.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = emissive;\n#ifdef USE_COLOR\ntotalEmissiveRadiance*=vColor.rgb;\n#endif');};
   const m=new THREE.Matrix4(),q=new THREE.Quaternion(),q2=new THREE.Quaternion(),s=new THREE.Vector3(),cor=new THREE.Color(),Y=V(0,1,0),cc=V(0,COPA.y-.4,0);
@@ -333,13 +334,14 @@ function monta(){
   const sorteiaCor=()=>{let tot=0;tons.forEach(t=>tot+=t[1]);let x=rnd()*tot;for(const[c,w]of tons){if((x-=w)<0)return c;}return tons[0][0];};
   let n=0,tent=0;
   while(n<NF&&tent<NF*8){tent++;const ponta=pontas[(rnd()*pontas.length)|0];
-    const p=ponta.clone().add(V(entre(-1,1),entre(-.6,1),entre(-1,1)).normalize().multiplyScalar(.5*Math.cbrt(rnd())));
+    let p;if(rnd()<.5){p=ponta.clone().add(V(entre(-1,1),entre(-.6,1),entre(-1,1)).normalize().multiplyScalar(.5*Math.cbrt(rnd())));}
+    else{const d=V(entre(-1,1),entre(-.55,1),entre(-1,1)).normalize(),k=entre(.62,1);p=V(d.x*(COPA.r+.35)*k,COPA.y-.2+d.y*COPA.ry*1.1*k,d.z*(COPA.r+.35)*k);}
     const yn=(p.y-COPA.y)/(COPA.ry*1.2),rr=Math.hypot(p.x,p.z)/(COPA.r+.6);if(yn*yn+rr*rr>1.15)continue;
     if(frutoPos.some(f=>f.distanceToSquared(p)<.6*.6))continue;
     const fora=p.clone().sub(cc).normalize().add(V(entre(-.6,.6),entre(-.2,.7),entre(-.6,.6))).normalize();
     q.setFromUnitVectors(Y,fora);q2.setFromAxisAngle(fora,entre(0,6.3));q.premultiply(q2);
     const k=entre(.8,1.3);s.set(k,k,k);m.compose(p,q,s);folhas.setMatrixAt(n,m);
-    cor.setHex(sorteiaCor()).multiplyScalar(entre(.85,1.15));folhas.setColorAt(n,cor);n++;}
+    cor.setHex(sorteiaCor()).multiplyScalar(entre(.72,1.02));folhas.setColorAt(n,cor);n++;}
   folhas.count=n;scene.add(folhas);
   // flores vermelhas, roxas e azuis pela copa
   const NFL=celular?40:60,flores=new THREE.InstancedMesh(new THREE.PlaneGeometry(.34,.34),
@@ -405,7 +407,7 @@ function angEm(t){const x=t*(angWay.length-1),i=Math.min(angWay.length-2,Math.fl
 const NP=reduz?0:(celular?160:260),poeira=new THREE.BufferGeometry(),pp=new Float32Array(NP*3),pv=[];
 for(let i=0;i<NP;i++){const a=rnd()*6.3,r=entre(.5,4.6);pp[i*3]=Math.sin(a)*r;pp[i*3+1]=entre(-.1,8.5);pp[i*3+2]=Math.cos(a)*r;pv.push(entre(.05,.16));}
 poeira.setAttribute('position',new THREE.BufferAttribute(pp,3));
-scene.add(new THREE.Points(poeira,new THREE.PointsMaterial({size:.07,map:TX_PONTO,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,color:0xf0d58a})));
+scene.add(new THREE.Points(poeira,redondo(new THREE.PointsMaterial({size:.07,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,color:0xf0d58a}))));
 
 // ---------- rótulos e trilha ----------
 const vis=getVis();
