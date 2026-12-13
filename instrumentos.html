@@ -73,7 +73,9 @@
   .grade{display:grid;gap:4px;margin:10px 0}
   .casa{aspect-ratio:1/1.15;border-radius:8px;border:1px solid rgba(217,180,90,.25);background:rgba(255,255,255,.04);display:grid;place-items:center;font-family:'Cinzel',serif;font-size:clamp(13px,3.6vw,18px);color:var(--perg);position:relative;transition:background .06s}
   .casa.tempo{border-color:rgba(217,180,90,.6)}
-  .casa.G{color:#f0b070}.casa.T{color:#f0d58a}.casa.P{color:#ffffff}
+  .casa.G{color:#f0b070}.casa.T{color:#f0d58a}.casa.P{color:#ffffff}.casa.forte{color:#f0b070}.casa.fraca{color:#cfc3e6}.casa.nota{color:#f0d58a;font-size:clamp(11px,3vw,15px)}
+  .ouves{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ouves .btn{font-size:14px;padding:8px 12px}
+  .cartao small{display:block;margin-top:4px;font-size:13px;color:var(--perg-f)}.cartao.feito small{color:var(--verde)}
   .casa.agora{background:rgba(240,213,138,.35);box-shadow:0 0 14px rgba(240,213,138,.55)}
   .casa .mao{position:absolute;bottom:2px;font-size:10px;color:var(--perg-f);font-family:'EB Garamond',serif}
   .casa .ok{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%}
@@ -111,7 +113,7 @@
   <div class="sub">o som que abre caminho</div>
   <div class="abas" role="tablist">
     <button class="aba on" data-aba="inst">Instrumentos</button>
-    <button class="aba" data-aba="aulas">Aulas de djembe</button>
+    <button class="aba" data-aba="aulas">Aulas</button>
     <button class="aba" data-aba="prat">Praticar</button>
   </div>
 
@@ -126,14 +128,15 @@
   </section>
 
   <section id="aba-aulas" class="oculto">
-    <div id="aulasLista">
+    <div id="cursosLista">
       <div class="painel">
-        <div class="rotulo">Aulas de djembe</div>
-        <p>Um caminho curto, do primeiro toque ao primeiro ritmo tradicional. Cada lição tem um exercício que abre em <i>Praticar</i>, com metrônomo e o ritmo tocando junto.</p>
+        <div class="rotulo">Aulas</div>
+        <p>Um curso curto para cada instrumento, em lições na ordem. Os exercícios abrem em <i>Praticar</i>, com metrônomo e o ritmo tocando junto. Nas lições de som longo, um medidor usa o microfone para contar quantos segundos o som se sustenta. O progresso fica guardado só neste aparelho.</p>
         <div class="barra"><i id="barraAulas" style="width:0"></i></div>
-        <div id="listaAulas"></div>
+        <div class="grade-inst" id="gradeCursos"></div>
       </div>
     </div>
+    <div id="aulasLista" class="oculto"></div>
     <div id="aulaDet" class="oculto"></div>
   </section>
 
@@ -144,7 +147,7 @@
       <div id="infoRitmo" class="legenda"></div>
       <div id="contagem" class="cont"></div>
       <div id="gradePrat" class="grade"></div>
-      <div class="legenda">G grave · T tom · P tapa · ponto é pausa · D e E indicam a mão</div>
+      <div class="legenda" id="legendaPrat"></div>
       <div class="ctrl"><span class="bpm" id="bpmTxt">80 bpm</span><input type="range" id="bpm" min="40" max="160" step="1" value="80" aria-label="Velocidade"></div>
       <div class="ctrl">
         <label class="chk"><input type="checkbox" id="ouveMetro" checked> metrônomo</label>
@@ -176,7 +179,7 @@
 </div>
 
 <script>
-const VERSAO='2026.12.13-a';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.13-c';document.getElementById('ver').textContent=VERSAO;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -187,24 +190,24 @@ const INSTR=[
   origem:'Aro de madeira coberto de um lado por couro esticado, tocado com uma baqueta acolchoada. Aparece em povos da Sibéria, da Ásia Central, da Escandinávia (sámi) e das Américas, cada um com formas e pinturas próprias.',
   tocar:'Segure pela trama de trás, deixe o couro livre e bata com a baqueta perto da borda para um som mais aberto, ou no centro para um som mais grave. A batida regular e contínua é a base de quase todo uso ritual.',
   linhas:[
-   {l:'Xamanismo siberiano',t:'O tambor é descrito como a montaria do xamã na viagem aos outros mundos, e sua pele e seu aro recebem desenhos do cosmos.',f:'ELIADE, Mircea. O xamanismo e as técnicas arcaicas do êxtase. São Paulo: Martins Fontes, 1998, cap. sobre o simbolismo do tambor [conferir página].'},
-   {l:'Xamanismo contemporâneo',t:'A jornada xamânica é feita ao som de uma batida rápida e monótona, por volta de quatro batidas por segundo, que ajuda a sustentar o estado de viagem.',f:'HARNER, Michael. O caminho do xamã. São Paulo: Cultrix [conferir edição e página].'},
+   {l:'Xamanismo siberiano',t:'O tambor é descrito como a montaria do xamã na viagem aos outros mundos, e sua pele e seu aro recebem desenhos do cosmos.',f:'ELIADE, Mircea. Shamanism: Archaic Techniques of Ecstasy. Princeton: Princeton University Press, 2004, cap. V, Symbolism of the Shaman\'s Costume and Drum, p. 145-180. Em português: O xamanismo e as técnicas arcaicas do êxtase. São Paulo: Martins Fontes.'},
+   {l:'Xamanismo contemporâneo',t:'A jornada xamânica é feita ao som de uma batida rápida e monótona, com quatro a sete batidas por segundo, que ajuda a sustentar o estado de viagem.',f:'HARNER, Michael. The Way of the Shaman. San Francisco: Harper & Row, 1990, p. 66. Em português: O caminho do xamã. São Paulo: Cultrix.'},
    {l:'Rodas de tambor',t:'Em círculos atuais, o tambor marca o início e o fim do trabalho, acompanha cantos e conduz meditações guiadas.',f:LA}
   ]},
  {id:'maraca',sig:'❂',nome:'Maracá',tipo:'chocalho de cabaça',
   origem:'Cabaça seca com sementes ou pedrinhas dentro, presa a um cabo. Instrumento indígena sul-americano, descrito pelos cronistas que conviveram com os Tupinambá no século XVI.',
   tocar:'Movimento curto do punho, não do braço. Sacudir em pulso regular, ou girar devagar para um som contínuo.',
   linhas:[
-   {l:'Povos indígenas do Brasil',t:'Os cronistas descrevem o maracá nas mãos dos pajés, tratado como objeto sagrado pelo qual os espíritos falavam.',f:'STADEN, Hans. Duas viagens ao Brasil (1557) [conferir edição e página]; LÉRY, Jean de. Viagem à terra do Brasil (1578) [conferir edição e página].'},
+   {l:'Povos indígenas do Brasil',t:'Os cronistas do século XVI contam que os Tupinambá acreditavam que um espírito falava quando o maracá soava, e que o pajé falava aos espíritos por trás dele.',f:'LÉRY, Jean de. History of a Voyage to the Land of Brazil. Trad. Janet Whatley. Berkeley: University of California Press, 1990, p. 145; STADEN, Hans. The True History of His Captivity. Trad. Malcolm Letts. London: Routledge, 1928, p. 149-150; ambos citados em LIMA, E. S. C. The maracá in the beginning of european contact. Revista Música Hodie, Goiânia, v. 15, n. 2, p. 234-249, 2015.'},
    {l:'Ayahuasca',t:'Nos trabalhos com ayahuasca, o maracá marca o ritmo dos hinos e dos ícaros e ajuda a firmar a corrente.',f:LA},
    {l:'Umbanda',t:'Chocalhos e maracás aparecem nas giras de caboclos, junto dos atabaques, acompanhando os pontos cantados.',f:LA}
   ]},
  {id:'djembe',sig:'♪',nome:'Djembe',tipo:'tambor de cálice',
   origem:'Tambor esculpido num só tronco, em forma de cálice, com pele de cabra presa por cordas. Vem dos povos mandinga (malinké) da África Ocidental, na região do antigo Império do Mali: Guiné, Mali, Costa do Marfim e Burkina Faso.',
-  tocar:'Três toques formam a base: o grave no centro, o tom e o tapa na borda. A aba Aulas de djembe ensina cada um.',
+  tocar:'Três toques formam a base: o grave no centro, o tom e o tapa na borda. A aba Aulas ensina cada um.',
   linhas:[
-   {l:'Tradição mandinga',t:'Tocado com os dunduns (tambores graves de baqueta) em festas, casamentos, colheitas e ritos de passagem; cada ritmo tem ocasião e dança próprias.',f:'CHARRY, Eric. Mande Music. Chicago: University of Chicago Press, 2000 [conferir página]; KEÏTA, Mamady; BILLMEIER, Uschi. A Life for the Djembé: Traditional Rhythms of the Malinké. Kirchhasel: Arun, 1999 [conferir página].'},
-   {l:'Difusão no mundo',t:'Ganhou o mundo a partir das companhias nacionais de balé da Guiné nos anos 1950 e 1960 e hoje é o tambor de mão mais tocado em oficinas.',f:'CHARRY, Eric. Mande Music, 2000 [conferir página].'},
+   {l:'Tradição mandinga',t:'As tradições de base vêm do Mali e da Guiné, onde o djembe é tocado com os dunduns (tambores graves de baqueta) em festas, casamentos, colheitas e ritos de passagem; cada ritmo tem ocasião e dança próprias.',f:'CHARRY, Eric. A Guide to the Jembe. Percussive Notes, v. 34, n. 2, p. 66-72, abr. 1996; BILLMEIER, Uschi. Mamady Keïta: a life for the djembé. Engerda: Arun, 1999.'},
+   {l:'Difusão no mundo',t:'Começou a ser conhecido fora da África Ocidental nos anos 1950, com as turnês mundiais dos Ballets Africains de Fodéba Keïta, e hoje é o tambor de mão mais tocado em oficinas.',f:'CHARRY, Eric. A Guide to the Jembe. Percussive Notes, v. 34, n. 2, p. 66-72, abr. 1996.'},
    {l:'Rodas e cerimônias atuais',t:'Em rodas de tambor, círculos de cura e encontros xamânicos, o djembe sustenta o pulso coletivo.',f:LA}
   ]},
  {id:'atabaque',sig:'✶',nome:'Atabaque',tipo:'tambor de pé',
@@ -232,14 +235,14 @@ const INSTR=[
   origem:'Tronco de eucalipto escavado naturalmente por cupins, dos povos aborígenes do norte da Austrália, em especial os Yolŋu da Terra de Arnhem, onde se chama yidaki.',
   tocar:'Lábios vibrando soltos no bocal; a respiração circular permite manter o som sem pausa.',
   linhas:[
-   {l:'Povos aborígenes',t:'Acompanha cantos e danças cerimoniais. Em algumas comunidades há regras sobre quem pode tocar e em que ocasião.',f:'NEUENFELDT, Karl (org.). The Didjeridu: From Arnhem Land to Internet. Sydney: John Libbey, 1997 [conferir página].'},
+   {l:'Povos aborígenes',t:'Acompanha cantos e danças cerimoniais. Em algumas comunidades há regras sobre quem pode tocar e em que ocasião.',f:'NEUENFELDT, Karl (org.). The Didjeridu: From Arnhem Land to Internet. Sydney: John Libbey, 1997.'},
    {l:'Rodas e meditação',t:'O zumbido contínuo é usado em meditações e vivências de som.',f:LA}
   ]},
  {id:'mbira',sig:'✧',nome:'Mbira',tipo:'lamelofone',
   origem:'Lâminas de metal sobre uma tábua, tocadas com os polegares, muitas vezes dentro de uma cabaça que amplia o som. Dos povos shona do Zimbábue; a kalimba é uma parente moderna.',
   tocar:'Os polegares tocam as lâminas para baixo; o indicador direito alcança algumas por baixo. As frases se repetem e se sobrepõem.',
   linhas:[
-   {l:'Tradição shona',t:'Tocada nas cerimônias bira, que reúnem a família durante a noite para chamar e ouvir os espíritos dos ancestrais.',f:'BERLINER, Paul F. The Soul of Mbira: Music and Traditions of the Shona People of Zimbabwe. Berkeley: University of California Press, 1978 [conferir página].'},
+   {l:'Tradição shona',t:'Tocada nas cerimônias bira, que reúnem a família durante a noite para chamar e ouvir os espíritos dos ancestrais.',f:'BERLINER, Paul F. The Soul of Mbira: Music and Traditions of the Shona People of Zimbabwe. Berkeley: University of California Press, 1978.'},
    {l:'Rodas atuais',t:'A kalimba acompanha meditações e momentos de recolhimento.',f:LA}
   ]},
  {id:'pau',sig:'⁂',nome:'Pau de chuva',tipo:'idiofone de sementes',
@@ -261,13 +264,13 @@ function abreInst(id){
    <div class="painel"><img class="foto" src="instr-art/${x.id}.jpg" alt="" onerror="this.remove()">
    <div class="rotulo">${esc(x.tipo)}</div><h2>${x.sig} ${esc(x.nome)}</h2>
    <h3>Origem</h3><p>${esc(x.origem)}</p><h3>Como se toca</h3><p>${esc(x.tocar)}</p>
-   ${x.id==='djembe'?'<div class="botoes"><button class="btn ouro" id="irAulas">Ir para as aulas</button></div>':''}</div>
+   ${CURSOS[x.id]?'<div class="botoes"><button class="btn ouro" id="irAulas">Ir para as aulas</button></div>':''}</div>
    <div class="painel"><div class="rotulo">Nas linhas</div>
    ${x.linhas.map(l=>`<div class="linha"><b>${esc(l.l)}</b><p>${esc(l.t)}</p><span class="selo">${l.f===LA?LA:'com fonte'}</span></div>`).join('')}</div>
    ${refs.length?`<div class="painel"><div class="rotulo">Fontes</div><ul class="fontes">${refs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}`;
   $('instLista').classList.add('oculto');$('instDet').classList.remove('oculto');scrollTo(0,0);NAV.inst=id;VOLTAR.marca();
   $('instVolta').onclick=()=>VOLTAR.volta(fechaInst);
-  if($('irAulas'))$('irAulas').onclick=()=>mostraAba('aulas');
+  if($('irAulas'))$('irAulas').onclick=()=>{abreCurso(id,true);mostraAba('aulas');};
 }
 
 /* ───────── Ritmos ───────── */
@@ -279,7 +282,7 @@ const RITMOS={
  gtt:{nome:'Grave e dois tons',passo:2,notas:'GTTGTTGT',maos:'DEDEDEDE',bpm:66},
  mistura:{nome:'Os três toques',passo:2,notas:'G.T.P.T.',maos:'D.E.D.E.',bpm:60},
  pata:{nome:'Pa Ta go do',passo:4,notas:'PTTTPT..PTTTPT..',maos:'DEDEDE..DEDEDE..',bpm:60,fonte:'Exercício de iniciação descrito em djemberhythms.com, lição “Rhythm Notation and Djembe Rhythms for Beginners”.'},
- kuku:{nome:'Kuku, acompanhamento 1',passo:2,notas:'G.TTP.TT',maos:'D.DEE.DE',bpm:90,fonte:'Acompanhamento 1 na forma em que costuma ser ensinado em oficinas. KEÏTA; BILLMEIER, A Life for the Djembé, 1999 [conferir página].'}
+ kuku:{nome:'Kuku, acompanhamento 1',passo:2,notas:'G.TTP.TT',maos:'D.DEE.DE',bpm:90,fonte:'Leitura do app: forma simplificada de oficina. A origem do Kuku vem de BILLMEIER, Uschi. Mamady Keïta: a life for the djembé. Engerda: Arun, 1999.'}
 };
 
 /* ───────── Aulas ───────── */
@@ -293,15 +296,157 @@ const AULAS=[
  {id:'a7',t:'Pa Ta go do',r:'Frase de iniciação com pausa',html:`<p>Uma frase de iniciação que se diz enquanto toca: <i>Pa Ta go do, Pa Ta</i>, e silêncio. Tapa, tom, tom, tom, tapa, tom, pausa. Falar ajuda a fixar o desenho do ritmo.</p>`,ex:'pata'},
  {id:'a8',t:'Kuku',r:'Primeiro ritmo tradicional',html:`<p>Kuku é um ritmo festivo da Guiné. Conta-se que as mulheres o dançavam ao voltar da pesca. O acompanhamento 1 cabe num compasso e se repete: grave, pausa, dois tons, tapa, pausa, dois tons.</p><p>Toque junto com o metrônomo até o ritmo ficar no corpo. Depois desligue o som do ritmo e toque sozinho só com o clique.</p>`,ex:'kuku'}
 ];
+/* ───────── Notas de cada instrumento ───────── */
+const NOTAS={
+ G:{n:'Grave',c:'G'},T:{n:'Tom',c:'T'},P:{n:'Tapa',c:'P'},
+ B:{n:'Batida forte',c:'forte'},b:{n:'Batida leve',c:'fraca'},
+ M:{n:'Sacudida forte',c:'forte'},m:{n:'Sacudida leve',c:'fraca'},
+ O:{n:'Toque na tigela',c:'nota'},
+ '1':{n:'Nota 1',c:'nota'},'2':{n:'Nota 2',c:'nota'},'3':{n:'Nota 3',c:'nota'},'4':{n:'Nota 4',c:'nota'},'5':{n:'Nota 5',c:'nota'},
+ D:{n:'Pulso forte',c:'forte'},d:{n:'Pulso leve',c:'fraca'},
+ q:{n:'dó',c:'nota',x:'dó'},w:{n:'ré',c:'nota',x:'ré'},e:{n:'mi',c:'nota',x:'mi'},r:{n:'fá',c:'nota',x:'fá'},t:{n:'sol',c:'nota',x:'sol'},y:{n:'lá',c:'nota',x:'lá'},
+ C:{n:'Virada longa',c:'forte'},g:{n:'Gota',c:'fraca'}
+};
+const LEGENDA={
+ djembe:'G grave · T tom · P tapa · ponto é pausa · D e E indicam a mão',
+ atabaque:'G grave · T aberto · P tapa · ponto é pausa · D e E indicam a mão',
+ tambor:'B batida forte · b batida leve · ponto é pausa',
+ maraca:'M sacudida forte · m sacudida leve · ponto é pausa',
+ tigela:'O toque na tigela · ponto é pausa',
+ flauta:'1 a 5 são as notas da escala, do grave ao agudo · ponto é pausa',
+ didgeridoo:'D pulso forte · d pulso leve · ponto é pausa',
+ mbira:'nomes das notas · E e D indicam o polegar',
+ pau:'C virada longa · g gota · ponto é pausa'
+};
+const FREQ={'1':440,'2':523.25,'3':587.33,'4':659.25,'5':783.99,q:261.63,w:293.66,e:329.63,r:349.23,t:392,y:440};
+function somExtra(k,t){
+  if(k==='B'){osc('sine',95,52,t,.95,.55);chiado(140,.7,t,.4,.1,'lowpass');}
+  else if(k==='b'){osc('sine',95,55,t,.45,.4);chiado(140,.7,t,.2,.08,'lowpass');}
+  else if(k==='M'){chiado(4200,1.4,t,.55,.11);chiado(7000,.8,t,.22,.07,'highpass');}
+  else if(k==='m'){chiado(4200,1.4,t,.25,.08);}
+  else if(k==='O'){[[1,.42,6],[2.76,.16,3.5],[5.4,.07,2]].forEach(([m,p,d])=>osc('sine',220*m,220*m,t,p,d));}
+  else if('12345'.includes(k)){const f=FREQ[k],o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.32,t+.07);g.gain.setValueAtTime(.32,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.9);
+    o.connect(g).connect(mestre);o.start(t);o.stop(t+.95);chiado(f*2,3,t,.04,.5);}
+  else if('qwerty'.includes(k)){const f=FREQ[k];osc('sine',f,f,t,.5,1.2);osc('sine',f*4.1,f*4.1,t,.08,.25);chiado(f*6,4,t,.05,.03);}
+  else if(k==='D'||k==='d'){const o=ctx.createOscillator(),l=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=68;l.type='lowpass';l.frequency.setValueAtTime(k==='D'?900:500,t);l.frequency.exponentialRampToValueAtTime(260,t+.25);
+    env(g,t,k==='D'?.5:.25,.32);o.connect(l).connect(g).connect(mestre);o.start(t);o.stop(t+.36);}
+  else if(k==='C'){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=ruido();s.loop=true;f.type='bandpass';f.Q.value=.8;
+    f.frequency.setValueAtTime(3000,t);f.frequency.linearRampToValueAtTime(5200,t+1.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.3,t+.3);g.gain.linearRampToValueAtTime(.0001,t+1.8);
+    s.connect(f).connect(g).connect(mestre);s.start(t);s.stop(t+1.85);}
+  else if(k==='g'){chiado(5500,2,t,.35,.04);}
+}
+
+/* ───────── Ritmos dos outros instrumentos ───────── */
+Object.assign(RITMOS,{
+ coracao:{inst:'tambor',nome:'Batida do coração',passo:4,notas:'Bb..',bpm:60,fonte:LA},
+ tamborPulso:{inst:'tambor',nome:'Pulso firme',passo:1,notas:'BBBB',bpm:60,fonte:LA},
+ jornada:{inst:'tambor',nome:'Batida de jornada',passo:2,notas:'BBBBBBBB',bpm:110,fonte:'HARNER, Michael. The Way of the Shaman. San Francisco: Harper & Row, 1990, p. 66: nas batidas xamânicas predominam frequências de quatro a sete por segundo.'},
+ retorno:{inst:'tambor',nome:'Sinal de volta',passo:2,notas:'B.B.B.B.bbbbbbbb',bpm:90,fonte:LA},
+ maracaPulso:{inst:'maraca',nome:'Maracá no pulso',passo:1,notas:'MMMM',bpm:70,fonte:LA},
+ maracaDois:{inst:'maraca',nome:'Dois por tempo',passo:2,notas:'MmMmMmMm',maos:'DDDDDDDD',bpm:70,fonte:LA},
+ maracaContra:{inst:'maraca',nome:'No contratempo',passo:2,notas:'.M.M.M.M',bpm:70,fonte:LA},
+ atAberto:{inst:'atabaque',nome:'Abertos alternados',passo:2,notas:'TTTTTTTT',maos:'DEDEDEDE',bpm:66,fonte:LA},
+ atGrave:{inst:'atabaque',nome:'Grave e aberto',passo:2,notas:'G.T.G.T.',maos:'D.E.D.E.',bpm:66,fonte:LA},
+ atTres:{inst:'atabaque',nome:'Pulso em três',passo:3,notas:'GTTGTT',maos:'DEDDED',bpm:60,fonte:LA},
+ atTapa:{inst:'atabaque',nome:'Três sons em três',passo:3,notas:'GTPGTT',maos:'DEDDED',bpm:56,fonte:LA},
+ tigelaResp:{inst:'tigela',nome:'Respiração com a tigela',passo:1,notas:'O...',bpm:40,fonte:LA},
+ flautaBase:{inst:'flauta',nome:'Nota base longa',passo:1,notas:'1...',bpm:60,fonte:LA},
+ escala:{inst:'flauta',nome:'Escala de cinco notas',passo:1,notas:'12345432',bpm:60,fonte:LA},
+ frase:{inst:'flauta',nome:'Pergunta e resposta',passo:1,notas:'123.321.',bpm:66,fonte:LA},
+ didPulso:{inst:'didgeridoo',nome:'Pulsos com a língua',passo:2,notas:'DdDdDdDd',bpm:70,fonte:LA},
+ didFrase:{inst:'didgeridoo',nome:'Frase de pulsos',passo:2,notas:'D.dDd.d.',bpm:72,fonte:LA},
+ mbAlterna:{inst:'mbira',nome:'Polegares alternados',passo:2,notas:'qwerqwer',maos:'EDEDEDED',bpm:70,fonte:LA},
+ mbCiclo:{inst:'mbira',nome:'Ciclo que se repete',passo:2,notas:'qtetqtet',maos:'EDEDEDED',bpm:72,fonte:LA},
+ mbEntrelaca:{inst:'mbira',nome:'Duas linhas entrelaçadas',passo:2,notas:'qyetwyrt',maos:'EDEDEDED',bpm:66,fonte:LA},
+ gotas:{inst:'pau',nome:'Gotas',passo:2,notas:'g.g.g.g.',bpm:70,fonte:LA},
+ chuva:{inst:'pau',nome:'Chuva no tempo',passo:1,notas:'C...',bpm:44,fonte:LA}
+});
+for(const k of ['pulso','tons','tapas','gtt','mistura','pata','kuku'])RITMOS[k].inst='djembe';
+
+/* ───────── Cursos ───────── */
+const CURSOS={
+ djembe:{intro:'Do primeiro toque ao primeiro ritmo tradicional.',aulas:AULAS},
+ tambor:{intro:'Do jeito de segurar à batida contínua que acompanha a jornada.',aulas:[
+  {id:'tb1',t:'Segurar o tambor',r:'Trama, baqueta e postura',ouvir:['B','b'],html:`<p>Segure pela trama de cordas atrás do aro, sem encostar a mão na pele: a mão apoiada abafa o som. A baqueta vai solta entre o polegar e os dedos, e o peso da cabeça da baqueta faz o trabalho.</p><p>O couro reage ao tempo. Em dia úmido o som fica frouxo; aqueça o tambor perto de uma fonte de calor, nunca em cima dela. Em dia seco ele endurece.</p>`},
+  {id:'tb2',t:'A batida do coração',r:'Forte e leve, como o pulso',html:`<p>Uma batida forte e, logo depois, uma leve, e um espaço. É o desenho do coração, e muitas rodas começam por ele para juntar o grupo num só pulso.</p><p>Toque a forte perto do centro e a leve perto da borda.</p>`,ex:'coracao'},
+  {id:'tb3',t:'Pulso firme',r:'Uma batida por tempo, sem acelerar',html:`<p>A tarefa é simples e difícil: uma batida por tempo, igual, por três minutos. A mão tende a acelerar com o tempo; o metrônomo e o treino com microfone mostram quando isso acontece.</p>`,ex:'tamborPulso'},
+  {id:'tb4',t:'Batida de jornada',r:'Rápida e monótona',html:`<p>Na jornada xamânica, o tambor toca uma batida rápida e igual, sem acentos. Michael Harner relata que nas batidas usadas pelos xamãs predominam frequências de quatro a sete por segundo. A 110 bpm com duas casas por tempo, você toca pouco menos de quatro por segundo.</p><p>Suba aos poucos até 120 ou 130. Não pratique dirigindo nem perto de água, e pare se sentir mal-estar.</p>`,ex:'jornada'},
+  {id:'tb5',t:'O sinal de volta',r:'Chamar de volta e fechar',html:`<p>Quem conduz uma jornada avisa a hora de voltar mudando a batida. Um exemplo simples, sugerido pelo app: quatro batidas fortes e espaçadas, um rufar rápido e leve, e o retorno ao pulso. Combine o sinal com o grupo antes de começar.</p>`,ex:'retorno'}
+ ]},
+ maraca:{intro:'O punho solto, o pulso e o diálogo com o tambor.',aulas:[
+  {id:'mc1',t:'Segurar e soltar o punho',r:'O som vem do punho',ouvir:['M','m'],html:`<p>Segure o cabo sem apertar e mexa só o punho, num golpe curto que para de repente. As sementes batem todas juntas na parede da cabaça e o som sai limpo.</p><p>Movimento largo de braço espalha as sementes e o som fica borrado.</p>`},
+  {id:'mc2',t:'Maracá no pulso',r:'Uma sacudida por tempo',html:`<p>Marque cada tempo do metrônomo com uma sacudida. Concentre-se em parar o movimento no ponto exato: é isso que dá o ataque nítido.</p>`,ex:'maracaPulso'},
+  {id:'mc3',t:'Dois por tempo',r:'Forte no tempo, leve no meio',html:`<p>Duas sacudidas por tempo: a forte no tempo, a leve entre um tempo e outro. O vaivém do punho já desenha esse balanço.</p>`,ex:'maracaDois'},
+  {id:'mc4',t:'No contratempo',r:'Entre as batidas do tambor',html:`<p>Quando o tambor marca o tempo, o maracá pode preencher o espaço entre as batidas. Toque só nos meios e deixe o tempo vazio: o metrônomo faz o papel do tambor.</p>`,ex:'maracaContra'},
+  {id:'mc5',t:'O giro contínuo',r:'Som sem buracos',sust:{alvo:20},html:`<p>Gire o maracá devagar para que as sementes rolem sem parar dentro da cabaça. O som vira um chiado contínuo, que acompanha momentos de silêncio e passagem.</p><p>Use o medidor abaixo: ele conta quantos segundos o som segue sem falhas. Tente chegar a 20.</p>`}
+ ]},
+ atabaque:{intro:'Postura, os três sons e o pulso que sustenta a gira.',aulas:[
+  {id:'at1',t:'Postura e respeito',r:'Antes do primeiro toque',html:`<p>O atabaque fica de pé, levemente inclinado para longe de você, para o som sair por baixo. Toque com os braços soltos, a pele à altura da cintura.</p><p>Em muitas casas os atabaques são consagrados e só o ogã toca. Para estudar, use um atabaque de estudo, uma conga ou qualquer tambor de mão, e aprenda os toques da sua casa com quem os guarda.</p>`},
+  {id:'at2',t:'Os três sons',r:'Grave, aberto e tapa',toque:'T',html:`<p>O grave é a mão espalmada no centro. O aberto é a mão na borda com os dedos juntos, soando redondo. O tapa estala na borda com os dedos soltos. São os mesmos gestos do djembe, num tambor mais alto e mais grave.</p>`,ex:'atAberto'},
+  {id:'at3',t:'Grave e aberto',r:'Mãos alternadas',html:`<p>Alterne o grave da direita com o aberto da esquerda. Mantenha os dois no mesmo volume e deixe o grave soar, sem apoiar a mão na pele depois da batida.</p>`,ex:'atGrave'},
+  {id:'at4',t:'Pulso em três',r:'Contar 1, 2, 3',html:`<p>Muitos toques de terreiro se sentem em grupos de três. Conte em voz alta <i>um, dois, três</i>: grave no um, abertos no dois e no três.</p>`,ex:'atTres'},
+  {id:'at5',t:'Três sons em três',r:'Incluir o tapa',html:`<p>Agora o tapa entra no lugar de um aberto. Comece devagar e só acelere quando quatro voltas seguidas saírem iguais. Depois, cante um ponto que você conhece batendo palma no pulso: é o caminho para aprender os toques da casa.</p>`,ex:'atTapa'}
+ ]},
+ tigela:{intro:'Percutir, fazer cantar e ouvir até o fim.',aulas:[
+  {id:'tg1',t:'Apoiar e percutir',r:'Palma aberta, toque lateral',ouvir:['O'],html:`<p>Apoie a tigela na palma aberta, sem segurar a borda com os dedos, que abafariam o som. Bata de leve na lateral, um pouco abaixo da borda, com a baqueta de feltro ou de madeira.</p>`},
+  {id:'tg2',t:'Ouvir até sumir',r:'A atenção segue o som',sust:{alvo:20},html:`<p>Toque uma vez e acompanhe o som até ele desaparecer por completo. Quando a mente se distrair, volte para o som.</p><p>O medidor mostra por quantos segundos o som ficou acima do silêncio da sala. Use um lugar quieto.</p>`},
+  {id:'tg3',t:'Fazer a tigela cantar',r:'Fricção na borda',sust:{alvo:30},html:`<p>Bata de leve para despertar o som e, sem parar, deslize a baqueta de madeira pela parte de fora da borda, com pressão constante e velocidade lenta. O som cresce e se sustenta.</p><p>Se a tigela chiar ou trepidar, diminua a velocidade e aumente um pouco a pressão.</p>`},
+  {id:'tg4',t:'Respirar com o som',r:'Um toque a cada quatro tempos',html:`<p>O metrônomo a 40 bpm marca a respiração: um toque, inspire em dois tempos, expire em dois. Repita por cinco minutos.</p>`,ex:'tigelaResp'},
+  {id:'tg5',t:'Cuidados',r:'Volume e limites',html:`<p>Não toque forte perto dos ouvidos de ninguém. Banhos de som são práticas de relaxamento: não substituem tratamento de saúde.</p>`}
+ ]},
+ flauta:{intro:'Sopro, nota base, escala e improviso.',aulas:[
+  {id:'fl1',t:'O sopro',r:'Ar morno e constante',sust:{alvo:10},html:`<p>Sopre como quem embaça um vidro, sem força. Com todos os furos tapados pelas almofadas dos dedos, mantenha uma nota firme, sem oscilar.</p><p>O medidor conta quantos segundos a nota segue sem falhas.</p>`},
+  {id:'fl2',t:'A nota base',r:'Todos os furos tapados',ouvir:['1'],html:`<p>A nota mais grave é a casa da flauta. Toque-a por quatro tempos e solte no quinto, respirando antes da próxima.</p><p>Se o som sair agudo ou chiado, há um furo mal tapado: use a almofada do dedo, não a ponta.</p>`,ex:'flautaBase'},
+  {id:'fl3',t:'Subindo a escala',r:'Um furo de cada vez',ouvir:['1','2','3','4','5'],html:`<p>A partir da nota base, abra os furos de baixo para cima, um de cada vez. A flauta nativa é afinada numa escala de cinco notas, por isso quase qualquer sequência soa bem.</p><p>O dedilhado muda de uma flauta para outra, sobretudo nas de seis furos. Confira o mapa de notas que acompanha a sua.</p>`,ex:'escala'},
+  {id:'fl4',t:'Pergunta e resposta',r:'Frases curtas',html:`<p>Uma frase sobe, a outra desce e volta para casa. Pense em perguntar e responder, com uma pausa entre as duas.</p>`,ex:'frase'},
+  {id:'fl5',t:'Improvisar',r:'Livre sobre a nota base',html:`<p>Comece e termine sempre na nota base. Entre uma e outra, passeie pela escala com notas longas e pausas. Grave no celular e ouça depois.</p>`,ex:'escala'}
+ ]},
+ didgeridoo:{intro:'O zumbido, os pulsos e o caminho da respiração circular.',aulas:[
+  {id:'dg1',t:'O zumbido',r:'Lábios soltos',sust:{alvo:10},html:`<p>Encoste os lábios relaxados no bocal e sopre devagar, deixando os lábios vibrarem como um cavalo que bufa. O zumbido grave é a base de tudo.</p><p>Meça com o medidor quantos segundos você sustenta o som num fôlego.</p>`},
+  {id:'dg2',t:'Pulsos com a língua',r:'Ta ta ta',html:`<p>Sem parar o zumbido, diga <i>ta</i> dentro do tubo a cada tempo. O pulso aparece sobre o som contínuo.</p>`,ex:'didPulso'},
+  {id:'dg3',t:'Frase de pulsos',r:'Forte, leve e pausa',html:`<p>Combine pulsos fortes e leves numa frase curta e repita até ela rodar sozinha.</p>`,ex:'didFrase'},
+  {id:'dg4',t:'Preparar a respiração circular',r:'Bochechas e canudo',sust:{alvo:30},html:`<p>A respiração circular mantém o som enquanto você inspira pelo nariz, empurrando com as bochechas o ar guardado na boca. Treine com um copo d'água e um canudo: faça bolhas sem parar enquanto puxa ar pelo nariz.</p><p>Quando passar de um fôlego no medidor, você chegou lá.</p>`},
+  {id:'dg5',t:'Respeito à origem',r:'De onde vem o yidaki',html:`<p>O instrumento vem dos povos do norte da Austrália, onde acompanha cantos e danças cerimoniais e, em algumas comunidades, há regras sobre quem toca e quando. Tocar fora desse contexto pede reconhecer essa origem.</p><p class="nota">NEUENFELDT, Karl (org.). The Didjeridu: From Arnhem Land to Internet. Sydney: John Libbey, 1997.</p>`,ex:'didPulso'}
+ ]},
+ mbira:{intro:'Polegares, ciclos e linhas entrelaçadas. Funciona com kalimba.',aulas:[
+  {id:'mb1',t:'Segurar e tocar',r:'Polegares para baixo',ouvir:['q','w','e','r','t','y'],html:`<p>Segure com as duas mãos e toque as lâminas com a ponta dos polegares, num golpe curto para baixo que solta logo. Na kalimba, as notas graves ficam no meio e sobem alternando para os lados.</p>`},
+  {id:'mb2',t:'Polegares alternados',r:'Esquerda, direita',html:`<p>Alterne os polegares a cada nota, sempre no mesmo volume. Comece devagar e deixe cada lâmina soar até a próxima.</p>`,ex:'mbAlterna'},
+  {id:'mb3',t:'Ciclo que se repete',r:'Música que gira',html:`<p>A música de mbira é feita de ciclos curtos repetidos muitas vezes, com pequenas variações. Repita este ciclo até ele andar sozinho e você conseguir ouvir as notas de cima separadas das de baixo.</p>`,ex:'mbCiclo'},
+  {id:'mb4',t:'Duas linhas entrelaçadas',r:'Uma puxa, outra responde',html:`<p>Na tradição shona, duas partes tocadas juntas se encaixam uma na outra, a que conduz e a que entrelaça. Aqui a mão esquerda faz uma linha e a direita outra; ouça como elas formam uma terceira melodia.</p><p class="nota">BERLINER, Paul F. The Soul of Mbira: Music and Traditions of the Shona People of Zimbabwe. Berkeley: University of California Press, 1978.</p>`,ex:'mbEntrelaca'},
+  {id:'mb5',t:'Tocar e cantar',r:'A voz sobre o ciclo',html:`<p>Com o ciclo rodando, cante uma nota longa que combine e depois uma frase curta. Se a mão parar quando a voz entra, volte para um ciclo mais simples.</p>`,ex:'mbCiclo'}
+ ]},
+ pau:{intro:'A virada longa, as gotas e o silêncio.',aulas:[
+  {id:'pc1',t:'Virar devagar',r:'Chuva longa',ouvir:['C','g'],sust:{alvo:15},html:`<p>Vire o pau de chuva da vertical para a vertical oposta bem devagar. Quanto mais lenta a virada, mais longa a chuva. O medidor mostra quantos segundos ela durou.</p>`},
+  {id:'pc2',t:'Gotas',r:'Ângulos curtos',html:`<p>Incline pouco e volte rápido: só algumas sementes caem e o som vira gota. Marque os tempos com gotas.</p>`,ex:'gotas'},
+  {id:'pc3',t:'Chuva no tempo',r:'Uma virada a cada quatro tempos',html:`<p>Comece a virada no tempo um e deixe a chuva correr até o próximo um. Treine a mão para acertar a duração.</p>`,ex:'chuva'},
+  {id:'pc4',t:'Abrir e fechar a roda',r:'Passagem e silêncio',html:`<p>Uma virada longa pode marcar a passagem entre dois momentos de uma cerimônia. Depois da chuva, deixe um silêncio do mesmo tamanho antes de falar ou tocar.</p>`}
+ ]}
+};
+const todasAulas=()=>INSTR.flatMap(x=>(CURSOS[x.id]?CURSOS[x.id].aulas.map(a=>({...a,curso:x.id})):[]));
+function achaAula(id){for(const k in CURSOS){const i=CURSOS[k].aulas.findIndex(a=>a.id===id);if(i>=0)return{curso:k,i,a:CURSOS[k].aulas[i]};}return null;}
+
 const PKEY='instrumentos_aulas_v1';
 const feitas=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'[]')}catch(e){return[]}};
 function marca(id,v){const f=feitas().filter(x=>x!==id);if(v)f.push(id);try{localStorage.setItem(PKEY,JSON.stringify(f))}catch(e){}listaAulas();}
 function listaAulas(){
-  const f=feitas();
-  $('listaAulas').innerHTML=AULAS.map((a,i)=>`<button class="licao${f.includes(a.id)?' feita':''}" data-a="${a.id}"><span class="n">${f.includes(a.id)?'✓':i+1}</span><span><b>${esc(a.t)}</b><small>${esc(a.r)}</small></span></button>`).join('');
-  $('listaAulas').querySelectorAll('.licao').forEach(b=>b.onclick=()=>abreAula(b.dataset.a));
-  const p=Math.round(100*f.filter(id=>AULAS.some(a=>a.id===id)).length/AULAS.length);
+  const f=feitas(),tot=todasAulas(),nf=tot.filter(a=>f.includes(a.id)).length,p=Math.round(100*nf/tot.length);
+  $('gradeCursos').innerHTML=INSTR.filter(x=>CURSOS[x.id]).map(x=>{const as=CURSOS[x.id].aulas,n=as.filter(a=>f.includes(a.id)).length;
+    return `<button class="cartao${n===as.length?' feito':''}" data-c="${x.id}"><span class="s">${x.sig}</span><b>${esc(x.nome)}</b><small>${n?`${n} de ${as.length} lições`:`${as.length} lições`}</small></button>`;}).join('');
+  $('gradeCursos').querySelectorAll('.cartao').forEach(b=>b.onclick=()=>abreCurso(b.dataset.c));
   $('barraAulas').style.width=p+'%';$('topoProg').textContent=p?`aulas ${p}%`:'';
+}
+function abreCurso(c,semMarca){
+  const x=INSTR.find(i=>i.id===c),C=CURSOS[c];if(!x||!C)return;sustDesliga();
+  const f=feitas(),n=C.aulas.filter(a=>f.includes(a.id)).length;
+  $('aulasLista').innerHTML=`<button class="voltar" id="cursoVolta">← todos os cursos</button>
+   <div class="painel"><div class="rotulo">Aulas de ${esc(x.nome.toLowerCase())}</div><h2>${x.sig} ${esc(x.nome)}</h2><p>${esc(C.intro)}</p>
+   <div class="barra"><i style="width:${Math.round(100*n/C.aulas.length)}%"></i></div>
+   <div>${C.aulas.map((a,i)=>`<button class="licao${f.includes(a.id)?' feita':''}" data-a="${a.id}"><span class="n">${f.includes(a.id)?'✓':i+1}</span><span><b>${esc(a.t)}</b><small>${esc(a.r)}</small></span></button>`).join('')}</div></div>`;
+  $('aulasLista').querySelectorAll('.licao').forEach(b=>b.onclick=()=>abreAula(b.dataset.a));
+  $('cursoVolta').onclick=()=>VOLTAR.volta(()=>fechaCurso());
+  $('cursosLista').classList.add('oculto');$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');
+  NAV.curso=c;NAV.aula=null;listaAulas();if(!semMarca){scrollTo(0,0);VOLTAR.marca();}
 }
 const SVGTOQUE={
  G:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#3a2614" stroke="#d9b45a" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#e9d6ae"/><ellipse cx="60" cy="62" rx="20" ry="26" fill="#c98a5a" opacity=".9"/><circle cx="60" cy="60" r="12" fill="none" stroke="#7a3d14" stroke-width="2" stroke-dasharray="3 3"/></svg>',
@@ -310,26 +455,64 @@ const SVGTOQUE={
 };
 const NOMET={G:'Grave',T:'Tom',P:'Tapa'};
 function abreAula(id){
-  const i=AULAS.findIndex(a=>a.id===id),a=AULAS[i];const f=feitas().includes(id);
-  const r=a.ex&&RITMOS[a.ex];
+  const q=achaAula(id);if(!q)return;const {curso,i,a}=q,AS=CURSOS[curso].aulas;const f=feitas().includes(id);
+  sustDesliga();
+  const r=a.ex&&RITMOS[a.ex],nomes=curso==='atabaque'?{...NOMET,T:'Aberto'}:NOMET,mb=melhores()[id];
   $('aulaDet').innerHTML=`<button class="voltar" id="aulaVolta">← todas as aulas</button>
-   <div class="painel"><div class="rotulo">Lição ${i+1} de ${AULAS.length}</div><h2>${esc(a.t)}</h2>${a.html}
-   ${a.toque?`<div class="toques">${['G','T','P'].map(k=>`<div class="toque" style="${k===a.toque?'border-color:#f0d58a':'opacity:.55'}">${SVGTOQUE[k]}<b>${NOMET[k]}</b><button class="btn" data-ouve="${k}">ouvir</button></div>`).join('')}</div>`:''}
-   ${r?`<h3>Exercício: ${esc(r.nome)}</h3><div class="grade" id="gradeAula"></div>${r.fonte?`<p class="nota">${esc(r.fonte)}</p>`:''}`:''}
-   <div class="botoes">${r?'<button class="btn ouro" id="aulaPrat">Praticar este exercício</button>':''}<button class="btn" id="aulaFeita">${f?'Desmarcar':'Marcar como feita'}</button>${i<AULAS.length-1?'<button class="btn" id="aulaProx">Próxima lição →</button>':''}</div></div>`;
+   <div class="painel"><div class="rotulo">${esc(INSTR.find(x=>x.id===curso).nome)} · lição ${i+1} de ${AS.length}</div><h2>${esc(a.t)}</h2>${a.html}
+   ${a.toque?`<div class="toques">${['G','T','P'].map(k=>`<div class="toque" style="${k===a.toque?'border-color:#f0d58a':'opacity:.55'}">${SVGTOQUE[k]}<b>${nomes[k]}</b><button class="btn" data-ouve="${k}">ouvir</button></div>`).join('')}</div>`:''}
+   ${a.ouvir?`<div class="ouves">${a.ouvir.map(k=>`<button class="btn" data-ouve="${k}">ouvir ${esc(NOTAS[k].n.toLowerCase())}</button>`).join('')}</div>`:''}
+   ${a.sust?`<h3>Medidor de som contínuo</h3><div class="aviso">O som do microfone é analisado só no seu aparelho. Nada é gravado nem enviado para fora.</div>
+    <p class="nota">Ao começar, fique um segundo em silêncio para o app medir o barulho da sala.</p>
+    <div class="botoes"><button class="btn ouro" id="sustBtn">Medir</button></div><div class="medidor"><i id="sustNivel"></i></div>
+    <div class="placar" style="grid-template-columns:repeat(3,1fr)"><div><b id="sAgora">0,0</b><small>agora (s)</small></div><div><b id="sMelhor" style="color:var(--verde)">${mb?fmtS(mb):'0,0'}</b><small>melhor (s)</small></div><div><b>${a.sust.alvo}</b><small>meta (s)</small></div></div>
+    <div class="msg" id="sustMsg"></div>`:''}
+   ${r?`<h3>Exercício: ${esc(r.nome)}</h3><div class="grade" id="gradeAula"></div><p class="legenda">${esc(LEGENDA[r.inst]||'')}</p>${r.fonte?`<p class="nota">${esc(r.fonte)}</p>`:''}`:''}
+   <div class="botoes">${r?'<button class="btn ouro" id="aulaPrat">Praticar este exercício</button>':''}<button class="btn" id="aulaFeita">${f?'Desmarcar':'Marcar como feita'}</button>${i<AS.length-1?'<button class="btn" id="aulaProx">Próxima lição →</button>':''}</div></div>`;
   if(r)desenhaGrade($('gradeAula'),r);
-  $('aulasLista').classList.add('oculto');$('aulaDet').classList.remove('oculto');scrollTo(0,0);NAV.aula=id;VOLTAR.marca();
+  $('cursosLista').classList.add('oculto');$('aulasLista').classList.add('oculto');$('aulaDet').classList.remove('oculto');scrollTo(0,0);
+  NAV.curso=curso;NAV.aula=id;VOLTAR.marca();
   $('aulaVolta').onclick=()=>VOLTAR.volta(fechaAula);
   $('aulaFeita').onclick=()=>{marca(id,!f);abreAula(id);};
-  if($('aulaProx'))$('aulaProx').onclick=()=>abreAula(AULAS[i+1].id);
+  if($('aulaProx'))$('aulaProx').onclick=()=>abreAula(AS[i+1].id);
   if($('aulaPrat'))$('aulaPrat').onclick=()=>{escolheRitmo(a.ex);mostraAba('prat');};
+  if($('sustBtn'))$('sustBtn').onclick=()=>sust.st?sustDesliga():sustLiga(id);
   $('aulaDet').querySelectorAll('[data-ouve]').forEach(b=>b.onclick=()=>{garanteAudio();som(b.dataset.ouve,ctx.currentTime+.02);});
 }
+
+/* ───────── Medidor de som contínuo ───────── */
+const SKEY='instrumentos_sust_v1';
+const sust={st:null,src:null,an:null,raf:0,id:null,ini:null,ult:0,limiar:0};
+const melhores=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){return{}}};
+const fmtS=v=>(Math.round(v*10)/10).toFixed(1).replace('.',',');
+function guardaMelhor(id,v){const m=melhores();if(!(m[id]>=v)){m[id]=v;try{localStorage.setItem(SKEY,JSON.stringify(m))}catch(e){}}return Math.max(v,m[id]||0);}
+async function sustLiga(id){
+  sustDesliga();garanteAudio();sust.id=id;const msg=t=>{if($('sustMsg'))$('sustMsg').textContent=t;};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Este navegador não deixa usar o microfone.');return;}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+  catch(e){msg('Não consegui usar o microfone. Confira a permissão do navegador para este site.');return;}
+  if(NAV.aula!==id){st.getTracks().forEach(t=>t.stop());return;}
+  sust.st=st;sust.src=ctx.createMediaStreamSource(st);sust.an=ctx.createAnalyser();sust.an.fftSize=2048;sust.src.connect(sust.an);
+  if($('sustBtn'))$('sustBtn').textContent='Parar';msg('Silêncio por um segundo para medir a sala...');
+  const buf=new Float32Array(sust.an.fftSize),t0=performance.now();let piso=0;
+  const fecha=agora=>{const d=(sust.ult-sust.ini)/1000;sust.ini=null;if(d>=.5){const m=guardaMelhor(id,d);if($('sMelhor'))$('sMelhor').textContent=fmtS(m);msg(`Último som: ${fmtS(d)} s.`);}};
+  const loop=()=>{if(!sust.an)return;sust.an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];const e=Math.sqrt(s/buf.length),agora=performance.now();
+    if($('sustNivel'))$('sustNivel').style.width=Math.min(100,e*400)+'%';
+    if(agora-t0<1000)piso=Math.max(piso,e);
+    else{if(!sust.limiar){sust.limiar=Math.max(piso*3,.008);msg('Pode tocar.');}
+      if(e>sust.limiar){if(sust.ini===null)sust.ini=agora;sust.ult=agora;}
+      else if(sust.ini!==null&&agora-sust.ult>250)fecha(agora);
+      const d=sust.ini===null?0:(agora-sust.ini)/1000;if($('sAgora'))$('sAgora').textContent=fmtS(d);}
+    sust.raf=requestAnimationFrame(loop);};
+  loop();
+}
+function sustDesliga(){cancelAnimationFrame(sust.raf);if(sust.st)sust.st.getTracks().forEach(t=>t.stop());if(sust.src)try{sust.src.disconnect();}catch(e){}
+  sust.st=sust.src=sust.an=null;sust.ini=null;sust.limiar=0;if($('sustBtn'))$('sustBtn').textContent='Medir';}
 
 /* ───────── Grade ───────── */
 function desenhaGrade(el,r){
   const n=r.notas.length;el.style.gridTemplateColumns=`repeat(${n},1fr)`;
-  el.innerHTML=[...r.notas].map((c,k)=>`<div class="casa ${c!=='.'?c:''}${k%r.passo===0?' tempo':''}" data-k="${k}">${c==='.'?'·':c}${r.maos&&r.maos[k]!=='.'?`<span class="mao">${r.maos[k]}</span>`:''}<span class="ok"></span></div>`).join('');
+  el.innerHTML=[...r.notas].map((c,k)=>`<div class="casa ${c!=='.'?(NOTAS[c]?NOTAS[c].c:c):''}${k%r.passo===0?' tempo':''}" data-k="${k}">${c==='.'?'·':(NOTAS[c]&&NOTAS[c].x||c)}${r.maos&&r.maos[k]!=='.'?`<span class="mao">${r.maos[k]}</span>`:''}<span class="ok"></span></div>`).join('');
 }
 function contagem(r){
   const n=r.notas.length;const el=$('contagem');el.style.gridTemplateColumns=`repeat(${n},1fr)`;
@@ -349,24 +532,25 @@ function som(k,t){
   else if(k==='T'){osc('sine',330,250,t,.55,.2);osc('triangle',520,430,t,.18,.1);chiado(900,1.2,t,.22,.05);}
   else if(k==='P'){chiado(2600,.9,t,.75,.09);chiado(5200,.7,t,.25,.05,'highpass');osc('sine',420,360,t,.22,.06);}
   else if(k==='C1'){osc('square',2000,2000,t,.22,.03);}
-  else if(k==='C'){osc('square',1400,1400,t,.15,.025);}
+  else if(k==='C0'){osc('square',1400,1400,t,.15,.025);}
+  else somExtra(k,t);
 }
 
 /* ───────── Praticar ───────── */
 let ritmo='pulso',tocando=false,proxT=0,proxK=0,timer=null,fila=[],entrada=0,volta=0;
 const sel=$('selRitmo');
-sel.innerHTML=Object.entries(RITMOS).map(([k,r])=>`<option value="${k}">${esc(r.nome)}</option>`).join('');
+sel.innerHTML=INSTR.filter(x=>Object.values(RITMOS).some(r=>r.inst===x.id)).map(x=>`<optgroup label="${esc(x.nome)}">${Object.entries(RITMOS).filter(([k,r])=>r.inst===x.id).map(([k,r])=>`<option value="${k}">${esc(r.nome)}</option>`).join('')}</optgroup>`).join('');
 sel.onchange=()=>escolheRitmo(sel.value);
 function escolheRitmo(k){if(tocando)para();ritmo=k;sel.value=k;const r=RITMOS[k];desenhaGrade($('gradePrat'),r);contagem(r);
   $('bpm').value=r.bpm;$('bpmTxt').textContent=r.bpm+' bpm';
-  $('infoRitmo').textContent=(r.passo===4?'4 casas por tempo':'2 casas por tempo')+(r.fonte?' · '+r.fonte:'');}
+  $('infoRitmo').textContent=(r.passo===1?'1 casa por tempo':r.passo+' casas por tempo')+(r.fonte?' · '+r.fonte:'');$('legendaPrat').textContent=LEGENDA[r.inst]||'';}
 $('bpm').oninput=()=>{$('bpmTxt').textContent=$('bpm').value+' bpm';};
 const dCasa=()=>60/(+$('bpm').value)/RITMOS[ritmo].passo;
 function agenda(){
   const r=RITMOS[ritmo],n=r.notas.length;
   while(proxT<ctx.currentTime+.14){
     const k=proxK%n,emEntrada=proxK<entrada;
-    if(k%r.passo===0&&($('ouveMetro').checked||emEntrada))som(k===0?'C1':'C',proxT);
+    if(k%r.passo===0&&($('ouveMetro').checked||emEntrada))som(k===0?'C1':'C0',proxT);
     if(!emEntrada&&$('ouveRitmo').checked&&r.notas[k]!=='.'&&!(mic.treino&&!mic.ouveRitmo))som(r.notas[k],proxT);
     fila.push({t:proxT,k,emEntrada,tempo:k%r.passo===0,um:k===0});
     if(mic.treino&&!emEntrada&&r.notas[k]!=='.')mic.alvos.push({t:proxT,k,ok:null});
@@ -466,18 +650,19 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
    else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
     else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
   volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
-const NAV={aba:'inst',inst:null,aula:null};
+const NAV={aba:'inst',inst:null,curso:null,aula:null};
 /* ───────── Abas ───────── */
 function fechaInst(){$('instDet').classList.add('oculto');$('instLista').classList.remove('oculto');NAV.inst=null;VOLTAR.marca();}
-function fechaAula(){$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');NAV.aula=null;VOLTAR.marca();}
+function fechaAula(){sustDesliga();NAV.aula=null;if(NAV.curso)abreCurso(NAV.curso);else fechaCurso();}
+function fechaCurso(semMarca){sustDesliga();$('aulaDet').classList.add('oculto');$('aulasLista').classList.add('oculto');$('cursosLista').classList.remove('oculto');NAV.curso=null;NAV.aula=null;listaAulas();if(!semMarca)VOLTAR.marca();}
 function mostraAba(a){NAV.aba=a;document.querySelectorAll('.aba').forEach(b=>b.classList.toggle('on',b.dataset.aba===a));
   ['inst','aulas','prat'].forEach(x=>$('aba-'+x).classList.toggle('oculto',x!==a));
-  if(a!=='prat'&&tocando)para();scrollTo(0,0);VOLTAR.marca();}
+  if(a!=='prat'&&tocando)para();if(a!=='aulas')sustDesliga();scrollTo(0,0);VOLTAR.marca();}
 document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>mostraAba(b.dataset.aba));
-VOLTAR.liga(()=>({aba:NAV.aba,inst:NAV.inst,aula:NAV.aula}),st=>{
+VOLTAR.liga(()=>({aba:NAV.aba,inst:NAV.inst,curso:NAV.curso,aula:NAV.aula}),st=>{
   mostraAba(st.aba||'inst');
   if(st.inst)abreInst(st.inst);else{$('instDet').classList.add('oculto');$('instLista').classList.remove('oculto');NAV.inst=null;}
-  if(st.aula)abreAula(st.aula);else{$('aulaDet').classList.add('oculto');$('aulasLista').classList.remove('oculto');NAV.aula=null;}});
+  if(st.aula)abreAula(st.aula);else if(st.curso)abreCurso(st.curso);else fechaCurso(true);});
 listaInst();listaAulas();escolheRitmo('pulso');
 mostraAba(['aulas','prat'].includes(location.hash.slice(1))?location.hash.slice(1):'inst');
 </script>
