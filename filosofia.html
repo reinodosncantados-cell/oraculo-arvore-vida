@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filosofia e Espiritualidade</title>
+<meta name="description" content="Filosofia e Espiritualidade: perguntas-portal, contrapontos entre pensadores, exercícios do dia e um mapa das linhagens, de Platão a William James.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--perg:#ece0c8;--perg-f:#c3b490;--painel:rgba(10,8,28,.76);--violeta:#b9a4f0;--verde:#8fd49a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--perg);overflow-x:hidden;font-size:18px}
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1000px 600px at 50% -10%,#2a1f4a 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#1a2a3a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1a3d 0%,transparent 55%),
+     linear-gradient(180deg,#0a0818,#0d1020)}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('filo-art/fundo.jpg') center/cover no-repeat;opacity:.6}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.35) 0%,rgba(7,6,22,.6) 45%,rgba(7,6,22,.82) 100%)}
+  .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;min-height:100vh;padding:22px 16px 60px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
+  .topbar a{color:var(--ouro-claro);text-decoration:none;opacity:.85}
+  .crista{font-size:26px;color:var(--ouro-claro);text-align:center;text-shadow:0 0 16px rgba(217,180,90,.8)}
+  h1{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(24px,6.6vw,38px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.15;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px #000}
+  .sub{font-style:italic;text-align:center;font-size:17px;margin:6px 0 18px}
+  .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .painel+.painel{margin-top:14px}
+  .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:22px;color:var(--ouro-claro);letter-spacing:1px;margin-bottom:8px;line-height:1.25}
+  h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);letter-spacing:1px;margin:14px 0 6px}
+  p{line-height:1.55}p+p{margin-top:9px}
+  .oculto{display:none!important}
+  .nota{font-size:15px;color:var(--perg-f);font-style:italic;margin-top:10px}
+  .selo{display:inline-block;font-size:12px;letter-spacing:1px;padding:2px 9px;border-radius:999px;border:1px solid rgba(240,213,138,.4);color:var(--perg-f);margin-top:8px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.2px;padding:11px 16px;border-radius:999px;border:1px solid rgba(217,180,90,.55);background:rgba(20,14,48,.85);color:var(--ouro-claro);cursor:pointer;line-height:1.3}
+  .btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 18px rgba(217,180,90,.4)}
+  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .voltar{background:none;border:0;color:var(--ouro-claro);font:inherit;font-size:15px;cursor:pointer;margin-bottom:8px}
+  .barra{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#c99a3c,#f0d58a)}
+  .prog{font-size:14px;color:var(--perg-f)}
+  .portal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(217,180,90,.28);background:rgba(16,12,40,.72);color:var(--perg);cursor:pointer;font:inherit}
+  .portal+.portal{margin-top:8px}
+  .portal .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(217,180,90,.5);font-family:'Cinzel',serif;font-size:15px;color:var(--ouro-claro)}
+  .portal.feito .n{background:rgba(185,164,240,.2);border-color:var(--violeta);color:var(--violeta)}
+  .portal b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);display:block}
+  .portal small{display:block;color:var(--perg-f);font-size:15px}
+  .tempos{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+  .tempos span{font-size:12px;letter-spacing:1px;padding:3px 9px;border-radius:999px;border:1px solid rgba(217,180,90,.25);color:var(--perg-f)}
+  .tempos span.on{border-color:var(--ouro-claro);color:var(--ouro-claro)}
+  .dica{color:var(--perg-f);margin-top:6px}
+  .ops{display:grid;gap:8px;margin-top:12px}
+  .op{text-align:left;padding:14px;border-radius:12px;border:1px solid rgba(217,180,90,.35);background:rgba(20,14,48,.8);color:var(--perg);font:inherit;font-size:18px;line-height:1.45;cursor:pointer}
+  .op:hover,.op:focus{border-color:var(--ouro-claro)}
+  .retrato{float:right;width:110px;height:140px;object-fit:cover;border-radius:12px;border:1px solid rgba(240,213,138,.45);margin:0 0 8px 12px}
+  .datas{font-size:15px;color:var(--perg-f);margin-top:-4px}
+  blockquote.trecho{margin:14px 0 6px;padding:10px 14px;border-left:3px solid var(--ouro);background:rgba(240,213,138,.06);border-radius:0 10px 10px 0;font-size:20px;line-height:1.45;font-style:italic;color:#f6ecd6}
+  blockquote.trecho.curto{font-size:17px}
+  blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--perg-f);margin-top:8px;line-height:1.4}
+  .duelo .lado b{font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro)}
+  .duelo .retrato{width:84px;height:106px}
+  .fala{clear:both;margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04)}
+  .fala b{font-family:'Cinzel',serif;font-weight:400;font-size:13px;letter-spacing:1.5px;color:var(--ouro);text-transform:uppercase}
+  .fala.r{border:1px solid rgba(185,164,240,.4);margin-right:22px}
+  .fala.f{border:1px solid rgba(240,213,138,.4);margin-left:22px}
+  .exerc h2{margin-top:4px}
+  /* mapa */
+  #svgMapa{display:block;width:100%;height:auto;margin-top:8px;touch-action:manipulation}
+  .lig{stroke:rgba(217,180,90,.18);stroke-width:1.4;stroke-dasharray:3 4}
+  .lig.on{stroke:#f0d58a;stroke-width:2.2;stroke-dasharray:none;filter:drop-shadow(0 0 4px rgba(240,213,138,.8))}
+  .no{cursor:pointer}
+  .no circle{fill:rgba(20,14,48,.92);stroke:rgba(217,180,90,.35);stroke-width:1.5;transition:all .3s}
+  .no .sig{fill:rgba(240,213,138,.45);font-size:17px;text-anchor:middle}
+  .no .nm{fill:rgba(236,224,200,.55);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.5px;text-anchor:middle}
+  .no.on circle{fill:rgba(240,213,138,.22);stroke:#f0d58a;stroke-width:2;filter:drop-shadow(0 0 8px rgba(240,213,138,.9))}
+  .no.on .sig{fill:#fff3cf}.no.on .nm{fill:#f0d58a}
+  .no.foco circle{stroke:#fff;stroke-width:3}
+  .ligacao{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid rgba(217,180,90,.25);background:rgba(16,12,40,.7);color:var(--perg);font:inherit;cursor:pointer}
+  .ligacao.on{border-color:rgba(240,213,138,.6)}
+  .ligacao b{font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro);display:block}
+  .ligacao span{display:block;line-height:1.45}
+  .ligacao small{font-size:12px;color:var(--perg-f);letter-spacing:1px}
+  footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
+  footer a{color:var(--perg-f)}
+</style>
+</head>
+<body>
+<div class="cosmos"></div><div class="arte"></div>
+<div class="wrap">
+  <div class="topbar"><a href="hub.html">← Árvore da Vida</a><span></span></div>
+  <div class="crista">☉</div>
+  <h1>Filosofia e Espiritualidade</h1>
+  <div class="sub">as perguntas que atravessam os séculos</div>
+
+  <section id="t-inicio">
+    <div class="painel">
+      <p>Cada pergunta abre em três tempos. Primeiro você escolhe a resposta que mais te convence e descobre quem pensou assim, nas palavras dele. Depois ouve quem discorda e decide quem venceu. Por fim recebe um exercício para levar o pensamento para o dia.</p>
+      <p>As suas respostas acendem um mapa que liga os pensadores uns aos outros, de Platão a William James. Tudo fica guardado só neste aparelho.</p>
+      <div class="barra"><i id="progBarra" style="width:0"></i></div><div class="prog" id="progTxt"></div>
+      <div class="botoes"><button class="btn ouro" id="sorteia">Sortear uma pergunta</button><button class="btn" id="abreMapa">Mapa das linhagens</button></div>
+    </div>
+    <div class="painel"><div class="rotulo">As perguntas</div><div id="portais"></div></div>
+    <div class="painel"><div class="rotulo">Sobre os trechos</div>
+      <p class="nota" style="margin-top:0">Os trechos citados foram conferidos em traduções publicadas e trazem a obra e a passagem. A tradução para o português é do app, a partir da versão indicada em cada um. Resumos, diálogos e exercícios são do app e vêm marcados.</p></div>
+  </section>
+  <section id="t-pergunta" class="oculto"></section>
+  <section id="t-mapa" class="oculto">
+    <button class="voltar" id="mVolta">← todas as perguntas</button>
+    <div class="painel"><div class="rotulo">Mapa das linhagens</div><p id="mapaTxt"></p>
+      <svg id="svgMapa" viewBox="0 0 400 490" role="group" aria-label="Mapa das linhagens"></svg></div>
+  </section>
+  <section id="t-filosofo" class="oculto"></section>
+
+  <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
+</div>
+<script>
+const VERSAO='2026.12.13-a';document.getElementById('ver').textContent=VERSAO;
+const LA='Leitura do app';
+const HADOT='HADOT, Pierre. Exercícios espirituais e filosofia antiga. Trad. Flávio Fontenelle Loque e Loraine de Fátima Oliveira. São Paulo: É Realizações, 2014.';
+/* ───────── Filósofos e tradições ───────── */
+const FIL={
+ platao:{nome:'Platão',datas:'c. 428 a 348 a.C.',sig:'△',x:92,y:58,
+  resumo:'Discípulo de Sócrates. Para ele, o que vemos é sombra de realidades mais altas, as Ideias, e a alma pode subir até elas pelo pensamento e pelo amor ao belo.',
+  ex:{t:'Ensaio da morte',txt:'Por cinco minutos, olhe para o que mais te prende hoje: um medo, uma conta, uma opinião alheia. Pergunte a cada um: isso fica comigo quando eu morrer? Anote o que sobra. É isso que vale cuidar.'}},
+ plotino:{nome:'Plotino',datas:'c. 204 a 270',sig:'◉',x:52,y:150,
+  resumo:'Leu Platão como caminho de volta. Tudo emana do Uno, e a alma, voltando-se para dentro, pode subir até ele.',
+  ex:{t:'Esculpir a própria estátua',txt:'Plotino compara o trabalho interior ao do escultor que tira o excesso até aparecer a forma bela (Enéadas, I, 6, 9). Escolha um traço seu para lapidar hoje e um gesto concreto que o mostre.'}},
+ epicuro:{nome:'Epicuro',datas:'341 a 270 a.C.',sig:'❦',x:212,y:36,
+  resumo:'Fundou o Jardim, em Atenas. A vida feliz é a ausência de perturbação na alma e de dor no corpo, alcançada com desejos simples e sem medo da morte nem dos deuses.',
+  ex:{t:'Inventário dos desejos',txt:'Liste três coisas que você deseja agora. Ao lado de cada uma, escreva se é natural e necessária, natural mas dispensável, ou vazia, como Epicuro sugere na Carta a Meneceu. Escolha uma vazia para soltar hoje.'}},
+ epicteto:{nome:'Epicteto',datas:'c. 50 a 135',sig:'⚖',x:318,y:62,
+  resumo:'Nasceu escravo e se tornou mestre estoico. Ensinou a separar com rigor o que depende de nós do que não depende.',
+  ex:{t:'Duas colunas',txt:'Escreva o que te preocupa hoje em duas colunas: depende de mim, não depende de mim. Para a primeira, defina um passo. A segunda, leia em voz alta e diga: isso não é meu.'}},
+ spinoza:{nome:'Espinosa',datas:'1632 a 1677',sig:'∞',x:178,y:176,
+  resumo:'Para ele há uma só substância, Deus ou a Natureza, e tudo o que existe é modo dela. A liberdade é compreender as causas do que nos afeta.',
+  ex:{t:'Do afeto à ideia',txt:'Escolha a emoção mais forte do seu dia e escreva as causas dela, uma a uma, até entender de onde veio. Na Ética, parte V, proposição 3, Espinosa sustenta que o afeto que é paixão deixa de ser paixão quando formamos dele uma ideia clara e distinta.'}},
+ pascal:{nome:'Pascal',datas:'1623 a 1662',sig:'✝',x:48,y:262,
+  resumo:'Matemático e místico. Viu o ser humano suspenso entre o infinito e o nada, e apostou que o coração alcança o que a razão sozinha não alcança.',
+  ex:{t:'O quarto quieto',txt:'Fique dez minutos sozinho, sem tela e sem fazer nada. Pascal escreveu que a infelicidade humana vem de uma coisa só: não saber ficar em repouso num quarto (Pensamentos, fr. 139). Observe o que aparece quando você para.'}},
+ kant:{nome:'Kant',datas:'1724 a 1804',sig:'✶',x:178,y:282,
+  resumo:'Mostrou os limites do que a razão pode conhecer e encontrou na lei moral, que cada um descobre em si, um acesso ao incondicionado.',
+  ex:{t:'A máxima universal',txt:'Antes de uma decisão de hoje, pergunte: se todos agissem assim, eu aceitaria viver nesse mundo? Se a resposta for não, procure a ação que passaria no teste.'}},
+ schopenhauer:{nome:'Schopenhauer',datas:'1788 a 1860',sig:'☾',x:300,y:318,
+  resumo:'Leitor de Kant e dos Upanixades. Por trás do mundo que representamos há uma vontade cega que quer sem parar; daí o sofrimento, e daí também a compaixão.',
+  ex:{t:'Compaixão',txt:'Pense numa pessoa que te irrita. Por cinco minutos, imagine o que ela sofre, deseja e teme. Schopenhauer põe a compaixão no fundamento da moral. Veja se a irritação muda de lugar.'}},
+ upanixades:{nome:'Upanixades',datas:'Índia, c. 800 a.C. em diante',sig:'ॐ',x:356,y:168,
+  resumo:'Textos que fecham os Vedas. Ensinam que o fundo de cada um, o Atman, é o mesmo fundo de tudo, o Brahman.',
+  ex:{t:'Quem está vendo?',txt:'Sente-se por dez minutos. Deixe os pensamentos passarem e, a cada um, pergunte em silêncio: quem está vendo este pensamento? Não responda com palavras. Fique na pergunta.'}},
+ buda:{nome:'Buda',datas:'c. séculos VI a V a.C.',sig:'☸',x:346,y:252,
+  resumo:'Ensinou que o sofrimento nasce do apego e pode cessar. A mente treinada é o caminho.',
+  ex:{t:'Vigiar o pensamento',txt:'Três vezes hoje, pare e note qual pensamento está te conduzindo naquele momento. Só note, sem brigar com ele. À noite, escreva qual se repetiu.'}},
+ nietzsche:{nome:'Nietzsche',datas:'1844 a 1900',sig:'⚡',x:206,y:404,
+  resumo:'Crítico da metafísica e do outro mundo. Pediu fidelidade à terra e uma vida tão afirmada que se quisesse vivê-la de novo, infinitas vezes.',
+  ex:{t:'O teste do eterno retorno',txt:'Pense no dia de ontem, exatamente como foi. Você o viveria de novo, igual, infinitas vezes? Escreva uma coisa que você mudaria hoje para poder responder sim.'}},
+ bergson:{nome:'Bergson',datas:'1859 a 1941',sig:'≈',x:62,y:370,
+  resumo:'A vida é duração e criação contínua. A intuição capta o que o intelecto, que recorta e mede, deixa escapar.',
+  ex:{t:'Ouvir a duração',txt:'Ouça uma música inteira sem olhar o relógio, só acompanhando a melodia. Depois escreva como o tempo passou por dentro: rápido, lento, sem medida.'}},
+ james:{nome:'William James',datas:'1842 a 1910',sig:'✺',x:86,y:450,
+  resumo:'Psicólogo e filósofo. Estudou a experiência religiosa a partir de relatos em primeira pessoa e a julgou pelos frutos que deixa na vida.',
+  ex:{t:'Diário de frutos',txt:'Lembre uma experiência que te tocou fundo, religiosa ou não. Escreva que fruto ela deixou no seu modo de agir. Para James, os frutos contam mais que as raízes.'}}
+};
+/* ───────── Trechos conferidos ───────── */
+const T={
+ fedon:{f:'platao',txt:'O verdadeiro amante da filosofia está sempre buscando a morte e o morrer.',ref:'PLATÃO. Fédon, 64a. Tradução do app a partir da versão inglesa de Benjamin Jowett.'},
+ apologia:{f:'platao',txt:'A vida sem exame não vale a pena ser vivida.',ref:'PLATÃO. Apologia de Sócrates, 38a. Tradução do app a partir da versão inglesa de Benjamin Jowett.'},
+ belo:{f:'plotino',txt:'Nunca o olho viu o sol sem antes se tornar semelhante ao sol, e nunca a alma verá a Beleza primeira sem que ela mesma se torne bela.',ref:'PLOTINO. Enéadas, I, 6 (Sobre o belo), 9. Tradução do app a partir da versão inglesa de Stephen MacKenna e B. S. Page.'},
+ manual:{f:'epicteto',txt:'Das coisas, umas dependem de nós, outras não.',ref:'EPICTETO. Encheirídion (Manual), cap. 1. Tradução do app a partir da versão inglesa de George Long (1887).'},
+ meneceu:{f:'epicuro',txt:'Acostuma-te a pensar que a morte nada é para nós. Quando nós existimos, a morte não está; quando a morte está, nós já não existimos.',ref:'EPICURO. Carta a Meneceu, em DIÓGENES LAÉRCIO, Vidas dos filósofos ilustres, X, 124-125. Tradução do app a partir da versão inglesa de R. D. Hicks.'},
+ livre:{f:'spinoza',txt:'O homem livre em nada pensa menos que na morte, e sua sabedoria é meditação não da morte, mas da vida.',ref:'ESPINOSA, Baruch de. Ética, parte IV, proposição 67. Tradução do app a partir da versão inglesa de R. H. M. Elwes.'},
+ beatitude:{f:'spinoza',txt:'A beatitude não é o prêmio da virtude, mas a própria virtude.',ref:'ESPINOSA, Baruch de. Ética, parte V, proposição 42. Tradução do app a partir da versão inglesa de R. H. M. Elwes.'},
+ ceu:{f:'kant',txt:'Duas coisas enchem o ânimo de admiração e respeito sempre novos e crescentes, quanto mais vezes e com mais constância a reflexão se ocupa delas: o céu estrelado acima de mim e a lei moral em mim.',ref:'KANT, Immanuel. Crítica da razão prática, Conclusão (Akademie-Ausgabe, v. V, p. 161). Tradução do app.'},
+ coracao:{f:'pascal',txt:'O coração tem razões que a razão desconhece.',ref:'PASCAL, Blaise. Pensamentos, fr. 277 (numeração de Brunschvicg). Tradução do app a partir da versão inglesa de W. F. Trotter.'},
+ aposta:{f:'pascal',txt:'Aposte, então, sem hesitar, que Ele existe.',ref:'PASCAL, Blaise. Pensamentos, fr. 233 (numeração de Brunschvicg). Tradução do app a partir da versão inglesa de W. F. Trotter.'},
+ representacao:{f:'schopenhauer',txt:'O mundo é minha representação: esta é uma verdade que vale para todo ser que vive e conhece.',ref:'SCHOPENHAUER, Arthur. O mundo como vontade e representação, v. I, §1. Tradução do app a partir da versão inglesa de R. B. Haldane e J. Kemp.'},
+ pendulo:{f:'schopenhauer',txt:'A vida oscila como um pêndulo, para lá e para cá, entre a dor e o tédio.',ref:'SCHOPENHAUER, Arthur. O mundo como vontade e representação, v. I, §57. Tradução do app a partir da versão inglesa de R. B. Haldane e J. Kemp.'},
+ tattvam:{f:'upanixades',txt:'Isso é o verdadeiro. Isso é o Si mesmo. E tu, Svetaketu, és isso.',ref:'Chandogya Upanixade, VI, 8, 7 (tat tvam asi). Tradução do app a partir da versão inglesa de F. Max Müller, Sacred Books of the East, v. 1, 1879.'},
+ dham1:{f:'buda',txt:'Tudo o que somos é resultado do que pensamos: está fundado em nossos pensamentos, é feito de nossos pensamentos.',ref:'Dhammapada, verso 1. Tradução do app a partir da versão inglesa de F. Max Müller, Sacred Books of the East, v. 10, 1881.'},
+ dham5:{f:'buda',txt:'O ódio nunca cessa pelo ódio; o ódio cessa pelo amor. Esta é uma regra antiga.',ref:'Dhammapada, verso 5. Tradução do app a partir da versão inglesa de F. Max Müller, Sacred Books of the East, v. 10, 1881.'},
+ terra:{f:'nietzsche',txt:'Eu vos conjuro, meus irmãos: permanecei fiéis à terra e não acrediteis nos que vos falam de esperanças além da terra.',ref:'NIETZSCHE, Friedrich. Assim falou Zaratustra, Prólogo, 3. Tradução do app a partir da versão inglesa de Thomas Common.'},
+ corda:{f:'nietzsche',txt:'O homem é uma corda estendida entre o animal e o além do homem: uma corda sobre um abismo.',ref:'NIETZSCHE, Friedrich. Assim falou Zaratustra, Prólogo, 4. Tradução do app a partir da versão inglesa de Thomas Common.'},
+ retorno:{f:'nietzsche',txt:'Esta vida, assim como você a vive agora e a viveu, você terá de vivê-la mais uma vez e ainda inúmeras vezes, e não haverá nela nada de novo.',ref:'NIETZSCHE, Friedrich. A gaia ciência, §341. Tradução do app.'},
+ morto:{f:'nietzsche',txt:'Deus está morto. Deus continua morto. E nós o matamos.',ref:'NIETZSCHE, Friedrich. A gaia ciência, §125. Tradução do app.'},
+ duracao:{f:'bergson',txt:'Para um ser consciente, existir é mudar, mudar é amadurecer, amadurecer é ir criando a si mesmo sem fim.',ref:'BERGSON, Henri. A evolução criadora, cap. I. Tradução do app a partir da versão inglesa de Arthur Mitchell (New York: Henry Holt, 1911, p. 7).'},
+ noetico:{f:'james',txt:'Embora tão parecidos com estados de sentimento, os estados místicos parecem, a quem os vive, ser também estados de conhecimento.',ref:'JAMES, William. As variedades da experiência religiosa, conferências XVI e XVII (Misticismo). Tradução do app a partir do original inglês de 1902.'}
+};
+/* ───────── Os sete portais ───────── */
+const PORTAIS=[
+ {id:'real',p:'O que é mais real?',dica:'Por trás do que você vê, há outra coisa?',ops:[
+   {f:'plotino',t:'belo',o:'Uma fonte única, de onde tudo vem, que a alma pode contemplar se se tornar parecida com ela.',
+    r:'nietzsche',rt:'terra',obj:'Esse Uno é um consolo inventado por quem se cansou da terra. Fique fiel ao que você toca.',resp:'Não fujo da terra: vejo nela o brilho da fonte. Quem se volta para dentro não abandona o mundo, aprende a vê-lo.'},
+   {f:'schopenhauer',t:'representacao',o:'O mundo que vejo é minha representação; por baixo dele pulsa uma vontade cega que nunca para.',
+    r:'plotino',rt:'belo',obj:'Por trás das aparências não há uma vontade cega, há uma fonte luminosa. Você olhou para o fundo e viu escuridão.',resp:'Olhei sem consolo e vi o que há: querer sem fim. A luz que você vê é a que a vontade busca quando se acalma.'},
+   {f:'nietzsche',t:'terra',o:'Esta terra, este corpo, esta vida. Desconfio de quem promete outro mundo.',
+    r:'plotino',rt:'belo',obj:'Se só existe o que se toca, de onde vem a sua sede de beleza? Ela aponta para além.',resp:'A sede de beleza é desta terra e deste corpo. Fazer dela prova de outro mundo é desperdiçar a única vida que temos.'}]},
+ {id:'morte',p:'O que fazer com a morte?',dica:'Ela é porta, nada ou distração?',ops:[
+   {f:'platao',t:'fedon',o:'Preparar-se para ela: filosofar é aprender a soltar o corpo e o que passa.',
+    r:'epicuro',rt:'meneceu',obj:'Você passa a vida ensaiando um acontecimento que nunca vai viver. Quando a morte vier, você já não estará.',resp:'Ensaio a morte para viver solto. Quem aprende a deixar o que passa já vive, agora, do que não passa.'},
+   {f:'epicuro',t:'meneceu',o:'Não temê-la: a morte nada é para nós.',
+    r:'platao',rt:'fedon',obj:'Se a morte é nada, a alma também é nada. Você trocou a eternidade por uma tranquilidade pequena.',resp:'Troquei o medo pela paz. Uma vida sem terror do fim já é uma vida inteira.'},
+   {f:'spinoza',t:'livre',o:'Pensar na vida: o homem livre em nada pensa menos que na morte.',
+    r:'platao',rt:'fedon',obj:'Não pensar na morte é fugir da pergunta mais séria que existe.',resp:'Não fujo: compreendo que tudo segue a necessidade da Natureza. Quem entende isso põe a força na vida, não no medo.'}]},
+ {id:'dor',p:'De onde vem o sofrimento?',dica:'E o que se pode fazer com ele?',ops:[
+   {f:'epicteto',t:'manual',o:'De querer controlar o que não depende de mim.',
+    r:'schopenhauer',rt:'pendulo',obj:'Separar o que depende de você não basta. O próprio querer é a ferida: satisfeito, vira tédio; frustrado, vira dor.',resp:'O querer pode ser educado. Quem só deseja o que depende de si não oscila: fica firme.'},
+   {f:'schopenhauer',t:'pendulo',o:'Da própria vontade, que quer sem fim e nunca se sacia.',
+    r:'buda',rt:'dham1',obj:'A vontade não é o fundo do mundo: é hábito da mente. O que se aprendeu pode ser desaprendido.',resp:'Chamamos pelo mesmo nome o mesmo inimigo. Concordo que o caminho é acalmar o querer; discordo de que seja só hábito.'},
+   {f:'buda',t:'dham1',o:'Da mente: somos o que pensamos, e a dor segue o pensamento.',
+    r:'schopenhauer',rt:'pendulo',obj:'Treinar a mente é bom, mas a vida inteira oscila entre dor e tédio. A raiz é mais funda que o pensamento.',resp:'A raiz é funda, mas tem caminho. O sofrimento tem causa, e o que tem causa pode cessar.'}]},
+ {id:'saber',p:'Como se conhece o que mais importa?',dica:'Pela cabeça, pelo coração ou pela experiência?',ops:[
+   {f:'kant',t:'ceu',o:'Pela razão, que encontra em si mesma uma lei que não vem de fora.',
+    r:'pascal',rt:'coracao',obj:'A razão constrói provas e muros. O que mais importa, o coração sente antes de qualquer argumento.',resp:'O sentimento muda com o humor. A lei moral não depende do humor: vale para todos, sempre. Por isso confio nela.'},
+   {f:'pascal',t:'coracao',o:'Pelo coração, que tem razões que a razão desconhece.',
+    r:'kant',rt:'ceu',obj:'Se o coração decide, cada um terá a sua verdade. Sem a razão não há critério.',resp:'A razão chega até o limite e para. O coração não nega a razão: começa onde ela termina.'},
+   {f:'james',t:'noetico',o:'Pela experiência direta, que ilumina como um saber e depois passa.',
+    r:'kant',rt:'ceu',obj:'Uma vivência íntima não pode ser verificada por ninguém. Não é conhecimento, é estado de ânimo.',resp:'Para quem viveu, ela tem a força de um saber. Não posso impor isso a outro, mas também não posso negar o que vejo nos frutos.'}]},
+ {id:'eu',p:'Quem sou eu?',dica:'Algo que permanece, algo que se cria ou algo que se supera?',ops:[
+   {f:'bergson',t:'duracao',o:'Um ser que dura: mudo, amadureço e me crio sem parar.',
+    r:'upanixades',rt:'tattvam',obj:'O que muda é a superfície. No fundo de você há o que não muda, e isso é o mesmo fundo de tudo.',resp:'O fundo que não muda seria uma foto. Eu sou um filme que continua, e cada instante traz algo novo.'},
+   {f:'upanixades',t:'tattvam',o:'O fundo de mim é o mesmo fundo de tudo: tu és isso.',
+    r:'nietzsche',rt:'corda',obj:'Dissolver-se no todo é desistir de se tornar alguém. Você é uma corda sobre o abismo, não um oceano parado.',resp:'Quem conhece o Si não para: age sem medo, porque já não se separa do mundo.'},
+   {f:'nietzsche',t:'corda',o:'Uma ponte, não uma chegada: alguém que ainda precisa se superar.',
+    r:'upanixades',rt:'tattvam',obj:'Tanto esforço para se superar ainda é o pequeno eu querendo crescer. O que você procura já é você.',resp:'Já ser tudo é a desculpa de quem não quer subir. Prefiro a corda e o risco.'}]},
+ {id:'viver',p:'Para que viver?',dica:'O que faz uma vida valer?',ops:[
+   {f:'platao',t:'apologia',o:'Para examinar a vida: sem exame, ela não vale a pena.',
+    r:'nietzsche',rt:'retorno',obj:'Examinar demais adoece. O critério é outro: você quereria viver esta mesma vida de novo, infinitas vezes?',resp:'Só quem examinou a vida sabe o que quereria repetir. O exame não mata a vida: tira o que nela é falso.'},
+   {f:'spinoza',t:'beatitude',o:'Para a alegria de compreender: a beatitude é a própria virtude.',
+    r:'schopenhauer',rt:'pendulo',obj:'Alegria é intervalo. O que dura é a oscilação entre dor e tédio.',resp:'A alegria passageira, sim. A que nasce de compreender não depende do que falta: é força de existir.'},
+   {f:'nietzsche',t:'retorno',o:'Para viver de um modo que eu quisesse repetir infinitas vezes.',
+    r:'schopenhauer',rt:'pendulo',obj:'Repetir esta vida infinitas vezes seria a pior sentença. Quem olha de frente vê dor demais.',resp:'Justamente: dizer sim com toda a dor dentro. Quem só aceitaria a vida sem dor ainda não a aceitou.'}]},
+ {id:'deus',p:'E Deus?',dica:'Aposta, ausência ou o fundo de tudo?',ops:[
+   {f:'pascal',t:'aposta',o:'Apostar que existe: há pouco a perder e o infinito a ganhar.',
+    r:'nietzsche',rt:'morto',obj:'Apostar por cálculo é a fé de um comerciante. E o Deus da aposta já morreu na cultura que o inventou.',resp:'A aposta não é cálculo frio: é o primeiro passo de quem ainda não sente. A fé vem depois, no caminho.'},
+   {f:'nietzsche',t:'morto',o:'Deus morreu: agora o sentido é tarefa nossa.',
+    r:'pascal',rt:'aposta',obj:'Se Deus morreu, a vida fica suspensa entre dois abismos. Você tem coragem de viver aí?',resp:'Tenho de ter. Sem um sentido pronto, criar valores passa a ser a tarefa mais alta.'},
+   {f:'upanixades',t:'tattvam',o:'Não está fora: é o fundo de tudo e o fundo de mim.',
+    r:'nietzsche',rt:'morto',obj:'Mudar Deus de lugar, do céu para dentro, ainda é manter o outro mundo.',resp:'Não há outro mundo aqui: há este mesmo mundo visto até o fundo.'}]}
+];
+/* ───────── Linhagens ───────── */
+const LIG=[
+ {a:'platao',b:'plotino',l:'Plotino se via como intérprete de Platão; dele nasce o neoplatonismo.'},
+ {a:'plotino',b:'james',l:'A tradição mística que nasce do neoplatonismo é parte do que James estuda nas conferências sobre misticismo.',la:1},
+ {a:'epicuro',b:'epicteto',l:'Jardim e Pórtico: as duas grandes escolas da vida feliz no mundo helenístico, rivais em quase tudo.'},
+ {a:'upanixades',b:'schopenhauer',l:'No prefácio à primeira edição de O mundo como vontade e representação, Schopenhauer diz que o acesso aos Vedas, aberto pelos Upanixades, é a maior vantagem do seu século.'},
+ {a:'buda',b:'schopenhauer',l:'Sofrimento nascido do desejo e caminho de calar o querer: a afinidade que Schopenhauer mesmo reconhecia no budismo.',la:1},
+ {a:'upanixades',b:'buda',l:'A mesma Índia antiga: o Si dos Upanixades e o não eu do Buda discutem a mesma pergunta.',la:1},
+ {a:'kant',b:'schopenhauer',l:'Schopenhauer parte da distinção de Kant entre o fenômeno e a coisa em si.'},
+ {a:'schopenhauer',b:'nietzsche',l:'Nietzsche começou como discípulo e escreveu Schopenhauer como educador (1874); depois virou seu crítico.'},
+ {a:'spinoza',b:'nietzsche',l:'Nietzsche viu em Espinosa um precursor: negar o livre arbítrio, os fins e a moral do medo.',la:1},
+ {a:'platao',b:'nietzsche',l:'Nietzsche ataca a ideia de um mundo verdadeiro por trás deste: o alvo é Platão.'},
+ {a:'pascal',b:'james',l:'Em A vontade de crer (1896), James discute a aposta de Pascal.'},
+ {a:'bergson',b:'james',l:'Amigos e leitores um do outro, ambos defendem a experiência viva contra o intelecto que só recorta.',la:1},
+ {a:'epicteto',b:'spinoza',l:'Serenidade diante do que é necessário: o estoicismo ecoa na Ética de Espinosa.',la:1},
+ {a:'kant',b:'pascal',l:'Ambos marcam os limites da razão; um responde com a lei moral, o outro com o coração.',la:1}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ───────── Progresso no aparelho ───────── */
+const PK='filosofia_v1';
+const carrega=()=>{try{const o=JSON.parse(localStorage.getItem(PK)||'{}');return{r:o.r||{},ex:o.ex||{}}}catch(e){return{r:{},ex:{}}}};
+let P=carrega();
+const grava=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function vistos(){const s=new Set();for(const q of PORTAIS){const r=P.r[q.id];if(!r)continue;const o=q.ops[r.op];if(!o)continue;s.add(o.f);if(r.v)s.add(o.r);}return s;}
+const portal=id=>PORTAIS.find(q=>q.id===id);
+/* ───────── Telas ───────── */
+const NAV={tela:'inicio',q:null,fase:null,f:null,op:null};
+const TELAS=['inicio','pergunta','mapa','filosofo'];
+function mostra(t){NAV.tela=t;TELAS.forEach(x=>$('t-'+x).classList.toggle('oculto',x!==t));scrollTo(0,0);}
+function trecho(id,cls){const x=T[id];return `<blockquote class="trecho ${cls||''}">“${esc(x.txt)}”<cite>${esc(x.ref)}</cite></blockquote>`;}
+function retrato(f){return `<img class="retrato" src="filo-art/${f}.jpg" alt="" onerror="this.remove()">`;}
+
+function inicio(){
+  NAV.q=null;NAV.fase=null;NAV.f=null;NAV.op=null;
+  const n=PORTAIS.filter(q=>P.r[q.id]).length,v=vistos().size;
+  $('portais').innerHTML=PORTAIS.map((q,i)=>{const r=P.r[q.id],o=r&&q.ops[r.op];
+    return `<button class="portal${r?' feito':''}" data-q="${q.id}"><span class="n">${r?esc(FIL[o.f].sig):i+1}</span><span><b>${esc(q.p)}</b><small>${r?'Você ficou com '+esc(FIL[r.v==='r'?o.r:o.f].nome):esc(q.dica)}</small></span></button>`;}).join('');
+  $('portais').querySelectorAll('.portal').forEach(b=>b.onclick=()=>abrePergunta(b.dataset.q));
+  $('progTxt').textContent=`${n} de ${PORTAIS.length} perguntas · ${v} de ${Object.keys(FIL).length} pensadores no mapa`;
+  $('progBarra').style.width=Math.round(100*n/PORTAIS.length)+'%';
+  const falta=PORTAIS.filter(q=>!P.r[q.id]);$('sorteia').textContent=falta.length?'Sortear uma pergunta':'Sortear de novo';
+  mostra('inicio');
+}
+function sorteia(){const falta=PORTAIS.filter(q=>!P.r[q.id]),lista=falta.length?falta:PORTAIS;abrePergunta(lista[Math.floor(Math.random()*lista.length)].id);}
+
+function abrePergunta(id,fase,op){
+  const q=portal(id);if(!q)return;const r=P.r[id];
+  NAV.q=id;NAV.fase=fase||(r?'encontro':'escolha');NAV.op=op!=null?op:(r?r.op:null);
+  const i=PORTAIS.indexOf(q);let h=`<button class="voltar" id="pVolta">← todas as perguntas</button>
+   <div class="painel"><div class="rotulo">Pergunta ${i+1} de ${PORTAIS.length}</div><h2>${esc(q.p)}</h2><div class="tempos">${['Pergunta','Contraponto','Exercício'].map((t,k)=>`<span class="${k<={escolha:0,encontro:0,contra:1,exerc:2}[NAV.fase]?'on':''}">${k+1}. ${t}</span>`).join('')}</div>`;
+  if(NAV.fase==='escolha'){
+    h+=`<p class="dica">${esc(q.dica)} Escolha a resposta que mais te convence.</p><div class="ops">${q.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o.o)}</button>`).join('')}</div></div>`;
+  }else{
+    const o=q.ops[NAV.op],F=FIL[o.f],R=FIL[o.r];
+    if(NAV.fase==='encontro'){
+      h+=`<p class="dica">Você escolheu: <i>${esc(o.o)}</i></p></div>
+      <div class="painel encontro">${retrato(o.f)}<div class="rotulo">Quem pensou assim</div><h2>${F.sig} ${esc(F.nome)}</h2><div class="datas">${esc(F.datas)}</div>
+       ${trecho(o.t)}<p>${esc(F.resumo)}</p><p class="selo">${LA}: resumo</p>
+       <div class="botoes"><button class="btn ouro" id="irContra">Ouvir o contraponto</button><button class="btn" id="trocar">Escolher outra resposta</button></div></div>`;
+    }else if(NAV.fase==='contra'){
+      const r=P.r[id];
+      h+=`<p class="dica">${esc(R.nome)} discorda. Ouça os dois e diga quem venceu.</p></div>
+      <div class="painel"><div class="rotulo">Contraponto</div>
+       <div class="duelo"><div class="lado">${retrato(o.r)}<b>${R.sig} ${esc(R.nome)}</b>${trecho(o.rt,'curto')}</div></div>
+       <div class="fala r"><b>${esc(R.nome)}</b><p>${esc(o.obj)}</p></div>
+       <div class="fala f"><b>${esc(F.nome)}</b><p>${esc(o.resp)}</p></div>
+       <p class="selo">Diálogo imaginado pelo app a partir dos trechos citados</p>
+       <h3>Quem te convenceu?</h3>
+       <div class="botoes"><button class="btn${r&&r.v==='f'?' ouro':''}" data-v="f">${esc(F.nome)}</button><button class="btn${r&&r.v==='r'?' ouro':''}" data-v="r">${esc(R.nome)}</button><button class="btn${r&&r.v==='d'?' ouro':''}" data-v="d">Os dois, em parte</button></div></div>`;
+    }else if(NAV.fase==='exerc'){
+      const r=P.r[id]||{},quem=r.v==='r'?o.r:o.f,Q=FIL[quem],feito=P.ex[quem]===hoje();
+      h+=`<p class="dica">${r.v==='d'?'Você ficou com os dois.':'Você ficou com '+esc(Q.nome)+'.'} Agora, uma prática para levar o pensamento para o dia.</p></div>
+      <div class="painel exerc"><div class="rotulo">Exercício do dia · ${esc(Q.nome)}</div><h2>${esc(Q.ex.t)}</h2><p>${esc(Q.ex.txt)}</p>
+       <p class="nota">Exercício proposto pelo app, no sentido dos exercícios espirituais da filosofia antiga descritos por Pierre Hadot. ${esc(HADOT)}</p>
+       <div class="botoes"><button class="btn${feito?'':' ouro'}" id="fiz">${feito?'Feito hoje ✓':'Fiz o exercício'}</button><button class="btn" id="verMapa">Ver no mapa</button>${proxima(id)?'<button class="btn" id="prox">Próxima pergunta →</button>':''}</div></div>`;
+    }
+  }
+  $('t-pergunta').innerHTML=h;mostra('pergunta');VOLTAR.marca();
+  $('pVolta').onclick=()=>VOLTAR.volta(inicio);
+  $('t-pergunta').querySelectorAll('.op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const ant=P.r[id];P.r[id]={op:k,v:ant&&ant.op===k?ant.v:null};grava();abrePergunta(id,'encontro',k);});
+  if($('irContra'))$('irContra').onclick=()=>abrePergunta(id,'contra',NAV.op);
+  if($('trocar'))$('trocar').onclick=()=>abrePergunta(id,'escolha');
+  $('t-pergunta').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{P.r[id]={op:NAV.op,v:b.dataset.v};grava();abrePergunta(id,'exerc',NAV.op);});
+  if($('fiz'))$('fiz').onclick=()=>{const r=P.r[id],o=q.ops[NAV.op],quem=r.v==='r'?o.r:o.f;P.ex[quem]=P.ex[quem]===hoje()?null:hoje();grava();abrePergunta(id,'exerc',NAV.op);};
+  if($('verMapa'))$('verMapa').onclick=()=>mapa(q.ops[NAV.op].f);
+  if($('prox'))$('prox').onclick=()=>abrePergunta(proxima(id));
+}
+function proxima(id){const i=PORTAIS.findIndex(q=>q.id===id);for(let k=1;k<=PORTAIS.length;k++){const q=PORTAIS[(i+k)%PORTAIS.length];if(!P.r[q.id])return q.id;}return null;}
+
+/* ───────── Mapa das linhagens ───────── */
+function mapa(destaque){
+  NAV.q=null;NAV.fase=null;NAV.op=null;NAV.f=null;const vs=vistos();
+  const linhas=LIG.map((l,k)=>{const A=FIL[l.a],B=FIL[l.b],on=vs.has(l.a)&&vs.has(l.b);return `<line class="lig${on?' on':''}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;}).join('');
+  const nos=Object.entries(FIL).map(([id,F])=>`<g class="no${vs.has(id)?' on':''}${id===destaque?' foco':''}" data-f="${id}" tabindex="0" role="button" aria-label="${esc(F.nome)}"><circle cx="${F.x}" cy="${F.y}" r="19"/><text class="sig" x="${F.x}" y="${F.y+6}">${F.sig}</text><text class="nm" x="${F.x}" y="${F.y+34}">${esc(F.nome)}</text></g>`).join('');
+  $('svgMapa').innerHTML=linhas+nos;
+  $('svgMapa').querySelectorAll('.no').forEach(g=>{g.onclick=()=>filosofo(g.dataset.f);g.onkeydown=e=>{if(e.key==='Enter')filosofo(g.dataset.f);};});
+  $('mapaTxt').textContent=vs.size?`${vs.size} de ${Object.keys(FIL).length} pensadores acesos. As linhas acendem quando os dois lados já apareceram nas suas respostas.`:'O mapa acende à medida que você responde às perguntas. Toque em qualquer nome para conhecê-lo.';
+  mostra('mapa');VOLTAR.marca();
+}
+function filosofo(id){
+  const F=FIL[id];if(!F)return;NAV.f=id;NAV.q=null;NAV.fase=null;NAV.op=null;const vs=vistos();
+  const tr=Object.entries(T).filter(([k,x])=>x.f===id).map(([k])=>trecho(k)).join('');
+  const lg=LIG.filter(l=>l.a===id||l.b===id).map(l=>{const o=l.a===id?l.b:l.a;return `<button class="ligacao${vs.has(o)?' on':''}" data-f="${o}"><b>${FIL[o].sig} ${esc(FIL[o].nome)}</b><span>${esc(l.l)}</span><small>${l.la?LA:'Fato histórico'}</small></button>`;}).join('');
+  const qs=PORTAIS.filter(q=>q.ops.some(o=>o.f===id||o.r===id));
+  $('t-filosofo').innerHTML=`<button class="voltar" id="fVolta">← mapa</button>
+   <div class="painel">${retrato(id)}<div class="rotulo">${esc(F.datas)}</div><h2>${F.sig} ${esc(F.nome)}</h2><p>${esc(F.resumo)}</p><p class="selo">${LA}: resumo</p></div>
+   <div class="painel"><div class="rotulo">Trechos</div>${tr}</div>
+   <div class="painel"><div class="rotulo">Exercício</div><h3>${esc(F.ex.t)}</h3><p>${esc(F.ex.txt)}</p><p class="nota">Exercício proposto pelo app.</p></div>
+   <div class="painel"><div class="rotulo">Ligações</div>${lg}</div>
+   ${qs.length?`<div class="painel"><div class="rotulo">Aparece nas perguntas</div><div class="botoes">${qs.map(q=>`<button class="btn" data-q="${q.id}">${esc(q.p)}</button>`).join('')}</div></div>`:''}`;
+  mostra('filosofo');VOLTAR.marca();
+  $('fVolta').onclick=()=>VOLTAR.volta(()=>mapa(id));
+  $('t-filosofo').querySelectorAll('.ligacao').forEach(b=>b.onclick=()=>filosofo(b.dataset.f));
+  $('t-filosofo').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>abrePergunta(b.dataset.q));
+}
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const pilha=[];
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;
+  if(ignora){ignora=false;ult=JSON.stringify(fn.chave());pilha[d]=ult;return;}
+  pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());pilha[d]=JSON.stringify(s);});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){d=0;pilha[0]=k;try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
+    else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+VOLTAR.liga(()=>({t:NAV.tela,q:NAV.q,fase:NAV.fase,op:NAV.op,f:NAV.f}),st=>{
+  P=carrega();
+  if(st.t==='pergunta'&&st.q)abrePergunta(st.q,st.fase,st.op);else if(st.t==='mapa')mapa();else if(st.t==='filosofo'&&st.f)filosofo(st.f);else inicio();});
+$('sorteia').onclick=sorteia;$('abreMapa').onclick=()=>mapa();$('mVolta').onclick=()=>VOLTAR.volta(inicio);
+inicio();VOLTAR.marca();
+</script>
+</body>
+</html>
