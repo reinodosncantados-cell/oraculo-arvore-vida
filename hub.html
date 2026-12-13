@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-f" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-f" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-g" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-g" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -64,7 +64,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 .trilha{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 @media (min-aspect-ratio:11/10) and (min-width:980px){.trilha{padding-bottom:0}}
 .chip b{color:var(--ouro-claro);font-weight:400;margin-right:5px}
-.chip.visitado{border-color:rgba(240,213,138,.7);color:var(--ouro-claro)}
+.chip.visitado{border-color:rgba(190,140,255,.75);color:#dcc6ff;box-shadow:0 0 10px rgba(160,100,255,.3)}
 .chip:hover,.chip.quente{background:rgba(217,180,90,.22)}
 /* portal */
 .portal{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:min(92vw,440px);transform:translate(-50%,30px);opacity:0;pointer-events:none;
@@ -150,7 +150,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 <div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-f</span></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-g</span></div>
 </div>
 
 
@@ -181,7 +181,7 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='2026.12.13-f';
+const VERSAO='2026.12.13-g';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v1';
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -199,7 +199,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec2 uTilt;uniform vec4 uLuz[16];
-uniform vec4 uFr[15];uniform float uAp[15];uniform float uRf,uT;
+uniform vec4 uFr[15];uniform float uAp[15];uniform float uVis[15];uniform float uRf,uT;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
@@ -235,9 +235,14 @@ void main(){
     vec4 f=uFr[i];float ap=uAp[i];
     vec2 d=p-f.xy;float r2=dot(d,d)/(uRf*uRf);float rr=sqrt(r2);
     if(ap>.002)c*=1.-.62*ap*exp(-pow(max(rr-.55,0.)*2.2,2.)); // apaga os outros frutos quando um está em foco
+    float vi=uVis[i];
+    if(vi>.002){ // fruto já acessado: marca violeta que fica
+      c+=vec3(.62,.36,1.)*vi*(.30*exp(-r2*2.4)+.10*exp(-r2*.45));
+      c+=vec3(.74,.5,1.)*.55*vi*exp(-pow((rr-1.08)*8.,2.));}
     if(f.z<=.003)continue;
-    c+=vec3(1.,.93,.72)*f.z*(.5*exp(-r2*2.6)+.3*exp(-r2*.35));
-    c+=vec3(1.,.82,.45)*(.22+.45*min(f.z,1.2))*(1.-.9*ap)*exp(-pow((rr-1.08)*8.,2.)); // aro dourado: cada fruto é um botão
+    float vv=min(vi*1.6,1.);
+    c+=mix(vec3(1.,.93,.72),vec3(.85,.68,1.),vv)*f.z*(.5*exp(-r2*2.6)+.3*exp(-r2*.35));
+    c+=mix(vec3(1.,.82,.45),vec3(.74,.5,1.),vv)*(.22+.45*min(f.z,1.2))*(1.-.9*ap)*exp(-pow((rr-1.08)*8.,2.)); // aro: dourado, ou violeta se já acessado
   }
   gl_FragColor=vec4(c,1.);
 }`;
@@ -245,7 +250,7 @@ function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShade
 let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');gl.useProgram(prog);}catch(e){console.error(e);location.replace('hub2d.html');throw e;}
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const aLoc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
-const U={};['uArte','uRel','uRes','uRf','uT','uTilt'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');U.uAp=gl.getUniformLocation(prog,'uAp[0]');
+const U={};['uArte','uRel','uRes','uRf','uT','uTilt'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');U.uAp=gl.getUniformLocation(prog,'uAp[0]');U.uVis=gl.getUniformLocation(prog,'uVis[0]');
 const nome=$('nomeFruto'),nomeT=nome?nome.querySelector('.nt'):null,nomeD=nome?nome.querySelector('.nd'):null;
 function textura(img,un){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(gl.TEXTURE_2D,t);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
@@ -334,7 +339,7 @@ cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',s
 cena.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!baixo)cursor.alvo=0;});
 
 // ---------- laço ----------
-const luz=new Float32Array(64),fr=new Float32Array(60),apaga=new Float32Array(15);
+const luz=new Float32Array(64),fr=new Float32Array(60),apaga=new Float32Array(15),visto=new Float32Array(15);
 let tAnt=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-tAnt)/1000);tAnt=now;medidas();
@@ -363,6 +368,7 @@ function frame(now){
   while(rastro.length&&now-rastro[0].t>3000)rastro.shift();
   const foco=mg?mg.i:sel.i,b0g=i=>brilho[i].g*1.4;
   for(let i=0;i<POS.length;i++){const alvoAp=foco>=0?(i!==foco?1:0):(modo==='intro'?0:1-Math.min(1,b0g(i)));apaga[i]+=(alvoAp-apaga[i])*(1-Math.exp(-dt*(alvoAp>apaga[i]?7:3)));
+    {const av=rots[i].classList.contains('visitado')&&modo!=='intro'&&!(mg&&mg.i===i)?(foco>=0&&i!==foco?.4:1):0;visto[i]+=(av-visto[i])*(1-Math.exp(-dt*3));}
     const b=brilho[i],rep=0;
     if(b.alvo>rep&&now-b.t>4500)b.alvo=Math.max(rep,b.alvo-dt*.35);
     b.g+=(b.alvo-b.g)*(1-Math.exp(-dt*(b.alvo>b.g?9:2.5)));
@@ -371,7 +377,7 @@ function frame(now){
     const tb=(now-balanco[i].t0)/1000;let w=0;if(!reduz){if(tb<2.5)w+=.16*Math.sin(tb*11)*Math.exp(-tb*2.4);if(sel.i===i&&!mg)w+=.045*Math.sin(now/170);}
     fr[i*4]=POS[i][0]*k;fr[i*4+1]=POS[i][1]*k;fr[i*4+2]=g*(mg&&mg.i===i?1+2.5*Math.min(1,(now-mg.t0)/1400):1);fr[i*4+3]=w;}
   gl.uniform1i(U.uArte,0);gl.uniform1i(U.uRel,1);gl.uniform2f(U.uRes,cv.width,cv.height);
-  gl.uniform2f(U.uTilt,tilt.x,tilt.y);gl.uniform4fv(U.uLuz,luz);gl.uniform4fv(U.uFr,fr);gl.uniform1fv(U.uAp,apaga);
+  gl.uniform2f(U.uTilt,tilt.x,tilt.y);gl.uniform4fv(U.uLuz,luz);gl.uniform4fv(U.uFr,fr);gl.uniform1fv(U.uAp,apaga);gl.uniform1fv(U.uVis,visto);
   gl.uniform1f(U.uRf,RF*k);gl.uniform1f(U.uT,now/1000);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   requestAnimationFrame(frame);
