@@ -155,6 +155,9 @@ REGRAS:
 ${conversa?"CONVERSA ATÉ AQUI:\n"+conversa+"\n":""}NOVA MENSAGEM DA PESSOA: ${pergunta}`;
 }
 async function chama(prompt,fundo){
+  try{return await chama1(prompt,fundo);}catch(e){if(/upstream|rate_limited|http_5/.test(e.message)){await new Promise(r=>setTimeout(r,1800));return await chama1(prompt,fundo);}throw e;}
+}
+async function chama1(prompt,fundo){
   const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(fundo?{code:CODE,prompt,model:"deep"}:{code:CODE,prompt})});
   if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
   const j=await r.json();return (j.text||"").trim();
