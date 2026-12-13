@@ -7,64 +7,112 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "arvoredavida.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "arvoredavida.vercel.app"
+        }
+      ],
       "destination": "/hub.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "circulo-da-floresta.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "circulo-da-floresta.vercel.app"
+        }
+      ],
       "destination": "/ayahuasca.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "constelacao-hellinger.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "constelacao-hellinger.vercel.app"
+        }
+      ],
       "destination": "/constelacao.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "mesa-do-constelador.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "mesa-do-constelador.vercel.app"
+        }
+      ],
       "destination": "/mesa.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "ervas-e-cristais.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ervas-e-cristais.vercel.app"
+        }
+      ],
       "destination": "/ervas.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "tapecaria-divina.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "tapecaria-divina.vercel.app"
+        }
+      ],
       "destination": "/tapecaria.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "gira-de-luz.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "gira-de-luz.vercel.app"
+        }
+      ],
       "destination": "/umbanda.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "luz-da-razao.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "luz-da-razao.vercel.app"
+        }
+      ],
       "destination": "/espiritismo.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "animais-do-poder.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "animais-do-poder.vercel.app"
+        }
+      ],
       "destination": "/animais.html",
       "permanent": false
     }
   ],
   "headers": [
     {
-      "source": "/(.*).html",
+      "source": "/(hub|hub3d|hub-relevo|hub2d)\\.html",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
     }
   ]
