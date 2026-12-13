@@ -362,5 +362,8 @@ async function monta(){
 monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
 
 </script>
+<div id="dbg" style="position:fixed;left:0;top:0;z-index:99;background:#000c;color:#0f0;font:11px monospace;white-space:pre;pointer-events:none"></div>
+<script>setInterval(()=>{const q=s=>{const e=document.querySelector(s);if(!e)return s+' -';const r=e.getBoundingClientRect(),c=getComputedStyle(e);return s+' '+[r.left,r.top,r.width,r.height].map(v=>Math.round(v)).join(',')+' pos '+c.position+' op '+c.opacity+' disp '+c.display;};
+document.getElementById('dbg').textContent=['vw '+innerWidth+'x'+innerHeight+' cw '+document.documentElement.clientWidth+'x'+document.documentElement.clientHeight,q('.pagina'),q('.topo'),q('.palco'),q('.carta'),q('.trilha'),q('.credito')].join('\n');},500);</script>
 </body>
 </html>
