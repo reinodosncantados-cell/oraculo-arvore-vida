@@ -103,6 +103,7 @@
   footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
   footer a{color:var(--perg-f)}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="cosmos"></div><div class="arte"></div>
@@ -179,7 +180,7 @@
 </div>
 
 <script>
-const VERSAO='2026.12.13-c';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.13-d';document.getElementById('ver').textContent=VERSAO;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -440,7 +441,7 @@ function abreCurso(c,semMarca){
   const x=INSTR.find(i=>i.id===c),C=CURSOS[c];if(!x||!C)return;sustDesliga();
   const f=feitas(),n=C.aulas.filter(a=>f.includes(a.id)).length;
   $('aulasLista').innerHTML=`<button class="voltar" id="cursoVolta">← todos os cursos</button>
-   <div class="painel"><div class="rotulo">Aulas de ${esc(x.nome.toLowerCase())}</div><h2>${x.sig} ${esc(x.nome)}</h2><p>${esc(C.intro)}</p>
+   <div class="painel"><img class="foto" src="instr-art/aula-${c}.jpg" alt="" onerror="this.remove()"><div class="rotulo">Aulas de ${esc(x.nome.toLowerCase())}</div><h2>${x.sig} ${esc(x.nome)}</h2><p>${esc(C.intro)}</p>
    <div class="barra"><i style="width:${Math.round(100*n/C.aulas.length)}%"></i></div>
    <div>${C.aulas.map((a,i)=>`<button class="licao${f.includes(a.id)?' feita':''}" data-a="${a.id}"><span class="n">${f.includes(a.id)?'✓':i+1}</span><span><b>${esc(a.t)}</b><small>${esc(a.r)}</small></span></button>`).join('')}</div></div>`;
   $('aulasLista').querySelectorAll('.licao').forEach(b=>b.onclick=()=>abreAula(b.dataset.a));
