@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Árvore da Vida</title>
+<meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-d" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-d" />
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+:root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--perg:#ece0c8;--perg-f:#c3b490;--inv:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07061a}
+body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--perg);
+  background:radial-gradient(1100px 650px at 50% -8%,#2a1a4d 0%,transparent 60%),
+    radial-gradient(900px 560px at 10% 110%,#12324a 0%,transparent 55%),
+    radial-gradient(900px 560px at 90% 112%,#3a1330 0%,transparent 55%),
+    linear-gradient(180deg,#0a0820,#140b2b);
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.estrelas{position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:radial-gradient(1.3px 1.3px at 14% 20%,#fff,transparent),radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),
+  radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),
+  radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),
+  radial-gradient(1px 1px at 22% 46%,#fff,transparent);animation:cintila 5.5s ease-in-out infinite}
+@keyframes cintila{0%,100%{opacity:.3}50%{opacity:.62}}
+
+.topo{position:fixed;left:0;right:0;top:0;z-index:5;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 8px;
+  pointer-events:none;transition:opacity .6s,transform .6s}
+.topo.oculto{opacity:0;transform:translateY(-12px)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro)}
+h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);letter-spacing:2px;color:var(--ouro-claro);
+  text-shadow:0 0 24px rgba(217,180,90,.55);margin-top:4px}
+.sub{font-style:italic;color:var(--perg-f);font-size:14px;margin-top:2px}
+
+/* cena 3D */
+.cena{position:fixed;inset:0;z-index:1;touch-action:none;cursor:grab}
+.cena canvas{display:block;width:100%;height:100%}
+.cena.arrasta{cursor:grabbing}
+.rotulos{position:fixed;inset:0;z-index:2;pointer-events:none}
+.rot{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3px;color:var(--perg);
+  background:rgba(10,8,32,.7);padding:2px 7px;border-radius:9px;text-shadow:0 1px 4px #000;border:1px solid rgba(217,180,90,.25);
+  opacity:0;transition:opacity .35s;will-change:transform}
+.rot.on{opacity:1}
+.rot.visitado{color:var(--ouro-claro);border-color:rgba(240,213,138,.55)}
+.trilha{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom));transition:opacity .45s,transform .45s;
+  background:linear-gradient(180deg,transparent,rgba(7,6,26,.85) 40%)}
+.trilha::-webkit-scrollbar{display:none}
+.trilha.oculto{opacity:0;transform:translateY(20px);pointer-events:none}
+@media (min-width:760px){.trilha{flex-wrap:wrap;justify-content:center;overflow:visible;padding-left:8%;padding-right:8%}}
+@media (min-aspect-ratio:11/10) and (min-width:980px){
+  .trilha{left:clamp(14px,4vw,64px);right:auto;bottom:auto;top:52%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;gap:8px;
+    background:none;padding:0;overflow:visible}
+  .trilha.oculto{transform:translate(-20px,-50%)}
+  .chip{text-align:left}
+}
+.chip{flex:none;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3px;color:var(--perg);background:rgba(20,14,48,.78);
+  border:1px solid rgba(217,180,90,.35);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.credito{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom));z-index:6;text-align:center;font-size:11.5px;color:var(--perg-f);transition:opacity .45s;pointer-events:none}
+.credito a{color:var(--ouro);text-decoration:none;pointer-events:auto}
+.trilha.oculto~.credito{opacity:0}
+.trilha{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+@media (min-aspect-ratio:11/10) and (min-width:980px){.trilha{padding-bottom:0}}
+.chip b{color:var(--ouro-claro);font-weight:400;margin-right:5px}
+.chip.visitado{border-color:rgba(240,213,138,.7);color:var(--ouro-claro)}
+.chip:hover,.chip.quente{background:rgba(217,180,90,.22)}
+/* portal */
+.portal{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:min(92vw,440px);transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  transition:opacity .45s,transform .45s;text-align:center;padding:16px 16px 16px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(26,18,56,.86),rgba(12,9,32,.92));border:1px solid rgba(217,180,90,.45);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(217,180,90,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.portal.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.p-linha{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p-nav{width:42px;height:42px;border-radius:50%;border:1px solid rgba(217,180,90,.45);background:rgba(217,180,90,.08);color:var(--ouro-claro);
+  font-size:22px;line-height:1;cursor:pointer;flex:none}
+.p-nav:hover{background:rgba(217,180,90,.2)}
+.p-sig{font-size:26px;color:var(--ouro-claro);text-shadow:0 0 14px rgba(217,180,90,.8)}
+.p-nome{font-family:'Cinzel',serif;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin-top:2px}
+.p-desc{font-style:italic;color:var(--perg-f);font-size:15px;margin-top:3px}
+.p-pergunta{margin-top:12px;font-size:16px;color:var(--perg)}
+.p-acoes{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.btn{font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px;padding:11px 18px;border-radius:999px;cursor:pointer;border:1px solid rgba(217,180,90,.5);
+  background:transparent;color:var(--perg)}
+.btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 20px rgba(217,180,90,.45)}
+.p-pos{font-size:12px;color:var(--perg-f);opacity:.75;margin-top:10px;letter-spacing:.5px}
+
+.dica{position:fixed;left:0;right:0;z-index:4;text-align:center;font-size:13px;color:var(--perg-f);opacity:.9;
+  pointer-events:none;transition:opacity .6s;text-shadow:0 1px 6px #000}
+.dica.oculto{opacity:0}
+.rodape{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:5;font-size:11px;opacity:.6}
+.rodape a{color:var(--ouro);text-decoration:none}
+.veu{position:fixed;inset:0;z-index:9;background:#07061a;display:flex;align-items:center;justify-content:center;transition:opacity 1s;
+  font-family:'Cinzel',serif;color:var(--ouro);letter-spacing:4px;font-size:12px}
+.veu.sumiu{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.estrelas{animation:none}}
+.fundo{position:fixed;inset:-6%;z-index:0;background:url(hub-art/fundo-pintura.jpg) center/cover;filter:saturate(1.15);
+  animation:respira 24s ease-in-out infinite alternate}
+.fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,214,140,.10),transparent 60%),linear-gradient(180deg,rgba(7,6,26,.25),rgba(7,6,26,.55))}
+@keyframes respira{from{transform:scale(1) translate(0,0)}to{transform:scale(1.06) translate(-1%,1%)}}
+.estrelas{z-index:0;opacity:.8}
+.cena{cursor:crosshair}
+.ouro{position:fixed;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;z-index:20;pointer-events:none;
+  background:radial-gradient(circle,#fffaf0 0%,#fff1c4 22%,#f0d58a 45%,#d9a842 66%,rgba(217,168,66,0) 72%);
+  transform:scale(0);opacity:0;transition:transform 1s cubic-bezier(.55,0,.85,.4),opacity .35s}
+.ouro.on{transform:scale(60);opacity:1}
+.credito{line-height:1.45}.credito .outras{font-size:10.5px;opacity:.75}
+.trilha{padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+@media (min-aspect-ratio:11/10) and (min-width:980px){.topo{left:clamp(14px,4vw,64px);right:auto;text-align:left;padding-top:calc(22px + env(safe-area-inset-top))}
+  .topo h1{font-size:34px}.trilha{top:58%}}
+@media (prefers-reduced-motion:reduce){.fundo{animation:none}}
+
+/* carta centrada só pelo CSS */
+.pagina{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column}
+.pagina .topo{position:relative;left:auto;right:auto;top:auto;flex:none}
+.palco{position:relative;inset:auto;flex:1 1 auto;min-height:0;display:grid;place-items:center;container-type:size;touch-action:none;cursor:crosshair;z-index:1}
+.carta{position:relative;aspect-ratio:9/16;height:min(calc(100% - 14px),calc((100vw - 20px) * 16 / 9));width:auto;will-change:transform}
+@supports (width:1cqw){.carta{height:auto;width:min(calc(100cqw - 20px),calc((100cqh - 14px) * 9 / 16));container-type:inline-size}}
+.carta canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.carta .rotulos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.carta .rot{transform:translate(-50%,-100%)}
+.palco .dica{position:absolute;left:0;right:0;bottom:4px;top:auto}
+.nomeFruto{position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none;text-align:center;padding:4.5% 6% 9%;
+  background:linear-gradient(180deg,rgba(8,6,22,.78),rgba(8,6,22,.45) 60%,rgba(8,6,22,0));opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
+.nomeFruto.on{opacity:1;transform:none}
+.nomeFruto .nt{font-family:'Cinzel',Georgia,serif;font-size:clamp(17px,7cqw,30px);line-height:1.15;letter-spacing:.04em;color:var(--ouro-claro,#f0d58a);text-shadow:0 0 18px rgba(240,200,110,.55),0 2px 6px rgba(0,0,0,.8)}
+.nomeFruto .nd{margin-top:4px;font-size:clamp(12px,4cqw,16px);font-style:italic;color:rgba(242,232,210,.92);text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.pagina .trilha{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:none;transform:none;padding-bottom:4px}
+.pagina .trilha.oculto{transform:translateY(12px)}
+.pagina .credito{position:relative;left:auto;right:auto;bottom:auto;flex:none;padding:2px 8px calc(6px + env(safe-area-inset-bottom));opacity:1}
+.pagina .trilha.oculto~.credito{opacity:0}
+@media (min-aspect-ratio:11/10) and (min-width:980px){
+  .pagina{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"topo palco" "trilha palco" "credito credito"}
+  .pagina .topo{grid-area:topo;left:auto}
+  .palco{grid-area:palco}
+  .pagina .trilha{grid-area:trilha;align-self:start;top:auto;transform:none;padding:10px 16px 0 clamp(14px,4vw,64px)}
+  .pagina .trilha.oculto{transform:translateX(-20px)}
+  .pagina .credito{grid-area:credito}
+}
+</style></head>
+<body>
+<div class="fundo"></div>
+<div class="estrelas"></div>
+<div class="pagina">
+<div class="topo" id="topo">
+  <div class="eyebrow">Ecossistema espiritual</div>
+  <h1>Árvore da Vida</h1>
+  <p class="sub">Cada caminho, um fruto da mesma árvore.</p>
+</div>
+<div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
+<nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-d</span></div>
+</div>
+
+
+
+
+<div class="veu" id="veu">ÁRVORE DA VIDA</div>
+
+<script>
+const c=document.getElementById('carta');const im=new Image();im.src='hub-art/arvore14.jpg';im.style.cssText='position:absolute;inset:0;width:100%;height:100%';c.prepend(im);
+const q=new URLSearchParams(location.search);const n=document.getElementById('nomeFruto');n.querySelector('.nt').textContent=q.get('t')||'☉  Oráculo da Árvore';n.querySelector('.nd').textContent=q.get('d')||'Pergunte e receba uma carta';n.classList.add('on');
+</script>
+</body>
+</html>
