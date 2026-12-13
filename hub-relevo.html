@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-c" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-c" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -110,39 +110,47 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 @media (min-aspect-ratio:11/10) and (min-width:980px){.topo{left:clamp(14px,4vw,64px);right:auto;text-align:left;padding-top:calc(22px + env(safe-area-inset-top))}
   .topo h1{font-size:34px}.trilha{top:58%}}
 @media (prefers-reduced-motion:reduce){.fundo{animation:none}}
+
+/* carta centrada só pelo CSS */
+.pagina{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column}
+.pagina .topo{position:relative;left:auto;right:auto;top:auto;flex:none}
+.palco{position:relative;inset:auto;flex:1 1 auto;min-height:0;display:grid;place-items:center;container-type:size;touch-action:none;cursor:crosshair;z-index:1}
+.carta{position:relative;aspect-ratio:9/16;height:min(calc(100% - 14px),calc((100vw - 20px) * 16 / 9));width:auto;will-change:transform}
+@supports (width:1cqw){.carta{height:auto;width:min(calc(100cqw - 20px),calc((100cqh - 14px) * 9 / 16))}}
+.carta canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.carta .rotulos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.carta .rot{transform:translate(-50%,-100%)}
+.palco .dica{position:absolute;left:0;right:0;bottom:4px;top:auto}
+.pagina .trilha{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:none;transform:none;padding-bottom:4px}
+.pagina .trilha.oculto{transform:translateY(12px)}
+.pagina .credito{position:relative;left:auto;right:auto;bottom:auto;flex:none;padding:2px 8px calc(6px + env(safe-area-inset-bottom));opacity:1}
+.pagina .trilha.oculto~.credito{opacity:0}
+@media (min-aspect-ratio:11/10) and (min-width:980px){
+  .pagina{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"topo palco" "trilha palco" "credito credito"}
+  .pagina .topo{grid-area:topo;left:auto}
+  .palco{grid-area:palco}
+  .pagina .trilha{grid-area:trilha;align-self:start;top:auto;transform:none;padding:10px 16px 0 clamp(14px,4vw,64px)}
+  .pagina .trilha.oculto{transform:translateX(-20px)}
+  .pagina .credito{grid-area:credito}
+}
 </style></head>
 <body>
 <div class="fundo"></div>
 <div class="estrelas"></div>
-<div class="cena" id="cena"></div>
-<div class="rotulos" id="rotulos" aria-hidden="true"></div>
+<div class="pagina">
 <div class="topo" id="topo">
   <div class="eyebrow">Ecossistema espiritual</div>
   <h1>Árvore da Vida</h1>
   <p class="sub">Cada caminho, um fruto da mesma árvore.</p>
 </div>
-
-<div class="portal" id="portal" role="dialog" aria-labelledby="pNome">
-  <div class="p-linha">
-    <button class="p-nav" id="pAnt" aria-label="Fruto anterior">‹</button>
-    <div>
-      <div class="p-sig" id="pSig"></div>
-      <div class="p-nome" id="pNome"></div>
-      <div class="p-desc" id="pDesc"></div>
-    </div>
-    <button class="p-nav" id="pProx" aria-label="Próximo fruto">›</button>
-  </div>
-  <div class="p-pergunta">Entrar neste universo?</div>
-  <div class="p-acoes">
-    <button class="btn" id="pVoltar">Voltar à árvore</button>
-    <button class="btn ouro" id="pEntrar">Entrar</button>
-  </div>
-  <div class="p-pos" id="pPos"></div>
+<div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div></div><div class="dica" id="dica"></div></div>
+<nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-c</span></div>
 </div>
 
-<nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a></span></div>
-<div class="dica" id="dica"></div>
+
+
+
 <div class="veu" id="veu">ÁRVORE DA VIDA</div>
 
 <script>
@@ -167,14 +175,16 @@ const FRUTOS=[
 const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777]];
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
-const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),portal=$('portal'),trilha=$('trilha'),veu=$('veu');
+const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
+const VERSAO='2026.12.13-c';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v1';
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
 const marcaVis=h=>{try{const v=getVis();if(v.indexOf(h)<0){v.push(h);localStorage.setItem(VKEY,JSON.stringify(v));}}catch(e){}};
 
-// ---------- WebGL ----------
-const cv=document.createElement('canvas');cena.appendChild(cv);
+// ---------- WebGL: o canvas É a carta; o CSS centraliza, o JS só inclina e mergulha ----------
+const carta=$('carta');
+const cv=document.createElement('canvas');carta.insertBefore(cv,carta.firstChild);
 const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false})||cv.getContext('experimental-webgl');
 if(!gl){location.replace('hub2d.html');throw new Error('sem webgl');}
 const VS=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
@@ -183,46 +193,32 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-
-uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec4 uCard;uniform mat3 uH;uniform vec2 uTilt;uniform vec4 uLuz[16];
+uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec2 uTilt;uniform vec4 uLuz[16];
 uniform vec3 uFr[15];uniform float uRf,uT;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
-  vec3 hh=uH*vec3(p,1.);vec2 uv=hh.xy/hh.z;
-  float dentro=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
+  vec2 uv=p/uRes;
   vec3 warm=vec3(1.,.8,.48);
+  vec3 base=texture2D(uArte,uv).rgb;vec3 r=texture2D(uRel,uv).rgb;
+  vec2 nn=r.rg*2.-1.;vec3 n=normalize(vec3(nn.x,-nn.y,sqrt(max(0.,1.-dot(nn,nn)))));float ceu=r.b;
   float acc=0.,accS=0.,halo=0.;
-  vec3 n=vec3(0.,0.,1.);float ceu=0.;vec3 base=vec3(0.);
-  if(dentro>.5){
-    base=texture2D(uArte,uv).rgb;vec3 r=texture2D(uRel,uv).rgb;
-    vec2 nn=r.rg*2.-1.;n=normalize(vec3(nn.x,-nn.y,sqrt(max(0.,1.-dot(nn,nn)))));ceu=r.b;
-  }
   for(int k=0;k<16;k++){
     vec4 L=uLuz[k];if(L.z<=0.001)continue;
     vec2 d=L.xy-p;float a=L.z*exp(-dot(d,d)/(L.w*L.w));
     halo+=L.z*exp(-dot(d,d)/(L.w*L.w*.18));
-    if(dentro>.5&&a>.002){
-      vec3 l=normalize(vec3(d,L.w*.42));
-      acc+=a*max(dot(n,l),0.);
-      vec3 h=normalize(l+vec3(0.,0.,1.));accS+=a*pow(max(dot(n,h),0.),24.);
-    }
+    if(a>.002){vec3 l=normalize(vec3(d,L.w*.42));acc+=a*max(dot(n,l),0.);
+      vec3 h=normalize(l+vec3(0.,0.,1.));accS+=a*pow(max(dot(n,h),0.),24.);}
   }
-  if(dentro<.5){float s=min(halo*.22,.6);gl_FragColor=vec4(warm*s,s);return;}
   float est=max(dot(n,normalize(vec3(0.,-.6,1.))),0.);
   vec3 c=base*(.8+.26*est);
-  // estrelas que cintilam no céu
   float lu=dot(base,vec3(.299,.587,.114));
   float tw=sin(uT*2.1+hash(floor(uv*vec2(260.,460.)))*6.283);
   c*=1.+.32*tw*ceu*smoothstep(.45,.85,lu);
-  // raios de luz atrás da copa respiram devagar
   vec2 q=(uv-vec2(.5,.29))*vec2(1.,1.8);c+=base*.10*(.5+.5*sin(uT*.6))*exp(-dot(q,q)*28.)*ceu;
-  // reflexo que corre pelo dourado quando a carta inclina
   float banda=exp(-pow(uv.x*.8+uv.y*.6-(.7+uTilt.x*3.2+uTilt.y*2.4),2.)*22.);
   c+=warm*banda*.16*smoothstep(.35,.8,lu)*(1.-ceu*.6)*min(1.,length(uTilt)*9.);
-  // luz do dedo realçando o relevo
   c=c*(1.+acc*1.15*warm)+accS*.6*warm+halo*(.04+.05*ceu)*warm;
-  // frutos acesos
   for(int i=0;i<15;i++){
     vec3 f=uFr[i];if(f.z<=.003)continue;
     vec2 d=p-f.xy;float r2=dot(d,d)/(uRf*uRf);
@@ -234,117 +230,83 @@ function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShade
 let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');gl.useProgram(prog);}catch(e){console.error(e);location.replace('hub2d.html');throw e;}
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const aLoc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
-const U={};['uArte','uRel','uRes','uCard','uRf','uT','uH','uTilt'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');
+const U={};['uArte','uRel','uRes','uRf','uT','uTilt'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');
 function textura(img,un){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(gl.TEXTURE_2D,t);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t;}
 const carrega=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src;});
 
-// ---------- rótulos e trilha ----------
+// ---------- rótulos (dentro da carta, em %: acompanham a carta sem cálculo de posição) e trilha ----------
 const vis=getVis();
-const rots=FRUTOS.map((f,i)=>{const r=document.createElement('div');r.className='rot'+(vis.includes(f.href)?' visitado':'');r.textContent=f.curto;rotulos.appendChild(r);return r;});
+const rots=FRUTOS.map((f,i)=>{const r=document.createElement('div');r.className='rot'+(vis.includes(f.href)?' visitado':'');r.textContent=f.curto;
+  r.style.left=(POS[i][0]/IW*100)+'%';r.style.top=((POS[i][1]-RF*1.15)/IH*100)+'%';rotulos.appendChild(r);return r;});
 const chips=FRUTOS.map((f,i)=>{const b=document.createElement('button');b.className='chip'+(vis.includes(f.href)?' visitado':'');
   const s=document.createElement('b');s.textContent=f.sig;b.append(s,document.createTextNode(f.curto));b.onclick=()=>{acorda(i,1.2);mergulhar(i);};
   trilha.appendChild(b);return b;});
 
-// ---------- enquadramento ----------
-let VW=1,VH=1,DPR=1,TOP=100,BOT=70,ESQ=0;
-const card={x:0,y:0,w:1,h:1},alvoCard={x:0,y:0,w:1,h:1},cardBase={x:0,y:0,w:1,h:1};
+// ---------- tamanho: lido do próprio elemento, que o CSS já colocou no centro ----------
+let DPR=1,CW=1,CH=1;
+function base(){ // retângulo da carta sem a inclinação (offset* ignora transform)
+  const pr=cena.getBoundingClientRect();return{x:pr.left+carta.offsetLeft,y:pr.top+carta.offsetTop,w:carta.offsetWidth||1,h:carta.offsetHeight||1};}
 function medidas(){
-  DPR=Math.min(devicePixelRatio||1,2);const dE=document.documentElement;VW=(dE&&dE.clientWidth)||innerWidth;VH=(dE&&dE.clientHeight)||innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
-  cv.style.width='100%';cv.style.height='100%';gl.viewport(0,0,cv.width,cv.height);
-  const rt0=trilha.getBoundingClientRect(),cs=trilha.classList.contains('oculto');const rt={left:rt0.left,right:rt0.right,width:rt0.width,height:rt0.height,top:trilha.offsetTop||rt0.top-(cs?20:0)};if(cs&&!(trilha.offsetTop>0)&&rt0.width>=VW*.9)rt.top=rt0.top-20;
-  const lado=rt.width>0&&rt.right<VW*.45&&rt.height<VH*.9;TOP=lado?14:topo.offsetHeight+2;
-  ESQ=lado?Math.max(rt.right,topo.getBoundingClientRect().right||0)+16:0;BOT=lado?44:Math.max(40,VH-rt.top+4);
-  const aw=VW-ESQ-16,ah=VH-TOP-BOT;let h=Math.min(ah,aw*IH/IW),w=h*IW/IH;
-  cardBase.w=w;cardBase.h=h;cardBase.x=ESQ+(VW-ESQ-w)/2;cardBase.y=TOP+(ah-h)/2;
-  if(mg)return;if(foco<0){Object.assign(alvoCard,cardBase);Object.assign(card,cardBase);}else Object.assign(alvoCard,cardFoco(foco));
-  dica.style.bottom=(BOT+4)+'px';
+  DPR=Math.min(devicePixelRatio||1,2);CW=carta.offsetWidth||1;CH=carta.offsetHeight||1;
+  const zm=mg?Math.min(2,1+(mg.s-1)*Math.min(1,(performance.now()-mg.t0)/1500)):1;const w=Math.round(CW*DPR*zm),h=Math.round(CH*DPR*zm);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
 }
-function cardFoco(i){
-  const ph=portal.offsetHeight||230,util=VH-ph-24,s=Math.min(2.1,Math.max(1.5,(VW*.9)/cardBase.w));
-  const w=cardBase.w*s,h=cardBase.h*s,fx=POS[i][0]/IW*w,fy=POS[i][1]/IH*h;
-  return{x:VW/2-fx,y:Math.max(10,util*.5)-fy,w,h};
-}
-const tilt={x:0,y:0};let HM=[1,0,0,0,1,0,0,0,1];
-function quadro(){ // cantos da carta inclinada (poucos graus) em perspectiva
-  const cx=card.x+card.w/2,cy=card.y+card.h/2,D=2.6*Math.max(card.w,card.h),ry=tilt.x,rx=tilt.y;
-  const pt=(u,v)=>{const X=(u-.5)*card.w,Y=(v-.5)*card.h;const X1=X*Math.cos(ry),Z1=X*Math.sin(ry);const Y2=Y*Math.cos(rx),Z2=Z1+Y*Math.sin(rx);const f=D/(D+Z2);return[cx+X1*f,cy+Y2*f];};
-  const[p0,p1,p2,p3]=[pt(0,0),pt(1,0),pt(1,1),pt(0,1)];
-  const dx1=p1[0]-p2[0],dx2=p3[0]-p2[0],dx3=p0[0]-p1[0]+p2[0]-p3[0],dy1=p1[1]-p2[1],dy2=p3[1]-p2[1],dy3=p0[1]-p1[1]+p2[1]-p3[1];
-  const den=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/den,h=(dx1*dy3-dx3*dy1)/den;
-  HM=[p1[0]-p0[0]+g*p1[0],p3[0]-p0[0]+h*p3[0],p0[0],p1[1]-p0[1]+g*p1[1],p3[1]-p0[1]+h*p3[1],p0[1],g,h,1];
-}
-function inversa(m){const[a,b,c,d,e,f,g,h,i]=m;const A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C;
-  return[A/det,-(b*i-c*h)/det,(b*f-c*e)/det,B/det,(a*i-c*g)/det,-(a*f-c*d)/det,C/det,-(a*h-b*g)/det,(a*e-b*d)/det];}
-const projeta=(u,v)=>{const m=HM,w=m[6]*u+m[7]*v+m[8];return[(m[0]*u+m[1]*v+m[2])/w,(m[3]*u+m[4]*v+m[5])/w];};
-const naTela=i=>projeta(POS[i][0]/IW,POS[i][1]/IH);
-const naArte=(x,y)=>[(x-card.x)/card.w*IW,(y-card.y)/card.h*IH];
+const tilt={x:0,y:0};
 
-// ---------- luz e frutos ----------
-const rastro=[];      // {x,y,t}
-const cursor={x:-999,y:-999,s:0,alvo:0};
+// ---------- luz e frutos (coordenadas da arte, 1080x1920) ----------
+const rastro=[];      // {u,v,t} em px da arte
+const cursor={u:-999,v:-999,s:0,alvo:0};
 const brilho=FRUTOS.map((f,i)=>({g:0,alvo:vis.includes(f.href)?.22:0,t:0}));
 function acorda(i,forca=1){const b=brilho[i];b.alvo=Math.max(b.alvo,forca);b.t=performance.now();}
-function tocaFrutos(x,y){const r=RF/IW*card.w*1.15;for(let i=0;i<POS.length;i++){const[fx,fy]=naTela(i);if((fx-x)**2+(fy-y)**2<r*r)acorda(i);}}
-function addRastro(x,y){const u=rastro[rastro.length-1];if(!u||Math.hypot(u.x-x,u.y-y)>9){rastro.push({x,y,t:performance.now()});if(rastro.length>40)rastro.shift();}tocaFrutos(x,y);}
+function tocaFrutos(u,v){const r=RF*1.15;for(let i=0;i<POS.length;i++){if((POS[i][0]-u)**2+(POS[i][1]-v)**2<r*r)acorda(i);}}
+function addRastro(u,v){const l=rastro[rastro.length-1];if(!l||Math.hypot(l.u-u,l.v-v)>22){rastro.push({u,v,t:performance.now()});if(rastro.length>40)rastro.shift();}tocaFrutos(u,v);}
+const naArte=(x,y)=>{const b=base();return[(x-b.x)/b.w*IW,(y-b.y)/b.h*IH];};
 
 // ---------- estados ----------
-let modo='intro',foco=-1,ultimaAcao=performance.now();
+let modo='intro',ultimaAcao=performance.now();
 const ouro=document.createElement('div');ouro.className='ouro';document.body.appendChild(ouro);
-let mg=null; // {i,t0,de}
+let mg=null;
 const easeIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function mergulhar(i){
   if(mg)return;if(modo==='intro')fimIntro(true);
-  modo='mergulho';foco=i;mg={i,t0:performance.now(),de:{...card}};acorda(i,1.4);
+  const b=base(),fx=b.x+POS[i][0]/IW*b.w,fy=b.y+POS[i][1]/IH*b.h;
+  const vw=document.documentElement.clientWidth||innerWidth,vh=document.documentElement.clientHeight||innerHeight;
+  mg={i,t0:performance.now(),dx:vw/2-fx,dy:vh*.46-fy,s:reduz?1:5.5,ox:POS[i][0]/IW*100,oy:POS[i][1]/IH*100,ouro:[vw/2,vh*.46]};
+  modo='mergulho';acorda(i,1.4);
   topo.classList.add('oculto');trilha.classList.add('oculto');dica.classList.add('oculto');rots.forEach(r=>r.classList.remove('on'));
-  const S=reduz?1:5.5,w=cardBase.w*S,h=cardBase.h*S;
-  Object.assign(alvoCard,{x:VW/2-POS[i][0]/IW*w,y:VH*.46-POS[i][1]/IH*h,w,h});
   const f=FRUTOS[i];marcaVis(f.href);rots[i].classList.add('visitado');chips[i].classList.add('visitado');
-  setTimeout(()=>{ouro.style.left=(VW/2)+'px';ouro.style.top=(VH*.46)+'px';ouro.classList.add('on');},reduz?0:850);
+  setTimeout(()=>{ouro.style.left=mg.ouro[0]+'px';ouro.style.top=mg.ouro[1]+'px';ouro.classList.add('on');},reduz?0:850);
   setTimeout(()=>{location.href=f.href;},reduz?500:1900);
 }
-addEventListener('pageshow',e=>{if(!mg&&!e.persisted)return;mg=null;ouro.classList.remove('on');modo='livre';foco=-1;
-  topo.classList.remove('oculto');trilha.classList.remove('oculto');Object.assign(alvoCard,cardBase);Object.assign(card,cardBase);ultimaAcao=performance.now();});
-function focar(i){
-  if(modo==='intro')fimIntro(true);
-  modo='foco';foco=i;topo.classList.add('oculto');trilha.classList.add('oculto');dica.classList.add('oculto');
-  const f=FRUTOS[i];$('pSig').textContent=f.sig;$('pNome').textContent=f.nome;$('pDesc').textContent=f.desc;
-  $('pPos').textContent=`Fruto ${i+1} de ${FRUTOS.length}`;portal.classList.add('on');acorda(i,1.3);
-  requestAnimationFrame(()=>Object.assign(alvoCard,cardFoco(i)));
-}
-function voltar(){modo='livre';foco=-1;portal.classList.remove('on');topo.classList.remove('oculto');trilha.classList.remove('oculto');Object.assign(alvoCard,cardBase);ultimaAcao=performance.now();}
-const passo=d=>focar((foco+d+FRUTOS.length)%FRUTOS.length);
-$('pAnt').onclick=()=>passo(-1);$('pProx').onclick=()=>passo(1);$('pVoltar').onclick=voltar;
-$('pEntrar').onclick=()=>{const f=FRUTOS[foco];if(!f)return;marcaVis(f.href);rots[foco].classList.add('visitado');chips[foco].classList.add('visitado');window.open(f.href,'_blank','noopener');};
-addEventListener('keydown',e=>{if(modo==='foco'){if(e.key==='ArrowRight')passo(1);else if(e.key==='ArrowLeft')passo(-1);else if(e.key==='Escape')voltar();}else if(modo==='intro')fimIntro();});
-let sx0=null;portal.addEventListener('touchstart',e=>{sx0=e.touches[0].clientX;},{passive:true});
-portal.addEventListener('touchend',e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>50)passo(dx<0?1:-1);},{passive:true});
+addEventListener('pageshow',e=>{if(!mg&&!e.persisted)return;mg=null;ouro.classList.remove('on');modo='livre';carta.style.transform='';
+  topo.classList.remove('oculto');trilha.classList.remove('oculto');ultimaAcao=performance.now();});
+addEventListener('keydown',()=>{if(modo==='intro')fimIntro();});
 
 // percurso de luz da semente até a copa (intro e vaga-lume)
 const PERC=[POS[0],[540,1480],[540,1250],POS[1],POS[2],[540,1060],POS[3],POS[4],POS[5],POS[6],[540,860],POS[7],POS[8],POS[9],POS[10],POS[11],[540,720],POS[12],POS[13],POS[14]];
 const SEG=[];let TOT=0;for(let k=1;k<PERC.length;k++){const l=Math.hypot(PERC[k][0]-PERC[k-1][0],PERC[k][1]-PERC[k-1][1]);SEG.push(l);TOT+=l;}
 function noPercurso(f){let d=f*TOT;for(let k=0;k<SEG.length;k++){if(d<=SEG[k]){const a=d/SEG[k],p=PERC[k],q=PERC[k+1];return[p[0]+(q[0]-p[0])*a,p[1]+(q[1]-p[1])*a];}d-=SEG[k];}return PERC[PERC.length-1];}
 let t0Intro=0;const DUR=reduz?0:6500;
-function fimIntro(rapido){
+function fimIntro(){
   if(modo!=='intro')return;modo='livre';cursor.alvo=0;
-  topo.classList.remove('oculto');trilha.classList.remove('oculto');requestAnimationFrame(medidas);
+  topo.classList.remove('oculto');trilha.classList.remove('oculto');
   dica.textContent='Passe o dedo pela árvore para acender os frutos · toque num fruto para entrar';dica.classList.remove('oculto');
   setTimeout(()=>{if(modo==='livre')dica.classList.add('oculto');},8000);ultimaAcao=performance.now();
 }
 
 // ---------- toque ----------
-let baixo=null;
-cena.addEventListener('pointerdown',e=>{cena.setPointerCapture(e.pointerId);if(modo==='intro'){fimIntro(true);}
-  baixo={x:e.clientX,y:e.clientY,t:performance.now(),mov:0};cursor.x=e.clientX;cursor.y=e.clientY;cursor.alvo=1.4;addRastro(e.clientX,e.clientY);ultimaAcao=performance.now();
+let baixo=null,px=0,py=0;
+cena.addEventListener('pointerdown',e=>{cena.setPointerCapture(e.pointerId);if(modo==='intro')fimIntro();
+  baixo={x:e.clientX,y:e.clientY,t:performance.now(),mov:0};px=e.clientX;py=e.clientY;const[u,v]=naArte(px,py);cursor.u=u;cursor.v=v;cursor.alvo=1.4;addRastro(u,v);ultimaAcao=performance.now();
   if(modo==='livre')dica.classList.add('oculto');});
 cena.addEventListener('pointermove',e=>{
-  if(baixo){baixo.mov+=Math.hypot(e.clientX-cursor.x,e.clientY-cursor.y);}
-  if(baixo||e.pointerType==='mouse'){cursor.x=e.clientX;cursor.y=e.clientY;if(!baixo)cursor.alvo=.85;addRastro(e.clientX,e.clientY);ultimaAcao=performance.now();}});
+  if(baixo){baixo.mov+=Math.hypot(e.clientX-px,e.clientY-py);}
+  if(baixo||e.pointerType==='mouse'){px=e.clientX;py=e.clientY;const[u,v]=naArte(px,py);cursor.u=u;cursor.v=v;if(!baixo)cursor.alvo=.85;addRastro(u,v);ultimaAcao=performance.now();}});
 function solta(e){if(!baixo)return;const b=baixo;baixo=null;cursor.alvo=e.pointerType==='mouse'?.85:0;
-  if(b.mov<14&&performance.now()-b.t<500){let m=-1,md=1e9;const r=Math.max(RF/IW*card.w*1.5,24);
-    for(let i=0;i<POS.length;i++){const[fx,fy]=naTela(i),d=Math.hypot(fx-e.clientX,fy-e.clientY);if(d<r&&d<md){md=d;m=i;}}
+  if(b.mov<14&&performance.now()-b.t<500){const[u,v]=naArte(e.clientX,e.clientY),bb=base(),r=Math.max(RF*1.5,24/bb.w*IW);let m=-1,md=1e9;
+    for(let i=0;i<POS.length;i++){const d=Math.hypot(POS[i][0]-u,POS[i][1]-v);if(d<r&&d<md){md=d;m=i;}}
     if(m>=0)mergulhar(m);}}
 cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',solta);
 cena.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!baixo)cursor.alvo=0;});
@@ -353,58 +315,41 @@ cena.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!baixo)curs
 const luz=new Float32Array(64),fr=new Float32Array(45);
 let tAnt=performance.now();
 function frame(now){
-  const dt=Math.min(.05,(now-tAnt)/1000);tAnt=now;
-  // cartão desliza até o alvo
-  const k=1-Math.exp(-dt*(reduz?60:5.5));if(mg){const p=easeIO(Math.min(1,(now-mg.t0)/(reduz?1:1500)));for(const c of['x','y','w','h'])card[c]=mg.de[c]+(alvoCard[c]-mg.de[c])*p;}
-  else for(const c of['x','y','w','h'])card[c]+=(alvoCard[c]-card[c])*k;
-  // a carta inclina alguns graus para o lado do dedo
+  const dt=Math.min(.05,(now-tAnt)/1000);tAnt=now;medidas();
+  // inclinação: alguns graus para o lado do dedo, como transform a partir do centro (começa em zero)
   {let ax=0,ay=0;const ativo=(baixo||cursor.alvo>.5)&&!mg&&modo!=='intro';
-   if(ativo){ax=Math.max(-1,Math.min(1,(cursor.x-(card.x+card.w/2))/(card.w/2)))*.13;ay=Math.max(-1,Math.min(1,(cursor.y-(card.y+card.h/2))/(card.h/2)))*.09;}
-   else if(!mg&&!reduz){ax=Math.sin(now/2600)*.018;ay=Math.cos(now/3300)*.012;}
+   if(ativo){ax=Math.max(-1,Math.min(1,(cursor.u/IW-.5)*2))*.13;ay=Math.max(-1,Math.min(1,(cursor.v/IH-.5)*2))*.09;}
+   else if(!mg&&!reduz&&modo!=='intro'){ax=Math.sin(now/2600)*.018;ay=Math.cos(now/3300)*.012;}
    const kt=1-Math.exp(-dt*(ativo?7:2.5));tilt.x+=(ax-tilt.x)*kt;tilt.y+=(ay-tilt.y)*kt;}
-  quadro();
-  // intro: a luz nasce na semente e sobe pelo tronco acendendo os frutos
-  if(modo==='intro'){const f=DUR?Math.min(1,(now-t0Intro)/DUR):1;const[ax,ay]=noPercurso(f);const x=card.x+ax/IW*card.w,y=card.y+ay/IH*card.h;
-    cursor.x=x;cursor.y=y;cursor.alvo=1.1;addRastro(x,y);if(f>=1)fimIntro();}
-  // vaga-lume convida depois de um tempo parado
-  else if(modo==='livre'&&!baixo&&now-ultimaAcao>9000&&!reduz){const f=((now-ultimaAcao-9000)/14000)%1;const[ax,ay]=noPercurso(f);
-    const x=card.x+ax/IW*card.w,y=card.y+ay/IH*card.h;cursor.x=x;cursor.y=y;cursor.alvo=.55;addRastro(x,y);}
-  else if(mg){const[fx,fy]=naTela(mg.i);cursor.x=fx;cursor.y=fy;cursor.alvo=1.6;}
-  else if(modo==='foco'&&!baixo){const[fx,fy]=naTela(foco);cursor.x+=(fx-cursor.x)*k;cursor.y+=(fy-cursor.y)*k;cursor.alvo=.9;}
+  const D=Math.round(2.6*Math.max(CW,CH));
+  if(mg){const p=easeIO(Math.min(1,(now-mg.t0)/(reduz?1:1500))),s=1+(mg.s-1)*p;
+    carta.style.transformOrigin=mg.ox+'% '+mg.oy+'%';carta.style.transform=`translate(${(mg.dx*p).toFixed(1)}px,${(mg.dy*p).toFixed(1)}px) scale(${s.toFixed(3)})`;}
+  else{carta.style.transformOrigin='50% 50%';carta.style.transform=`perspective(${D}px) rotateY(${(tilt.x*57.2958).toFixed(2)}deg) rotateX(${(-tilt.y*57.2958).toFixed(2)}deg)`;}
+  if(modo==='intro'){const f=DUR?Math.min(1,(now-t0Intro)/DUR):1;const[u,v]=noPercurso(f);cursor.u=u;cursor.v=v;cursor.alvo=1.1;addRastro(u,v);if(f>=1)fimIntro();}
+  else if(modo==='livre'&&!baixo&&now-ultimaAcao>9000&&!reduz){const f=((now-ultimaAcao-9000)/14000)%1;const[u,v]=noPercurso(f);cursor.u=u;cursor.v=v;cursor.alvo=.55;addRastro(u,v);}
+  else if(mg){cursor.u=POS[mg.i][0];cursor.v=POS[mg.i][1];cursor.alvo=1.6;}
   cursor.s+=(cursor.alvo-cursor.s)*(1-Math.exp(-dt*8));
-  const esc=card.w/IW,R=Math.max(80,240*esc)*DPR;
-  luz.fill(0);luz[0]=cursor.x*DPR;luz[1]=cursor.y*DPR;luz[2]=cursor.s;luz[3]=R;
+  const k=cv.width/IW,R=Math.max(80,240*CW/IW)*cv.width/CW;
+  luz.fill(0);luz[0]=cursor.u*k;luz[1]=cursor.v*k;luz[2]=cursor.s;luz[3]=R;
   let j=1;for(let q=rastro.length-1;q>=0&&j<16;q-=2){const p=rastro[q],a=(now-p.t)/1000,s=Math.exp(-a*1.5)*.75;if(s<.02)continue;
-    luz[j*4]=p.x*DPR;luz[j*4+1]=p.y*DPR;luz[j*4+2]=s;luz[j*4+3]=R*.8;j++;}
+    luz[j*4]=p.u*k;luz[j*4+1]=p.v*k;luz[j*4+2]=s;luz[j*4+3]=R*.8;j++;}
   while(rastro.length&&now-rastro[0].t>3000)rastro.shift();
-  // frutos: acendem ao toque e voltam devagar ao repouso
   for(let i=0;i<POS.length;i++){const b=brilho[i],rep=rots[i].classList.contains('visitado')?.22:0;
-    if(b.alvo>rep&&now-b.t>(i===foco?1e9:4500))b.alvo=Math.max(rep,b.alvo-dt*.35);
+    if(b.alvo>rep&&now-b.t>4500)b.alvo=Math.max(rep,b.alvo-dt*.35);
     b.g+=(b.alvo-b.g)*(1-Math.exp(-dt*(b.alvo>b.g?9:2.5)));
-    const[fx,fy]=naTela(i),pul=1+.08*Math.sin(now/520+i);fr[i*3]=fx*DPR;fr[i*3+1]=fy*DPR;fr[i*3+2]=b.g*pul*(mg&&mg.i===i?1+2.5*Math.min(1,(now-mg.t0)/1400):1);
-    const r=rots[i];r.classList.toggle('on',!mg&&((b.g>.45&&modo!=='intro')||i===foco));
-    r.style.transform=`translate(${Math.round(fx-r.offsetWidth/2)}px,${Math.round(fy-RF*esc-r.offsetHeight-4)}px)`;}
+    const pul=1+.08*Math.sin(now/520+i);fr[i*3]=POS[i][0]*k;fr[i*3+1]=POS[i][1]*k;fr[i*3+2]=b.g*pul*(mg&&mg.i===i?1+2.5*Math.min(1,(now-mg.t0)/1400):1);
+    rots[i].classList.toggle('on',!mg&&b.g>.45&&modo!=='intro');}
   gl.uniform1i(U.uArte,0);gl.uniform1i(U.uRel,1);gl.uniform2f(U.uRes,cv.width,cv.height);
-  gl.uniform4f(U.uCard,card.x*DPR,card.y*DPR,card.w*DPR,card.h*DPR);
-  {const iv=inversa(HM.map((v,n)=>(n===2||n===5)?v*DPR:(n===6||n===7)?v:v));const sc=1/DPR;
-   // a inversa leva tela(px css)→uv; o shader trabalha em px do aparelho
-   gl.uniformMatrix3fv(U.uH,false,[iv[0]*sc,iv[3]*sc,iv[6]*sc,iv[1]*sc,iv[4]*sc,iv[7]*sc,iv[2],iv[5],iv[8]]);}
   gl.uniform2f(U.uTilt,tilt.x,tilt.y);gl.uniform4fv(U.uLuz,luz);gl.uniform3fv(U.uFr,fr);
-  gl.uniform1f(U.uRf,RF*esc*DPR);gl.uniform1f(U.uT,now/1000);
+  gl.uniform1f(U.uRf,RF*k);gl.uniform1f(U.uT,now/1000);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   requestAnimationFrame(frame);
 }
 async function monta(){
-  const[a,r]=await Promise.all([carrega('hub-art/arvore14.jpg'),carrega('hub-art/relevo.jpg')]);
-  textura(a,0);textura(r,1);medidas();Object.assign(card,alvoCard);
-  const remede=()=>{if(!mg)medidas();};
-  addEventListener('resize',remede);addEventListener('orientationchange',()=>setTimeout(remede,250));addEventListener('load',remede);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(remede);
-  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(remede);ro.observe(topo);ro.observe(trilha);}
-  if(typeof visualViewport!=='undefined')visualViewport.addEventListener('resize',remede);
-  [300,800,1600,3000].forEach(t=>setTimeout(remede,t));
+  const[a,r]=await Promise.all([carrega('hub-art/arvore14.jpg?v='+VERSAO),carrega('hub-art/relevo.jpg?v='+VERSAO)]);
+  textura(a,0);textura(r,1);medidas();
   veu.classList.add('sumiu');t0Intro=performance.now();
-  if(DUR===0)fimIntro(true);
+  if(DUR===0)fimIntro();
   requestAnimationFrame(frame);
 }
 monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
