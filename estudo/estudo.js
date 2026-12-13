@@ -191,7 +191,7 @@ function renderConversa(){
     chat.insertAdjacentHTML("beforeend",`<div class="carregando" id="espensa"><span class="pulsa">${modo==="consulta"?"refletindo com você...":"o tutor prepara a resposta..."}</span></div>`);
     document.getElementById("espensa").scrollIntoView({block:"end",behavior:"smooth"});
     try{
-      const txt=limpa(await chama(montaPrompt(modo,hist,q),modo==="consulta"));
+      const txt=limpa(await chama(montaPrompt(modo,hist,q),false));
       P.chat.push({de:"ele",txt,m:modo});if(P.chat.length>40)P.chat=P.chat.slice(-40);salva();
       document.getElementById("espensa").remove();chat.insertAdjacentHTML("beforeend",msgHTML(P.chat[P.chat.length-1]));
       chat.lastElementChild.scrollIntoView({block:"start",behavior:"smooth"});
