@@ -125,6 +125,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 const FRUTOS=[
+  {nome:"Plante sua Dor",curto:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",href:"https://oraculo-arvore-vida.vercel.app/jardim.html"},
   {nome:"Círculo da Floresta",curto:"Círculo da Floresta",sig:"🜂",desc:"Ayahuasca, rito e integração",href:"https://circulo-da-floresta.vercel.app"},
   {nome:"Constelação Familiar",curto:"Constelação",sig:"✶",desc:"O campo sistêmico da família",href:"https://constelacao-hellinger.vercel.app"},
   {nome:"Mesa para Constelador",curto:"Mesa",sig:"◈",desc:"A mesa de trabalho do constelador",href:"https://mesa-do-constelador.vercel.app"},
@@ -143,8 +144,8 @@ const FRUTOS=[
 // Árvore da Vida em volume: tronco, raízes, galhos e copa; os 14 frutos presos nos galhos,
 // subindo em espiral à volta da árvore, na ordem do percurso de luz (das raízes à copa).
 const FOV=40, TANH=Math.tan(FOV*Math.PI/360), RFRUTO=.3;
-const COPA={y:5.5,r:3.25,ry:2.6};
-const PASSO=2*Math.PI*2.2/13;          // ângulo entre um fruto e o seguinte (a espiral dá pouco mais de duas voltas)
+const COPA={y:5.6,r:3.4,ry:2.4};
+const PASSO=2*Math.PI*2.2/(FRUTOS.length-1);          // ângulo entre um fruto e o seguinte (a espiral dá pouco mais de duas voltas)
 const A0=-0.35;                          // ângulo do primeiro fruto
 const CENTRO_Y=4.7, ALVO_Y=4.0;
 
@@ -170,54 +171,83 @@ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:
 catch(e){location.replace('hub2d.html');throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 cena.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0x0b0922,.018);
-const camera=new THREE.PerspectiveCamera(FOV,1,.1,300);
+scene.fog=new THREE.FogExp2(0x0d0b2a,.008);
+const camera=new THREE.PerspectiveCamera(FOV,1,.1,400);
 
-// ---------- texturas desenhadas ----------
+// ---------- texturas pintadas ----------
 function tela(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function radial(stops){return tela(128,128,(g)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);stops.forEach(([p,c])=>gr.addColorStop(p,c));g.fillStyle=gr;g.fillRect(0,0,128,128);});}
 const TX_BRILHO=radial([[0,'rgba(255,251,232,1)'],[.12,'rgba(255,240,200,.9)'],[.35,'rgba(240,213,138,.4)'],[1,'rgba(240,213,138,0)']]);
+const TX_LUZ=radial([[0,'rgba(255,250,235,1)'],[.25,'rgba(255,238,190,.55)'],[.55,'rgba(255,220,150,.16)'],[1,'rgba(255,220,150,0)']]);
 const TX_PONTO=radial([[0,'rgba(255,255,255,1)'],[.3,'rgba(255,255,255,.6)'],[1,'rgba(255,255,255,0)']]);
 const TX_ANEL=tela(128,128,(g)=>{g.strokeStyle='rgba(255,240,200,1)';g.lineWidth=5;g.shadowColor='rgba(240,213,138,1)';g.shadowBlur=14;g.beginPath();g.arc(64,64,46,0,7);g.stroke();});
-const TX_CASCA=tela(128,256,(g,w,h)=>{
-  g.fillStyle='#4a3324';g.fillRect(0,0,w,h);
-  for(let i=0;i<70;i++){const x=rnd()*w,lw=1+rnd()*3.5;g.strokeStyle=rnd()<.6?`rgba(20,12,8,${.35+rnd()*.4})`:`rgba(140,105,75,${.18+rnd()*.25})`;g.lineWidth=lw;
-    g.beginPath();g.moveTo(x,0);for(let y=0;y<=h;y+=16)g.lineTo(x+Math.sin(y*.05+i)*4+(rnd()-.5)*3,y);g.stroke();}
-  for(let i=0;i<5;i++){const x=rnd()*w;g.strokeStyle='rgba(240,200,120,.22)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,0);
-    for(let y=0;y<=h;y+=12)g.lineTo(x+Math.sin(y*.04+i*2)*6,y);g.stroke();}});
+// casca dourada com arabescos, como na pintura
+const TX_CASCA=tela(256,512,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#6e4a1c');gr.addColorStop(.5,'#a77a32');gr.addColorStop(1,'#6e4a1c');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<60;i++){const x=rnd()*w;g.strokeStyle=rnd()<.55?`rgba(50,30,10,${.25+rnd()*.35})`:`rgba(250,215,130,${.15+rnd()*.25})`;g.lineWidth=1+rnd()*3;
+    g.beginPath();g.moveTo(x,0);for(let y=0;y<=h;y+=16)g.lineTo(x+Math.sin(y*.03+i)*5,y);g.stroke();}
+  // espirais de filigrana
+  g.lineCap='round';
+  for(let k=0;k<26;k++){const cx=rnd()*w,cy=rnd()*h,r0=8+rnd()*22,dir=rnd()<.5?1:-1;
+    g.strokeStyle=`rgba(255,226,150,${.45+rnd()*.35})`;g.lineWidth=1.6+rnd()*1.6;g.beginPath();
+    for(let a=0;a<Math.PI*3.2;a+=.12){const r=r0*(1-a/(Math.PI*3.6));const x=cx+Math.cos(a*dir)*r,y=cy+Math.sin(a*dir)*r;a?g.lineTo(x,y):g.moveTo(x,y);}
+    g.stroke();g.lineWidth=1.2;g.beginPath();g.moveTo(cx+r0,cy);g.bezierCurveTo(cx+r0+10,cy+20,cx+r0-6,cy+40,cx+r0+4,cy+60);g.stroke();}
+});
 TX_CASCA.wrapS=TX_CASCA.wrapT=THREE.RepeatWrapping;
-const TX_FOLHA=tela(64,96,(g,w,h)=>{
-  const gr=g.createLinearGradient(0,h,0,0);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d8d8d8');g.fillStyle=gr;
-  g.beginPath();g.moveTo(w/2,h-2);g.bezierCurveTo(-6,h*.62,w*.18,h*.12,w/2,2);g.bezierCurveTo(w*.82,h*.12,w+6,h*.62,w/2,h-2);g.fill();
-  g.strokeStyle='rgba(60,50,20,.55)';g.lineWidth=1.6;g.beginPath();g.moveTo(w/2,h-3);g.lineTo(w/2,6);g.stroke();
-  g.lineWidth=.9;for(let k=1;k<6;k++){const y=h-6-k*13;g.beginPath();g.moveTo(w/2,y);g.lineTo(w/2-11,y-8);g.moveTo(w/2,y);g.lineTo(w/2+11,y-8);g.stroke();}});
-const TX_CHAO=tela(512,512,(g,w)=>{
-  const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(250,215,140,.9)');gr.addColorStop(.18,'rgba(180,135,75,.55)');
-  gr.addColorStop(.55,'rgba(80,55,95,.35)');gr.addColorStop(1,'rgba(20,14,40,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);
-  g.strokeStyle='rgba(240,213,138,.5)';[.42,.62,.8].forEach((r,k)=>{g.lineWidth=k===1?2:1.2;g.beginPath();g.arc(w/2,w/2,w/2*r,0,7);g.stroke();});
-  g.lineWidth=1;for(let k=0;k<12;k++){const a=k/12*Math.PI*2;g.beginPath();g.moveTo(w/2+Math.cos(a)*w/2*.62,w/2+Math.sin(a)*w/2*.62);
-    g.lineTo(w/2+Math.cos(a)*w/2*.8,w/2+Math.sin(a)*w/2*.8);g.stroke();}});
-function texGlifo(s){return tela(128,128,(g)=>{g.font='bold 86px "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif';g.textAlign='center';g.textBaseline='middle';
-  g.shadowColor='rgba(255,246,220,1)';g.shadowBlur=6;g.lineWidth=5;g.strokeStyle='rgba(255,244,214,.9)';g.strokeText(s,64,68);g.fillStyle='#2a1606';g.fillText(s,64,68);});}
+// folha de joia: contorno escuro, nervura clara, brilho no centro
+const TX_FOLHA=tela(128,192,(g,w,h)=>{
+  const forma=()=>{g.beginPath();g.moveTo(w/2,h-6);g.bezierCurveTo(4,h*.62,w*.14,h*.14,w/2,4);g.bezierCurveTo(w*.86,h*.14,w-4,h*.62,w/2,h-6);};
+  const gr=g.createRadialGradient(w*.45,h*.45,4,w/2,h/2,w*.7);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#e6e6e6');gr.addColorStop(1,'#a8a8a8');
+  forma();g.fillStyle=gr;g.fill();g.lineWidth=5;g.strokeStyle='rgba(35,22,8,.9)';g.stroke();
+  g.strokeStyle='rgba(255,236,170,.95)';g.lineWidth=3;g.beginPath();g.moveTo(w/2,h-10);g.quadraticCurveTo(w/2+4,h/2,w/2,12);g.stroke();
+  g.lineWidth=1.6;g.strokeStyle='rgba(255,236,170,.7)';for(let k=1;k<6;k++){const y=h-16-k*26;g.beginPath();g.moveTo(w/2,y);g.quadraticCurveTo(w/2-14,y-10,w/2-26,y-20);g.moveTo(w/2,y);g.quadraticCurveTo(w/2+14,y-10,w/2+26,y-20);g.stroke();}
+});
+// florzinha de cinco pétalas
+const TX_FLOR=tela(128,128,(g)=>{g.translate(64,64);
+  for(let k=0;k<5;k++){g.save();g.rotate(k*Math.PI*2/5);const gr=g.createLinearGradient(0,0,0,-56);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d4d4d4');
+    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-26,-20,-20,-58,0,-58);g.bezierCurveTo(20,-58,26,-20,0,0);g.fillStyle=gr;g.fill();g.lineWidth=3;g.strokeStyle='rgba(40,20,20,.85)';g.stroke();g.restore();}
+  g.beginPath();g.arc(0,0,12,0,7);g.fillStyle='#ffd45a';g.fill();g.lineWidth=2.5;g.strokeStyle='#5a3a08';g.stroke();});
+// raios de luz que saem de trás da copa
+const TX_RAIOS=tela(512,512,(g,w,h)=>{g.translate(w/2,h*.95);g.globalCompositeOperation='lighter';
+  for(let k=0;k<26;k++){const a=-Math.PI/2+(rnd()-.5)*2.3,l=h*(.55+rnd()*.4),lg=.025+rnd()*.05;
+    const gr=g.createLinearGradient(0,0,Math.cos(a)*l,Math.sin(a)*l);gr.addColorStop(0,'rgba(255,236,180,.5)');gr.addColorStop(.35,'rgba(255,226,150,.22)');gr.addColorStop(1,'rgba(255,226,150,0)');
+    g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a-lg)*l,Math.sin(a-lg)*l);g.lineTo(Math.cos(a+lg)*l,Math.sin(a+lg)*l);g.closePath();g.fill();}
+  const gr=g.createRadialGradient(0,0,0,0,0,h*.4);gr.addColorStop(0,'rgba(255,240,200,.55)');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(-w/2,-h,w,h*1.05);});
+// céu: nebulosa violeta e azul
+const TX_CEU=tela(1024,512,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#04051a');gr.addColorStop(.45,'#0b0f33');gr.addColorStop(.62,'#11123a');gr.addColorStop(1,'#050414');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  const cores=['rgba(110,50,150,','rgba(150,40,110,','rgba(40,80,170,','rgba(60,40,140,','rgba(190,90,120,'];
+  for(let k=0;k<70;k++){const x=rnd()*w,y=h*(.18+rnd()*.5),r=30+rnd()*110,c=cores[(rnd()*cores.length)|0];
+    for(const dx of[0,-w,w]){const rg=g.createRadialGradient(x+dx,y,0,x+dx,y,r);rg.addColorStop(0,c+(.05+rnd()*.08)+')');rg.addColorStop(1,c+'0)');g.fillStyle=rg;g.fillRect(x+dx-r,y-r,r*2,r*2);}}
+  for(let k=0;k<900;k++){const x=rnd()*w,y=rnd()*h*.85,b=rnd();g.fillStyle=`rgba(255,${235+(b*20)|0},${200+(b*55)|0},${.3+b*.7})`;g.fillRect(x,y,b>.97?2:1,b>.97?2:1);}
+});
+// terra escura do monte de raízes
+const TX_TERRA=tela(256,256,(g,w)=>{g.fillStyle='#24170e';g.fillRect(0,0,w,w);
+  for(let k=0;k<2500;k++){const b=rnd();g.fillStyle=b<.5?`rgba(10,6,3,${.3+rnd()*.4})`:`rgba(120,85,50,${.15+rnd()*.25})`;g.fillRect(rnd()*w,rnd()*w,1+rnd()*2,1+rnd()*2);}});
+TX_TERRA.wrapS=TX_TERRA.wrapT=THREE.RepeatWrapping;TX_TERRA.repeat.set(5,5);
+function texGlifo(s){return tela(128,128,(g)=>{g.font='bold 80px "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='rgba(150,100,30,.85)';g.fillText(s,64,68);});}
 const aditivo=(map,op=1,cor=0xffffff)=>new THREE.SpriteMaterial({map,transparent:true,opacity:op,color:cor,blending:THREE.AdditiveBlending,depthWrite:false});
 
 // ---------- luz ----------
-scene.add(new THREE.HemisphereLight(0xc8b8ff,0x3a2a18,1.5));
-const sol=new THREE.DirectionalLight(0xffe4b0,2.8);sol.position.set(6,11,7);scene.add(sol);
-const contra=new THREE.DirectionalLight(0x8fb8ff,.9);contra.position.set(-7,6,-8);scene.add(contra);
-const luzCoracao=new THREE.PointLight(0xffd27a,9,9,1.6);luzCoracao.position.set(0,CENTRO_Y,0);scene.add(luzCoracao);
+scene.add(new THREE.HemisphereLight(0xa8b4ff,0x3a2412,1.25));
+const sol=new THREE.DirectionalLight(0xffe2a8,2.6);sol.position.set(5,10,8);scene.add(sol);
+const contra=new THREE.DirectionalLight(0x9d8cff,1.1);contra.position.set(-7,6,-8);scene.add(contra);
+const luzCoracao=new THREE.PointLight(0xffd88a,14,11,1.4);luzCoracao.position.set(0,CENTRO_Y,0);scene.add(luzCoracao);
 
 // ---------- céu ----------
+const ceu=new THREE.Mesh(new THREE.SphereGeometry(160,48,24),new THREE.MeshBasicMaterial({map:TX_CEU,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));
+ceu.renderOrder=-10;scene.add(ceu);
 function estrelas(n,r0,r1,tam,op){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);
   for(let i=0;i<n;i++){const u=rnd()*2-1,a=rnd()*Math.PI*2,r=r0+rnd()*(r1-r0),s=Math.sqrt(1-u*u);p[i*3]=Math.cos(a)*s*r;p[i*3+1]=Math.abs(u)*r*.9+2;p[i*3+2]=Math.sin(a)*s*r;}
   g.setAttribute('position',new THREE.BufferAttribute(p,3));
   const m=new THREE.PointsMaterial({size:tam,map:TX_PONTO,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending,color:0xfff3d6,fog:false});
   return new THREE.Points(g,m);}
-scene.add(estrelas(1400,45,90,.5,.9));scene.add(estrelas(300,18,40,.22,.6));
+scene.add(estrelas(500,45,90,.32,.9));scene.add(estrelas(150,18,40,.12,.6));
 
 // ---------- geometria de galhos afinando ----------
 const GB={p:[],n:[],uv:[],i:[]};
@@ -226,90 +256,139 @@ function galho(curva,raio,seg,rad){
   for(let s=0;s<=seg;s++){const t=s/seg,P=curva.getPointAt(t),N=fr.normals[s],B=fr.binormals[s],r=raio(t);
     for(let j=0;j<=rad;j++){const a=j/rad*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);
       const nx=c*N.x+sn*B.x,ny=c*N.y+sn*B.y,nz=c*N.z+sn*B.z;
-      GB.p.push(P.x+nx*r,P.y+ny*r,P.z+nz*r);GB.n.push(nx,ny,nz);GB.uv.push(j/rad,t*comp/1.3);}}
+      GB.p.push(P.x+nx*r,P.y+ny*r,P.z+nz*r);GB.n.push(nx,ny,nz);GB.uv.push(j/rad,t*comp/1.6);}}
   for(let s=0;s<seg;s++)for(let j=0;j<rad;j++){const a=base+s*(rad+1)+j,b=a+rad+1;GB.i.push(a,b,a+1,b,b+1,a+1);}
 }
 const afina=(r0,r1,k=1)=>t=>r1+(r0-r1)*Math.pow(1-t,k);
 const curva=(...pts)=>new THREE.CatmullRomCurve3(pts,false,'centripetal');
+// monte de terra: altura do chão a uma distância r do tronco
+const MR=4.2,MY=.2,MB=-.84;
+const chaoY=r=>MB+MY*Math.sqrt(Math.max(0,MR*MR-r*r));
 
 // ---------- a árvore ----------
-const frutoPos=[],frutoAng=[];
-for(let i=0;i<14;i++){
-  const yn=-.8+1.6*i/13,a=A0+i*PASSO,rh=COPA.r*Math.sqrt(1-yn*yn)*.98+.35;
-  frutoAng.push(a);frutoPos.push(Pa(a,rh,COPA.y+yn*COPA.ry));}
-const folhasEm=[];      // centros de tufos de folhas
-let fio,fioGlow,cam,TF=[],angWay=[],cometa,rastro=[],coracao;const fr=[];
+const N=FRUTOS.length;
+const frutoPos=[],frutoAng=[],frutoPonta=[];
+for(let i=0;i<N;i++){
+  const yn=-.82+1.55*i/(N-1),a=A0+i*PASSO,rh=COPA.r*Math.sqrt(1-yn*yn)*.97+.3;
+  frutoAng.push(a);frutoPos.push(Pa(a,rh,COPA.y+yn*COPA.ry-.25));}
+const pontas=[];        // pontas de ramos que recebem folhas
+let fio,fioGlow,cam,TF=[],angWay=[],cometa,rastro=[],coracao,raios;const fr=[];
+const I_CORACAO=Math.round(N*6/14);
+
+function ramifica(o,dir,comp,r0,nivel){
+  // galho que sobe e se curva para fora, como na pintura, e se divide em dois ou três
+  const fim=o.clone().addScaledVector(dir,comp);
+  const meio=o.clone().addScaledVector(dir,comp*.5).add(V(0,comp*.12,0));
+  const c=curva(o,meio,fim);galho(c,afina(r0,r0*.55,1),nivel>1?10:6,nivel>1?8:5);
+  if(nivel<=0||comp<.45){pontas.push(fim);return;}
+  const filhos=nivel>1?3:2;
+  for(let k=0;k<filhos;k++){
+    const d=dir.clone().applyAxisAngle(V(0,1,0),entre(-.7,.7)).add(V(0,entre(-.15,.35),0)).normalize();
+    const t=entre(.55,.95);ramifica(c.getPointAt(t),d,comp*entre(.5,.7),r0*.55,nivel-1);}
+}
 
 function monta(){
-  // tronco e guia
-  galho(curva(V(0,-.25,0),V(.1,1.2,.06),V(-.12,2.5,-.04),V(.06,3.7,.08),V(0,4.7,0)),t=>.27+.3*Math.pow(1-t,1.4)+.45*Math.pow(1-t,9),26,14);
-  galho(curva(V(0,4.5,0),V(.12,5.7,.1),V(-.08,6.9,-.05),V(.02,8.1,.03)),afina(.28,.025,1.1),16,10);
-  // raízes
-  for(let k=0;k<8;k++){const a=k/8*Math.PI*2+entre(-.2,.2),l=entre(2.2,3.1);
-    galho(curva(V(0,.6,0),Pa(a,.55,.18),Pa(a+entre(-.15,.15),l*.5,-.02),Pa(a+entre(-.25,.25),l,-.22)),afina(.3,.025,1.3),14,8);
-    if(rnd()<.6){const b=a+entre(-.5,.5);galho(curva(Pa(a,l*.45,0),Pa(b,l*.7,-.08),Pa(b,l*.95,-.24)),afina(.08,.015),8,6);}}
-  // um galho para cada fruto, saindo do tronco e terminando logo acima dele
+  // tronco de quatro fios dourados que se enroscam, abrindo em raízes embaixo
+  const ALT=3.7;
+  for(let k=0;k<4;k++){const pts=[];
+    for(let s=0;s<=12;s++){const t=s/12,y=-.05+t*ALT,a=k*Math.PI/2+t*Math.PI*1.7,r=.2+.22*Math.pow(1-t,2.2);pts.push(Pa(a,r,y));}
+    galho(curva(...pts),t=>.2-.06*t+.12*Math.pow(1-t,6),30,10);}
+  galho(curva(V(0,-.1,0),V(0,1.8,0),V(0,ALT+.2,0)),afina(.3,.16),10,10);
+  galho(curva(V(0,ALT,0),V(.05,5.2,.04),V(-.04,6.6,0),V(0,7.6,0)),afina(.18,.03,1.1),14,8);
+  // raízes sobre o monte de terra
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2+entre(-.15,.15),l=entre(3,4.5);const pts=[];
+    for(let s=0;s<=5;s++){const r=.25+s/5*l,aa=a+Math.sin(s*1.3+k)*.18;pts.push(Pa(aa,r,chaoY(r)+.06-(s===0?-.35:0)));}
+    galho(curva(...pts),afina(.17,.018,1.2),18,7);
+    for(let m=0;m<2;m++){const r1=.9+rnd()*l*.6,b=a+entre(-.3,.3),b2=b+(m?.6:-.6);
+      galho(curva(Pa(b,r1,chaoY(r1)+.05),Pa(b2*.5+b*.5,r1+.8,chaoY(r1+.8)+.04),Pa(b2,r1+1.6,chaoY(r1+1.6)+.03)),afina(.06,.01),8,5);}}
+  // galhos que levam a cada fruto
   frutoPos.forEach((p,i)=>{
-    const a=frutoAng[i],hs=THREE.MathUtils.clamp(p.y-1.5,3.1,6.9),rh=Math.hypot(p.x,p.z);
-    const fim=Pa(a,rh-.12,p.y+.55),ini=V(0,hs,0);
-    const c=curva(ini,Pa(a-.1,rh*.32,hs+.45),Pa(a+.06,rh*.7,(hs+fim.y)/2+.5),fim);
-    galho(c,afina(.17,.03,1.2),18,8);
-    galho(curva(fim,V(fim.x*1.0,fim.y-.25,fim.z*1.0),V(p.x,p.y+RFRUTO*.85,p.z)),()=>.012,4,5);
-    // ramos menores
-    [.45,.7,.85].forEach((t,k)=>{const o=c.getPointAt(t),b=a+(k%2?.55:-.55)+entre(-.2,.2),l=entre(.8,1.4);
-      const ponta=Pa(b,Math.hypot(o.x,o.z)+l*.8,o.y+entre(.3,.8));
-      galho(curva(o,o.clone().lerp(ponta,.5).add(V(0,.18,0)),ponta),afina(.07,.012),8,5);folhasEm.push([ponta,.55]);});
-    for(let k=3;k<9;k++)folhasEm.push([c.getPointAt(.35+k*.07),.5]);
+    const a=frutoAng[i],hs=THREE.MathUtils.clamp(p.y-1.7,ALT-.2,6.8),rh=Math.hypot(p.x,p.z);
+    const fim=Pa(a,rh-.05,p.y+.62),ini=V(0,hs,0);
+    const c=curva(ini,Pa(a-.12,rh*.35,hs+.55),Pa(a+.08,rh*.72,(hs+fim.y)/2+.55),fim);
+    galho(c,afina(.15,.035,1.2),18,8);frutoPonta.push(fim);
+    // ramos que saem do galho do fruto
+    [.4,.62,.85].forEach((t,k)=>{const o=c.getPointAt(t),d=c.getTangentAt(t).applyAxisAngle(V(0,1,0),k%2?.9:-.9).add(V(0,.5,0)).normalize();
+      ramifica(o,d,entre(.9,1.4),.06,1);});
   });
-  // galhos sem fruto, para encher a copa
-  for(let k=0;k<12;k++){const a=entre(0,Math.PI*2),hs=entre(3.4,6.8),yn=entre(-.6,.8),rh=COPA.r*Math.sqrt(1-yn*yn)*entre(.75,.95);
-    const fim=Pa(a,rh,COPA.y+yn*COPA.ry);const c=curva(V(0,hs,0),Pa(a+.1,rh*.4,hs+.5),fim);
-    galho(c,afina(.12,.02),12,6);for(let t=.4;t<=1.001;t+=.15)folhasEm.push([c.getPointAt(t),.6]);}
+  // grandes galhos que formam a cúpula
+  for(let k=0;k<9;k++){const a=k/9*Math.PI*2+entre(-.2,.2),o=V(0,entre(ALT-.1,ALT+1.4),0);
+    const d=Pa(a,1,0).add(V(0,entre(.7,1.3),0)).normalize();ramifica(o,d,entre(1.6,2.1),.14,2);}
 
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(GB.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(GB.n,3));
   g.setAttribute('uv',new THREE.Float32BufferAttribute(GB.uv,2));g.setIndex(GB.i);
-  const casca=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xd0a47a,roughness:.85,metalness:.05,emissive:0x2a1808});
-  scene.add(new THREE.Mesh(g,casca));
+  const ouro=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xffe0a8,roughness:.42,metalness:.55,emissive:0x3a2408,emissiveIntensity:.8});
+  scene.add(new THREE.Mesh(g,ouro));
 
-  // folhas: tufos em volta das pontas, sem cobrir os frutos
-  const NF=celular?1700:2600,folhas=new THREE.InstancedMesh(new THREE.PlaneGeometry(.2,.3),
-    new THREE.MeshStandardMaterial({map:TX_FOLHA,alphaTest:.45,side:THREE.DoubleSide,roughness:.6,metalness:.1,emissive:0x221a08}),NF);
-  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),s=new THREE.Vector3(),cor=new THREE.Color();
-  const tons=[0x2f5a3a,0x3f6b3c,0x5b7a34,0x7d8a3a,0xb59a45,0xd9b45a,0x4d6e5e];
+  // folhas de joia, dobradas na nervura, presas às pontas dos ramos e viradas para fora da copa
+  const fg=new THREE.PlaneGeometry(.25,.37,2,3);fg.translate(0,.185,0);
+  const pa=fg.attributes.position;for(let k=0;k<pa.count;k++){const x=pa.getX(k),y=pa.getY(k);pa.setZ(k,Math.abs(x)*.55-Math.sin(y/.4*Math.PI)*.03);}
+  fg.computeVertexNormals();
+  const NF=celular?1700:2200,folhas=new THREE.InstancedMesh(fg,
+    new THREE.MeshStandardMaterial({map:TX_FOLHA,alphaTest:.5,side:THREE.DoubleSide,roughness:.38,metalness:.2,emissive:0xffffff,emissiveIntensity:.15}),NF);
+  folhas.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = emissive;\n#ifdef USE_COLOR\ntotalEmissiveRadiance*=vColor.rgb;\n#endif');};
+  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),q2=new THREE.Quaternion(),s=new THREE.Vector3(),cor=new THREE.Color(),Y=V(0,1,0),cc=V(0,COPA.y-.4,0);
+  const tons=[[0x2a8a48,7],[0x1c6a40,5],[0x24877c,4],[0x5a9a3a,2],[0xb02a34,3],[0x8a2440,2],[0x6a3ea0,2],[0x8a50b8,1],[0xc8962e,2],[0xd06a2c,1],[0x3460b4,1]];
+  const sorteiaCor=()=>{let tot=0;tons.forEach(t=>tot+=t[1]);let x=rnd()*tot;for(const[c,w]of tons){if((x-=w)<0)return c;}return tons[0][0];};
   let n=0,tent=0;
-  while(n<NF&&tent<NF*6){tent++;const [c0,r]=folhasEm[(rnd()*folhasEm.length)|0];
-    const p=c0.clone().add(V(entre(-1,1),entre(-.7,1),entre(-1,1)).normalize().multiplyScalar(r*Math.cbrt(rnd())));
-    if(frutoPos.some(f=>f.distanceToSquared(p)<.62*.62))continue;
-    e.set(entre(0,6.3),entre(0,6.3),entre(0,6.3));q.setFromEuler(e);const k=entre(.75,1.35);s.set(k,k,k);
-    m.compose(p,q,s);folhas.setMatrixAt(n,m);cor.setHex(tons[(rnd()*tons.length)|0]).multiplyScalar(entre(.85,1.15));folhas.setColorAt(n,cor);n++;}
+  while(n<NF&&tent<NF*8){tent++;const ponta=pontas[(rnd()*pontas.length)|0];
+    const p=ponta.clone().add(V(entre(-1,1),entre(-.6,1),entre(-1,1)).normalize().multiplyScalar(.5*Math.cbrt(rnd())));
+    const yn=(p.y-COPA.y)/(COPA.ry*1.2),rr=Math.hypot(p.x,p.z)/(COPA.r+.6);if(yn*yn+rr*rr>1.15)continue;
+    if(frutoPos.some(f=>f.distanceToSquared(p)<.6*.6))continue;
+    const fora=p.clone().sub(cc).normalize().add(V(entre(-.6,.6),entre(-.2,.7),entre(-.6,.6))).normalize();
+    q.setFromUnitVectors(Y,fora);q2.setFromAxisAngle(fora,entre(0,6.3));q.premultiply(q2);
+    const k=entre(.8,1.3);s.set(k,k,k);m.compose(p,q,s);folhas.setMatrixAt(n,m);
+    cor.setHex(sorteiaCor()).multiplyScalar(entre(.85,1.15));folhas.setColorAt(n,cor);n++;}
   folhas.count=n;scene.add(folhas);
+  // flores vermelhas, roxas e azuis pela copa
+  const NFL=celular?40:60,flores=new THREE.InstancedMesh(new THREE.PlaneGeometry(.34,.34),
+    new THREE.MeshStandardMaterial({map:TX_FLOR,alphaTest:.5,side:THREE.DoubleSide,roughness:.5,emissive:0x2a0a10,emissiveIntensity:.5}),NFL);
+  const tf=[0xd8303a,0x9a4ad0,0x4a6ae0,0xe05a8a];n=0;tent=0;
+  while(n<NFL&&tent<2000){tent++;const ponta=pontas[(rnd()*pontas.length)|0];const p=ponta.clone();
+    const yn=(p.y-COPA.y)/(COPA.ry*1.2),rr=Math.hypot(p.x,p.z)/(COPA.r+.6);if(yn*yn+rr*rr>1.1||yn<-.7)continue;
+    if(frutoPos.some(f=>f.distanceToSquared(p)<.7*.7))continue;
+    const fora=p.clone().sub(cc).normalize();q.setFromUnitVectors(V(0,0,1),fora);const k=entre(.8,1.2);s.set(k,k,k);
+    m.compose(p.addScaledVector(fora,.12),q,s);flores.setMatrixAt(n,m);cor.setHex(tf[n%tf.length]);flores.setColorAt(n,cor);n++;}
+  flores.count=n;scene.add(flores);
 
-  // chão com círculo dourado
-  const chao=new THREE.Mesh(new THREE.CircleGeometry(7.5,64),new THREE.MeshBasicMaterial({map:TX_CHAO,transparent:true,depthWrite:false}));
-  chao.rotation.x=-Math.PI/2;chao.position.y=-.2;scene.add(chao);
+  // monte de terra escura e um halo dourado embaixo
+  const monte=new THREE.Mesh(new THREE.SphereGeometry(MR,56,14,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({map:TX_TERRA,color:0xb08a68,roughness:.95,metalness:0,emissive:0x1a0f06}));
+  monte.scale.y=MY;monte.position.y=MB;scene.add(monte);
+  const halo=new THREE.Sprite(aditivo(TX_LUZ,.25,0xffd690));halo.scale.set(13,3.2,1);halo.position.set(0,-.55,0);scene.add(halo);
 
-  // frutos: esfera dourada, brilho, símbolo e anel
-  const mat=new THREE.MeshStandardMaterial({color:0xf4d47e,emissive:0xb9832a,emissiveIntensity:.7,metalness:.45,roughness:.28});
-  const geo=new THREE.SphereGeometry(RFRUTO,28,20);
+  // raios de luz atrás da copa
+  raios=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_RAIOS,transparent:true,opacity:.38,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  raios.scale.set(13,13,1);raios.position.set(0,COPA.y+5.6,0);raios.renderOrder=-1;scene.add(raios);
+
+  // frutos: esferas de luz creme penduradas nos galhos
+  const mat=new THREE.MeshStandardMaterial({color:0xfff0c8,emissive:0xffd890,emissiveIntensity:.62,metalness:.15,roughness:.3});
+  const geo=new THREE.SphereGeometry(RFRUTO,32,22);
   frutoPos.forEach((p,i)=>{
+    galho(curva(frutoPonta[i],p.clone().add(V(0,RFRUTO+.18,0)),p.clone().add(V(0,RFRUTO*.8,0))),()=>.013,4,5);
     const esf=new THREE.Mesh(geo,mat);esf.position.copy(p);scene.add(esf);
-    const brilho=new THREE.Sprite(aditivo(TX_BRILHO,.4));brilho.scale.set(1.5,1.5,1);brilho.position.copy(p);brilho.renderOrder=2;
-    const glifo=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlifo(FRUTOS[i].sig),transparent:true,depthWrite:false}));glifo.scale.set(.5,.5,1);glifo.renderOrder=4;
+    const brilho=new THREE.Sprite(aditivo(TX_LUZ,.55,0xfff0c8));brilho.scale.set(2,2,1);brilho.position.copy(p);brilho.renderOrder=2;
+    const glifo=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlifo(FRUTOS[i].sig),transparent:true,depthWrite:false,opacity:.8}));glifo.scale.set(.42,.42,1);glifo.renderOrder=4;
     const anel=new THREE.Sprite(aditivo(TX_ANEL,0));anel.scale.set(.95,.95,1);anel.renderOrder=5;
     scene.add(brilho,glifo,anel);fr.push({esf,brilho,glifo,anel,pos:p,aceso:0});
   });
-  // coração no meio da copa
-  coracao=new THREE.Sprite(aditivo(TX_BRILHO,.8));coracao.scale.set(2.4,2.4,1);coracao.position.set(0,CENTRO_Y,0);scene.add(coracao);
+  // os talos dos frutos entram na malha dourada
+  const g2=new THREE.BufferGeometry();
+  g2.setAttribute('position',new THREE.Float32BufferAttribute(GB.p.slice(g.attributes.position.count*3),3));
+  g2.setAttribute('normal',new THREE.Float32BufferAttribute(GB.n.slice(g.attributes.position.count*3),3));
+  g2.setAttribute('uv',new THREE.Float32BufferAttribute(GB.uv.slice(g.attributes.position.count*2),2));
+  const base=g.attributes.position.count;g2.setIndex(GB.i.slice(g.index.count).map(v=>v-base));scene.add(new THREE.Mesh(g2,ouro));
+
+  coracao=new THREE.Sprite(aditivo(TX_BRILHO,.8));coracao.scale.set(2.6,2.6,1);coracao.position.set(0,CENTRO_Y,0);scene.add(coracao);
 
   // percurso de luz: sobe pelas raízes e pelo tronco e passa de fruto em fruto, por fora da copa
   const way=[],ang=[];const poe=(p,a)=>{way.push(p);ang.push(a);};
-  poe(Pa(A0-1.9,2.2,-.1),A0-1.9);poe(Pa(A0-1.4,.75,.7),A0-1.4);poe(Pa(A0-.95,.62,1.9),A0-.95);poe(Pa(A0-.5,.9,3.0),A0-.5);
+  poe(Pa(A0-1.9,2.6,chaoY(2.6)+.1),A0-1.9);poe(Pa(A0-1.4,.8,.7),A0-1.4);poe(Pa(A0-.95,.6,1.9),A0-.95);poe(Pa(A0-.5,.75,3.0),A0-.5);
   frutoPos.forEach((p,i)=>{
     if(i>0){const a=frutoAng[i]-PASSO/2;
-      if(i===6){poe(V(0,CENTRO_Y,0),a);}
-      else{const yy=(frutoPos[i-1].y+p.y)/2,yn=(yy-COPA.y)/COPA.ry,rh=COPA.r*Math.sqrt(Math.max(.05,1-yn*yn))+.55;poe(Pa(a,rh,yy+.15),a);}}
-    TF.push(way.length);poe(p.clone().add(V(0,0,0)),frutoAng[i]);});
+      if(i===I_CORACAO){poe(V(0,CENTRO_Y,0),a);}
+      else{const yy=(frutoPos[i-1].y+p.y)/2,yn=(yy-COPA.y)/COPA.ry,rh=COPA.r*Math.sqrt(Math.max(.05,1-yn*yn))+.6;poe(Pa(a,rh,yy+.15),a);}}
+    TF.push(way.length);poe(p.clone(),frutoAng[i]);});
   cam=curva(...way);TF=TF.map(k=>k/(way.length-1));angWay=ang;
   const SEG=900;
   fio=new THREE.Mesh(new THREE.TubeGeometry(cam,SEG,.02,6,false),new THREE.MeshBasicMaterial({color:0xf6dc96,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
@@ -319,8 +398,8 @@ function monta(){
   for(let i=0;i<9;i++){const s2=new THREE.Sprite(aditivo(TX_BRILHO,.5*(1-i/9)));const k=.7*(1-i/11);s2.scale.set(k,k,1);s2.renderOrder=6;scene.add(s2);rastro.push(s2);}
 }
 function revela(f){const n=Math.round(900*Math.max(0,Math.min(1,f)))*6*6;fio.geometry.setDrawRange(0,n);fioGlow.geometry.setDrawRange(0,n);}
-// ângulo do percurso no parâmetro t (para a câmera acompanhar o cometa à volta da árvore)
 function angEm(t){const x=t*(angWay.length-1),i=Math.min(angWay.length-2,Math.floor(x));return angWay[i]+(angWay[i+1]-angWay[i])*(x-i);}
+
 
 // poeira dourada girando na copa
 const NP=reduz?0:(celular?160:260),poeira=new THREE.BufferGeometry(),pp=new Float32Array(NP*3),pv=[];
@@ -511,7 +590,7 @@ function frame(now){
     f.anel.material.opacity+=(((i===foco||i===quente)?1:vis2?.45:0)-f.anel.material.opacity)*Math.min(1,dt*5);
     const pul=i===foco?1+.06*Math.sin(s*3):1;f.anel.scale.set(.95*pul,.95*pul,1);
   });
-  if(coracao){const c=reduz?1:1+.08*Math.sin(s*1.5);coracao.scale.set(2.4*c,2.4*c,1);coracao.material.opacity=.65+.2*Math.sin(s*1.5);luzCoracao.intensity=8+2*Math.sin(s*1.5);}
+  if(coracao){const c=reduz?1:1+.08*Math.sin(s*1.5);coracao.scale.set(2.4*c,2.4*c,1);coracao.material.opacity=.65+.2*Math.sin(s*1.5);luzCoracao.intensity=13+3*Math.sin(s*1.5);}
   if(NP){const a=poeira.attributes.position;for(let i=0;i<NP;i++){let y=a.getY(i)+pv[i]*dt;if(y>8.8)y=-.1;a.setY(i,y);
     const x=a.getX(i),z=a.getZ(i),w=dt*.08;a.setX(i,x*Math.cos(w)-z*Math.sin(w));a.setZ(i,x*Math.sin(w)+z*Math.cos(w));}a.needsUpdate=true;}
   renderer.render(scene,camera);rotula();

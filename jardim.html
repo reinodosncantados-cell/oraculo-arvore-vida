@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plante sua Dor</title>
+<meta name="description" content="Plante sua Dor: escreva o que dói, plante e deixe florescer. Cada dor ressignificada vira uma flor, uma planta ou uma árvore no seu jardim.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--perg:#ece0c8;--perg-f:#c3b490;--painel:rgba(10,8,28,.72)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--perg);overflow-x:hidden;font-size:18px}
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1000px 600px at 50% -10%,#2a1a4d 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#123a2a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1330 0%,transparent 55%),
+     linear-gradient(180deg,#0a0820,#0d1020)}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('jardim-art/00.jpg') center/cover no-repeat;opacity:.28;filter:blur(1px) saturate(1.05);animation:deriva 70s ease-in-out infinite alternate}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,26,.55),rgba(7,6,26,.82) 55%,#07061a)}
+  @keyframes deriva{to{transform:scale(1.06) translateY(-1.5%)}}
+  .motes{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 12% 20%,rgba(240,213,138,.85),transparent),radial-gradient(1.6px 1.6px at 32% 55%,rgba(217,180,90,.7),transparent),radial-gradient(2px 2px at 55% 80%,rgba(240,213,138,.6),transparent),radial-gradient(1.4px 1.4px at 72% 35%,rgba(217,180,90,.7),transparent),radial-gradient(1.8px 1.8px at 88% 65%,rgba(240,213,138,.6),transparent);background-size:100% 72vh;animation:sobe 24s linear infinite}
+  @keyframes sobe{to{background-position:0 -72vh}}
+  @media (prefers-reduced-motion:reduce){.arte,.motes{animation:none}}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;padding:22px 18px 60px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px;letter-spacing:1px}
+  .topbar a,.topbar button{color:var(--ouro-claro);text-decoration:none;opacity:.85;background:none;border:0;font:inherit;cursor:pointer}
+  .crista{font-size:26px;color:var(--ouro-claro);text-align:center;text-shadow:0 0 16px rgba(217,180,90,.8);margin-top:6px}
+  h1{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7.5vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.1;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px #000}
+  .sub{font-style:italic;text-align:center;font-size:17px;margin-top:6px;color:var(--perg)}
+  .divisor{width:150px;height:14px;margin:18px auto;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent)}
+  .divisor::after{content:"❀";position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);color:var(--ouro-claro);font-size:15px}
+  .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .painel+.painel{margin-top:16px}
+  .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  p{line-height:1.55}
+  p+p{margin-top:10px}
+  details.historia summary{cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1.5px;color:var(--ouro-claro);list-style:none}
+  details.historia summary::before{content:"✦ ";color:var(--ouro)}
+  details.historia[open] summary{margin-bottom:10px}
+  textarea,input[type=text]{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(217,180,90,.35);border-radius:12px;color:var(--perg);font:inherit;font-size:18px;padding:12px 14px;outline:none;resize:vertical}
+  textarea{min-height:150px;line-height:1.5}
+  textarea:focus,input:focus{border-color:var(--ouro-claro);box-shadow:0 0 0 3px rgba(217,180,90,.18)}
+  ::placeholder{color:rgba(236,224,200,.45);font-style:italic}
+  label.campo{display:block;font-size:15px;color:var(--perg-f);margin:14px 0 6px}
+  .botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1.5px;padding:12px 22px;border-radius:999px;border:1px solid rgba(217,180,90,.55);background:rgba(20,14,48,.8);color:var(--ouro-claro);cursor:pointer}
+  .btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 22px rgba(217,180,90,.45)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .nota{font-size:14px;color:var(--perg-f);text-align:center;margin-top:12px;font-style:italic}
+  .oculto{display:none!important}
+  /* plantio */
+  .canteiro{position:relative;height:150px;margin:6px auto 4px;width:220px}
+  .terra{position:absolute;left:10px;right:10px;bottom:10px;height:44px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#5a3e24,#2a1a0e 70%);box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 4px 8px rgba(255,220,150,.12)}
+  .semente{position:absolute;left:50%;top:0;width:16px;height:22px;margin-left:-8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#ffe6a8,#c99a3c 60%,#6e4a1c);box-shadow:0 0 18px rgba(240,213,138,.9)}
+  .plantando .semente{animation:cai 1.6s cubic-bezier(.5,0,.6,1) forwards}
+  @keyframes cai{70%{top:96px;opacity:1}100%{top:108px;opacity:0;transform:scale(.5)}}
+  .broto{position:absolute;left:50%;bottom:44px;width:4px;height:0;margin-left:-2px;background:linear-gradient(0deg,#3b7a3a,#8fd07a);border-radius:2px;transition:height 1.4s ease 1.4s}
+  .broto::before,.broto::after{content:"";position:absolute;top:0;width:16px;height:9px;border-radius:0 100% 0 100%;background:#6fbf5a;opacity:0;transition:opacity .8s ease 2.6s}
+  .broto::before{right:2px;transform:rotate(-20deg)}
+  .broto::after{left:2px;border-radius:100% 0 100% 0;transform:rotate(20deg)}
+  .plantando .broto{height:34px}
+  .plantando .broto::before,.plantando .broto::after{opacity:1}
+  /* flor revelada */
+  .flor{display:flex;justify-content:center;margin:6px 0 14px;perspective:1200px}
+  .carta{width:min(64vw,250px);aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:1px solid rgba(240,213,138,.7);box-shadow:0 0 40px rgba(217,180,90,.35),0 10px 30px rgba(0,0,0,.7);background:#0c0824;animation:abre 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .carta img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes abre{0%{opacity:0;transform:rotateY(80deg) scale(.85);filter:brightness(2)}60%{opacity:1;filter:brightness(1.3)}100%{transform:none;filter:none}}
+  .nomeFlor{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:24px;letter-spacing:2px;color:var(--ouro-claro);text-shadow:0 0 16px rgba(217,180,90,.6)}
+  .lema{text-align:center;font-style:italic;color:var(--perg-f);margin-top:4px}
+  .leitura h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin:16px 0 6px}
+  .leitura h3:first-child{margin-top:0}
+  .afirma{margin-top:16px;text-align:center;font-size:20px;font-style:italic;color:var(--ouro-claro)}
+  .apoio{border-color:rgba(240,140,140,.55);background:rgba(40,10,20,.75)}
+  .apoio a{color:var(--ouro-claro)}
+  /* jardim */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+  .muda{background:rgba(255,255,255,.04);border:1px solid rgba(217,180,90,.3);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
+  .muda img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+  .muda .info{padding:8px 10px 10px}
+  .muda b{display:block;font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:13px;color:var(--ouro-claro);letter-spacing:.5px}
+  .muda small{font-size:13px;color:var(--perg-f)}
+  .muda .tit{font-size:14px;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vazio{text-align:center;color:var(--perg-f);font-style:italic;margin:18px 0 6px}
+  details.relato summary{cursor:pointer;color:var(--perg-f);font-size:15px}
+  details.relato p{white-space:pre-wrap;margin-top:8px;font-size:17px;color:var(--perg)}
+  .rodape{text-align:center;font-size:14px;color:var(--perg-f);margin-top:26px;line-height:1.5}
+  .rodape a{color:var(--ouro-claro)}
+</style>
+</head>
+<body>
+<div class="cosmos"></div><div class="arte"></div><div class="motes"></div>
+<div class="wrap">
+  <div class="topbar"><a href="hub.html">← Árvore da Vida</a><button id="irJardim">Meu jardim (<span id="qtd">0</span>)</button></div>
+  <div class="crista">❀</div>
+  <h1>Plante sua Dor</h1>
+  <div class="sub">e deixe ela florescer</div>
+  <div class="divisor"></div>
+
+  <!-- 1. escrever -->
+  <section id="telaEscrever">
+    <div class="painel oculto" id="painelHistoria">
+      <details class="historia" id="detHistoria"><summary>A história da Mestra Nanda</summary><div id="textoHistoria"></div></details>
+    </div>
+    <div class="painel">
+      <div class="rotulo">O que dói em você</div>
+      <p>Escreva sem filtro. Pode ser uma pessoa, uma situação, uma lembrança, uma ferida antiga. A dor que você planta aqui não some: ela vira adubo.</p>
+      <label class="campo" for="relato">Seu relato</label>
+      <textarea id="relato" placeholder="Hoje eu planto aqui..." maxlength="6000"></textarea>
+      <label class="campo" for="nome">Dê um nome a esta semente (opcional)</label>
+      <input type="text" id="nome" maxlength="60" placeholder="Ex.: a briga com meu irmão">
+      <div class="botoes"><button class="btn ouro" id="plantar" disabled>Plantar</button></div>
+      <div class="nota">O que você escreve fica guardado só neste aparelho. Nada é enviado para lugar nenhum.</div>
+    </div>
+  </section>
+
+  <!-- 2. plantada -->
+  <section id="telaPlantada" class="oculto">
+    <div class="painel" style="text-align:center">
+      <div class="canteiro" id="canteiro"><div class="terra"></div><div class="broto"></div><div class="semente"></div></div>
+      <div class="rotulo" style="margin-top:6px">Sua dor foi plantada</div>
+      <p>Respire fundo três vezes. Sinta onde essa dor mora no seu corpo e deixe a respiração chegar até lá.</p>
+      <p>Quando estiver pronto, deixe a semente se transformar.</p>
+      <div class="botoes"><button class="btn ouro" id="ressignificar">Ressignificar</button></div>
+    </div>
+  </section>
+
+  <!-- 3. floresceu -->
+  <section id="telaFlor" class="oculto">
+    <div class="painel apoio oculto" id="apoio">
+      <div class="rotulo" style="color:#f3b0b0">Você não precisa carregar isso só</div>
+      <p>O que você escreveu fala de uma dor muito pesada. Se em algum momento pensar em tirar a própria vida, ligue agora para o CVV no <b>188</b> (24 horas, de graça) ou procure alguém de confiança. Em perigo imediato, ligue <b>192</b>.</p>
+    </div>
+    <div class="flor" id="flor"></div>
+    <div class="nomeFlor" id="nomeFlor"></div>
+    <div class="lema" id="lemaFlor"></div>
+    <div class="divisor"></div>
+    <div class="painel leitura" id="leitura"></div>
+    <div class="botoes">
+      <button class="btn ouro" id="verJardim">Ver meu jardim</button>
+      <button class="btn" id="outra">Plantar outra dor</button>
+    </div>
+  </section>
+
+  <!-- 4. jardim -->
+  <section id="telaJardim" class="oculto">
+    <div class="painel">
+      <div class="rotulo">Meu jardim</div>
+      <p id="txtJardim">Tudo o que você plantou e ressignificou cresce aqui.</p>
+      <div class="grade" id="grade"></div>
+      <div class="vazio oculto" id="vazio">Seu jardim ainda está vazio. A primeira semente espera por você.</div>
+      <div class="botoes"><button class="btn ouro" id="novaSemente">Plantar uma dor</button></div>
+    </div>
+  </section>
+
+  <!-- 5. detalhe de uma planta -->
+  <section id="telaDetalhe" class="oculto">
+    <div class="flor" id="dFlor"></div>
+    <div class="nomeFlor" id="dNome"></div>
+    <div class="lema" id="dData"></div>
+    <div class="divisor"></div>
+    <div class="painel"><details class="relato"><summary>O que foi plantado</summary><p id="dRelato"></p></details></div>
+    <div class="painel leitura" id="dLeitura"></div>
+    <div class="botoes"><button class="btn" id="voltaJardim">← Meu jardim</button><button class="btn" id="arrancar">Tirar do jardim</button></div>
+  </section>
+
+  <div class="rodape">Este espaço é de acolhimento e reflexão e não substitui acompanhamento psicológico.<br>Se precisar conversar com alguém agora: CVV, <a href="tel:188">188</a>, 24 horas.</div>
+</div>
+
+<script>
+// A história é a do Thiago; fica vazia até ele mandar o texto.
+const HISTORIA = ``;
+
+const PLANTAS=[
+ {nome:"Flor de Lótus",lema:"Nasce do lodo e abre limpa",ensina:"A lótus tem raiz no fundo escuro e lamacento e é dali que tira força para abrir sobre a água sem se sujar. O que aconteceu com você não precisa ser negado nem limpo à força: pode virar o chão de onde você sobe.",afirma:"Do que me feriu eu tiro força para abrir."},
+ {nome:"Rosa",lema:"Beleza e espinho no mesmo caule",ensina:"A rosa não pede desculpas pelos espinhos. Eles protegem a flor sem impedir que ela se abra. Você pode guardar o seu coração com limites claros e, mesmo assim, continuar inteiro e capaz de amar.",afirma:"Posso me proteger sem me fechar."},
+ {nome:"Girassol",lema:"Volta o rosto para a luz",ensina:"O girassol acompanha o sol porque precisa dele para crescer. A dor puxa o olhar para o que faltou; o girassol lembra que você escolhe, todo dia, para onde volta o rosto.",afirma:"Escolho olhar para o que me faz crescer."},
+ {nome:"Lavanda",lema:"O perfume vem quando é tocada",ensina:"A lavanda solta seu perfume justamente quando é amassada. O que foi pressionado em você também pode liberar algo bom: calma, cuidado com os outros, uma sensibilidade mais madura.",afirma:"O que me apertou também me ensinou a acalmar."},
+ {nome:"Orquídea",lema:"Apoia-se sem se perder",ensina:"A orquídea cresce presa a outra árvore sem tirar nada dela. Pedir apoio não é fraqueza. Você pode se segurar em quem confia e continuar sendo você.",afirma:"Aceito apoio e continuo inteiro."},
+ {nome:"Camélia",lema:"Floresce no inverno",ensina:"A camélia abre quando quase tudo está dormindo. Não é preciso esperar a primavera para que algo bom nasça em você; há flores que só existem no frio.",afirma:"Mesmo neste inverno algo floresce em mim."},
+ {nome:"Íris",lema:"A ponte de cor depois da chuva",ensina:"Na mitologia grega, Íris era a mensageira que unia céu e terra pelo arco-íris. Toda tempestade passa e deixa uma mensagem. Pergunte o que esta dor veio lhe mostrar.",afirma:"Depois da chuva, eu escuto a mensagem."},
+ {nome:"Jasmim",lema:"Perfuma a noite",ensina:"O jasmim guarda o perfume para a escuridão. Há qualidades suas que só aparecem nas horas difíceis: coragem, ternura, fé. A noite não é só ausência de luz.",afirma:"Na minha noite também há perfume."},
+ {nome:"Hortênsia",lema:"Muda de cor conforme a terra",ensina:"A cor da hortênsia depende do solo onde está. O ambiente que você viveu tingiu você, e o solo pode ser cuidado: com o que você se alimenta, com quem convive, o que escolhe sentir.",afirma:"Cuido do solo onde estou plantado."},
+ {nome:"Dente-de-leão",lema:"Solta as sementes ao vento",ensina:"O dente-de-leão só se espalha quando deixa ir. Segurar a mágoa é segurar um sopro preso no peito. Soltar não é esquecer: é deixar que a vida leve o que já cumpriu seu tempo.",afirma:"Solto o que já cumpriu seu tempo."},
+ {nome:"Flor de Cerejeira",lema:"A beleza que passa",ensina:"No Japão, a queda das pétalas da cerejeira é celebrada porque lembra que tudo passa. A dor também. Nada do que você sente hoje é para sempre do mesmo jeito.",afirma:"Isto também vai passar, e eu continuo."},
+ {nome:"Margarida",lema:"O recomeço simples",ensina:"A margarida não precisa de solo nobre para abrir. Ela fala de recomeço, de inocência que volta depois do susto. Você pode começar de novo com pouco, um passo pequeno por dia.",afirma:"Recomeço com simplicidade."},
+ {nome:"Samambaia",lema:"Desenrola no seu tempo",ensina:"Cada folha nova da samambaia nasce enrolada em espiral e se abre devagar. A cura também é em espiral: às vezes parece que você volta ao mesmo ponto, mas está sempre um pouco mais acima.",afirma:"Respeito o tempo da minha cura."},
+ {nome:"Bambu",lema:"Verga e não quebra",ensina:"O bambu passa anos criando raiz debaixo da terra antes de subir, e no vento ele se curva sem partir. Ser flexível não é ceder em tudo: é não deixar que a força do vento decida quem você é.",afirma:"Eu me curvo e não me quebro."},
+ {nome:"Suculenta",lema:"Guarda água para a seca",ensina:"A suculenta aprendeu a guardar reservas dentro de si. Em tempos secos, o cuidado precisa vir de dentro: descanso, comida boa, silêncio, pequenas gentilezas com você mesmo.",afirma:"Eu me nutro por dentro."},
+ {nome:"Hera",lema:"Faz do muro um caminho",ensina:"A hera não derruba o muro; usa o muro para subir até a luz. O obstáculo que você encontrou pode virar apoio para um crescimento que antes nem parecia possível.",afirma:"O que me barrou também me eleva."},
+ {nome:"Babosa",lema:"A cura está dentro da folha aberta",ensina:"O gel que acalma queimaduras só aparece quando a folha da babosa é aberta. A ferida, quando olhada com cuidado, guarda o próprio remédio.",afirma:"Dentro da minha ferida também mora a cura."},
+ {nome:"Arruda",lema:"Proteção e limite",ensina:"Na tradição popular a arruda guarda a porta da casa. Proteger-se é legítimo. Dizer não, afastar-se do que faz mal e escolher quem entra na sua vida também é cuidar da alma.",afirma:"Eu decido o que entra no meu jardim."},
+ {nome:"Oliveira",lema:"A paz que vem da prensa",ensina:"A azeitona só vira azeite depois de prensada. A oliveira é símbolo de paz porque conhece a pressão. Perdoar não é aprovar o que foi feito: é parar de beber o veneno que ficou.",afirma:"Da pressão eu extraio paz."},
+ {nome:"Carvalho",lema:"Raiz funda, copa larga",ensina:"O carvalho cresce devagar e resiste a tempestades porque a raiz é tão grande quanto a copa. Fortalecer as raízes, sua história, seus valores, sua gente, é o que permite crescer sem cair.",afirma:"Minhas raízes me sustentam."},
+ {nome:"Ipê-amarelo",lema:"Floresce na seca",ensina:"O ipê floresce no auge da estiagem, sem nenhuma folha. Às vezes a beleza mais intensa nasce justamente quando parece que não sobrou nada.",afirma:"Mesmo na falta eu floresço."},
+ {nome:"Baobá",lema:"A memória dos ancestrais",ensina:"O baobá guarda água no tronco e vive por séculos; em muitas culturas africanas é a árvore dos ancestrais. Você não está sozinho: carrega a força de quem veio antes e atravessou dores parecidas.",afirma:"A força dos meus ancestrais vive em mim."},
+ {nome:"Salgueiro",lema:"Chora e se cura",ensina:"O salgueiro-chorão inclina os galhos até a água. Da sua casca veio o princípio do primeiro analgésico. Chorar não é o contrário de curar; muitas vezes é o começo.",afirma:"Meu choro também é remédio."},
+ {nome:"Figueira",lema:"Abrigo que se multiplica",ensina:"A figueira lança raízes do alto que viram novos troncos e abriga pássaros e viajantes. Quem atravessou uma dor aprende a acolher. O que você viveu pode virar sombra para outra pessoa.",afirma:"O que vivi vira abrigo."}
+];
+
+const TEMAS=[
+ {id:"luto",chaves:["morreu","morte","morrer","faleceu","falecimento","luto","perdi","perda","saudade","partiu","enterro","velório"],
+  texto:"O que você planta é luto. O luto é o amor que continua sem ter para onde ir. No corpo ele costuma pesar no peito e na garganta; na mente vem em ondas, com culpa, raiva e saudade misturadas. Não há prazo certo. A ressignificação aqui não é deixar de sentir falta, é encontrar um lugar para o vínculo continuar vivo de outro jeito: numa memória, num gesto, num valor que essa presença deixou em você.",
+  pratica:"Escreva uma carta curta para quem ou para o que você perdeu, dizendo o que ficou por dizer. Depois leia em voz alta, devagar, com uma mão no peito."},
+ {id:"traicao",chaves:["traiu","traição","traicao","mentiu","mentira","enganou","enganada","enganado","mágoa","magoa","magoou","decepção","decepcao","decepcionou","falsidade","apunhal"],
+  texto:"O que você planta é mágoa de confiança quebrada. A traição dói em dobro: pelo que aconteceu e pela imagem que caiu, tanto do outro quanto da sua própria capacidade de confiar. Costuma morar no estômago e na mente que repete a cena. Ressignificar não é justificar o que fizeram; é recuperar a confiança em você, no seu discernimento, e decidir com calma quem merece acesso ao seu jardim daqui em diante.",
+  pratica:"Faça duas colunas num papel: o que era meu e o que era do outro. Devolva, em pensamento, a responsabilidade que não é sua."},
+ {id:"raiva",chaves:["raiva","ódio","odio","odeio","revolta","revoltad","irrita","furios","injusto","injustiça","injustica","humilh","desrespeit","ofend"],
+  texto:"O que você planta é raiva. A raiva é uma energia de proteção: ela aparece quando um limite seu foi atravessado. Presa, ela endurece a mandíbula, os ombros e o sono; despejada sem direção, fere. Ressignificar a raiva é escutar o que ela defende, o seu valor, a sua dignidade, e transformar essa força em limite claro e em ação justa.",
+  pratica:"Movimente o corpo por cinco minutos (caminhar rápido, sacudir os braços, socar uma almofada). Depois complete a frase: minha raiva está protegendo..."},
+ {id:"abandono",chaves:["abandon","rejeit","sozinh","solidão","solidao","ninguém","ninguem","desprez","ignorad","excluíd","excluid","esquecid","não me ama","nao me ama"],
+  texto:"O que você planta é a dor do abandono e da rejeição. Ela toca uma ferida muito antiga, a da criança que precisava ser vista. Costuma se mostrar como vazio no peito e como a voz que diz que você não é suficiente. Ressignificar aqui é oferecer a você a presença que faltou: você pode ser o adulto que fica, que acolhe e que não vai embora de si.",
+  pratica:"Coloque as duas mãos sobre o peito e diga, devagar, três vezes: eu estou aqui com você. Repita antes de dormir durante sete noites."},
+ {id:"medo",chaves:["medo","ansiedade","ansios","pânico","panico","preocup","insegur","angústia","angustia","pavor","futuro"],
+  texto:"O que você planta é medo. O medo quer garantir sua sobrevivência e por isso viaja para um futuro que ainda não aconteceu. No corpo ele acelera o coração, encurta a respiração e tensiona a barriga. Ressignificar é trazer o corpo de volta para o agora, onde, neste instante, você está respirando e está a salvo o suficiente para dar o próximo passo.",
+  pratica:"Respire contando quatro para inspirar, segure quatro, solte em seis. Faça dez ciclos. Depois nomeie cinco coisas que você vê ao seu redor."},
+ {id:"culpa",chaves:["culpa","culpad","vergonha","arrepend","falhei","errei","meu erro","fracass","não consegui","nao consegui"],
+  texto:"O que você planta é culpa. A culpa saudável aponta para um valor que você tem e quer honrar; a culpa doente vira castigo sem fim. Ela pesa nos ombros e encolhe o corpo. Ressignificar é separar o que pode ser reparado do que precisa ser perdoado, e lembrar que você fez o melhor que podia com a consciência que tinha naquele momento.",
+  pratica:"Pergunte: há algo concreto que eu possa reparar? Se sim, escolha um gesto pequeno e faça esta semana. Se não, escreva uma frase de perdão a você mesmo."},
+ {id:"fim",chaves:["término","termino","terminou","separação","separacao","divórcio","divorcio","separamos","meu ex","minha ex","relacionamento","namoro","casamento acabou"],
+  texto:"O que você planta é o fim de uma relação. Junto com a pessoa vão embora planos, rotinas e uma versão de você. É um luto também, ainda que o outro esteja vivo. Ressignificar não é apagar o que foi bom nem fingir que não doeu: é colher o que você aprendeu sobre si e devolver a sua vida para as suas próprias mãos.",
+  pratica:"Liste três coisas que você deixou de fazer por causa da relação e que gostaria de retomar. Escolha uma para fazer nos próximos dias."},
+ {id:"cansaco",chaves:["cansad","exaust","esgot","sobrecarreg","não aguento","nao aguento","burnout","sem forças","sem forcas","pesado demais"],
+  texto:"O que você planta é cansaço. Quando a vida exige mais do que devolve, a alma pede pausa. O corpo avisa com sono que não descansa, dores e irritação. Ressignificar o cansaço é entender que descanso não é prêmio, é parte do cultivo: nenhuma planta floresce o ano inteiro sem estação de repouso.",
+  pratica:"Escolha uma coisa que você pode tirar da sua lista hoje sem grande prejuízo. Use esse tempo só para descansar, sem culpa."}
+];
+const GERAL={id:"geral",
+  texto:"O que você planta é uma dor que tem nome e história próprios. Toda dor tem três camadas: o que aconteceu, o que você sentiu e o que passou a acreditar por causa disso. A primeira não muda; as outras duas podem ser cuidadas. Ao escrever, você já tirou a dor de dentro e a colocou diante dos olhos, e isso é o primeiro passo para que ela vire adubo em vez de veneno.",
+  pratica:"Releia o que escreveu e sublinhe a frase que mais pesa. Pergunte a ela: o que você precisa de mim agora?"};
+const RISCO=["me matar","suicid","tirar minha vida","tirar a minha vida","não quero mais viver","nao quero mais viver","quero morrer","acabar com tudo","sumir pra sempre","sumir para sempre","me cortar","me machucar"];
+
+const CHAVE="jardim_dor_v1";
+const $=id=>document.getElementById(id);
+const carrega=()=>{try{return JSON.parse(localStorage.getItem(CHAVE)||"[]")}catch(e){return[]}};
+const salva=l=>{try{localStorage.setItem(CHAVE,JSON.stringify(l));return true}catch(e){return false}};
+const img=i=>"jardim-art/"+String(i).padStart(2,"0")+".jpg";
+const norm=s=>s.toLowerCase();
+let atual=null;
+
+function temaDe(txt){const t=norm(txt);let melhor=GERAL,pts=0;
+  for(const tm of TEMAS){const n=tm.chaves.reduce((a,k)=>a+(t.split(k).length-1),0);if(n>pts){pts=n;melhor=tm;}}return melhor;}
+const risco=txt=>{const t=norm(txt);return RISCO.some(k=>t.includes(k));};
+function sorteia(){const usadas=new Set(carrega().map(p=>p.planta));let livres=PLANTAS.map((_,i)=>i).filter(i=>!usadas.has(i));
+  if(!livres.length)livres=PLANTAS.map((_,i)=>i);return livres[Math.floor(Math.random()*livres.length)];}
+
+function leituraHTML(reg){const p=PLANTAS[reg.planta],tm=TEMAS.find(t=>t.id===reg.tema)||GERAL;const d=document.createElement('div');
+  const bloco=(tit,txt)=>{const h=document.createElement('h3');h.textContent=tit;const q=document.createElement('p');q.textContent=txt;d.append(h,q);};
+  bloco("O que floresceu",p.ensina);bloco("Visão holística da sua dor",tm.texto);bloco("Uma prática para hoje",tm.pratica);
+  const a=document.createElement('div');a.className='afirma';a.textContent="“"+p.afirma+"”";d.append(a);return d;}
+function cartaEm(el,i){el.innerHTML="";const c=document.createElement('div');c.className='carta';const im=document.createElement('img');im.src=img(i);im.alt=PLANTAS[i].nome;
+  im.onerror=()=>{c.style.display='flex';c.style.alignItems='center';c.style.justifyContent='center';c.style.fontSize='64px';c.textContent='❀';};c.append(im);el.append(c);}
+
+const telas=["telaEscrever","telaPlantada","telaFlor","telaJardim","telaDetalhe"];
+function mostra(id){telas.forEach(t=>$(t).classList.toggle('oculto',t!==id));scrollTo({top:0,behavior:'smooth'});}
+function conta(){$('qtd').textContent=carrega().length;}
+
+$('relato').addEventListener('input',()=>{$('plantar').disabled=$('relato').value.trim().length<3;});
+$('plantar').onclick=()=>{
+  const relato=$('relato').value.trim();if(relato.length<3)return;
+  atual={id:Date.now(),data:new Date().toISOString(),titulo:$('nome').value.trim(),relato,tema:temaDe(relato).id,risco:risco(relato),planta:null};
+  mostra('telaPlantada');const c=$('canteiro');c.classList.remove('plantando');void c.offsetWidth;c.classList.add('plantando');};
+$('ressignificar').onclick=()=>{
+  if(!atual)return;atual.planta=sorteia();const l=carrega();l.unshift(atual);const ok=salva(l);
+  cartaEm($('flor'),atual.planta);$('nomeFlor').textContent=PLANTAS[atual.planta].nome;$('lemaFlor').textContent=PLANTAS[atual.planta].lema;
+  $('leitura').innerHTML="";$('leitura').append(leituraHTML(atual));$('apoio').classList.toggle('oculto',!atual.risco);
+  if(!ok){const p=document.createElement('p');p.className='nota';p.textContent='Não consegui guardar no seu jardim (o navegador bloqueou o armazenamento).';$('leitura').append(p);}
+  $('relato').value="";$('nome').value="";$('plantar').disabled=true;conta();mostra('telaFlor');};
+$('outra').onclick=()=>{atual=null;mostra('telaEscrever');};
+$('novaSemente').onclick=()=>{atual=null;mostra('telaEscrever');};
+$('verJardim').onclick=$('irJardim').onclick=abreJardim;
+$('voltaJardim').onclick=abreJardim;
+
+function dataBR(iso){try{return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}catch(e){return ''}}
+function abreJardim(){const l=carrega(),g=$('grade');g.innerHTML="";$('vazio').classList.toggle('oculto',l.length>0);
+  $('txtJardim').textContent=l.length?(l.length===1?"Uma dor plantada e ressignificada.":l.length+" dores plantadas e ressignificadas."):"Tudo o que você plantar e ressignificar vai crescer aqui.";
+  l.forEach(reg=>{const b=document.createElement('button');b.className='muda';const im=document.createElement('img');im.src=img(reg.planta);im.alt=PLANTAS[reg.planta].nome;im.loading='lazy';
+    const inf=document.createElement('div');inf.className='info';const n=document.createElement('b');n.textContent=PLANTAS[reg.planta].nome;const d=document.createElement('small');d.textContent=dataBR(reg.data);
+    inf.append(n,d);if(reg.titulo){const t=document.createElement('span');t.className='tit';t.textContent=reg.titulo;inf.append(t);}
+    b.append(im,inf);b.onclick=()=>abreDetalhe(reg.id);g.append(b);});
+  mostra('telaJardim');}
+let detalheId=null;
+function abreDetalhe(id){const reg=carrega().find(r=>r.id===id);if(!reg)return abreJardim();detalheId=id;
+  cartaEm($('dFlor'),reg.planta);$('dNome').textContent=PLANTAS[reg.planta].nome;$('dData').textContent=(reg.titulo?reg.titulo+" · ":"")+"plantada em "+dataBR(reg.data);
+  $('dRelato').textContent=reg.relato;$('dLeitura').innerHTML="";$('dLeitura').append(leituraHTML(reg));mostra('telaDetalhe');}
+$('arrancar').onclick=()=>{if(detalheId==null)return;if(!confirm('Tirar esta planta do seu jardim? O relato e a leitura serão apagados deste aparelho.'))return;
+  salva(carrega().filter(r=>r.id!==detalheId));detalheId=null;conta();abreJardim();};
+
+if(HISTORIA.trim()){$('painelHistoria').classList.remove('oculto');const t=$('textoHistoria');HISTORIA.trim().split(/\n\s*\n/).forEach(par=>{const p=document.createElement('p');p.textContent=par.trim();t.append(p);});
+  if(!carrega().length)$('detHistoria').open=true;}
+conta();
+if(location.hash==='#jardim')abreJardim();
+</script>
+</body>
+</html>

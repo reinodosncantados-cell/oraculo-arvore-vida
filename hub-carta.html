@@ -126,6 +126,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 const FRUTOS=[
+  {nome:"Plante sua Dor",curto:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",href:"https://oraculo-arvore-vida.vercel.app/jardim.html"},
   {nome:"Círculo da Floresta",curto:"Círculo da Floresta",sig:"🜂",desc:"Ayahuasca, rito e integração",href:"https://circulo-da-floresta.vercel.app"},
   {nome:"Constelação Familiar",curto:"Constelação",sig:"✶",desc:"O campo sistêmico da família",href:"https://constelacao-hellinger.vercel.app"},
   {nome:"Mesa para Constelador",curto:"Mesa",sig:"◈",desc:"A mesa de trabalho do constelador",href:"https://mesa-do-constelador.vercel.app"},
@@ -141,10 +142,10 @@ const FRUTOS=[
   {nome:"Caminho Espiritual",curto:"Caminho",sig:"⟡",desc:"Trilhas guiadas pelos apps",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
   {nome:"Livros",curto:"Livros",sig:"❂",desc:"Os livros do autor",href:"https://linktr.ee/thiagocrodrigues.livros"}
 ];
-// frutos pintados na arte (px da imagem 1080x1920), na ordem do percurso: das raízes à copa
-const POS=[[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777]];
+// frutos pintados na arte (px da imagem 1080x1920), na ordem do percurso: da semente na terra à copa
+const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777]];
 // profundidade de cada fruto à frente da árvore (unidades de mundo; 1 = 100 px da arte)
-const PROF=[1.45,1.9,1.65,1.35,1.8,2.25,2.0,1.4,1.75,1.55,2.15,2.3,1.7,1.5];
+const PROF=[1.6,1.45,1.9,1.65,1.35,1.8,2.25,2.0,1.4,1.75,1.55,2.15,2.3,1.7,1.5];
 const CIMA=new Set([9,12]);
 const LADO={10:.78,11:.22,0:.22,7:.22,3:.78,4:.78};
 const CENTRO=[540,820], BASE=[540,1330];
@@ -229,9 +230,10 @@ async function monta(){
   // coração: só o brilho no centro
   const pc=W(CENTRO[0],CENTRO[1],AMP*.75+.6);coracao=new THREE.Sprite(aditivo(TX_BRILHO,.85));coracao.scale.set(2.8,2.8,1);coracao.position.copy(pc);scene.add(coracao);
   // percurso de luz: das raízes, pelos seis frutos de baixo, pelo coração, e pelos oito de cima
-  const way=[W(BASE[0],BASE[1],AMP*.9+.35),...fr.slice(0,6).map(f=>f.pos),pc,...fr.slice(6).map(f=>f.pos)];
+  // a semente na terra vem antes da base do tronco; seis frutos de baixo, o coração, os oito de cima
+  const NB=fr.length-8,way=[fr[0].pos,W(BASE[0],BASE[1],AMP*.9+.35),...fr.slice(1,NB).map(f=>f.pos),pc,...fr.slice(NB).map(f=>f.pos)];
   curva=new THREE.CatmullRomCurve3(way,false,'centripetal');
-  TF=[1,2,3,4,5,6,8,9,10,11,12,13,14,15].map(j=>j/(way.length-1));
+  TF=fr.map((_,i)=>(i===0?0:i<NB?i+1:i+2)/(way.length-1));
   const SEG=700;
   fio=new THREE.Mesh(new THREE.TubeGeometry(curva,SEG,.022,6,false),new THREE.MeshBasicMaterial({color:0xf6dc96,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
   fioGlow=new THREE.Mesh(new THREE.TubeGeometry(curva,SEG,.075,6,false),new THREE.MeshBasicMaterial({color:0xd9b45a,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));
