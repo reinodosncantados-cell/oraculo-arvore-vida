@@ -2,7 +2,7 @@
 
 Coloque aqui a imagem de cada carta como NN.jpg (ex.: 00.jpg), onde NN é o número abaixo.
 O app usa estes arquivos automaticamente; sem eles, mostra o ícone provisório.
-Fonte das imagens: geradas no Gemini (ícones provisórios por enquanto).
+Fonte das imagens: geradas no Gemini. Prontas: 00 a 16. As demais ainda mostram o ícone provisório.
 
 | arquivo | carta |
 |---|---|
