@@ -8,11 +8,14 @@ const css=`
 .es-cit{font-style:italic;color:var(--ouro-claro,#f0d58a);margin:.35em 0 .5em;padding-left:10px;border-left:2px solid rgba(217,180,90,.5)}
 .es-int{font-size:14px;color:var(--pergaminho-fosco,#c3b490);margin-top:.5em}
 .es-int b{color:var(--ouro);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-right:4px}
-.es-grupo{margin:18px auto 4px;max-width:520px}
+.es-grupo{margin:22px auto 6px;max-width:560px;text-align:left}
+.es-grupo h2,.es-grupo p{text-align:left}
 .es-grupo h2{margin:0 0 4px;font-size:1.15rem}
 .es-grupo p{margin:0;font-size:14px;color:var(--pergaminho-fosco,#c3b490)}
 .es-nota{max-width:520px;margin:6px auto 10px;font-size:13.5px;line-height:1.5;color:var(--pergaminho-fosco,#c3b490)}
-.es-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto;max-width:540px}
+.es-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin:8px auto;max-width:560px}
+.es-chips.centro{justify-content:center}
+#esrefl{display:block;width:100%;box-sizing:border-box;min-height:90px}
 .es-chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid rgba(217,180,90,.45);background:rgba(10,8,14,.45);color:var(--pergaminho);cursor:pointer}
 .es-chip.on{background:rgba(217,180,90,.22);border-color:var(--ouro)}
 .es-alvo{box-shadow:0 0 0 2px var(--ouro),0 0 24px rgba(217,180,90,.35)}
@@ -62,7 +65,7 @@ function renderFontes(){
   app.innerHTML=cab("Estudo nas fontes")+barraTopo()+
    `<p class="es-nota">${esc(E.notaFontes)}</p>
     <input id="esbusca" placeholder="buscar nas fontes..." style="width:100%;max-width:520px;display:block;margin:0 auto;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
-    <div class="es-chips" id="esg">${E.fontes.map((G,k)=>`<span class="es-chip${k===gi?" on":""}" data-k="${k}">${esc(G.g)}</span>`).join("")}</div>
+    <div class="es-chips centro" id="esg">${E.fontes.map((G,k)=>`<span class="es-chip${k===gi?" on":""}" data-k="${k}">${esc(G.g)}</span>`).join("")}</div>
     <div id="eslista"></div>`+assina();
   liga();
   const lista=document.getElementById("eslista"),bq=document.getElementById("esbusca");
@@ -106,7 +109,7 @@ function renderModulo(i){
     <div class="es-grupo"><h2>Exercícios</h2><p>Responda às três para concluir o módulo.</p></div>
     <div id="esex">${exHTML}</div>
     <div class="es-grupo"><h2>Para refletir</h2><p>${esc(m.refl)}</p></div>
-    <div style="max-width:520px;margin:8px auto"><textarea id="esrefl" placeholder="Escreva aqui, se quiser. Fica só neste aparelho.">${esc(P.refl[m.id]||"")}</textarea></div>
+    <div style="max-width:560px;margin:8px auto"><textarea id="esrefl" placeholder="Escreva aqui, se quiser. Fica só neste aparelho.">${esc(P.refl[m.id]||"")}</textarea></div>
     <div class="centrado" id="esfim"></div>`+assina();
   liga();
   document.getElementById("esmlist").onclick=()=>{S.modulo=null;render();};
@@ -198,7 +201,7 @@ function renderConversa(){
 
 window.ESTUDO_TELAS={fontes:renderFontes,curso:renderCurso,tutor:renderConversa};
 window.ESTUDO_MENU=[
- ["curso","➹","Curso em módulos","Oito módulos em ordem, com exercícios e progresso guardado no aparelho."],
+ ["curso","❋","Curso em módulos","Oito módulos em ordem, com exercícios e progresso guardado no aparelho."],
  ["fontes","❦","Estudo nas fontes",E.app==="espiritismo"?"Kardec por obra, parte e pergunta, com o que é texto e o que é leitura.":"Bibliografia, tradição de terreiro e o que varia de casa para casa."],
  ["tutor","❂","Conversa",E.app==="espiritismo"?"Estude com o tutor ou peça uma orientação à luz da doutrina.":"Estude com o tutor ou converse sobre o que está vivendo."]
 ];
