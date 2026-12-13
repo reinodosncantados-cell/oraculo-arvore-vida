@@ -153,6 +153,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 
 <div class="veu" id="veu">ÁRVORE DA VIDA</div>
 
+<script>(function(){const z=+new URLSearchParams(location.search).get("z");if(z)document.documentElement.style.zoom=z;})();</script>
 <script>/* TESTE DE LAYOUT: WebGL falso, só para medir o enquadramento num navegador sem GPU */
 (function(){const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){
  const g=orig.call(this,t,o);if(g)return g;if(!/webgl/.test(t))return g;
