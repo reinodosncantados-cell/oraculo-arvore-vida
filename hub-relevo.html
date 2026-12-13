@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-h" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-h" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-i" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-i" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -150,7 +150,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 <div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.13-h</span></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.13-i</span></div>
 </div>
 
 
@@ -181,7 +181,7 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='2026.12.13-h';
+const VERSAO='2026.12.13-i';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -316,9 +316,11 @@ const PERC=[POS[0],[540,1480],[540,1250],POS[1],POS[2],[540,1060],POS[3],POS[4],
 const SEG=[];let TOT=0;for(let k=1;k<PERC.length;k++){const l=Math.hypot(PERC[k][0]-PERC[k-1][0],PERC[k][1]-PERC[k-1][1]);SEG.push(l);TOT+=l;}
 function noPercurso(f){let d=f*TOT;for(let k=0;k<SEG.length;k++){if(d<=SEG[k]){const a=d/SEG[k],p=PERC[k],q=PERC[k+1];return[p[0]+(q[0]-p[0])*a,p[1]+(q[1]-p[1])*a];}d-=SEG[k];}return PERC[PERC.length-1];}
 let t0Intro=0;const DUR=reduz?0:6500;
-function fimIntro(){
+let flash=null; // volta de um app: os frutos acendem e apagam juntos, sem o percurso
+const VOLTA=(()=>{try{const v=sessionStorage.getItem('arvore_intro_vista')==='1';sessionStorage.setItem('arvore_intro_vista','1');return v;}catch(e){return false;}})();
+function fimIntro(semDica){
   if(modo!=='intro')return;modo='livre';cursor.alvo=0;
-  topo.classList.remove('oculto');trilha.classList.remove('oculto');
+  topo.classList.remove('oculto');trilha.classList.remove('oculto');if(semDica===2){ultimaAcao=performance.now();return;}
   dica.textContent='Passe o dedo pela árvore para acender os frutos · toque num fruto para entrar';dica.classList.remove('oculto');
   setTimeout(()=>{if(modo==='livre')dica.classList.add('oculto');},8000);ultimaAcao=performance.now();
 }
@@ -366,14 +368,16 @@ function frame(now){
   let j=1;for(let q=rastro.length-1;q>=0&&j<16;q-=2){const p=rastro[q],a=(now-p.t)/1000,s=Math.exp(-a*1.5)*.75;if(s<.02)continue;
     luz[j*4]=p.u*k;luz[j*4+1]=p.v*k;luz[j*4+2]=s;luz[j*4+3]=R*.8;j++;}
   while(rastro.length&&now-rastro[0].t>3000)rastro.shift();
-  const foco=mg?mg.i:sel.i,b0g=i=>brilho[i].g*1.4;
+  const foco=mg?mg.i:sel.i;
+  let fl=0;if(flash){const t=now-flash;fl=t<0?0:t<220?t/220:t<620?1:Math.max(0,1-(t-620)/650);if(t>1400)flash=null;}
+  const b0g=i=>brilho[i].g*1.4+fl;
   for(let i=0;i<POS.length;i++){const alvoAp=foco>=0?(i!==foco?1:0):(modo==='intro'?0:1-Math.min(1,b0g(i)));apaga[i]+=(alvoAp-apaga[i])*(1-Math.exp(-dt*(alvoAp>apaga[i]?7:3)));
     {const av=rots[i].classList.contains('visitado')&&modo!=='intro'&&!(mg&&mg.i===i)?(foco>=0&&i!==foco?.4:1):0;visto[i]+=(av-visto[i])*(1-Math.exp(-dt*3));}
     const b=brilho[i],rep=0;
     if(b.alvo>rep&&now-b.t>4500)b.alvo=Math.max(rep,b.alvo-dt*.35);
     b.g+=(b.alvo-b.g)*(1-Math.exp(-dt*(b.alvo>b.g?9:2.5)));
     const pul=1+.08*Math.sin(now/520+i),resp=modo!=='intro'?0:(reduz?.3:.26+.1*Math.sin(now/760+i*1.7)); // brilho próprio, respirando
-    const g=(Math.max(b.g*pul,resp)+(sel.i===i&&!mg?.35:0))*(1-.85*apaga[i]);
+    const g=(Math.max(b.g*pul,resp,fl*.9)+(sel.i===i&&!mg?.35:0))*(1-.85*apaga[i]);
     const tb=(now-balanco[i].t0)/1000;let w=0;if(!reduz){if(tb<2.5)w+=.16*Math.sin(tb*11)*Math.exp(-tb*2.4);if(sel.i===i&&!mg)w+=.045*Math.sin(now/170);}
     fr[i*4]=POS[i][0]*k;fr[i*4+1]=POS[i][1]*k;fr[i*4+2]=g*(mg&&mg.i===i?1+2.5*Math.min(1,(now-mg.t0)/1400):1);fr[i*4+3]=w;}
   gl.uniform1i(U.uArte,0);gl.uniform1i(U.uRel,1);gl.uniform2f(U.uRes,cv.width,cv.height);
@@ -385,8 +389,10 @@ function frame(now){
 async function monta(){
   const[a,r]=await Promise.all([carrega('hub-art/arvore14.jpg?v='+VERSAO),carrega('hub-art/relevo.jpg?v='+VERSAO)]);
   textura(a,0);textura(r,1);medidas();
+  if(VOLTA)veu.style.transition='opacity .35s';
   veu.classList.add('sumiu');t0Intro=performance.now();
-  if(DUR===0)fimIntro();
+  if(VOLTA){fimIntro(2);flash=performance.now()+(reduz?0:150);}
+  else if(DUR===0)fimIntro();
   requestAnimationFrame(frame);
 }
 monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
