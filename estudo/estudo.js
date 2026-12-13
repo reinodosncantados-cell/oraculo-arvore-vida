@@ -149,7 +149,8 @@ REGRAS:
 - ${E.app==="umbanda"?"A Umbanda não tem autoridade central: quando falar de prática, cor, dia ou linha, diga que varia de casa para casa. Exu é guardião, não demônio.":"Fale da doutrina como Kardec a apresenta; quando trouxer autores posteriores (Chico Xavier, Emmanuel, André Luiz, Divaldo), diga que são obras complementares, não da codificação."}
 - Se a pessoa falar em se ferir, em suicídio ou em perigo, acolha e indique, antes de tudo, o CVV pelo telefone 188 (gratuito, 24 horas) ou o SAMU 192.
 - Não prescreva remédio nem desaconselhe tratamento médico ou psicológico.
-- Não use travessão. Não use listas com marcadores; escreva em prosa.
+- Não use travessão. Não use listas com marcadores nem asteriscos ou outra marcação; escreva em prosa simples.
+- Não abra com saudação nem com elogio à pergunta: comece pelo conteúdo, ou, na consulta, acolhendo o que a pessoa contou.
 - Termine com uma linha isolada no formato: Fonte: (as referências da lista que você usou, ou "leitura do tutor" se não usou nenhuma)
 ${conversa?"CONVERSA ATÉ AQUI:\n"+conversa+"\n":""}NOVA MENSAGEM DA PESSOA: ${pergunta}`;
 }
@@ -161,7 +162,7 @@ async function chama(prompt,fundo){
 function msgHTML(m){
   if(m.de==="eu")return `<div class="es-msg eu">${esc(m.txt).replace(/\n/g,"<br>")}</div>`;
   const s=separaFonte(m.txt);
-  return `<div class="es-msg ele">${esc(s.corpo).replace(/\n+/g,"<br><br>")}${s.fonte?`<div class="rev-fonte">Fonte: ${esc(s.fonte)}</div>`:""}</div>`;
+  return `<div class="es-msg ele">${esc(s.corpo).replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/\*([^*\n]+)\*/g,"<i>$1</i>").replace(/\n+/g,"<br><br>")}${s.fonte?`<div class="rev-fonte">Fonte: ${esc(s.fonte)}</div>`:""}</div>`;
 }
 function renderConversa(){
   setBg(ARTE);
