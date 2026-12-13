@@ -57,6 +57,11 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 }
 .chip{flex:none;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3px;color:var(--perg);background:rgba(20,14,48,.78);
   border:1px solid rgba(217,180,90,.35);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.credito{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom));z-index:6;text-align:center;font-size:11.5px;color:var(--perg-f);transition:opacity .45s;pointer-events:none}
+.credito a{color:var(--ouro);text-decoration:none;pointer-events:auto}
+.trilha.oculto~.credito{opacity:0}
+.trilha{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+@media (min-aspect-ratio:11/10) and (min-width:980px){.trilha{padding-bottom:0}}
 .chip b{color:var(--ouro-claro);font-weight:400;margin-right:5px}
 .chip.visitado{border-color:rgba(240,213,138,.7);color:var(--ouro-claro)}
 .chip:hover,.chip.quente{background:rgba(217,180,90,.22)}
@@ -119,6 +124,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></div>
 <div class="dica" id="dica"></div>
 <div class="rodape"><a href="hub.html">árvore em volume</a> · <a href="hub2d.html">versão clássica</a></div>
 <div class="veu" id="veu">ÁRVORE DA VIDA</div>

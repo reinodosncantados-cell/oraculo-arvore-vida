@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
+<link rel="preload" as="image" href="hub-art/escultura.jpg" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -56,6 +57,11 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 }
 .chip{flex:none;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3px;color:var(--perg);background:rgba(20,14,48,.78);
   border:1px solid rgba(217,180,90,.35);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.credito{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom));z-index:6;text-align:center;font-size:11.5px;color:var(--perg-f);transition:opacity .45s;pointer-events:none}
+.credito a{color:var(--ouro);text-decoration:none;pointer-events:auto}
+.trilha.oculto~.credito{opacity:0}
+.trilha{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+@media (min-aspect-ratio:11/10) and (min-width:980px){.trilha{padding-bottom:0}}
 .chip b{color:var(--ouro-claro);font-weight:400;margin-right:5px}
 .chip.visitado{border-color:rgba(240,213,138,.7);color:var(--ouro-claro)}
 .chip:hover,.chip.quente{background:rgba(217,180,90,.22)}
@@ -118,8 +124,9 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></div>
 <div class="dica" id="dica"></div>
-<div class="rodape"><a href="hub-carta.html">carta em relevo</a> · <a href="hub2d.html">versão clássica</a></div>
+<div class="rodape"><a href="hub-volume.html">árvore modelada</a> · <a href="hub-carta.html">carta em relevo</a> · <a href="hub2d.html">versão clássica</a></div>
 <div class="veu" id="veu">ÁRVORE DA VIDA</div>
 
 <script type="module">
@@ -141,8 +148,8 @@ const FRUTOS=[
   {nome:"Caminho Espiritual",curto:"Caminho",sig:"⟡",desc:"Trilhas guiadas pelos apps",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
   {nome:"Livros",curto:"Livros",sig:"❂",desc:"Os livros do autor",href:"https://linktr.ee/thiagocrodrigues.livros"}
 ];
-// Árvore da Vida em volume: tronco, raízes, galhos e copa; os 14 frutos presos nos galhos,
-// subindo em espiral à volta da árvore, na ordem do percurso de luz (das raízes à copa).
+// Árvore da Vida esculpida a partir da pintura: a árvore recortada do quadro ganha volume nos dois lados;
+// os frutos ficam sobre os frutos pintados e o fio de luz sobe da semente à copa.
 const FOV=40, TANH=Math.tan(FOV*Math.PI/360), RFRUTO=.3;
 const COPA={y:5.6,r:3.4,ry:2.4};
 const PASSO=2*Math.PI*2.2/(FRUTOS.length-1);          // ângulo entre um fruto e o seguinte (a espiral dá pouco mais de duas voltas)
@@ -238,6 +245,7 @@ const aditivo=(map,op=1,cor=0xffffff)=>new THREE.SpriteMaterial({map,transparent
 scene.add(new THREE.HemisphereLight(0xa8b4ff,0x3a2412,1.25));
 const sol=new THREE.DirectionalLight(0xffe2a8,2.6);sol.position.set(5,10,8);scene.add(sol);
 const contra=new THREE.DirectionalLight(0x9d8cff,1.1);contra.position.set(-7,6,-8);scene.add(contra);
+const sol2=new THREE.DirectionalLight(0xffe2a8,1.6);sol2.position.set(-5,9,-8);scene.add(sol2);
 const luzCoracao=new THREE.PointLight(0xffd88a,14,11,1.4);luzCoracao.position.set(0,CENTRO_Y,0);scene.add(luzCoracao);
 
 // ---------- céu ----------
@@ -250,148 +258,66 @@ function estrelas(n,r0,r1,tam,op){const g=new THREE.BufferGeometry(),p=new Float
   return new THREE.Points(g,m);}
 scene.add(estrelas(500,45,90,.32,.9));scene.add(estrelas(150,18,40,.12,.6));
 
-// ---------- geometria de galhos afinando ----------
-const GB={p:[],n:[],uv:[],i:[]};
-function galho(curva,raio,seg,rad){
-  const fr=curva.computeFrenetFrames(seg,false),comp=curva.getLength(),base=GB.p.length/3;
-  for(let s=0;s<=seg;s++){const t=s/seg,P=curva.getPointAt(t),N=fr.normals[s],B=fr.binormals[s],r=raio(t);
-    for(let j=0;j<=rad;j++){const a=j/rad*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);
-      const nx=c*N.x+sn*B.x,ny=c*N.y+sn*B.y,nz=c*N.z+sn*B.z;
-      GB.p.push(P.x+nx*r,P.y+ny*r,P.z+nz*r);GB.n.push(nx,ny,nz);GB.uv.push(j/rad,t*comp/1.6);}}
-  for(let s=0;s<seg;s++)for(let j=0;j<rad;j++){const a=base+s*(rad+1)+j,b=a+rad+1;GB.i.push(a,b,a+1,b,b+1,a+1);}
-}
-const afina=(r0,r1,k=1)=>t=>r1+(r0-r1)*Math.pow(1-t,k);
-const curva=(...pts)=>new THREE.CatmullRomCurve3(pts,false,'centripetal');
-// monte de terra: altura do chão a uma distância r do tronco
-const MR=4.2,MY=.2,MB=-.84;
-const chaoY=r=>MB+MY*Math.sqrt(Math.max(0,MR*MR-r*r));
-
-// ---------- a árvore ----------
+// ---------- a árvore da pintura, esculpida dos dois lados ----------
 const N=FRUTOS.length;
-const frutoPos=[],frutoAng=[],frutoPonta=[];
-for(let i=0;i<N;i++){
-  const yn=-.82+1.55*i/(N-1),a=A0+i*PASSO,rh=COPA.r*Math.sqrt(1-yn*yn)*.97+.3;
-  frutoAng.push(a);frutoPos.push(Pa(a,rh,COPA.y+yn*COPA.ry-.25));}
-const pontas=[];        // pontas de ramos que recebem folhas
+const S=9.4/1220, CX0=100, CY0=440, CW=880, CH=1220, ZMAX=1.75, BASEY=-.62;
+const PX=(x,y)=>[(x-540)*S,(CY0+CH-y)*S+BASEY];
+const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777]];
+const CENTRO=[540,820], BASE=[540,1330];
+const frutoPos=[],frutoAng=[];
 let fio,fioGlow,cam,TF=[],angWay=[],cometa,rastro=[],coracao,raios;const fr=[];
-const I_CORACAO=Math.round(N*6/14);
-
-function ramifica(o,dir,comp,r0,nivel){
-  // galho que sobe e se curva para fora, como na pintura, e se divide em dois ou três
-  const fim=o.clone().addScaledVector(dir,comp);
-  const meio=o.clone().addScaledVector(dir,comp*.5).add(V(0,comp*.12,0));
-  const c=curva(o,meio,fim);galho(c,afina(r0,r0*.55,1),nivel>1?10:6,nivel>1?8:5);
-  if(nivel<=0||comp<.45){pontas.push(fim);return;}
-  const filhos=nivel>1?3:2;
-  for(let k=0;k<filhos;k++){
-    const d=dir.clone().applyAxisAngle(V(0,1,0),entre(-.7,.7)).add(V(0,entre(-.15,.35),0)).normalize();
-    const t=entre(.55,.95);ramifica(c.getPointAt(t),d,comp*entre(.5,.7),r0*.55,nivel-1);}
-}
-
-function monta(){
-  // tronco de quatro fios dourados que se enroscam, abrindo em raízes embaixo
-  const ALT=3.7;
-  for(let k=0;k<4;k++){const pts=[];
-    for(let s=0;s<=12;s++){const t=s/12,y=-.05+t*ALT,a=k*Math.PI/2+t*Math.PI*1.7,r=.2+.22*Math.pow(1-t,2.2);pts.push(Pa(a,r,y));}
-    galho(curva(...pts),t=>.2-.06*t+.12*Math.pow(1-t,6),30,10);}
-  galho(curva(V(0,-.1,0),V(0,1.8,0),V(0,ALT+.2,0)),afina(.3,.16),10,10);
-  galho(curva(V(0,ALT,0),V(.05,5.2,.04),V(-.04,6.6,0),V(0,7.6,0)),afina(.18,.03,1.1),14,8);
-  // raízes sobre o monte de terra
-  for(let k=0;k<14;k++){const a=k/14*Math.PI*2+entre(-.15,.15),l=entre(3,4.5);const pts=[];
-    for(let s=0;s<=5;s++){const r=.25+s/5*l,aa=a+Math.sin(s*1.3+k)*.18;pts.push(Pa(aa,r,chaoY(r)+.06-(s===0?-.35:0)));}
-    galho(curva(...pts),afina(.17,.018,1.2),18,7);
-    for(let m=0;m<2;m++){const r1=.9+rnd()*l*.6,b=a+entre(-.3,.3),b2=b+(m?.6:-.6);
-      galho(curva(Pa(b,r1,chaoY(r1)+.05),Pa(b2*.5+b*.5,r1+.8,chaoY(r1+.8)+.04),Pa(b2,r1+1.6,chaoY(r1+1.6)+.03)),afina(.06,.01),8,5);}}
-  // galhos que levam a cada fruto
-  frutoPos.forEach((p,i)=>{
-    const a=frutoAng[i],hs=THREE.MathUtils.clamp(p.y-1.7,ALT-.2,6.8),rh=Math.hypot(p.x,p.z);
-    const fim=Pa(a,rh-.05,p.y+.62),ini=V(0,hs,0);
-    const c=curva(ini,Pa(a-.12,rh*.35,hs+.55),Pa(a+.08,rh*.72,(hs+fim.y)/2+.55),fim);
-    galho(c,afina(.15,.035,1.2),18,8);frutoPonta.push(fim);
-    // ramos que saem do galho do fruto
-    [.4,.62,.85].forEach((t,k)=>{const o=c.getPointAt(t),d=c.getTangentAt(t).applyAxisAngle(V(0,1,0),k%2?.9:-.9).add(V(0,.5,0)).normalize();
-      ramifica(o,d,entre(.9,1.4),.06,1);});
-  });
-  // grandes galhos que formam a cúpula
-  for(let k=0;k<9;k++){const a=k/9*Math.PI*2+entre(-.2,.2),o=V(0,entre(ALT-.1,ALT+1.4),0);
-    const d=Pa(a,1,0).add(V(0,entre(.7,1.3),0)).normalize();ramifica(o,d,entre(1.6,2.1),.14,2);}
-
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(GB.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(GB.n,3));
-  g.setAttribute('uv',new THREE.Float32BufferAttribute(GB.uv,2));g.setIndex(GB.i);
-  const ouro=new THREE.MeshStandardMaterial({map:TX_CASCA,color:0xffd98e,roughness:.38,metalness:.62,emissive:0x5a3a10,emissiveIntensity:.9});
-  scene.add(new THREE.Mesh(g,ouro));
-
-  // folhas de joia, dobradas na nervura, presas às pontas dos ramos e viradas para fora da copa
-  const fg=new THREE.PlaneGeometry(.25,.37,2,3);fg.translate(0,.185,0);
-  const pa=fg.attributes.position;for(let k=0;k<pa.count;k++){const x=pa.getX(k),y=pa.getY(k);pa.setZ(k,Math.abs(x)*.55-Math.sin(y/.4*Math.PI)*.03);}
-  fg.computeVertexNormals();
-  const NF=celular?2600:3600,folhas=new THREE.InstancedMesh(fg,
-    new THREE.MeshStandardMaterial({map:TX_FOLHA,alphaTest:.5,side:THREE.DoubleSide,roughness:.38,metalness:.2,emissive:0xffffff,emissiveIntensity:.15}),NF);
-  folhas.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = emissive;\n#ifdef USE_COLOR\ntotalEmissiveRadiance*=vColor.rgb;\n#endif');};
-  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),q2=new THREE.Quaternion(),s=new THREE.Vector3(),cor=new THREE.Color(),Y=V(0,1,0),cc=V(0,COPA.y-.4,0);
-  const tons=[[0x2a8a48,7],[0x1c6a40,5],[0x24877c,4],[0x5a9a3a,2],[0xb02a34,3],[0x8a2440,2],[0x6a3ea0,2],[0x8a50b8,1],[0xc8962e,2],[0xd06a2c,1],[0x3460b4,1]];
-  const sorteiaCor=()=>{let tot=0;tons.forEach(t=>tot+=t[1]);let x=rnd()*tot;for(const[c,w]of tons){if((x-=w)<0)return c;}return tons[0][0];};
-  let n=0,tent=0;
-  while(n<NF&&tent<NF*8){tent++;const ponta=pontas[(rnd()*pontas.length)|0];
-    let p;if(rnd()<.5){p=ponta.clone().add(V(entre(-1,1),entre(-.6,1),entre(-1,1)).normalize().multiplyScalar(.5*Math.cbrt(rnd())));}
-    else{const d=V(entre(-1,1),entre(-.55,1),entre(-1,1)).normalize(),k=entre(.62,1);p=V(d.x*(COPA.r+.35)*k,COPA.y-.2+d.y*COPA.ry*1.1*k,d.z*(COPA.r+.35)*k);}
-    const yn=(p.y-COPA.y)/(COPA.ry*1.2),rr=Math.hypot(p.x,p.z)/(COPA.r+.6);if(yn*yn+rr*rr>1.15)continue;
-    if(frutoPos.some(f=>f.distanceToSquared(p)<.6*.6))continue;
-    const fora=p.clone().sub(cc).normalize().add(V(entre(-.6,.6),entre(-.2,.7),entre(-.6,.6))).normalize();
-    q.setFromUnitVectors(Y,fora);q2.setFromAxisAngle(fora,entre(0,6.3));q.premultiply(q2);
-    const k=entre(.8,1.3);s.set(k,k,k);m.compose(p,q,s);folhas.setMatrixAt(n,m);
-    cor.setHex(sorteiaCor()).multiplyScalar(entre(.72,1.02));folhas.setColorAt(n,cor);n++;}
-  folhas.count=n;scene.add(folhas);
-  // flores vermelhas, roxas e azuis pela copa
-  const NFL=celular?40:60,flores=new THREE.InstancedMesh(new THREE.PlaneGeometry(.34,.34),
-    new THREE.MeshStandardMaterial({map:TX_FLOR,alphaTest:.5,side:THREE.DoubleSide,roughness:.5,emissive:0x2a0a10,emissiveIntensity:.5}),NFL);
-  const tf=[0xd8303a,0x9a4ad0,0x4a6ae0,0xe05a8a];n=0;tent=0;
-  while(n<NFL&&tent<2000){tent++;const ponta=pontas[(rnd()*pontas.length)|0];const p=ponta.clone();
-    const yn=(p.y-COPA.y)/(COPA.ry*1.2),rr=Math.hypot(p.x,p.z)/(COPA.r+.6);if(yn*yn+rr*rr>1.1||yn<-.7)continue;
-    if(frutoPos.some(f=>f.distanceToSquared(p)<.7*.7))continue;
-    const fora=p.clone().sub(cc).normalize();q.setFromUnitVectors(V(0,0,1),fora);const k=entre(.8,1.2);s.set(k,k,k);
-    m.compose(p.addScaledVector(fora,.12),q,s);flores.setMatrixAt(n,m);cor.setHex(tf[n%tf.length]);flores.setColorAt(n,cor);n++;}
-  flores.count=n;scene.add(flores);
+const MR=3.3,MY=.16,MB=-.98;
+const chaoY=r=>MB+MY*Math.sqrt(Math.max(0,MR*MR-r*r));
+const carrega=src=>new Promise((ok,erro)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=erro;im.src=src;});
+let zAt=()=>0;
+async function monta(){
+  const [arte,masc,prof]=await Promise.all([carrega('hub-art/escultura.jpg'),carrega('hub-art/escultura_mascara.png'),carrega('hub-art/escultura_prof.png')]);
+  const c=document.createElement('canvas');c.width=prof.width;c.height=prof.height;const cx=c.getContext('2d');cx.drawImage(prof,0,0);
+  const px=cx.getImageData(0,0,c.width,c.height).data,PW=c.width,PH=c.height;
+  const amostra=(u,v)=>{const x=Math.min(PW-1.001,Math.max(0,u*(PW-1))),y=Math.min(PH-1.001,Math.max(0,v*(PH-1)));
+    const x0=x|0,y0=y|0,fx=x-x0,fy=y-y0,a=(i,j)=>px[(j*PW+i)*4];
+    return ((a(x0,y0)*(1-fx)+a(x0+1,y0)*fx)*(1-fy)+(a(x0,y0+1)*(1-fx)+a(x0+1,y0+1)*fx)*fy)/255;};
+  const zuv=(u,v)=>Math.max(0,amostra(u,v)*ZMAX-.035);
+  zAt=(x,y)=>zuv((x-CX0)/CW,(y-CY0)/CH);
+  const SX=celular?170:240,SY=Math.round(SX*CH/CW);
+  const geo=new THREE.PlaneGeometry(CW*S,CH*S,SX,SY);geo.translate(0,CH*S/2+BASEY,0);
+  const pos=geo.attributes.position,uv=geo.attributes.uv;
+  for(let i=0;i<pos.count;i++)pos.setZ(i,zuv(uv.getX(i),1-uv.getY(i)));
+  geo.computeVertexNormals();
+  const tex=im=>{const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t;};
+  const tCor=tex(arte),tMasc=new THREE.Texture(masc);tMasc.needsUpdate=true;
+  const mat=k=>new THREE.MeshStandardMaterial({map:tCor,alphaMap:tMasc,alphaTest:.5,emissiveMap:tCor,emissive:0xffffff,emissiveIntensity:k,roughness:.55,metalness:.3});
+  const frente=new THREE.Mesh(geo,mat(.55));scene.add(frente);
+  const verso=new THREE.Mesh(geo,mat(.42));verso.scale.z=-1;scene.add(verso);
 
   // monte de terra escura e um halo dourado embaixo
-  const monte=new THREE.Mesh(new THREE.SphereGeometry(MR,56,14,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({map:TX_TERRA,color:0xb08a68,roughness:.95,metalness:0,emissive:0x1a0f06}));
+  const monte=new THREE.Mesh(new THREE.SphereGeometry(MR,56,14,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({map:TX_TERRA,color:0x7a5c44,roughness:.95,metalness:0,emissive:0x120a04}));
   monte.scale.y=MY;monte.position.y=MB;scene.add(monte);
-  const halo=new THREE.Sprite(aditivo(TX_LUZ,.25,0xffd690));halo.scale.set(13,3.2,1);halo.position.set(0,-.55,0);scene.add(halo);
+  const halo=new THREE.Sprite(aditivo(TX_LUZ,.38,0xffd690));halo.scale.set(11,2.6,1);halo.position.set(0,-.5,0);scene.add(halo);
+  raios=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_RAIOS,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  raios.scale.set(13,13,1);raios.position.set(0,COPA.y+5.2,-1.2);raios.renderOrder=-1;scene.add(raios);
 
-  // raios de luz atrás da copa
-  raios=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_RAIOS,transparent:true,opacity:.38,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
-  raios.scale.set(13,13,1);raios.position.set(0,COPA.y+5.6,0);raios.renderOrder=-1;scene.add(raios);
-
-  // frutos: esferas de luz creme penduradas nos galhos
-  const mat=new THREE.MeshStandardMaterial({color:0xfff0c8,emissive:0xffd890,emissiveIntensity:.62,metalness:.15,roughness:.3});
-  const geo=new THREE.SphereGeometry(RFRUTO,32,22);
-  frutoPos.forEach((p,i)=>{
-    galho(curva(frutoPonta[i],p.clone().add(V(0,RFRUTO+.18,0)),p.clone().add(V(0,RFRUTO*.8,0))),()=>.013,4,5);
-    const esf=new THREE.Mesh(geo,mat);esf.position.copy(p);scene.add(esf);
+  // frutos: esferas de luz sobre os frutos pintados
+  const matF=new THREE.MeshStandardMaterial({color:0xfff0c8,emissive:0xffd890,emissiveIntensity:.62,metalness:.15,roughness:.3});
+  const geoF=new THREE.SphereGeometry(RFRUTO,32,22);
+  POS.forEach(([x,y],i)=>{
+    const[wx,wy]=PX(x,y);const p=V(wx,Math.max(wy,i===0?chaoY(Math.abs(wx))+.32:-9),zAt(x,y)+RFRUTO*.45);
+    frutoPos.push(p);frutoAng.push(THREE.MathUtils.clamp(wx*.07,-.3,.3));
+    const esf=new THREE.Mesh(geoF,matF);esf.position.copy(p);scene.add(esf);
     const brilho=new THREE.Sprite(aditivo(TX_LUZ,.55,0xfff0c8));brilho.scale.set(2,2,1);brilho.position.copy(p);brilho.renderOrder=2;
     const glifo=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlifo(FRUTOS[i].sig),transparent:true,depthWrite:false,opacity:.8}));glifo.scale.set(.42,.42,1);glifo.renderOrder=4;
     const anel=new THREE.Sprite(aditivo(TX_ANEL,0));anel.scale.set(.95,.95,1);anel.renderOrder=5;
     scene.add(brilho,glifo,anel);fr.push({esf,brilho,glifo,anel,pos:p,aceso:0});
   });
-  // os talos dos frutos entram na malha dourada
-  const g2=new THREE.BufferGeometry();
-  g2.setAttribute('position',new THREE.Float32BufferAttribute(GB.p.slice(g.attributes.position.count*3),3));
-  g2.setAttribute('normal',new THREE.Float32BufferAttribute(GB.n.slice(g.attributes.position.count*3),3));
-  g2.setAttribute('uv',new THREE.Float32BufferAttribute(GB.uv.slice(g.attributes.position.count*2),2));
-  const base=g.attributes.position.count;g2.setIndex(GB.i.slice(g.index.count).map(v=>v-base));scene.add(new THREE.Mesh(g2,ouro));
+  const[ccx,ccy]=PX(...CENTRO);const pc=V(ccx,ccy,zAt(...CENTRO)+.35);
+  coracao=new THREE.Sprite(aditivo(TX_BRILHO,.8));coracao.scale.set(2.6,2.6,1);coracao.position.copy(pc);scene.add(coracao);
+  luzCoracao.position.copy(pc).add(V(0,0,.8));
 
-  coracao=new THREE.Sprite(aditivo(TX_BRILHO,.8));coracao.scale.set(2.6,2.6,1);coracao.position.set(0,CENTRO_Y,0);scene.add(coracao);
-
-  // percurso de luz: sobe pelas raízes e pelo tronco e passa de fruto em fruto, por fora da copa
-  const way=[],ang=[];const poe=(p,a)=>{way.push(p);ang.push(a);};
-  poe(Pa(A0-1.9,2.6,chaoY(2.6)+.1),A0-1.9);poe(Pa(A0-1.4,.8,.7),A0-1.4);poe(Pa(A0-.95,.6,1.9),A0-.95);poe(Pa(A0-.5,.75,3.0),A0-.5);
-  frutoPos.forEach((p,i)=>{
-    if(i>0){const a=frutoAng[i]-PASSO/2;
-      if(i===I_CORACAO){poe(V(0,CENTRO_Y,0),a);}
-      else{const yy=(frutoPos[i-1].y+p.y)/2,yn=(yy-COPA.y)/COPA.ry,rh=COPA.r*Math.sqrt(Math.max(.05,1-yn*yn))+.6;poe(Pa(a,rh,yy+.15),a);}}
-    TF.push(way.length);poe(p.clone(),frutoAng[i]);});
-  cam=curva(...way);TF=TF.map(k=>k/(way.length-1));angWay=ang;
+  // percurso de luz: da semente, pelo tronco, seis frutos de baixo, o coração e os oito de cima
+  const NB=N-8,[bx,by]=PX(...BASE);
+  const way=[frutoPos[0],V(bx,by,zAt(...BASE)+.45),...frutoPos.slice(1,NB),pc,...frutoPos.slice(NB)];
+  cam=curva(...way);TF=frutoPos.map((_,i)=>(i===0?0:i<NB?i+1:i+2)/(way.length-1));
+  angWay=way.map(p=>THREE.MathUtils.clamp(p.x*.13,-.42,.42));
   const SEG=900;
   fio=new THREE.Mesh(new THREE.TubeGeometry(cam,SEG,.02,6,false),new THREE.MeshBasicMaterial({color:0xf6dc96,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
   fioGlow=new THREE.Mesh(new THREE.TubeGeometry(cam,SEG,.07,6,false),new THREE.MeshBasicMaterial({color:0xd9b45a,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
@@ -399,6 +325,7 @@ function monta(){
   cometa=new THREE.Sprite(aditivo(TX_BRILHO,1));cometa.scale.set(1,1,1);cometa.renderOrder=6;scene.add(cometa);
   for(let i=0;i<9;i++){const s2=new THREE.Sprite(aditivo(TX_BRILHO,.5*(1-i/9)));const k=.7*(1-i/11);s2.scale.set(k,k,1);s2.renderOrder=6;scene.add(s2);rastro.push(s2);}
 }
+const curva=(...pts)=>new THREE.CatmullRomCurve3(pts,false,'centripetal');
 function revela(f){const n=Math.round(900*Math.max(0,Math.min(1,f)))*6*6;fio.geometry.setDrawRange(0,n);fioGlow.geometry.setDrawRange(0,n);}
 function angEm(t){const x=t*(angWay.length-1),i=Math.min(angWay.length-2,Math.floor(x));return angWay[i]+(angWay[i+1]-angWay[i])*(x-i);}
 
@@ -431,7 +358,7 @@ function medidas(){
   const lado=rt.width>0&&rt.right<VW*.45&&rt.height<VH*.9&&rt.top>TOP-40&&rt.top<VH*.5;
   ESQ=lado?rt.right+10:0;BOT=lado?26:((rt.top>VH*.55)?Math.max(24,VH-rt.top+8):26);
   const disp=Math.max(200,VH-TOP-BOT),larg=Math.max(260,VW-ESQ),asp=larg/VH;
-  const vh=Math.max(10.2*VH/disp,8.6/asp);
+  const vh=Math.max(10.2*VH/disp,7.5/asp);
   DFIT=vh/(2*TANH)+3.6;dica.style.bottom=(BOT+4)+'px';mede();
 }
 const shVisao=()=>(TOP-BOT)/2;
@@ -575,7 +502,7 @@ function frame(now){
   }else{
     // depois de um tempo parada, a árvore volta a girar devagar; o arraste solto continua com inércia
     if(!toques.size){if(Math.abs(vel)>1e-4){alvo.yaw+=vel;vel*=Math.pow(.05,dt);}
-      if(modo==='livre'&&!reduz&&now-parado>4000)alvo.yaw+=dt*.11;}
+      if(modo==='livre'&&!reduz&&now-parado>4000){const base=Math.round(alvo.yaw/(2*Math.PI))*2*Math.PI,osc=base+.5*Math.sin((now-parado-4000)/1000*.3);alvo.yaw+=(osc-alvo.yaw)*Math.min(1,dt*.7);}}
     const k=1-Math.exp(-dt*5);cur.t.lerp(alvo.t,k);cur.d+=(alvo.d-cur.d)*k;cur.yaw+=(alvo.yaw-cur.yaw)*k;cur.pitch+=(alvo.pitch-cur.pitch)*k;cur.sh+=(alvo.sh-cur.sh)*k;cur.ex+=(alvo.ex-cur.ex)*k;
     if(modo==='livre'&&!toques.size&&now-parado>2500)alvo.pitch+=(.12-alvo.pitch)*Math.min(1,dt*.6);
   }
@@ -602,7 +529,7 @@ function frame(now){
 addEventListener('resize',()=>{medidas();if(modo==='livre'&&!voo&&alvo.d>DFIT*.9)aplica(visao());else if(modo==='foco'&&foco>=0)aplica(visaoFruto(foco));});
 
 async function inicia(){
-  try{monta();}catch(e){console.error(e);location.replace('hub2d.html');return;}
+  try{await monta();}catch(e){console.error(e);location.replace('hub2d.html');return;}
   try{await document.fonts.ready;}catch(e){}
   medidas();Object.assign(cur,copia(visao()));cur.yaw=angEm(0);cur.d*=1.05;Object.assign(alvo,copia(cur));
   $('veu').classList.add('sumiu');
