@@ -254,12 +254,12 @@ const card={x:0,y:0,w:1,h:1},alvoCard={x:0,y:0,w:1,h:1},cardBase={x:0,y:0,w:1,h:
 function medidas(){
   DPR=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
   cv.style.width=VW+'px';cv.style.height=VH+'px';gl.viewport(0,0,cv.width,cv.height);
-  const rt=trilha.getBoundingClientRect();
+  const rt0=trilha.getBoundingClientRect(),cs=trilha.classList.contains('oculto');const rt={left:rt0.left,right:rt0.right,width:rt0.width,height:rt0.height,top:trilha.offsetTop||rt0.top-(cs?20:0)};if(cs&&!(trilha.offsetTop>0)&&rt0.width>=VW*.9)rt.top=rt0.top-20;
   const lado=rt.width>0&&rt.right<VW*.45&&rt.height<VH*.9;TOP=lado?14:topo.offsetHeight+2;
   ESQ=lado?Math.max(rt.right,topo.getBoundingClientRect().right||0)+16:0;BOT=lado?44:Math.max(40,VH-rt.top+4);
   const aw=VW-ESQ-16,ah=VH-TOP-BOT;let h=Math.min(ah,aw*IH/IW),w=h*IW/IH;
   cardBase.w=w;cardBase.h=h;cardBase.x=ESQ+(VW-ESQ-w)/2;cardBase.y=TOP+(ah-h)/2;
-  if(foco<0)Object.assign(alvoCard,cardBase);else Object.assign(alvoCard,cardFoco(foco));
+  if(mg)return;if(foco<0){Object.assign(alvoCard,cardBase);Object.assign(card,cardBase);}else Object.assign(alvoCard,cardFoco(foco));
   dica.style.bottom=(BOT+4)+'px';
 }
 function cardFoco(i){
@@ -397,7 +397,12 @@ function frame(now){
 async function monta(){
   const[a,r]=await Promise.all([carrega('hub-art/arvore14.jpg'),carrega('hub-art/relevo.jpg')]);
   textura(a,0);textura(r,1);medidas();Object.assign(card,alvoCard);
-  addEventListener('resize',()=>{medidas();});
+  const remede=()=>{if(!mg)medidas();};
+  addEventListener('resize',remede);addEventListener('orientationchange',()=>setTimeout(remede,250));addEventListener('load',remede);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(remede);
+  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(remede);ro.observe(topo);ro.observe(trilha);}
+  if(typeof visualViewport!=='undefined')visualViewport.addEventListener('resize',remede);
+  [300,800,1600,3000].forEach(t=>setTimeout(remede,t));
   veu.classList.add('sumiu');t0Intro=performance.now();
   if(DUR===0)fimIntro(true);
   requestAnimationFrame(frame);
