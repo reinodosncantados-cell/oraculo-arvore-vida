@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-e" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-e" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.13-f" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.13-f" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -150,7 +150,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 <div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-e</span></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · v2026.12.13-f</span></div>
 </div>
 
 
@@ -181,7 +181,7 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='2026.12.13-e';
+const VERSAO='2026.12.13-f';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v1';
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -348,7 +348,7 @@ function frame(now){
     carta.style.transformOrigin=mg.ox+'% '+mg.oy+'%';carta.style.transform=`translate(${(mg.dx*p).toFixed(1)}px,${(mg.dy*p).toFixed(1)}px) scale(${s.toFixed(3)})`;}
   else{carta.style.transformOrigin='50% 50%';carta.style.transform=`perspective(${D}px) rotateY(${(tilt.x*57.2958).toFixed(2)}deg) rotateX(${(-tilt.y*57.2958).toFixed(2)}deg)`;}
   if(modo==='intro'){const f=DUR?Math.min(1,(now-t0Intro)/DUR):1;const[u,v]=noPercurso(f);cursor.u=u;cursor.v=v;cursor.alvo=1.1;addRastro(u,v);if(f>=1)fimIntro();}
-  else if(modo==='livre'&&!baixo&&now-ultimaAcao>9000&&!reduz){const f=((now-ultimaAcao-9000)/14000)%1;const[u,v]=noPercurso(f);cursor.u=u;cursor.v=v;cursor.alvo=.55;addRastro(u,v);}
+  else if(false){const f=((now-ultimaAcao-9000)/14000)%1;const[u,v]=noPercurso(f);cursor.u=u;cursor.v=v;cursor.alvo=.55;addRastro(u,v);}
   else if(mg){cursor.u=POS[mg.i][0];cursor.v=POS[mg.i][1];cursor.alvo=1.6;}
   cursor.s+=(cursor.alvo-cursor.s)*(1-Math.exp(-dt*8));
   if(!mg){ // qual fruto está sob o dedo (ou sob a luz da abertura)
@@ -361,12 +361,12 @@ function frame(now){
   let j=1;for(let q=rastro.length-1;q>=0&&j<16;q-=2){const p=rastro[q],a=(now-p.t)/1000,s=Math.exp(-a*1.5)*.75;if(s<.02)continue;
     luz[j*4]=p.u*k;luz[j*4+1]=p.v*k;luz[j*4+2]=s;luz[j*4+3]=R*.8;j++;}
   while(rastro.length&&now-rastro[0].t>3000)rastro.shift();
-  const foco=mg?mg.i:sel.i;
-  for(let i=0;i<POS.length;i++){const alvoAp=foco>=0&&i!==foco?1:0;apaga[i]+=(alvoAp-apaga[i])*(1-Math.exp(-dt*(alvoAp>apaga[i]?7:3)));
-    const b=brilho[i],rep=rots[i].classList.contains('visitado')?.22:0;
+  const foco=mg?mg.i:sel.i,b0g=i=>brilho[i].g*1.4;
+  for(let i=0;i<POS.length;i++){const alvoAp=foco>=0?(i!==foco?1:0):(modo==='intro'?0:1-Math.min(1,b0g(i)));apaga[i]+=(alvoAp-apaga[i])*(1-Math.exp(-dt*(alvoAp>apaga[i]?7:3)));
+    const b=brilho[i],rep=0;
     if(b.alvo>rep&&now-b.t>4500)b.alvo=Math.max(rep,b.alvo-dt*.35);
     b.g+=(b.alvo-b.g)*(1-Math.exp(-dt*(b.alvo>b.g?9:2.5)));
-    const pul=1+.08*Math.sin(now/520+i),resp=reduz?.3:.26+.1*Math.sin(now/760+i*1.7); // brilho próprio, respirando
+    const pul=1+.08*Math.sin(now/520+i),resp=modo!=='intro'?0:(reduz?.3:.26+.1*Math.sin(now/760+i*1.7)); // brilho próprio, respirando
     const g=(Math.max(b.g*pul,resp)+(sel.i===i&&!mg?.35:0))*(1-.85*apaga[i]);
     const tb=(now-balanco[i].t0)/1000;let w=0;if(!reduz){if(tb<2.5)w+=.16*Math.sin(tb*11)*Math.exp(-tb*2.4);if(sel.i===i&&!mg)w+=.045*Math.sin(now/170);}
     fr[i*4]=POS[i][0]*k;fr[i*4+1]=POS[i][1]*k;fr[i*4+2]=g*(mg&&mg.i===i?1+2.5*Math.min(1,(now-mg.t0)/1400):1);fr[i*4+3]=w;}
