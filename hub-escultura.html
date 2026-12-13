@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Árvore da Vida</title>
+<meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
+<link rel="preload" as="image" href="hub-art/escultura.jpg" />
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+:root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--perg:#ece0c8;--perg-f:#c3b490;--inv:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07061a}
+body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--perg);
+  background:radial-gradient(1100px 650px at 50% -8%,#2a1a4d 0%,transparent 60%),
+    radial-gradient(900px 560px at 10% 110%,#12324a 0%,transparent 55%),
+    radial-gradient(900px 560px at 90% 112%,#3a1330 0%,transparent 55%),
+    linear-gradient(180deg,#0a0820,#140b2b);
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.estrelas{position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:radial-gradient(1.3px 1.3px at 14% 20%,#fff,transparent),radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),
+  radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),
+  radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),
+  radial-gradient(1px 1px at 22% 46%,#fff,transparent);animation:cintila 5.5s ease-in-out infinite}
+@keyframes cintila{0%,100%{opacity:.3}50%{opacity:.62}}
+
+.topo{position:fixed;left:0;right:0;top:0;z-index:5;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 8px;
+  pointer-events:none;transition:opacity .6s,transform .6s}
+.topo.oculto{opacity:0;transform:translateY(-12px)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro)}
+h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);letter-spacing:2px;color:var(--ouro-claro);
+  text-shadow:0 0 24px rgba(217,180,90,.55);margin-top:4px}
+.sub{font-style:italic;color:var(--perg-f);font-size:14px;margin-top:2px}
+
+/* cena 3D */
+.cena{position:fixed;inset:0;z-index:1;touch-action:none;cursor:grab}
+.cena canvas{display:block;width:100%;height:100%}
+.cena.arrasta{cursor:grabbing}
+.rotulos{position:fixed;inset:0;z-index:2;pointer-events:none}
+.rot{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3px;color:var(--perg);
+  background:rgba(10,8,32,.7);padding:2px 7px;border-radius:9px;text-shadow:0 1px 4px #000;border:1px solid rgba(217,180,90,.25);
+  opacity:0;transition:opacity .35s;will-change:transform}
+.rot.on{opacity:1}
+.rot.visitado{color:var(--ouro-claro);border-color:rgba(240,213,138,.55)}
+.trilha{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom));transition:opacity .45s,transform .45s;
+  background:linear-gradient(180deg,transparent,rgba(7,6,26,.85) 40%)}
+.trilha::-webkit-scrollbar{display:none}
+.trilha.oculto{opacity:0;transform:translateY(20px);pointer-events:none}
+@media (min-width:760px){.trilha{flex-wrap:wrap;justify-content:center;overflow:visible;padding-left:8%;padding-right:8%}}
+@media (min-aspect-ratio:11/10) and (min-width:980px){
+  .trilha{left:clamp(14px,4vw,64px);right:auto;bottom:auto;top:52%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;gap:8px;
+    background:none;padding:0;overflow:visible}
+  .trilha.oculto{transform:translate(-20px,-50%)}
+  .chip{text-align:left}
+}
+.chip{flex:none;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.3px;color:var(--perg);background:rgba(20,14,48,.78);
+  border:1px solid rgba(217,180,90,.35);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.credito{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom));z-index:6;text-align:center;font-size:11.5px;color:var(--perg-f);transition:opacity .45s;pointer-events:none}
+.credito a{color:var(--ouro);text-decoration:none;pointer-events:auto}
+.trilha.oculto~.credito{opacity:0}
+.trilha{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+@media (min-aspect-ratio:11/10) and (min-width:980px){.trilha{padding-bottom:0}}
+.chip b{color:var(--ouro-claro);font-weight:400;margin-right:5px}
+.chip.visitado{border-color:rgba(240,213,138,.7);color:var(--ouro-claro)}
+.chip:hover,.chip.quente{background:rgba(217,180,90,.22)}
+/* portal */
+.portal{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:min(92vw,440px);transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  transition:opacity .45s,transform .45s;text-align:center;padding:16px 16px 16px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(26,18,56,.86),rgba(12,9,32,.92));border:1px solid rgba(217,180,90,.45);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(217,180,90,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.portal.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.p-linha{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p-nav{width:42px;height:42px;border-radius:50%;border:1px solid rgba(217,180,90,.45);background:rgba(217,180,90,.08);color:var(--ouro-claro);
+  font-size:22px;line-height:1;cursor:pointer;flex:none}
+.p-nav:hover{background:rgba(217,180,90,.2)}
+.p-sig{font-size:26px;color:var(--ouro-claro);text-shadow:0 0 14px rgba(217,180,90,.8)}
+.p-nome{font-family:'Cinzel',serif;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin-top:2px}
+.p-desc{font-style:italic;color:var(--perg-f);font-size:15px;margin-top:3px}
+.p-pergunta{margin-top:12px;font-size:16px;color:var(--perg)}
+.p-acoes{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.btn{font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px;padding:11px 18px;border-radius:999px;cursor:pointer;border:1px solid rgba(217,180,90,.5);
+  background:transparent;color:var(--perg)}
+.btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 20px rgba(217,180,90,.45)}
+.p-pos{font-size:12px;color:var(--perg-f);opacity:.75;margin-top:10px;letter-spacing:.5px}
+
+.dica{position:fixed;left:0;right:0;z-index:4;text-align:center;font-size:13px;color:var(--perg-f);opacity:.9;
+  pointer-events:none;transition:opacity .6s;text-shadow:0 1px 6px #000}
+.dica.oculto{opacity:0}
+.rodape{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:5;font-size:11px;opacity:.6}
+.rodape a{color:var(--ouro);text-decoration:none}
+.veu{position:fixed;inset:0;z-index:9;background:#07061a;display:flex;align-items:center;justify-content:center;transition:opacity 1s;
+  font-family:'Cinzel',serif;color:var(--ouro);letter-spacing:4px;font-size:12px}
+.veu.sumiu{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.estrelas{animation:none}}
+</style></head>
+<body>
+<div class="estrelas"></div>
+<div class="cena" id="cena"></div>
+<div class="rotulos" id="rotulos" aria-hidden="true"></div>
+<div class="topo" id="topo">
+  <div class="eyebrow">Ecossistema espiritual</div>
+  <h1>Árvore da Vida</h1>
+  <p class="sub">Cada caminho, um fruto da mesma árvore.</p>
+</div>
+
+<div class="portal" id="portal" role="dialog" aria-labelledby="pNome">
+  <div class="p-linha">
+    <button class="p-nav" id="pAnt" aria-label="Fruto anterior">‹</button>
+    <div>
+      <div class="p-sig" id="pSig"></div>
+      <div class="p-nome" id="pNome"></div>
+      <div class="p-desc" id="pDesc"></div>
+    </div>
+    <button class="p-nav" id="pProx" aria-label="Próximo fruto">›</button>
+  </div>
+  <div class="p-pergunta">Entrar neste universo?</div>
+  <div class="p-acoes">
+    <button class="btn" id="pVoltar">Voltar à árvore</button>
+    <button class="btn ouro" id="pEntrar">Entrar</button>
+  </div>
+  <div class="p-pos" id="pPos"></div>
+</div>
+
+<nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></div>
+<div class="dica" id="dica"></div>
+<div class="rodape"><a href="hub-volume.html">árvore modelada</a> · <a href="hub-carta.html">carta em relevo</a> · <a href="hub2d.html">versão clássica</a></div>
+<div class="veu" id="veu">ÁRVORE DA VIDA</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+const FRUTOS=[
+  {nome:"Plante sua Dor",curto:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",href:"https://oraculo-arvore-vida.vercel.app/jardim.html"},
+  {nome:"Círculo da Floresta",curto:"Círculo da Floresta",sig:"🜂",desc:"Ayahuasca, rito e integração",href:"https://circulo-da-floresta.vercel.app"},
+  {nome:"Constelação Familiar",curto:"Constelação",sig:"✶",desc:"O campo sistêmico da família",href:"https://constelacao-hellinger.vercel.app"},
+  {nome:"Mesa para Constelador",curto:"Mesa",sig:"◈",desc:"A mesa de trabalho do constelador",href:"https://mesa-do-constelador.vercel.app"},
+  {nome:"Ervas e Cristais",curto:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",href:"https://ervas-e-cristais.vercel.app"},
+  {nome:"Oráculo da Árvore",curto:"Oráculo",sig:"☉",desc:"Tarô e Cabala, porta a porta",href:"https://oraculo-arvore-vida.vercel.app/"},
+  {nome:"Tapeçaria Divina",curto:"Tapeçaria",sig:"✦",desc:"As tradições entrelaçadas",href:"https://tapecaria-divina.vercel.app"},
+  {nome:"Gira de Luz",curto:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",href:"https://gira-de-luz.vercel.app"},
+  {nome:"Luz da Razão",curto:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",href:"https://luz-da-razao.vercel.app"},
+  {nome:"Animais do Poder",curto:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",href:"https://animais-do-poder.vercel.app"},
+  {nome:"Baralho Vivo",curto:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
+  {nome:"Diário de Sonhos e Sinais",curto:"Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
+  {nome:"Mensagem do Dia",curto:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
+  {nome:"Caminho Espiritual",curto:"Caminho",sig:"⟡",desc:"Trilhas guiadas pelos apps",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
+  {nome:"Livros",curto:"Livros",sig:"❂",desc:"Os livros do autor",href:"https://linktr.ee/thiagocrodrigues.livros"}
+];
+// Árvore da Vida esculpida a partir da pintura: a árvore recortada do quadro ganha volume nos dois lados;
+// os frutos ficam sobre os frutos pintados e o fio de luz sobe da semente à copa.
+const FOV=40, TANH=Math.tan(FOV*Math.PI/360), RFRUTO=.3;
+const COPA={y:5.6,r:3.4,ry:2.4};
+const PASSO=2*Math.PI*2.2/(FRUTOS.length-1);          // ângulo entre um fruto e o seguinte (a espiral dá pouco mais de duas voltas)
+const A0=-0.35;                          // ângulo do primeiro fruto
+const CENTRO_Y=4.7, ALVO_Y=4.0;
+
+const VKEY='arvore_visitados_v1';
+const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
+const marcaVis=h=>{try{const v=getVis();if(v.indexOf(h)<0){v.push(h);localStorage.setItem(VKEY,JSON.stringify(v));}}catch(e){}};
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),portal=$('portal'),trilha=$('trilha');
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+// ângulo a: a câmera com yaw = a fica de frente para o ponto
+const Pa=(a,r,y)=>V(Math.sin(a)*r,y,Math.cos(a)*r);
+const celular=Math.min(innerWidth,innerHeight)<600;
+
+// sorteio com semente, para a árvore sair sempre igual
+let semente=20261212;const rnd=()=>{semente|=0;semente=semente+0x6D2B79F5|0;let t=Math.imul(semente^semente>>>15,1|semente);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const entre=(a,b)=>a+(b-a)*rnd();
+
+// ---------- WebGL ----------
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}
+catch(e){location.replace('hub2d.html');throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+cena.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0d0b2a,.008);
+const camera=new THREE.PerspectiveCamera(FOV,1,.1,400);
+
+// ---------- texturas pintadas ----------
+function tela(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function radial(stops){return tela(128,128,(g)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);stops.forEach(([p,c])=>gr.addColorStop(p,c));g.fillStyle=gr;g.fillRect(0,0,128,128);});}
+const TX_BRILHO=radial([[0,'rgba(255,251,232,1)'],[.12,'rgba(255,240,200,.9)'],[.35,'rgba(240,213,138,.4)'],[1,'rgba(240,213,138,0)']]);
+const TX_LUZ=radial([[0,'rgba(255,250,235,1)'],[.25,'rgba(255,238,190,.55)'],[.55,'rgba(255,220,150,.16)'],[1,'rgba(255,220,150,0)']]);
+const TX_PONTO=radial([[0,'rgba(255,255,255,1)'],[.3,'rgba(255,255,255,.6)'],[1,'rgba(255,255,255,0)']]);
+const TX_ANEL=tela(128,128,(g)=>{g.strokeStyle='rgba(255,240,200,1)';g.lineWidth=5;g.shadowColor='rgba(240,213,138,1)';g.shadowBlur=14;g.beginPath();g.arc(64,64,46,0,7);g.stroke();});
+// casca dourada com arabescos, como na pintura
+const TX_CASCA=tela(256,512,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#6e4a1c');gr.addColorStop(.5,'#a77a32');gr.addColorStop(1,'#6e4a1c');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<60;i++){const x=rnd()*w;g.strokeStyle=rnd()<.55?`rgba(50,30,10,${.25+rnd()*.35})`:`rgba(250,215,130,${.15+rnd()*.25})`;g.lineWidth=1+rnd()*3;
+    g.beginPath();g.moveTo(x,0);for(let y=0;y<=h;y+=16)g.lineTo(x+Math.sin(y*.03+i)*5,y);g.stroke();}
+  // espirais de filigrana
+  g.lineCap='round';
+  for(let k=0;k<26;k++){const cx=rnd()*w,cy=rnd()*h,r0=8+rnd()*22,dir=rnd()<.5?1:-1;
+    g.strokeStyle=`rgba(255,226,150,${.45+rnd()*.35})`;g.lineWidth=1.6+rnd()*1.6;g.beginPath();
+    for(let a=0;a<Math.PI*3.2;a+=.12){const r=r0*(1-a/(Math.PI*3.6));const x=cx+Math.cos(a*dir)*r,y=cy+Math.sin(a*dir)*r;a?g.lineTo(x,y):g.moveTo(x,y);}
+    g.stroke();g.lineWidth=1.2;g.beginPath();g.moveTo(cx+r0,cy);g.bezierCurveTo(cx+r0+10,cy+20,cx+r0-6,cy+40,cx+r0+4,cy+60);g.stroke();}
+});
+TX_CASCA.wrapS=TX_CASCA.wrapT=THREE.RepeatWrapping;
+// folha de joia: contorno escuro, nervura clara, brilho no centro
+const TX_FOLHA=tela(128,192,(g,w,h)=>{
+  const forma=()=>{g.beginPath();g.moveTo(w/2,h-6);g.bezierCurveTo(4,h*.62,w*.14,h*.14,w/2,4);g.bezierCurveTo(w*.86,h*.14,w-4,h*.62,w/2,h-6);};
+  const gr=g.createRadialGradient(w*.45,h*.45,4,w/2,h/2,w*.7);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#e6e6e6');gr.addColorStop(1,'#a8a8a8');
+  forma();g.fillStyle=gr;g.fill();g.lineWidth=5;g.strokeStyle='rgba(35,22,8,.9)';g.stroke();
+  g.strokeStyle='rgba(255,236,170,.95)';g.lineWidth=3;g.beginPath();g.moveTo(w/2,h-10);g.quadraticCurveTo(w/2+4,h/2,w/2,12);g.stroke();
+  g.lineWidth=1.6;g.strokeStyle='rgba(255,236,170,.7)';for(let k=1;k<6;k++){const y=h-16-k*26;g.beginPath();g.moveTo(w/2,y);g.quadraticCurveTo(w/2-14,y-10,w/2-26,y-20);g.moveTo(w/2,y);g.quadraticCurveTo(w/2+14,y-10,w/2+26,y-20);g.stroke();}
+});
+// florzinha de cinco pétalas
+const TX_FLOR=tela(128,128,(g)=>{g.translate(64,64);
+  for(let k=0;k<5;k++){g.save();g.rotate(k*Math.PI*2/5);const gr=g.createLinearGradient(0,0,0,-56);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d4d4d4');
+    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-26,-20,-20,-58,0,-58);g.bezierCurveTo(20,-58,26,-20,0,0);g.fillStyle=gr;g.fill();g.lineWidth=3;g.strokeStyle='rgba(40,20,20,.85)';g.stroke();g.restore();}
+  g.beginPath();g.arc(0,0,12,0,7);g.fillStyle='#ffd45a';g.fill();g.lineWidth=2.5;g.strokeStyle='#5a3a08';g.stroke();});
+// raios de luz que saem de trás da copa
+const TX_RAIOS=tela(512,512,(g,w,h)=>{g.translate(w/2,h*.95);g.globalCompositeOperation='lighter';
+  for(let k=0;k<26;k++){const a=-Math.PI/2+(rnd()-.5)*2.3,l=h*(.55+rnd()*.4),lg=.025+rnd()*.05;
+    const gr=g.createLinearGradient(0,0,Math.cos(a)*l,Math.sin(a)*l);gr.addColorStop(0,'rgba(255,236,180,.5)');gr.addColorStop(.35,'rgba(255,226,150,.22)');gr.addColorStop(1,'rgba(255,226,150,0)');
+    g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a-lg)*l,Math.sin(a-lg)*l);g.lineTo(Math.cos(a+lg)*l,Math.sin(a+lg)*l);g.closePath();g.fill();}
+  const gr=g.createRadialGradient(0,0,0,0,0,h*.4);gr.addColorStop(0,'rgba(255,240,200,.55)');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(-w/2,-h,w,h*1.05);});
+// céu: nebulosa violeta e azul
+const TX_CEU=tela(1024,512,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#04051a');gr.addColorStop(.45,'#0b0f33');gr.addColorStop(.62,'#11123a');gr.addColorStop(1,'#050414');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  const cores=['rgba(110,50,150,','rgba(150,40,110,','rgba(40,80,170,','rgba(60,40,140,','rgba(190,90,120,'];
+  for(let k=0;k<70;k++){const x=rnd()*w,y=h*(.18+rnd()*.5),r=30+rnd()*110,c=cores[(rnd()*cores.length)|0];
+    for(const dx of[0,-w,w]){const rg=g.createRadialGradient(x+dx,y,0,x+dx,y,r);rg.addColorStop(0,c+(.05+rnd()*.08)+')');rg.addColorStop(1,c+'0)');g.fillStyle=rg;g.beginPath();g.arc(x+dx,y,r,0,7);g.fill();}}
+});
+TX_CEU.generateMipmaps=false;TX_CEU.minFilter=THREE.LinearFilter;
+// terra escura do monte de raízes
+const TX_TERRA=tela(256,256,(g,w)=>{g.fillStyle='#24170e';g.fillRect(0,0,w,w);
+  for(let k=0;k<2500;k++){const b=rnd();g.fillStyle=b<.5?`rgba(10,6,3,${.3+rnd()*.4})`:`rgba(120,85,50,${.15+rnd()*.25})`;g.fillRect(rnd()*w,rnd()*w,1+rnd()*2,1+rnd()*2);}});
+TX_TERRA.wrapS=TX_TERRA.wrapT=THREE.RepeatWrapping;TX_TERRA.repeat.set(5,5);
+function texGlifo(s){return tela(128,128,(g)=>{g.font='bold 80px "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='rgba(150,100,30,.85)';g.fillText(s,64,68);});}
+const redondo=m=>{m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_particle_fragment>','{float d=length(gl_PointCoord-.5)*2.;float a=clamp(1.-d,0.,1.);diffuseColor.a*=a*a;}');};return m;};
+const aditivo=(map,op=1,cor=0xffffff)=>new THREE.SpriteMaterial({map,transparent:true,opacity:op,color:cor,blending:THREE.AdditiveBlending,depthWrite:false});
+
+// ---------- luz ----------
+scene.add(new THREE.HemisphereLight(0xa8b4ff,0x3a2412,1.25));
+const sol=new THREE.DirectionalLight(0xffe2a8,2.6);sol.position.set(5,10,8);scene.add(sol);
+const contra=new THREE.DirectionalLight(0x9d8cff,1.1);contra.position.set(-7,6,-8);scene.add(contra);
+const sol2=new THREE.DirectionalLight(0xffe2a8,1.6);sol2.position.set(-5,9,-8);scene.add(sol2);
+const luzCoracao=new THREE.PointLight(0xffd88a,14,11,1.4);luzCoracao.position.set(0,CENTRO_Y,0);scene.add(luzCoracao);
+
+// ---------- céu ----------
+const ceu=new THREE.Mesh(new THREE.SphereGeometry(160,48,24),new THREE.MeshBasicMaterial({map:TX_CEU,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));
+ceu.renderOrder=-10;scene.add(ceu);
+function estrelas(n,r0,r1,tam,op){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const u=rnd()*2-1,a=rnd()*Math.PI*2,r=r0+rnd()*(r1-r0),s=Math.sqrt(1-u*u);p[i*3]=Math.cos(a)*s*r;p[i*3+1]=Math.abs(u)*r*.9+2;p[i*3+2]=Math.sin(a)*s*r;}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const m=redondo(new THREE.PointsMaterial({size:tam,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending,color:0xfff3d6,fog:false}));
+  return new THREE.Points(g,m);}
+scene.add(estrelas(500,45,90,.32,.9));scene.add(estrelas(150,18,40,.12,.6));
+
+// ---------- a árvore da pintura, esculpida dos dois lados ----------
+const N=FRUTOS.length;
+const S=9.4/1220, CX0=100, CY0=440, CW=880, CH=1220, ZMAX=1.75, BASEY=-.62;
+const PX=(x,y)=>[(x-540)*S,(CY0+CH-y)*S+BASEY];
+const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777]];
+const CENTRO=[540,820], BASE=[540,1330];
+const frutoPos=[],frutoAng=[];
+let fio,fioGlow,cam,TF=[],angWay=[],cometa,rastro=[],coracao,raios;const fr=[];
+const MR=4.2,MY=.2,MB=-1.02;
+const chaoY=r=>MB+MY*Math.sqrt(Math.max(0,MR*MR-r*r));
+const carrega=src=>new Promise((ok,erro)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=erro;im.src=src;});
+let zAt=()=>0;
+async function monta(){
+  const [arte,masc,prof]=await Promise.all([carrega('hub-art/escultura.jpg'),carrega('hub-art/escultura_mascara.png'),carrega('hub-art/escultura_prof.png')]);
+  const c=document.createElement('canvas');c.width=prof.width;c.height=prof.height;const cx=c.getContext('2d');cx.drawImage(prof,0,0);
+  const px=cx.getImageData(0,0,c.width,c.height).data,PW=c.width,PH=c.height;
+  const amostra=(u,v)=>{const x=Math.min(PW-1.001,Math.max(0,u*(PW-1))),y=Math.min(PH-1.001,Math.max(0,v*(PH-1)));
+    const x0=x|0,y0=y|0,fx=x-x0,fy=y-y0,a=(i,j)=>px[(j*PW+i)*4];
+    return ((a(x0,y0)*(1-fx)+a(x0+1,y0)*fx)*(1-fy)+(a(x0,y0+1)*(1-fx)+a(x0+1,y0+1)*fx)*fy)/255;};
+  const zuv=(u,v)=>Math.max(0,amostra(u,v)*ZMAX-.035);
+  zAt=(x,y)=>zuv((x-CX0)/CW,(y-CY0)/CH);
+  const SX=celular?170:240,SY=Math.round(SX*CH/CW);
+  const geo=new THREE.PlaneGeometry(CW*S,CH*S,SX,SY);geo.translate(0,CH*S/2+BASEY,0);
+  const pos=geo.attributes.position,uv=geo.attributes.uv;
+  for(let i=0;i<pos.count;i++)pos.setZ(i,zuv(uv.getX(i),1-uv.getY(i)));
+  geo.computeVertexNormals();
+  const tex=im=>{const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t;};
+  const tCor=tex(arte),tMasc=new THREE.Texture(masc);tMasc.needsUpdate=true;
+  const mat=k=>new THREE.MeshStandardMaterial({map:tCor,alphaMap:tMasc,alphaTest:.5,emissiveMap:tCor,emissive:0xffffff,emissiveIntensity:k,roughness:.55,metalness:.3});
+  const frente=new THREE.Mesh(geo,mat(.55));scene.add(frente);
+  const verso=new THREE.Mesh(geo,mat(.42));verso.scale.z=-1;scene.add(verso);
+
+  // monte de terra escura e um halo dourado embaixo
+  const monte=new THREE.Mesh(new THREE.SphereGeometry(MR,56,14,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({map:TX_TERRA,color:0xb08a68,roughness:.95,metalness:0,emissive:0x1a0f06}));
+  monte.scale.y=MY;monte.position.y=MB;scene.add(monte);
+  const halo=new THREE.Sprite(aditivo(TX_LUZ,.28,0xffd690));halo.scale.set(13,3.2,1);halo.position.set(0,-.5,0);scene.add(halo);
+  raios=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_RAIOS,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  raios.scale.set(13,13,1);raios.position.set(0,COPA.y+5.2,-1.2);raios.renderOrder=-1;scene.add(raios);
+
+  // frutos: esferas de luz sobre os frutos pintados
+  const matF=new THREE.MeshStandardMaterial({color:0xfff0c8,emissive:0xffd890,emissiveIntensity:.62,metalness:.15,roughness:.3});
+  const geoF=new THREE.SphereGeometry(RFRUTO,32,22);
+  POS.forEach(([x,y],i)=>{
+    const[wx,wy]=PX(x,y);const p=V(wx,Math.max(wy,i===0?chaoY(Math.abs(wx))+.32:-9),zAt(x,y)+RFRUTO*.45);
+    frutoPos.push(p);frutoAng.push(THREE.MathUtils.clamp(wx*.07,-.3,.3));
+    const esf=new THREE.Mesh(geoF,matF);esf.position.copy(p);scene.add(esf);
+    const brilho=new THREE.Sprite(aditivo(TX_LUZ,.55,0xfff0c8));brilho.scale.set(2,2,1);brilho.position.copy(p);brilho.renderOrder=2;
+    const glifo=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlifo(FRUTOS[i].sig),transparent:true,depthWrite:false,opacity:.8}));glifo.scale.set(.42,.42,1);glifo.renderOrder=4;
+    const anel=new THREE.Sprite(aditivo(TX_ANEL,0));anel.scale.set(.95,.95,1);anel.renderOrder=5;
+    scene.add(brilho,glifo,anel);fr.push({esf,brilho,glifo,anel,pos:p,aceso:0});
+  });
+  const[ccx,ccy]=PX(...CENTRO);const pc=V(ccx,ccy,zAt(...CENTRO)+.35);
+  coracao=new THREE.Sprite(aditivo(TX_BRILHO,.8));coracao.scale.set(2.6,2.6,1);coracao.position.copy(pc);scene.add(coracao);
+  luzCoracao.position.copy(pc).add(V(0,0,.8));
+
+  // percurso de luz: da semente, pelo tronco, seis frutos de baixo, o coração e os oito de cima
+  const NB=N-8,[bx,by]=PX(...BASE);
+  const way=[frutoPos[0],V(bx,by,zAt(...BASE)+.45),...frutoPos.slice(1,NB),pc,...frutoPos.slice(NB)];
+  cam=curva(...way);TF=frutoPos.map((_,i)=>(i===0?0:i<NB?i+1:i+2)/(way.length-1));
+  angWay=way.map(p=>THREE.MathUtils.clamp(p.x*.13,-.42,.42));
+  const SEG=900;
+  fio=new THREE.Mesh(new THREE.TubeGeometry(cam,SEG,.02,6,false),new THREE.MeshBasicMaterial({color:0xf6dc96,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  fioGlow=new THREE.Mesh(new THREE.TubeGeometry(cam,SEG,.07,6,false),new THREE.MeshBasicMaterial({color:0xd9b45a,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  fio.renderOrder=fioGlow.renderOrder=1;scene.add(fioGlow,fio);
+  cometa=new THREE.Sprite(aditivo(TX_BRILHO,1));cometa.scale.set(1,1,1);cometa.renderOrder=6;scene.add(cometa);
+  for(let i=0;i<9;i++){const s2=new THREE.Sprite(aditivo(TX_BRILHO,.5*(1-i/9)));const k=.7*(1-i/11);s2.scale.set(k,k,1);s2.renderOrder=6;scene.add(s2);rastro.push(s2);}
+}
+const curva=(...pts)=>new THREE.CatmullRomCurve3(pts,false,'centripetal');
+function revela(f){const n=Math.round(900*Math.max(0,Math.min(1,f)))*6*6;fio.geometry.setDrawRange(0,n);fioGlow.geometry.setDrawRange(0,n);}
+function angEm(t){const x=t*(angWay.length-1),i=Math.min(angWay.length-2,Math.floor(x));return angWay[i]+(angWay[i+1]-angWay[i])*(x-i);}
+
+
+// poeira dourada girando na copa
+const NP=reduz?0:(celular?160:260),poeira=new THREE.BufferGeometry(),pp=new Float32Array(NP*3),pv=[];
+for(let i=0;i<NP;i++){const a=rnd()*6.3,r=entre(.5,4.6);pp[i*3]=Math.sin(a)*r;pp[i*3+1]=entre(-.1,8.5);pp[i*3+2]=Math.cos(a)*r;pv.push(entre(.05,.16));}
+poeira.setAttribute('position',new THREE.BufferAttribute(pp,3));
+scene.add(new THREE.Points(poeira,redondo(new THREE.PointsMaterial({size:.07,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,color:0xf0d58a}))));
+
+// ---------- rótulos e trilha ----------
+const vis=getVis();
+const rots=FRUTOS.map((f,i)=>{const r=document.createElement('div');r.className='rot'+(vis.includes(f.href)?' visitado':'');r.textContent=f.curto;rotulos.appendChild(r);return r;});
+const chips=FRUTOS.map((f,i)=>{const b=document.createElement('button');b.className='chip'+(vis.includes(f.href)?' visitado':'');
+  const s=document.createElement('b');s.textContent=f.sig;b.append(s,document.createTextNode(f.curto));b.onclick=()=>focar(i);
+  b.onmouseenter=()=>quente=i;b.onmouseleave=()=>quente=-1;trilha.appendChild(b);return b;});
+let LW=[],LH=18,quente=-1;
+const mede=()=>{LW=rots.map(r=>r.offsetWidth);LH=rots[0].offsetHeight||18;};
+
+// ---------- câmera ----------
+let VW=1,VH=1,TOP=110,BOT=70,ESQ=0,DFIT=30;
+const novo=()=>({t:V(0,ALVO_Y,0),d:30,yaw:0,pitch:.12,sh:0,ex:0});
+const cur=novo(),alvo=novo();
+let voo=null;
+const embrulha=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI;};
+const perto=(a,ref)=>ref+embrulha(a-ref);
+function medidas(){
+  VW=innerWidth;VH=innerHeight;renderer.setSize(VW,VH,false);camera.aspect=VW/VH;
+  TOP=topo.offsetHeight+6;const rt=trilha.getBoundingClientRect();
+  const lado=rt.width>0&&rt.right<VW*.45&&rt.height<VH*.9&&rt.top>TOP-40&&rt.top<VH*.5;
+  ESQ=lado?rt.right+10:0;BOT=lado?26:((rt.top>VH*.55)?Math.max(24,VH-rt.top+8):26);
+  const disp=Math.max(200,VH-TOP-BOT),larg=Math.max(260,VW-ESQ),asp=larg/VH;
+  const vh=Math.max(10.2*VH/disp,8.6/asp);
+  DFIT=vh/(2*TANH)+3.6;dica.style.bottom=(BOT+4)+'px';mede();
+}
+const shVisao=()=>(TOP-BOT)/2;
+const visao=()=>({t:V(0,ALVO_Y,0),d:DFIT,yaw:alvo.yaw,pitch:.12,sh:shVisao(),ex:ESQ/2});
+function visaoFruto(i){
+  const p=fr[i].pos,ph=portal.offsetHeight||230,util=VH-ph-30;
+  const vh=Math.max(5.4*VH/Math.max(220,util),4.6/camera.aspect),d=vh/(2*TANH)+1.2;
+  const t=V(0,p.y,0).lerp(p,.78);
+  return{t,d,yaw:frutoAng[i]+(i%2?.18:-.18),pitch:.14+(p.y<COPA.y?.05:-.02),sh:-(ph+30)/2+6,ex:0};
+}
+const copia=o=>({t:o.t.clone(),d:o.d,yaw:o.yaw,pitch:o.pitch,sh:o.sh,ex:o.ex||0});
+function aplica(o){const y=perto(o.yaw,cur.yaw);Object.assign(alvo,copia(o));alvo.yaw=y;}
+function voar(para,dur=1300,ti=null,tj=null,bump=.15){const p=copia(para);p.yaw=perto(p.yaw,cur.yaw);
+  voo={de:copia(cur),para:p,t0:performance.now(),dur:reduz?1:dur,ti,tj,bump};Object.assign(alvo,copia(p));}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+function posCamera(o,extraYaw=0,extraPitch=0){
+  const y=o.yaw+extraYaw,pi=o.pitch+extraPitch;
+  camera.position.set(o.t.x+Math.sin(y)*Math.cos(pi)*o.d,o.t.y+Math.sin(pi)*o.d,o.t.z+Math.cos(y)*Math.cos(pi)*o.d);
+  camera.lookAt(o.t);camera.setViewOffset(VW,VH,-o.ex,-o.sh,VW,VH);camera.updateProjectionMatrix();
+}
+
+// ---------- estados ----------
+let modo='intro',foco=-1,t0=0,parado=0;
+const DUR=reduz?0:11000;
+function focar(i){
+  if(modo==='intro')fimIntro(true);
+  const vindo=foco;modo='foco';foco=i;
+  topo.classList.add('oculto');trilha.classList.add('oculto');dica.classList.add('oculto');
+  const f=FRUTOS[i];$('pSig').textContent=f.sig;$('pNome').textContent=f.nome;$('pDesc').textContent=f.desc;
+  $('pPos').textContent=`Fruto ${i+1} de ${FRUTOS.length}`;portal.classList.add('on');
+  requestAnimationFrame(()=>{const v=visaoFruto(i);
+    if(vindo>=0&&Math.abs(vindo-i)<=2)voar(v,1600,TF[vindo],TF[i],.1);   // segue o fio de luz à volta da árvore
+    else voar(v,1700,null,null,.2);});
+}
+function voltar(){modo='livre';foco=-1;parado=performance.now();portal.classList.remove('on');topo.classList.remove('oculto');trilha.classList.remove('oculto');voar(visao(),1500,null,null,.05);}
+const passo=d=>focar((foco+d+FRUTOS.length)%FRUTOS.length);
+$('pAnt').onclick=()=>passo(-1);$('pProx').onclick=()=>passo(1);$('pVoltar').onclick=voltar;
+$('pEntrar').onclick=()=>{const f=FRUTOS[foco];if(!f)return;marcaVis(f.href);rots[foco].classList.add('visitado');chips[foco].classList.add('visitado');window.open(f.href,'_blank','noopener');};
+addEventListener('keydown',e=>{if(modo==='foco'){if(e.key==='ArrowRight')passo(1);else if(e.key==='ArrowLeft')passo(-1);else if(e.key==='Escape')voltar();}
+  else if(modo==='intro')fimIntro();
+  else if(e.key==='ArrowRight'){alvo.yaw-=.4;parado=performance.now();}else if(e.key==='ArrowLeft'){alvo.yaw+=.4;parado=performance.now();}});
+let sx0=null;portal.addEventListener('touchstart',e=>{sx0=e.touches[0].clientX;},{passive:true});
+portal.addEventListener('touchend',e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>50)passo(dx<0?1:-1);},{passive:true});
+
+function fimIntro(rapido){
+  if(modo!=='intro')return;modo='livre';parado=performance.now();revela(1);cometa.visible=false;rastro.forEach(s=>s.visible=false);
+  topo.classList.remove('oculto');trilha.classList.remove('oculto');
+  requestAnimationFrame(()=>{medidas();const v=visao();v.yaw=cur.yaw;if(!rapido)voar(v,1400,null,null,0);else aplica(v);});
+  dica.textContent='Arraste para dar a volta na árvore · toque num fruto';dica.classList.remove('oculto');
+  setTimeout(()=>{if(modo==='livre')dica.classList.add('oculto');},7000);
+}
+
+// ---------- toque, arraste e zoom ----------
+const toques=new Map();let arrastou=false,pinca=0,px0=0,py0=0,vel=0;
+const ray=new THREE.Raycaster(),tmp=new THREE.Vector3(),plano=new THREE.Plane();
+cena.addEventListener('pointerdown',e=>{toques.set(e.pointerId,e);cena.setPointerCapture(e.pointerId);arrastou=false;px0=e.clientX;py0=e.clientY;vel=0;cena.classList.add('arrasta');});
+cena.addEventListener('pointermove',e=>{if(!toques.has(e.pointerId))return;const ant=toques.get(e.pointerId);toques.set(e.pointerId,e);
+  if(toques.size===2){const[a,b]=[...toques.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+    if(pinca)zoom(pinca/d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);pinca=d;arrastou=true;return;}
+  const dx=e.clientX-ant.clientX,dy=e.clientY-ant.clientY;
+  if(!arrastou&&Math.hypot(e.clientX-px0,e.clientY-py0)<7)return;arrastou=true;
+  if(modo==='intro')return;
+  if(modo==='foco'){alvo.yaw-=dx*.004;alvo.pitch=THREE.MathUtils.clamp(alvo.pitch+dy*.003,-.1,.6);return;}
+  vel=-dx*.0068;alvo.yaw+=vel;alvo.pitch=THREE.MathUtils.clamp(alvo.pitch+dy*.004,-.12,.78);parado=performance.now();});
+function solta(e){if(!toques.has(e.pointerId))return;toques.delete(e.pointerId);if(toques.size<2)pinca=0;
+  if(toques.size===0){cena.classList.remove('arrasta');parado=performance.now();if(!arrastou)toca(e.clientX,e.clientY);}}
+cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',e=>{toques.delete(e.pointerId);pinca=0;cena.classList.remove('arrasta');});
+cena.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012),e.clientX,e.clientY);},{passive:false});
+function zoom(f,sx,sy){
+  if(modo==='intro')return;if(modo==='foco'){if(f>1.02)voltar();return;}
+  parado=performance.now();
+  const d0=alvo.d,d1=THREE.MathUtils.clamp(d0*f,DFIT*.36,DFIT*1.1);if(d1===d0)return;
+  // aproxima na direção do ponto tocado, num plano vertical que passa pelo eixo da árvore
+  const dir=V(Math.sin(cur.yaw),0,Math.cos(cur.yaw));plano.setFromNormalAndCoplanarPoint(dir,V(0,0,0));
+  ray.setFromCamera(new THREE.Vector2(sx/VW*2-1,-(sy/VH)*2+1),camera);
+  if(ray.ray.intersectPlane(plano,tmp)&&d1<d0){alvo.t.y+=(tmp.y-alvo.t.y)*(1-d1/d0);}
+  alvo.d=d1;if(d1>DFIT*.95)alvo.t.set(0,ALVO_Y,0);
+  alvo.t.y=THREE.MathUtils.clamp(alvo.t.y,.6,7.8);alvo.t.x=alvo.t.z=0;
+}
+const proj=new THREE.Vector3();
+function telaDe(p){proj.copy(p).project(camera);return[(proj.x+1)/2*VW,(1-proj.y)/2*VH,proj.z];}
+function raioPx(p){const dist=camera.position.distanceTo(p);return RFRUTO/(dist*TANH)*VH/2;}
+// o fruto está do lado da árvore que a câmera vê?
+function deFrente(i){const a=frutoAng[i],cx=camera.position.x,cz=camera.position.z,l=Math.hypot(cx,cz)||1;return (Math.sin(a)*cx+Math.cos(a)*cz)/l;}
+function toca(x,y){
+  if(modo==='intro'){fimIntro();return;}
+  let best=-1,bd=1e9;fr.forEach((f,i)=>{const[sx,sy]=telaDe(f.pos);const d=Math.hypot(sx-x,sy-y),lim=Math.max(24,raioPx(f.pos)*1.5);
+    const custo=d+(deFrente(i)<-.1?400:0)+camera.position.distanceTo(f.pos)*2;if(d<lim&&custo<bd){bd=custo;best=i;}});
+  if(best>=0){focar(best);return;}
+  if(modo==='foco')voltar();
+}
+
+// ---------- rótulos: só os frutos do lado visível, sem se cobrirem ----------
+function rotula(){
+  const mostra=modo==='livre'&&!voo;const cx=[];
+  const ordem=fr.map((f,i)=>i).sort((a,b)=>deFrente(b)-deFrente(a));
+  fr.forEach((f,i)=>rots[i]._on=false);
+  for(const i of ordem){
+    const f=fr[i],r=rots[i];let on=false;
+    const frente=deFrente(i);
+    if((modo==='intro'&&f.aceso>.35&&frente>-.2)||(mostra&&frente>.05)){
+      const[sx,sy]=telaDe(f.pos),rp=raioPx(f.pos),w=LW[i]||80,h=LH;
+      const lado=sx<VW/2+ESQ/2?.75:.25;
+      for(const[ax,yy]of[[.5,sy+rp+3],[.5,sy-rp-h-3],[lado,sy-h/2-rp*1.1]]){const x=ax===.5?sx-w/2:(lado>.5?sx-rp-6-w:sx+rp+6),box=[x-3,yy-2,x+w+3,yy+h+2];
+        if(box[0]<ESQ+2||box[2]>VW-2||box[1]<TOP-6||box[3]>VH-BOT)continue;
+        if(cx.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3])))continue;
+        if(fr.some((g,j)=>{if(j===i||deFrente(j)<0)return false;const[gx,gy]=telaDe(g.pos),gr=raioPx(g.pos)*.9;return gx+gr>box[0]&&gx-gr<box[2]&&gy+gr>box[1]&&gy-gr<box[3];}))continue;
+        cx.push(box);r.style.transform=`translate(${x.toFixed(1)}px,${yy.toFixed(1)}px)`;on=true;break;}
+    }
+    r.classList.toggle('on',on);
+  }
+}
+
+// ---------- quadro a quadro ----------
+let tUlt=performance.now();const paraCam=new THREE.Vector3();
+function frame(now){
+  const dt=Math.min(.05,(now-tUlt)/1000);tUlt=now;const s=now/1000;
+  let swayP=reduz?0:Math.sin(s/6.3)*.02;
+  if(modo==='intro'){
+    const p=Math.min(1,(now-t0)/DUR);
+    // 0–.1: a árvore inteira; .1–.86: a câmera dá a volta acompanhando o cometa que sobe fruto a fruto; .86–1: recua
+    const pa=THREE.MathUtils.smoothstep(p,.04,.14),pb=Math.max(0,Math.min(1,(p-.1)/.76)),pc=ease(Math.max(0,(p-.86)/.14));
+    const tc=ease(pb),q=cam.getPoint(tc);
+    revela(tc);cometa.visible=p>.08&&p<.9;cometa.position.copy(q);
+    rastro.forEach((r,k)=>{r.visible=cometa.visible;r.position.copy(cam.getPoint(Math.max(0,tc-(k+1)*.005)));});
+    TF.forEach((tf,i)=>{if(tc>=tf-.003&&fr[i].aceso===0)fr[i].aceso=1;});
+    const longe=visao(),w=pa*(1-pc),ang=angEm(tc);
+    const o={t:longe.t.clone().lerp(V(0,q.y,0),w),d:THREE.MathUtils.lerp(longe.d*1.05,Math.max(DFIT*.64,11.5),w),
+      yaw:THREE.MathUtils.lerp(angEm(0),ang,pa)+(pc>0?0:0),pitch:THREE.MathUtils.lerp(.12,.2,w),sh:THREE.MathUtils.lerp(longe.sh,0,w),ex:THREE.MathUtils.lerp(longe.ex,0,w)};
+    Object.assign(cur,copia(o));alvo.yaw=cur.yaw;swayP=0;
+    if(p>=1)fimIntro(true);
+  }else if(voo){
+    const p=Math.min(1,(now-voo.t0)/voo.dur),e=ease(p),a=voo.de,b=voo.para;
+    if(voo.ti!=null){const tt=THREE.MathUtils.lerp(voo.ti,voo.tj,e),q=cam.getPoint(tt);
+      cur.t.copy(a.t.clone().lerp(b.t,e)).lerp(q,Math.sin(Math.PI*e)*.6);
+      cometa.visible=p<.97;cometa.position.copy(q);rastro.forEach((r,k)=>{r.visible=cometa.visible;r.position.copy(cam.getPoint(THREE.MathUtils.clamp(tt-(k+1)*.004*Math.sign(voo.tj-voo.ti),0,1)));});}
+    else cur.t.copy(a.t).lerp(b.t,e);
+    cur.d=THREE.MathUtils.lerp(a.d,b.d,e)*(1+voo.bump*Math.sin(Math.PI*e));
+    cur.yaw=THREE.MathUtils.lerp(a.yaw,b.yaw,e);cur.pitch=THREE.MathUtils.lerp(a.pitch,b.pitch,e);cur.sh=THREE.MathUtils.lerp(a.sh,b.sh,e);cur.ex=THREE.MathUtils.lerp(a.ex,b.ex,e);
+    if(p>=1){voo=null;cometa.visible=false;rastro.forEach(r=>r.visible=false);}
+  }else{
+    // depois de um tempo parada, a árvore volta a girar devagar; o arraste solto continua com inércia
+    if(!toques.size){if(Math.abs(vel)>1e-4){alvo.yaw+=vel;vel*=Math.pow(.05,dt);}
+      if(modo==='livre'&&!reduz&&now-parado>4000){const base=Math.round(alvo.yaw/(2*Math.PI))*2*Math.PI,osc=base+.5*Math.sin((now-parado-4000)/1000*.3);alvo.yaw+=(osc-alvo.yaw)*Math.min(1,dt*.7);}}
+    const k=1-Math.exp(-dt*5);cur.t.lerp(alvo.t,k);cur.d+=(alvo.d-cur.d)*k;cur.yaw+=(alvo.yaw-cur.yaw)*k;cur.pitch+=(alvo.pitch-cur.pitch)*k;cur.sh+=(alvo.sh-cur.sh)*k;cur.ex+=(alvo.ex-cur.ex)*k;
+    if(modo==='livre'&&!toques.size&&now-parado>2500)alvo.pitch+=(.12-alvo.pitch)*Math.min(1,dt*.6);
+  }
+  posCamera(cur,0,swayP);
+  // frutos: respiram, acendem; símbolo e anel ficam à frente da esfera, voltados para a câmera
+  fr.forEach((f,i)=>{
+    f.aceso=Math.max(0,f.aceso-dt*.5);
+    const quer=(i===foco?1:0)+(i===quente?.6:0),vis2=rots[i].classList.contains('visitado');
+    const y=f.pos.y+(reduz?0:Math.sin(s*.9+i*1.7)*.03);f.esf.position.y=y;
+    paraCam.copy(camera.position).sub(f.esf.position).normalize();
+    f.glifo.position.copy(f.esf.position).addScaledVector(paraCam,RFRUTO*1.02);
+    f.anel.position.copy(f.esf.position).addScaledVector(paraCam,RFRUTO*1.05);f.brilho.position.copy(f.esf.position).addScaledVector(paraCam,-.05);
+    f.brilho.material.opacity=Math.min(1,.32+f.aceso*.8+quer*.5+(reduz?0:Math.sin(s*1.3+i)*.06));
+    f.anel.material.opacity+=(((i===foco||i===quente)?1:vis2?.45:0)-f.anel.material.opacity)*Math.min(1,dt*5);
+    const pul=i===foco?1+.06*Math.sin(s*3):1;f.anel.scale.set(.95*pul,.95*pul,1);
+  });
+  if(coracao){const c=reduz?1:1+.08*Math.sin(s*1.5);coracao.scale.set(2.4*c,2.4*c,1);coracao.material.opacity=.65+.2*Math.sin(s*1.5);luzCoracao.intensity=13+3*Math.sin(s*1.5);}
+  if(NP){const a=poeira.attributes.position;for(let i=0;i<NP;i++){let y=a.getY(i)+pv[i]*dt;if(y>8.8)y=-.1;a.setY(i,y);
+    const x=a.getX(i),z=a.getZ(i),w=dt*.08;a.setX(i,x*Math.cos(w)-z*Math.sin(w));a.setZ(i,x*Math.sin(w)+z*Math.cos(w));}a.needsUpdate=true;}
+  renderer.render(scene,camera);rotula();
+  requestAnimationFrame(frame);
+}
+
+addEventListener('resize',()=>{medidas();if(modo==='livre'&&!voo&&alvo.d>DFIT*.9)aplica(visao());else if(modo==='foco'&&foco>=0)aplica(visaoFruto(foco));});
+
+async function inicia(){
+  try{await monta();}catch(e){console.error(e);location.replace('hub2d.html');return;}
+  try{await document.fonts.ready;}catch(e){}
+  medidas();Object.assign(cur,copia(visao()));cur.yaw=angEm(0);cur.d*=1.05;Object.assign(alvo,copia(cur));
+  $('veu').classList.add('sumiu');
+  if(DUR===0){revela(1);modo='intro';fimIntro(true);}
+  else{revela(0);topo.classList.remove('oculto');dica.textContent='Toque para pular';t0=performance.now();}
+  requestAnimationFrame(frame);
+}
+inicia();
+</script>
+</body>
+</html>
