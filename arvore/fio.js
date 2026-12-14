@@ -244,12 +244,12 @@ function padrao(id){
  var ap=null;for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)ap=APPS[i];if(!ap||!document.body)return;
  if(!document.querySelector('link[href*="cinzel"],link[href*="Cinzel"]')){var lf=document.createElement("link");lf.rel="stylesheet";lf.href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css";document.head.appendChild(lf);}
  var st=document.createElement("style");st.id="arv-padrao";st.textContent=
- ".arv-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 2px;"+
+ ".arv-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 24px 2px;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);"+
  "font-family:'Cinzel','Trajan Pro',Georgia,serif;font-size:13px;letter-spacing:1.2px;line-height:1.2;position:relative;z-index:50}"+
  ".arv-barra a{color:#f0d58a;text-decoration:none;opacity:.9;padding:10px 0;white-space:nowrap}.arv-barra a:hover{opacity:1}"+
  ".arv-barra span{color:rgba(240,213,138,.72);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
  ".arv-oculto{display:none!important}.topbar:has(>.arv-oculto){justify-content:flex-end}"+
- "body.arv-padrao h1:not([style]){font-family:'Cinzel','Trajan Pro',Georgia,serif!important;font-size:clamp(28px,7vw,42px)!important;font-weight:400!important;letter-spacing:2px!important;line-height:1.15!important;color:#f0d58a!important}"+
+ "body.arv-padrao h1:not([style]){font-family:'Cinzel','Trajan Pro',Georgia,serif!important;font-size:clamp(28px,7vw,42px)!important;font-weight:400!important;letter-spacing:2px!important;line-height:1.15!important;color:#f0d58a!important;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.55)!important}"+
  "body.arv-padrao .voltar{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-size:14px!important;letter-spacing:1.2px;color:#f0d58a!important;opacity:.9;cursor:pointer;display:inline-block;padding:10px 0}"+
  "body.arv-padrao .arv-18{font-size:18px!important;line-height:1.55}";
  document.head.appendChild(st);document.body.classList.add("arv-padrao");
