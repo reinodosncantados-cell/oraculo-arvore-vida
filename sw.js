@@ -1,0 +1,81 @@
+/* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
+   Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
+   atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
+const VERSAO="7a5ce8f9fe";
+const CORE="arvore-core-"+VERSAO;
+const RUN="arvore-run-v1";
+const LISTA=[
+"/",
+"/manifest.json",
+"/arvore/fio.js",
+"/arvore/icone-192.png",
+"/arvore/icone-512.png",
+"/arvore/icone-180.png",
+"/hub.html",
+"/hub-art/arvore14.jpg?v=v2026.12.14-v",
+"/hub-art/relevo.jpg?v=v2026.12.14-v",
+"/hub2d.html",
+"/hub-art/fundo-pintura.jpg",
+"/perfil.html",
+"/index.html",
+"/jardim.html",
+"/cartas.html",
+"/sonhos.html",
+"/mensagem.html",
+"/caminho.html",
+"/instrumentos.html",
+"/filosofia.html",
+"/mitologia.html",
+"/xamanismo.html",
+"/estudo/xamanismo-dados.js?v=1",
+"/estudo/estudo.js?v=6",
+"/contato.html",
+"/estudo/contato-dados.js?v=1",
+"/geometria.html",
+"/estudo/geometria-dados.js?v=1",
+"/estudo/geometria-telas.js?v=1",
+"/ocultismo.html",
+"/estudo/ocultismo-dados.js?v=1",
+"/estudo/ocultismo-telas.js?v=4",
+"/anjos.html",
+"/estudo/anjos-dados.js?v=2",
+"/estudo/anjos-telas.js?v=3",
+"/fraternidade.html",
+"/estudo/fraternidade-dados.js?v=1",
+"/estudo/fraternidade-telas.js?v=2",
+"/gita.html",
+"/estudo/gita-dados.js?v=1",
+"/estudo/gita-telas.js?v=2",
+"/budismo.html",
+"/estudo/budismo-dados.js?v=1",
+"/estudo/budismo-telas.js?v=2"
+];
+self.addEventListener("install",e=>{
+  e.waitUntil(caches.open(CORE).then(c=>Promise.all(LISTA.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("arvore-core-")&&k!==CORE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+function offline(){return new Response('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sem internet</title><body style="background:#07061a;color:#ece0c8;font:18px Georgia,serif;text-align:center;padding:60px 24px"><p style="font-size:30px;color:#f0d58a">⟡</p><p>Esta página ainda não foi guardada no aparelho e precisa de internet.</p><p><a style="color:#f0d58a" href="/hub.html">Voltar à Árvore</a></p>',{headers:{"content-type":"text/html; charset=utf-8"}});}
+async function deCache(req,ign){const r=await caches.match(req,{ignoreSearch:!!ign});return r;}
+self.addEventListener("fetch",e=>{
+  const req=e.request;if(req.method!=="GET")return;
+  const url=new URL(req.url);
+  if(url.origin===location.origin&&(url.pathname.startsWith("/api/")||url.pathname.startsWith("/_vercel/")))return;
+  if(req.mode==="navigate"){
+    e.respondWith((async()=>{
+      try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
+        const r=await fetch(req,{signal:ctl.signal});clearTimeout(t);
+        if(r.ok){const c=await caches.open(RUN);c.put(url.pathname==="/"?"/":url.pathname,r.clone());}return r;}
+      catch(err){return (await caches.match(url.pathname==="/"?"/":url.pathname,{ignoreSearch:true}))||(await deCache(req,true))||offline();}
+    })());return;
+  }
+  const mesma=url.origin===location.origin,fonte=/(^|\.)jsdelivr\.net$|fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  if(!mesma&&!fonte)return;
+  e.respondWith((async()=>{
+    const guardado=await deCache(req,false)||(mesma&&!/\.js$/.test(url.pathname)?await deCache(req,true):null);
+    const rede=fetch(req).then(async r=>{if(r&&(r.ok||r.type==="opaque")){const c=await caches.open(RUN);c.put(req,r.clone());}return r;}).catch(()=>null);
+    if(guardado){e.waitUntil(rede);return guardado;}
+    const r=await rede;return r||new Response("",{status:504});
+  })());
+});

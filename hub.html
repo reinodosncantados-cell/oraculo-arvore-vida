@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-s" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-s" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-v" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-v" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -151,7 +151,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 <div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.13-l</span></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="https://oraculo-arvore-vida.vercel.app/perfil.html">meu caminho</a> · <a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.13-l</span></div>
 </div>
 
 
@@ -193,7 +193,7 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='v2026.12.14-u';
+const VERSAO='v2026.12.14-v';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -413,5 +413,6 @@ monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
   rots.forEach(r=>r.classList.remove('visitado'));chips.forEach(c=>c.classList.remove('visitado'));rb.textContent='caminho recomeçado';setTimeout(()=>{rb.textContent='recomeçar o caminho';},2500);});}
 
 </script>
+<script src="/arvore/fio.js" data-pagina="hub"></script>
 </body>
 </html>

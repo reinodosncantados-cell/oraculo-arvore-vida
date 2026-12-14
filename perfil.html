@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Meu caminho · Árvore da Vida</title>
+<meta name="claude:search" content="Página de perfil da Árvore da Vida: mostra no mapa da árvore os apps já abertos e concluídos, dias seguidos, marcos, anotações, o tema da semana com estações em vários apps, um guia que conversa sobre todos os apps e a versão instalável que abre sem internet.">
+<meta name="description" content="Meu caminho: o fio que liga os frutos da Árvore da Vida, com mapa, tema da semana, marcos, anotações e um guia que conhece todos os apps.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  /* céu cósmico animado */
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1100px 650px at 50% -10%,#2a1a4d 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#123a4a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1330 0%,transparent 55%),
+     linear-gradient(180deg,#0a0820,#140b2b);animation:nebula 30s ease-in-out infinite alternate}
+  @keyframes nebula{0%{filter:hue-rotate(0deg) brightness(1)}100%{filter:hue-rotate(12deg) brightness(1.08)}}
+  .estrelas{position:fixed;inset:-60px;z-index:0;pointer-events:none;background-repeat:no-repeat}
+  .e1{background-image:radial-gradient(1.4px 1.4px at 14% 20%,#fff,transparent),radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),radial-gradient(1px 1px at 22% 46%,#fff,transparent),radial-gradient(1.3px 1.3px at 68% 78%,#fff,transparent);opacity:.55;animation:cintila 4.8s ease-in-out infinite,deriva1 95s linear infinite}
+  .e2{background-image:radial-gradient(1px 1px at 8% 72%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 28% 32%,#ffe9b8,transparent),radial-gradient(1px 1px at 52% 58%,#fff,transparent),radial-gradient(1.3px 1.3px at 82% 14%,#ffe9b8,transparent),radial-gradient(1px 1px at 94% 64%,#fff,transparent),radial-gradient(1.1px 1.1px at 40% 8%,#fff,transparent),radial-gradient(1px 1px at 16% 92%,#ffe9b8,transparent);opacity:.38;animation:cintila 6.6s ease-in-out .9s infinite,deriva2 150s linear infinite}
+  @keyframes cintila{0%,100%{opacity:.22}50%{opacity:.6}}
+  @keyframes deriva1{to{transform:translateY(46px)}}
+  @keyframes deriva2{to{transform:translateY(-54px)}}
+  .motes{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7;background-image:radial-gradient(2px 2px at 12% 20%,rgba(240,213,138,.85),transparent),radial-gradient(1.6px 1.6px at 32% 55%,rgba(217,180,90,.7),transparent),radial-gradient(2px 2px at 55% 80%,rgba(240,213,138,.6),transparent),radial-gradient(1.4px 1.4px at 72% 35%,rgba(217,180,90,.7),transparent),radial-gradient(1.8px 1.8px at 88% 65%,rgba(240,213,138,.6),transparent),radial-gradient(1.5px 1.5px at 44% 95%,rgba(240,213,138,.6),transparent);background-size:100% 72vh;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);animation:sobe 21s linear infinite}
+  @keyframes sobe{to{background-position:0 -72vh}}
+  @media (prefers-reduced-motion:reduce){.cosmos,.e1,.e2,.motes{animation:none}}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:26px 20px 46px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;letter-spacing:1px}
+  .topbar a,.topbar span{color:var(--ouro-claro);text-decoration:none;opacity:.85;cursor:pointer}
+  .topbar a:hover,.topbar span:hover{opacity:1}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000;line-height:1.45}
+  .divisor{width:150px;height:14px;margin:20px auto 18px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  /* trilhas */
+  .trilhas{display:flex;flex-direction:column;gap:12px;max-width:540px;margin:0 auto;width:100%}
+  .tcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:14px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s;color:inherit;font:inherit;width:100%}
+  .tcard:hover,.tcard:focus-visible{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px);outline:none}
+  .tcard .tt{font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:10px}
+  .tcard .tt b{font-weight:400;font-size:19px}
+  .tcard .td{font-size:14.5px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .barra{height:4px;border-radius:2px;background:rgba(200,205,235,.15);margin-top:11px;overflow:hidden}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--ouro-fosco),var(--ouro-claro));box-shadow:0 0 8px rgba(240,213,138,.7)}
+  .tmeta{font-size:12px;color:var(--ouro);margin-top:6px;letter-spacing:.4px}
+  /* caminho */
+  .intro-trilha{text-align:center;font-size:16px;line-height:1.55;max-width:520px;margin:0 auto 8px}
+  .percurso{position:relative;max-width:540px;margin:14px auto 0;width:100%;padding-left:56px}
+  .percurso::before{content:"";position:absolute;left:26px;top:20px;bottom:20px;width:2px;background:linear-gradient(180deg,rgba(240,213,138,.55),rgba(200,205,235,.18))}
+  .est{position:relative;margin-bottom:14px}
+  .no{position:absolute;left:-50px;top:10px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',Georgia,serif;font-size:14px;
+      color:var(--pergaminho);background:radial-gradient(circle at 38% 32%,rgba(222,226,245,.8),rgba(120,112,170,.5) 46%,rgba(38,30,66,.6) 100%);border:1px solid rgba(200,205,235,.32);box-shadow:0 0 10px rgba(120,130,200,.3)}
+  .est.atual .no{box-shadow:0 0 0 3px rgba(240,213,138,.35),0 0 18px rgba(240,213,138,.55);animation:chama 2.6s ease-in-out infinite}
+  @keyframes chama{0%,100%{box-shadow:0 0 0 3px rgba(240,213,138,.25),0 0 14px rgba(240,213,138,.4)}50%{box-shadow:0 0 0 5px rgba(240,213,138,.45),0 0 26px rgba(240,213,138,.75)}}
+  .est.feita .no{color:#1a1430;background:radial-gradient(circle at 38% 32%,#fff7dc,var(--ouro) 55%,var(--ouro-fosco));border-color:rgba(240,213,138,.85);box-shadow:0 0 18px rgba(217,180,90,.75)}
+  .est.acende .no{animation:acende 1.2s ease-out}
+  @keyframes acende{0%{transform:scale(.8);box-shadow:0 0 0 rgba(240,213,138,0)}40%{transform:scale(1.25);box-shadow:0 0 50px rgba(240,213,138,1)}100%{transform:scale(1)}}
+  .ecard{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.26);border-radius:14px;backdrop-filter:blur(4px);overflow:hidden}
+  .ecab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;cursor:pointer;width:100%;background:none;border:none;color:inherit;font:inherit;text-align:left}
+  .ecab:focus-visible{outline:1px solid var(--ouro)}
+  .ecab .et{font-family:'Cinzel',Georgia,serif;font-size:15.5px;color:var(--ouro-claro);letter-spacing:.5px}
+  .ecab .ea{font-size:12.5px;color:var(--ouro);font-style:italic;margin-top:2px}
+  .ecab .seta{color:var(--ouro);font-size:14px;transition:transform .2s}
+  .est.aberta .ecab .seta{transform:rotate(90deg)}
+  .ecorpo{display:none;padding:0 16px 15px}
+  .est.aberta .ecorpo{display:block}
+  .ecorpo p{font-size:15.5px;line-height:1.6;margin-bottom:9px}
+  .ecorpo .q{font-style:italic;color:var(--ouro-claro)}
+  textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-size:16px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.45);border-radius:8px;padding:11px 13px;outline:none}
+  textarea:focus{border-color:var(--ouro)}
+  textarea::placeholder{color:rgba(195,180,144,.55);font-style:italic}
+  .linha-acoes{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;align-items:center}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.3px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:11px 18px;min-height:44px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 18px rgba(217,180,90,.35),0 2px 6px rgba(0,0,0,.6);text-decoration:none;display:inline-flex;align-items:center}
+  .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
+  .salvo{font-size:12.5px;color:var(--pergaminho-fosco);font-style:italic}
+  .cuidado{max-width:540px;margin:14px auto 0;font-size:13.5px;line-height:1.55;color:var(--pergaminho-fosco);background:rgba(8,6,22,.45);border:1px solid rgba(217,180,90,.22);border-radius:10px;padding:10px 14px}
+  .fim{max-width:540px;margin:18px auto 0;text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  /* diário */
+  .reg{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:13px 16px;margin:10px auto;max-width:560px;width:100%}
+  .reg h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:15px;color:var(--ouro-claro)}
+  .reg .rd{font-size:12px;color:var(--ouro);margin:2px 0 7px}
+  .reg p{font-size:15.5px;line-height:1.6;white-space:pre-wrap}
+  .vazio{text-align:center;color:var(--pergaminho-fosco);font-style:italic;margin-top:20px;line-height:1.6}
+  .aviso{text-align:center;font-size:13px;color:var(--ouro-claro);min-height:18px;margin-top:10px}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.55);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.35;margin-top:14px}
+  @media (prefers-reduced-motion:reduce){.est.atual .no,.est.acende .no{animation:none}}
+  .arte{position:fixed;inset:-5%;z-index:0;pointer-events:none;background:#07061a url('hub-art/fundo-pintura.jpg') center top/cover no-repeat;opacity:.7;animation:arteDeriva 70s ease-in-out infinite alternate}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.30) 0%,rgba(7,6,22,.50) 45%,rgba(7,6,22,.78) 100%)}
+  @keyframes arteDeriva{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1.6%)}}
+  @media (prefers-reduced-motion:reduce){.arte{animation:none}}
+  /* meu caminho */
+  .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:0 auto 14px;width:100%}
+  .num{text-align:center;background:rgba(8,6,22,.55);border:1px solid rgba(217,180,90,.3);border-radius:12px;padding:10px 4px}
+  .num b{display:block;font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:22px;color:var(--ouro-claro);text-shadow:0 0 10px rgba(217,180,90,.5)}
+  .num small{display:block;font-size:12px;line-height:1.25;color:var(--pergaminho-fosco);margin-top:3px}
+  .mapa{position:relative;max-width:400px;margin:0 auto;width:100%;border-radius:16px;overflow:hidden;border:1px solid rgba(217,180,90,.35);box-shadow:0 0 30px rgba(0,0,0,.6)}
+  .mapa img{display:block;width:100%;height:auto;filter:brightness(.62) saturate(.85)}
+  .mapa svg{position:absolute;inset:0;width:100%;height:100%}
+  .fr{cursor:pointer}
+  .fr .aro{fill:rgba(10,8,26,.35);stroke:rgba(236,224,200,.35);stroke-width:3}
+  .fr .luz{fill:none}
+  .fr.visto .aro{fill:rgba(160,100,255,.28);stroke:rgba(205,170,255,.9);stroke-width:4}
+  .fr.visto .luz{fill:rgba(190,140,255,.22);filter:url(#brilho)}
+  .fr.feito .aro{fill:rgba(240,213,138,.42);stroke:#f0d58a;stroke-width:5}
+  .fr.feito .luz{fill:rgba(240,213,138,.42);filter:url(#brilho)}
+  .fr.fora .aro{fill:rgba(10,8,26,.25);stroke:rgba(236,224,200,.22);stroke-dasharray:8 8}
+  .fr.sel .aro{stroke:#fff;stroke-width:7}
+  .fr text{font:40px Georgia,serif;fill:#f6ecd4;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .fr.fora text,.fr:not(.visto):not(.feito) text{fill:rgba(246,236,212,.5)}
+  .fio-linha{fill:none;stroke:rgba(240,213,138,.75);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 18;filter:url(#brilho);animation:corre 3s linear infinite}
+  @keyframes corre{to{stroke-dashoffset:-64}}
+  @media (prefers-reduced-motion:reduce){.fio-linha{animation:none}}
+  .legenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12.5px;color:var(--pergaminho-fosco);margin:9px auto 0;max-width:420px}
+  .legenda i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .detalhe{max-width:560px;margin:12px auto 0;width:100%;background:rgba(8,6,22,.6);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:13px 16px}
+  .detalhe h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro)}
+  .detalhe p{font-size:15px;line-height:1.5;margin-top:5px}
+  .detalhe .meta{font-size:13px;color:var(--pergaminho-fosco);font-style:italic}
+  .selo{display:inline-block;font-size:11px;letter-spacing:1px;color:#1a1430;background:var(--ouro-claro);border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:2px;font-family:'Cinzel',Georgia,serif}
+  .secao{max-width:560px;margin:20px auto 8px;width:100%;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:2px;color:var(--ouro);text-align:center}
+  .marcos{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto;width:100%}
+  .marco{background:rgba(8,6,22,.55);border:1px solid rgba(217,180,90,.18);border-radius:12px;padding:12px;text-align:center;opacity:.55}
+  .marco.ganho{opacity:1;border-color:rgba(240,213,138,.6);box-shadow:0 0 16px rgba(217,180,90,.2)}
+  .marco .ms{font-size:26px;color:var(--ouro-claro)}
+  .marco b{display:block;font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:14px;color:var(--ouro-claro);margin-top:4px}
+  .marco small{display:block;font-size:12.5px;line-height:1.35;color:var(--pergaminho-fosco);margin-top:4px}
+  .chat{max-width:560px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}
+  .msg{border-radius:12px;padding:11px 14px;font-size:15.5px;line-height:1.58}
+  .msg.eu{align-self:flex-end;max-width:86%;background:rgba(160,100,255,.16);border:1px solid rgba(205,170,255,.35)}
+  .msg.guia{background:rgba(8,6,22,.62);border:1px solid rgba(217,180,90,.3)}
+  .msg.guia p{margin-bottom:8px}.msg.guia p:last-child{margin-bottom:0}
+  .msg .fonte{font-size:12.5px;font-style:italic;color:var(--ouro);margin-top:6px}
+  .ir-app{display:inline-block;margin:3px 2px;padding:3px 10px;border-radius:14px;border:1px solid rgba(240,213,138,.6);color:var(--ouro-claro);text-decoration:none;font-size:14px;background:rgba(217,180,90,.08)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:560px;margin:4px auto 12px}
+  .chip{cursor:pointer;font:inherit;font-size:14px;color:var(--ouro-claro);background:rgba(8,6,22,.55);border:1px solid rgba(217,180,90,.4);border-radius:16px;padding:6px 12px}
+  .entrada{max-width:560px;margin:12px auto 0;width:100%}
+  .entrada textarea{min-height:70px}
+  label.marca{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--pergaminho-fosco);margin-top:8px;line-height:1.4}
+  label.marca input{margin-top:3px;accent-color:#d9b45a;width:17px;height:17px}
+  select{font:inherit;font-size:15px;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.45);border-radius:8px;padding:8px 10px;max-width:100%}
+  .passo-app{font-size:12.5px;color:var(--ouro);font-style:italic}
+  .reg .apaga{float:right;background:none;border:none;color:var(--pergaminho-fosco);cursor:pointer;font-size:13px}
+  .passos{max-width:560px;margin:0 auto;width:100%;font-size:15.5px;line-height:1.6}
+  .passos li{margin:0 0 8px 20px}
+  .pulsa{animation:pul 1.6s ease-in-out infinite}@keyframes pul{50%{opacity:.45}}
+  @media (max-width:420px){.numeros{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="cosmos"></div><div class="arte" aria-hidden="true"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
+<div class="wrap" id="app"></div>
+<script src="/arvore/fio.js" data-pagina="perfil"></script>
+<script>
+"use strict";
+const A=window.ARVORE;
+const CODE="constelacao";
+const NO_APP=location.host==="oraculo-arvore-vida.vercel.app"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const HUB=location.host==="oraculo-arvore-vida.vercel.app"?"/hub.html":"https://arvoredavida.vercel.app";
+const app=document.getElementById("app");
+const ESTUDO_IR={curso:"o curso",fontes:"as fontes",praticas:"as práticas",historia:"a história",trilha:"a trilha de estudo",quiz:"o quiz",tutor:"o tutor"};
+const IR={
+ budismo:{roda:"a roda do caminho",verdades:"as quatro verdades",respirar:"respirar"},
+ gita:{carruagem:"a carruagem",gunas:"as três gunas",escolas:"as escolas"},
+ fraternidade:{raios:"os sete raios",linhagem:"a linhagem dos Mestres",chama:"a chama do dia"},
+ anjos:{nomes:"os 72 nomes",arcanjos:"os arcanjos nas tradições",lucifer:"Lúcifer"},
+ ocultismo:{letras:"as correspondências",cruz:"a Cruz Cabalística"},
+ geometria:{criar:"criar formas",numero:"a numerologia"},
+ xamanismo:{},contato:{entidades:"raças e autores"},
+ instrumentos:{aulas:"as aulas"},filosofia:{mapa:"o mapa dos pensadores"},mitologia:{jornada:"a jornada do herói",panteoes:"os panteões"}
+};
+const COM_ESTUDO=["budismo","gita","fraternidade","anjos","ocultismo","geometria","xamanismo","contato"];
+function telasDe(id){const t=Object.assign({},IR[id]||{});if(COM_ESTUDO.includes(id))Object.assign(t,ESTUDO_IR,IR[id]);return t;}
+const POR_ID={};A.APPS.forEach(a=>POR_ID[a.id]=a);
+
+let P=A.ler();
+const S={tela:"home",sel:null};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function semTraco(s){return String(s||"").replace(/\s*[–—]\s*/g,", ");}
+function dataBR(ts){return new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"long"});}
+function salva(){A.avaliaMarcos(P);A.grava(P);}
+function recarrega(){P=A.ler();}
+
+/* ---------- navegação com o voltar do celular ---------- */
+function go(o){Object.assign(S,o);try{history.pushState({...S},"");}catch(e){}render();window.scrollTo(0,0);}
+window.addEventListener("popstate",ev=>{Object.assign(S,ev.state||{tela:"home",sel:null});render();});
+try{history.replaceState({...S},"");}catch(e){}
+function topo(){return `<div class="topbar"><a href="${HUB}">← Árvore da Vida</a>${S.tela!=="home"?'<span id="volta">voltar</span>':'<span></span>'}</div>`;}
+function cab(sub){return topo()+`<div class="crista">⟡</div><h1>Meu caminho</h1><p class="sub">${sub}</p><div class="divisor"></div>`;}
+function ligaVolta(){const v=document.getElementById("volta");if(v)v.onclick=()=>history.back();}
+function render(){recarrega();({home:renderHome,tema:renderTema,tutor:renderTutor,marcos:renderMarcos,notas:renderNotas,instalar:renderInstalar}[S.tela]||renderHome)();ligaVolta();}
+
+/* ---------- casa: números, mapa e portas ---------- */
+function estado(a){const r=P.apps[a.id];if(A.concluido(r))return "feito";if(r&&r.n)return "visto";return "";}
+function mapaSVG(){
+ const vis=A.APPS.filter(a=>P.apps[a.id]&&P.apps[a.id].n).sort((x,y)=>P.apps[x.id].p-P.apps[y.id].p);
+ const fio=vis.length>1?`<polyline class="fio-linha" points="${vis.map(a=>A.POS[a.i].join(",")).join(" ")}"/>`:"";
+ const fr=A.APPS.map(a=>{const e=estado(a),[x,y]=A.POS[a.i];
+  return `<g class="fr ${e}${S.sel===a.id?" sel":""}" data-id="${a.id}" role="button" tabindex="0" aria-label="${esc(a.nome)}"><circle class="luz" cx="${x}" cy="${y}" r="70"/><circle class="aro" cx="${x}" cy="${y}" r="46"/><text x="${x}" y="${y}">${esc(a.sig)}</text><circle cx="${x}" cy="${y}" r="62" fill="transparent"/></g>`;}).join("");
+ const fora=A.FORA.map(f=>{const [x,y]=A.POS[f.i];return `<g class="fr fora${S.sel==="fora"+f.i?" sel":""}" data-fora="${f.i}" role="button" tabindex="0" aria-label="${esc(f.nome)}"><circle class="aro" cx="${x}" cy="${y}" r="40"/><circle cx="${x}" cy="${y}" r="58" fill="transparent"/></g>`;}).join("");
+ return `<div class="mapa"><img src="hub-art/arvore14.jpg" alt="A Árvore da Vida com os seus frutos" width="1080" height="1920">
+  <svg viewBox="0 0 1080 1920" aria-label="Mapa dos frutos"><defs><filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>${fio}${fora}${fr}</svg></div>
+  <div class="legenda"><span><i style="background:rgba(160,100,255,.55);border:1px solid #cdb0ff"></i>já aberto</span><span><i style="background:#f0d58a"></i>concluído</span><span><i style="border:1px dashed rgba(236,224,200,.5)"></i>endereço próprio</span><span>a linha dourada é o seu fio</span></div>`;
+}
+function detalhe(){
+ if(!S.sel)return `<p class="vazio" style="margin-top:10px">Toque num fruto para ver o seu caminho nele.</p>`;
+ if(String(S.sel).startsWith("fora")){const f=A.FORA.find(x=>"fora"+x.i===S.sel);if(!f)return "";
+  return `<div class="detalhe"><h3>${esc(f.nome)}</h3><p class="meta">Este fruto abre em endereço próprio e ainda não entra no seu caminho.</p><div class="linha-acoes"><a class="btn ghost" href="${f.href}">ABRIR</a></div></div>`;}
+ const a=POR_ID[S.sel];if(!a)return "";const r=P.apps[a.id]||{},pr=r.prog;
+ let meta=!r.n?"Ainda não aberto neste aparelho.":(r.n===1?`Aberto uma vez, em ${dataBR(r.p)}.`:`Aberto ${r.n} vezes, a primeira em ${dataBR(r.p)} e a última em ${dataBR(r.u)}.`);
+ let barra="";if(pr&&pr.t){const pc=Math.round(100*Math.min(pr.f,pr.t)/pr.t);barra=`<div class="barra"><i style="width:${pc}%"></i></div><p class="tmeta">${pr.f} de ${pr.t} ${esc(pr.r)}</p>`;}
+ else if(pr&&pr.f){barra=`<p class="tmeta">${pr.f} ${esc(pr.r)}</p>`;}
+ return `<div class="detalhe"><h3>${esc(a.sig)} ${esc(a.nome)}${A.concluido(r)?'<span class="selo">CONCLUÍDO</span>':""}</h3><p>${esc(a.desc)}</p><p class="meta">${meta}</p>${barra}<div class="linha-acoes"><a class="btn" href="${A.linkApp(a.id)}">ABRIR</a></div></div>`;
+}
+function renderHome(){
+ const v=A.nVisitados(P),s=A.seq(P),d=A.totalDias(P),c=A.nConcluidos(P);
+ const {sem,tema}=A.temaDaSemana(),rt=(P.temas[sem]||{}).f||{},nt=Object.keys(rt).length;
+ const nm=Object.keys(P.marcos).length;
+ app.innerHTML=cab("o fio que liga os frutos, guardado só neste aparelho")+
+ `<div class="numeros"><div class="num"><b>${v}/${A.APPS.length}</b><small>frutos abertos</small></div><div class="num"><b>${s}</b><small>${s===1?"dia seguido":"dias seguidos"}</small></div><div class="num"><b>${d}</b><small>dias de caminho</small></div><div class="num"><b>${c}</b><small>${c===1?"percurso concluído":"percursos concluídos"}</small></div></div>`+
+ mapaSVG()+`<div id="det">${detalhe()}</div>`+
+ `<div class="secao">✦ CONTINUAR ✦</div><div class="trilhas">
+  <button class="tcard" data-t="tema"><div class="tt"><b>${esc(tema.sig)}</b>Tema da semana: ${esc(tema.nome)}</div><div class="td">${esc(tema.intro)}</div><div class="barra"><i style="width:${nt*20}%"></i></div><div class="tmeta">${nt} de 5 estações</div></button>
+  <button class="tcard" data-t="tutor"><div class="tt"><b>❂</b>Conversar com o guia</div><div class="td">Um guia que conhece todos os apps, vê o seu caminho e sugere o próximo passo.</div></button>
+  <button class="tcard" data-t="marcos"><div class="tt"><b>✷</b>Marcos</div><div class="td">${nm} de ${A.MARCOS.length} alcançados.</div></button>
+  <button class="tcard" data-t="notas"><div class="tt"><b>✎</b>Anotações</div><div class="td">${P.notas.length?P.notas.length+(P.notas.length===1?" anotação guardada.":" anotações guardadas."):"O que você quer lembrar da jornada."}</div></button>
+  <button class="tcard" data-t="instalar"><div class="tt"><b>⬇</b>Levar no celular</div><div class="td">Instale a Árvore como app e abra sem internet o que você já visitou.</div></button>
+ </div>
+ <p class="nota-rodape">Tudo isto fica só neste aparelho e neste navegador. Os frutos de endereço próprio ainda não entram na conta.<br><span id="zera" style="cursor:pointer;text-decoration:underline">apagar o meu caminho</span></p>`;
+ const sel=el=>{const id=el.dataset.id||("fora"+el.dataset.fora);S.sel=S.sel===id?null:id;try{history.replaceState({...S},"");}catch(e){}
+  document.querySelectorAll(".fr").forEach(g=>g.classList.toggle("sel",(g.dataset.id||("fora"+g.dataset.fora))===S.sel));document.getElementById("det").innerHTML=detalhe();};
+ app.querySelectorAll(".fr").forEach(g=>{g.onclick=()=>sel(g);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g);}};});
+ app.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>go({tela:b.dataset.t}));
+ document.getElementById("zera").onclick=()=>{if(!confirm("Apagar visitas, dias, marcos, anotações, temas e conversa deste aparelho? O progresso dentro de cada app continua."))return;try{localStorage.removeItem(A.KEY);}catch(e){}S.sel=null;render();};
+}
+
+/* ---------- tema da semana ---------- */
+function renderTema(){
+ const {sem,tema}=A.temaDaSemana(),reg=P.temas[sem]||{f:{}},prox=A.temaDaSemana(new Date(Date.now()+7*864e5)).tema;
+ const atual=tema.est.findIndex((_,i)=>!reg.f[i]);
+ app.innerHTML=cab("cinco estações por apps diferentes, uma semana para cada tema")+
+ `<p class="intro-trilha"><b style="color:var(--ouro-claro);font-family:Cinzel,Georgia,serif;font-weight:400">${esc(tema.sig)} ${esc(tema.nome)}</b><br>${esc(tema.intro)}</p>
+ <div class="percurso">${tema.est.map((e,i)=>{const a=POR_ID[e.app],feita=!!reg.f[i],nota=(P.notas.find(n=>n.tema===sem+":"+i)||{}).txt||"";
+  return `<div class="est${feita?" feita":""}${i===atual?" atual aberta":""}" data-i="${i}"><div class="no">${feita?"✓":i+1}</div><div class="ecard">
+   <button class="ecab"><div><div class="et">${esc(e.t)}</div><div class="ea">${esc(a.sig)} ${esc(a.nome)}</div></div><span class="seta">›</span></button>
+   <div class="ecorpo"><p>${esc(e.faz)}</p><div class="linha-acoes"><a class="btn ghost" href="${A.linkApp(e.app,e.ir)}">ABRIR ${esc(a.nome.toUpperCase())}</a></div>
+   <p class="q" style="margin-top:12px">${esc(e.q)}</p><textarea data-n="${i}" placeholder="Escreva aqui, se quiser. Fica nas suas anotações.">${esc(nota)}</textarea>
+   <div class="linha-acoes"><button class="btn" data-f="${i}">${feita?"DESMARCAR":"FIZ ESTA ESTAÇÃO"}</button><span class="salvo" id="sv${i}"></span></div></div></div></div>`;}).join("")}</div>
+ <p class="cuidado">Na próxima semana o tema é ${esc(prox.sig)} ${esc(prox.nome)}. Os temas mudam toda segunda-feira e voltam a cada ${A.TEMAS.length} semanas. O conteúdo e as fontes de cada estação estão dentro do app de cada uma.</p>`;
+ app.querySelectorAll(".ecab").forEach(b=>b.onclick=()=>b.closest(".est").classList.toggle("aberta"));
+ app.querySelectorAll("textarea[data-n]").forEach(t=>{let tm;t.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=+t.dataset.n,k=sem+":"+i;recarrega();
+  let n=P.notas.find(x=>x.tema===k);const txt=t.value.trim();
+  if(!txt){P.notas=P.notas.filter(x=>x!==n);}else if(n){n.txt=txt;n.ts=Date.now();}else{P.notas.unshift({id:Date.now(),ts:Date.now(),app:tema.est[i].app,tema:k,titulo:tema.nome+": "+tema.est[i].t,txt});}
+  salva();document.getElementById("sv"+i).textContent="guardado";},600);};});
+ app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const i=+b.dataset.f;recarrega();const r=P.temas[sem]||(P.temas[sem]={i:A.TEMAS.indexOf(tema),f:{}});
+  if(r.f[i])delete r.f[i];else r.f[i]=Date.now();salva();render();
+  const el=app.querySelector(`.est[data-i="${i}"]`);if(el&&r.f[i])el.classList.add("acende");});
+}
+
+/* ---------- marcos ---------- */
+function renderMarcos(){
+ app.innerHTML=cab("o que você já alcançou na árvore")+`<div class="marcos">${A.MARCOS.map(m=>{const t=P.marcos[m.id];
+  return `<div class="marco${t?" ganho":""}"><div class="ms">${esc(m.sig)}</div><b>${esc(m.t)}</b><small>${t?"alcançado em "+dataBR(t):esc(m.c)}</small></div>`;}).join("")}</div>
+  <p class="nota-rodape">Um percurso conta como concluído quando todas as partes do curso, das lições, da jornada ou das trilhas daquele app estão feitas.</p>`;
+}
+
+/* ---------- anotações ---------- */
+function renderNotas(){
+ const ops=`<option value="">geral</option>`+A.APPS.map(a=>`<option value="${a.id}">${esc(a.nome)}</option>`).join("");
+ app.innerHTML=cab("o que você quer lembrar da jornada")+
+ `<div class="entrada"><textarea id="nt" placeholder="Uma anotação sobre o seu caminho"></textarea><div class="linha-acoes"><select id="na" aria-label="App da anotação">${ops}</select><button class="btn" id="ns">GUARDAR</button></div></div>
+ ${P.notas.length?P.notas.map(n=>{const a=POR_ID[n.app];return `<div class="reg"><button class="apaga" data-x="${n.id}" aria-label="apagar">apagar</button><h3>${esc(n.titulo||(a?a.nome:"Geral"))}</h3><div class="rd">${dataBR(n.ts)}${a&&n.titulo?" · "+esc(a.nome):""}</div><p>${esc(n.txt)}</p></div>`;}).join(""):`<p class="vazio">Nenhuma anotação ainda. As respostas do tema da semana também aparecem aqui.</p>`}`;
+ document.getElementById("ns").onclick=()=>{const t=document.getElementById("nt").value.trim();if(!t)return;recarrega();P.notas.unshift({id:Date.now(),ts:Date.now(),app:document.getElementById("na").value,txt:t});salva();render();};
+ app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{if(!confirm("Apagar esta anotação?"))return;recarrega();P.notas=P.notas.filter(n=>String(n.id)!==b.dataset.x);salva();render();});
+}
+
+/* ---------- o guia que conhece todos os apps ---------- */
+function catalogo(){return A.APPS.map(a=>{const t=Object.keys(telasDe(a.id));return `- ${a.id}: ${a.nome}. ${a.sobre}${t.length?" Telas que abrem direto: "+t.join(", ")+".":""}`;}).join("\n");}
+function resumoPerfil(){
+ const linhas=A.APPS.map(a=>{const r=P.apps[a.id];if(!r||!r.n)return `- ${a.nome}: ainda não aberto`;const pr=r.prog;
+  return `- ${a.nome}: aberto ${r.n} vez(es), última em ${dataBR(r.u)}${pr?(pr.t?`, ${pr.f} de ${pr.t} ${pr.r}`:(pr.f?`, ${pr.f} ${pr.r}`:"")):""}${A.concluido(r)?", concluído":""}`;});
+ return `Dias seguidos: ${A.seq(P)}. Dias de caminho: ${A.totalDias(P)}. Marcos: ${Object.keys(P.marcos).length} de ${A.MARCOS.length}.\n`+linhas.join("\n");
+}
+function resumoTema(){const {sem,tema}=A.temaDaSemana(),f=(P.temas[sem]||{}).f||{};
+ return `${tema.nome}: ${tema.intro}\n`+tema.est.map((e,i)=>`${i+1}. ${e.t} (${POR_ID[e.app].nome}${e.ir?", tela "+e.ir:""}): ${f[i]?"feita":"por fazer"}`).join("\n");}
+function promptGuia(q,comNotas){
+ const hist=P.chat.slice(-4).map(c=>`Pessoa: ${c.q}\nGuia: ${c.a}`).join("\n\n");
+ const notas=comNotas?P.notas.slice(0,8).map(n=>`- ${dataBR(n.ts)}${n.titulo?" ("+n.titulo+")":""}: ${n.txt.slice(0,400)}`).join("\n"):"";
+ return `Você é o guia da Árvore da Vida, um conjunto de apps de estudo espiritual. Fala em português do Brasil, com calor e clareza, em até 170 palavras.
+O seu papel: conversar sobre a jornada da pessoa pelos apps e sugerir o próximo passo, olhando o caminho dela. Você não é oráculo nem mestre e não afirma nenhuma doutrina como verdade. Quando mencionar uma ideia de uma tradição, diga de que tradição, texto ou autor ela vem, como os apps fazem. Para aprofundar uma doutrina, indique o tutor de dentro do app (tela tutor).
+Regras:
+- Nunca use travessão.
+- Não invente apps, telas, cursos, citações ou fontes que não estão no catálogo.
+- Para indicar um app, escreva [[id]] ou [[id#tela]], só com os ids e as telas do catálogo. O app transforma isso em botão. Indique no máximo dois apps por resposta.
+- Se a pessoa trouxer sofrimento grave, acolha e sugira também procurar alguém de confiança ou um profissional.
+- Termine com uma linha isolada no formato: Fonte: (os apps do catálogo em que você se apoiou, ou "leitura do guia")
+
+CATÁLOGO DOS APPS:
+${catalogo()}
+
+TEMA DESTA SEMANA:
+${resumoTema()}
+
+O CAMINHO DA PESSOA NESTE APARELHO:
+${resumoPerfil()}
+${notas?`\nANOTAÇÕES DA PESSOA (use só para entender o momento dela, sem repetir trechos):\n${notas}\n`:""}${hist?`\nCONVERSA ATÉ AQUI:\n${hist}\n`:""}
+PERGUNTA DA PESSOA: ${q}`.slice(0,19500);
+}
+async function chamaProxy(prompt){
+ const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+ const j=await r.json();return (j.text||"").trim();
+}
+function separaFonte(t){const m=/\n?\s*Fonte:\s*(.+)\s*$/i.exec(t);return m?{txt:t.slice(0,m.index).trim(),fonte:m[1].trim()}:{txt:t,fonte:""};}
+function formata(txt){
+ let h=esc(semTraco(txt)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+ h=h.replace(/\[\[([a-z]+)(?:#([a-z]+))?\]\]/g,(m,id,tela)=>{const a=POR_ID[id];if(!a)return "";const t=telasDe(id);if(tela&&!t[tela])tela="";
+  return `<a class="ir-app" href="${A.linkApp(id,tela)}">${esc(a.sig)} ${esc(a.nome)}${tela?", "+esc(t[tela]):""}</a>`;});
+ return h.split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,"<br>")}</p>`).join("");
+}
+function renderTutor(){
+ const chips=["Por onde eu sigo hoje?","O que combina com o tema da semana?","Quero estudar algo que ainda não abri","Me ajude a entender o meu caminho até aqui"];
+ app.innerHTML=cab("um guia que conhece os "+A.APPS.length+" apps e vê o seu caminho")+
+ `<div class="chat" id="chat">${P.chat.length?P.chat.slice(-12).map(c=>`<div class="msg eu">${esc(c.q)}</div><div class="msg guia">${formata(c.a)}${c.f?`<div class="fonte">Fonte: ${esc(semTraco(c.f))}</div>`:""}</div>`).join(""):`<p class="vazio">Pergunte o que quiser sobre a sua jornada. O guia sugere o próximo passo e abre o app certo.</p>`}</div>
+ <div class="chips">${chips.map(c=>`<button class="chip">${esc(c)}</button>`).join("")}</div>
+ <div class="entrada"><textarea id="q" placeholder="Escreva a sua pergunta"></textarea>
+ <label class="marca"><input type="checkbox" id="cn"${localStorage.getItem("arvore_guia_notas")==="1"?" checked":""}> Levar as minhas anotações para a conversa</label>
+ <div class="linha-acoes"><button class="btn" id="env">PERGUNTAR</button>${P.chat.length?'<button class="btn ghost" id="lim">LIMPAR CONVERSA</button>':""}</div></div>
+ <p class="nota-rodape">Ao perguntar, o resumo do seu caminho vai para o modelo do Gemini que responde. As anotações só vão se você marcar a caixa. A conversa precisa de internet.</p>`;
+ const chat=document.getElementById("chat"),q=document.getElementById("q"),cn=document.getElementById("cn");
+ cn.onchange=()=>{try{localStorage.setItem("arvore_guia_notas",cn.checked?"1":"0");}catch(e){}};
+ app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{q.value=b.textContent;envia();});
+ const lim=document.getElementById("lim");if(lim)lim.onclick=()=>{if(!confirm("Limpar a conversa com o guia?"))return;recarrega();P.chat=[];salva();render();};
+ document.getElementById("env").onclick=envia;
+ let ocupado=false;
+ async function envia(){
+  const pergunta=q.value.trim();if(!pergunta||ocupado)return;ocupado=true;
+  if(!P.chat.length)chat.innerHTML="";
+  chat.insertAdjacentHTML("beforeend",`<div class="msg eu">${esc(pergunta)}</div><div class="msg guia" id="pensa"><span class="pulsa">o guia olha o seu caminho...</span></div>`);
+  q.value="";document.getElementById("pensa").scrollIntoView({behavior:"smooth",block:"center"});
+  try{recarrega();const bruto=await chamaProxy(promptGuia(pergunta,cn.checked));const r=separaFonte(bruto);
+   recarrega();P.chat.push({q:pergunta,a:r.txt,f:r.fonte,ts:Date.now()});P.chat=P.chat.slice(-20);salva();
+   const el=document.getElementById("pensa");el.removeAttribute("id");el.innerHTML=formata(r.txt)+(r.fonte?`<div class="fonte">Fonte: ${esc(semTraco(r.fonte))}</div>`:"");
+  }catch(e){const el=document.getElementById("pensa");el.removeAttribute("id");
+   el.innerHTML=`<p>${navigator.onLine===false?"Sem internet agora. A conversa com o guia precisa de conexão.":"O guia não conseguiu responder agora. Tente de novo em instantes."}</p>`;q.value=pergunta;}
+  ocupado=false;
+ }
+}
+
+/* ---------- instalar ---------- */
+let pedidoInstalar=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedidoInstalar=e;if(S.tela==="instalar")render();});
+window.addEventListener("appinstalled",()=>{pedidoInstalar=null;if(S.tela==="instalar")render();});
+function renderInstalar(){
+ const inst=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ let corpo;
+ if(!NO_APP){corpo=`<p class="intro-trilha">A versão instalável mora no endereço principal da Árvore.</p><div class="fim"><a class="btn" href="https://oraculo-arvore-vida.vercel.app/perfil.html">ABRIR O ENDEREÇO PRINCIPAL</a></div>`;}
+ else if(inst){corpo=`<p class="intro-trilha">A Árvore já está instalada neste aparelho. Abra pelo ícone na tela inicial.</p>`;}
+ else{corpo=(pedidoInstalar?`<div class="fim"><button class="btn" id="inst">INSTALAR A ÁRVORE</button></div>`:"")+
+  `<div class="secao">${ios?"NO IPHONE":"NO ANDROID"}</div><ol class="passos">${ios?
+   "<li>Abra esta página no Safari.</li><li>Toque em Compartilhar, o quadrado com a seta para cima.</li><li>Escolha Adicionar à Tela de Início e confirme.</li>":
+   "<li>Abra esta página no Chrome.</li><li>Toque nos três pontos no canto de cima.</li><li>Escolha Instalar app ou Adicionar à tela inicial e confirme.</li>"}</ol>`;}
+ app.innerHTML=cab("a Árvore como app no seu celular")+corpo+
+ `<p class="cuidado">Depois de instalada, a Árvore abre direto no hub. Os apps deste endereço ficam guardados no aparelho, e cada imagem fica guardada depois da primeira vez que você a vê, então abrem sem internet. O Oráculo, os tutores e o guia precisam de internet. Os frutos de endereço próprio abrem pelo navegador.</p><p class="aviso" id="guardados"></p>`;
+ if(NO_APP&&window.caches){(async()=>{try{const ks=(await caches.keys()).filter(k=>k.startsWith("arvore-"));let n=0;for(const k of ks)n+=(await (await caches.open(k)).keys()).length;
+  const el=document.getElementById("guardados");if(el)el.textContent=n?`Neste aparelho já estão guardados ${n} arquivos da Árvore.`:"A guarda começa nesta visita, com internet. Volte aqui em alguns segundos.";}catch(e){}})();}
+ const b=document.getElementById("inst");if(b)b.onclick=async()=>{if(!pedidoInstalar)return;pedidoInstalar.prompt();try{await pedidoInstalar.userChoice;}catch(e){}pedidoInstalar=null;render();};
+}
+
+if(/[#&]instalar/.test(location.hash))S.tela="instalar";
+try{history.replaceState({...S},"");}catch(e){}
+render();
+</script>
+</body>
+</html>
