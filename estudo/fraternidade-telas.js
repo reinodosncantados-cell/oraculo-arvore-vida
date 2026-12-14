@@ -134,7 +134,7 @@ function renderRaios(){
 const NOS=[
  {x:180,y:20,t:"Eckartshausen"},{x:180,y:60,t:"Blavatsky"},{x:75,y:98,t:"Cartas M. e K. H."},{x:288,y:98,t:"Hodgson",c:1},
  {x:300,y:142,t:"Guénon",c:1},{x:250,y:184,t:"Bailey"},{x:50,y:184,t:"Spalding"},{x:140,y:142,t:"Leadbeater"},
- {x:130,y:226,t:"Ballard"},{x:300,y:226,t:"Suprema Corte",c:2},{x:85,y:268,t:"Ponte"},{x:225,y:268,t:"Summit"},{x:85,y:308,t:"Brasil"},{x:300,y:308,t:"K. P. Johnson",c:1}
+ {x:130,y:226,t:"Ballard"},{x:300,y:226,t:"Suprema Corte",c:2},{x:85,y:268,t:"Ponte"},{x:225,y:268,t:"Summit"},{x:85,y:306,t:"Brasil"},{x:300,y:306,t:"K. P. Johnson",c:1}
 ];
 const ARESTAS=[[0,1],[1,2],[1,3,1],[1,4,1],[2,7],[1,5],[7,8],[6,8],[5,8],[8,9,1],[8,10],[8,11],[10,11],[10,12],[11,12],[1,13,1]];
 const LIN=[
@@ -159,8 +159,8 @@ function arvore(i){
  const ar=ARESTAS.map(([a,b,d])=>{const A=NOS[a],B=NOS[b],on=ativo.has(a)&&ativo.has(b);
   return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${on?(d?"#d98a7a":"#f0d58a"):"rgba(240,213,138,.18)"}" stroke-width="${on?1.8:1}" ${d?'stroke-dasharray="4 4"':""}/>`;}).join("");
  const nos=NOS.map((n,k)=>{const on=ativo.has(k);
-  return `<g class="fr-no${on?"":" apaga"}${k===i?" agora":""}"><circle cx="${n.x}" cy="${n.y}" r="${k===i?10:7}" fill="${on?cor(n):"rgba(240,213,138,.25)"}" ${on?`style="filter:drop-shadow(0 0 5px ${cor(n)})"`:""}/><text x="${n.x}" y="${n.y+(n.y>300?-14:20)}" text-anchor="middle" font-size="10.5" fill="#efe3c4" font-family="Georgia,serif">${n.t}</text></g>`;}).join("");
- return `<svg class="fr-svg" viewBox="0 0 360 330" role="img" aria-label="A linhagem dos Mestres">${ar}${nos}</svg>`;
+  return `<g class="fr-no${on?"":" apaga"}${k===i?" agora":""}"><circle cx="${n.x}" cy="${n.y}" r="${k===i?10:7}" fill="${on?cor(n):"rgba(240,213,138,.25)"}" ${on?`style="filter:drop-shadow(0 0 5px ${cor(n)})"`:""}/><text x="${n.x}" y="${n.y+20}" text-anchor="middle" font-size="10.5" fill="#efe3c4" font-family="Georgia,serif">${n.t}</text></g>`;}).join("");
+ return `<svg class="fr-svg" viewBox="0 0 360 336" role="img" aria-label="A linhagem dos Mestres">${ar}${nos}</svg>`;
 }
 function renderLinhagem(){
  setBg(ARTE);
