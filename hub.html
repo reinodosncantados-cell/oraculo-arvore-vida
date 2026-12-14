@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=2026.12.14-r" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=2026.12.14-r" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-s" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-s" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -183,14 +183,15 @@ const FRUTOS=[
   {nome:"Contato Estelar",curto:"Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia, cada ideia com o seu autor",href:"https://oraculo-arvore-vida.vercel.app/contato.html"},
   {nome:"Geometria Sagrada",curto:"Geometria",sig:"⬡",desc:"Construa a Flor da Vida, gire os sólidos de Platão e calcule os seus números, cada leitura com o seu autor",href:"https://oraculo-arvore-vida.vercel.app/geometria.html"},
   {nome:"Escolas de Mistério",curto:"Mistérios",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley, com as 22 correspondências e a Cruz Cabalística, cada ensinamento com o seu autor",href:"https://oraculo-arvore-vida.vercel.app/ocultismo.html"},
-  {nome:"Anjos e Arcanjos",curto:"Anjos",sig:"✥",desc:"Anjos fora da matriz católica: Enoque, os 72 nomes, Capela e Lúcifer",href:"https://oraculo-arvore-vida.vercel.app/anjos.html"}
+  {nome:"Anjos e Arcanjos",curto:"Anjos",sig:"✥",desc:"Anjos fora da matriz católica: Enoque, os 72 nomes, Capela e Lúcifer",href:"https://oraculo-arvore-vida.vercel.app/anjos.html"},
+  {nome:"Fraternidade Branca",curto:"Fraternidade",sig:"❈",desc:"Os Mestres e os sete raios: Blavatsky, Bailey, EU SOU, Summit e Saint Germain",href:"https://oraculo-arvore-vida.vercel.app/fraternidade.html"}
 ];
 // frutos pintados na arte (px da imagem 1080x1920), na ordem do percurso: da semente na terra à copa
-const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[540,606],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770]];
+const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[540,606],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770]];
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='2026.12.14-r';
+const VERSAO='v2026.12.14-s';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -208,12 +209,12 @@ precision highp float;
 precision mediump float;
 #endif
 uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec2 uTilt;uniform vec4 uLuz[16];
-uniform vec4 uFr[23];uniform float uAp[23];uniform float uVis[23];uniform float uRf,uT;
+uniform vec4 uFr[24];uniform float uAp[24];uniform float uVis[24];uniform float uRf,uT;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
   vec2 pp=p;
-  for(int i=0;i<23;i++){ // balanço: o fruto gira um pouco em torno do cabinho, só dentro do seu círculo
+  for(int i=0;i<24;i++){ // balanço: o fruto gira um pouco em torno do cabinho, só dentro do seu círculo
     vec4 f=uFr[i];if(abs(f.w)<.0004)continue;
     float dist=length(p-f.xy);float w=1.-smoothstep(uRf*.95,uRf*1.7,dist);if(w<=0.)continue;
     vec2 an=f.xy-vec2(0.,uRf*1.15);float a=-f.w*w;float ca=cos(a),sa=sin(a);vec2 d=pp-an;
@@ -240,7 +241,7 @@ void main(){
   float banda=exp(-pow(uv.x*.8+uv.y*.6-(.7+uTilt.x*3.2+uTilt.y*2.4),2.)*22.);
   c+=warm*banda*.16*smoothstep(.35,.8,lu)*(1.-ceu*.6)*min(1.,length(uTilt)*9.);
   c=c*(1.+acc*1.15*warm)+accS*.6*warm+halo*(.04+.05*ceu)*warm;
-  for(int i=0;i<23;i++){
+  for(int i=0;i<24;i++){
     vec4 f=uFr[i];float ap=uAp[i];
     vec2 d=p-f.xy;float r2=dot(d,d)/(uRf*uRf);float rr=sqrt(r2);
     if(ap>.002)c*=1.-.62*ap*exp(-pow(max(rr-.55,0.)*2.2,2.)); // apaga os outros frutos quando um está em foco
@@ -321,7 +322,7 @@ addEventListener('pageshow',e=>{if(!mg&&!e.persisted)return;mg=null;sel.i=-1;mos
 addEventListener('keydown',()=>{if(modo==='intro')fimIntro();});
 
 // percurso de luz da semente até a copa (intro e vaga-lume)
-const PERC=[POS[0],[540,1480],[540,1250],POS[1],POS[2],[540,1060],POS[3],POS[4],POS[5],POS[18],POS[6],POS[15],POS[19],POS[7],POS[17],POS[8],POS[22],POS[9],POS[10],POS[20],POS[11],POS[16],POS[12],POS[21],POS[13],POS[14]];
+const PERC=[POS[0],[540,1480],[540,1250],POS[1],POS[2],[540,1060],POS[3],POS[4],POS[5],POS[18],POS[6],POS[15],POS[19],POS[7],POS[17],POS[8],POS[22],POS[9],POS[10],POS[20],POS[11],POS[16],POS[12],POS[21],POS[13],POS[23],POS[14]];
 const SEG=[];let TOT=0;for(let k=1;k<PERC.length;k++){const l=Math.hypot(PERC[k][0]-PERC[k-1][0],PERC[k][1]-PERC[k-1][1]);SEG.push(l);TOT+=l;}
 function noPercurso(f){let d=f*TOT;for(let k=0;k<SEG.length;k++){if(d<=SEG[k]){const a=d/SEG[k],p=PERC[k],q=PERC[k+1];return[p[0]+(q[0]-p[0])*a,p[1]+(q[1]-p[1])*a];}d-=SEG[k];}return PERC[PERC.length-1];}
 let t0Intro=0;const DUR=reduz?0:6500;
@@ -350,7 +351,7 @@ cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',s
 cena.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!baixo)cursor.alvo=0;});
 
 // ---------- laço ----------
-const luz=new Float32Array(64),fr=new Float32Array(92),apaga=new Float32Array(23),visto=new Float32Array(23);
+const luz=new Float32Array(64),fr=new Float32Array(96),apaga=new Float32Array(24),visto=new Float32Array(24);
 let tAnt=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-tAnt)/1000);tAnt=now;medidas();
