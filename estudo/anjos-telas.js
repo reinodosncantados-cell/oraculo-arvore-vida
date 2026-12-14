@@ -76,7 +76,7 @@ const V=[
 const FIN={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
 const nf=c=>FIN[c]||c;
 const NOMES="והויה יליאל סיטאל עלמיה מהשיה ללהאל אכאיה כהתאל הזיאל אלדיה לאויה ההעיה יזלאל מבהאל הריאל הקמיה לאויה כליאל לוויה פהליה נלכאל יייאל מלהאל חהויה נתהיה האאיה ירתאל שאהיה רייאל אומאל לכבאל ושריה יחויה להחיה כוקיה מנדאל אניאל חעמיה רהעאל ייזאל הההאל מיכאל ווליה ילהיה סאליה עריאל עשליה מיהאל והואל דניאל החשיה עממיה ננאאל ניתאל מבהיה פויאל נממיה יילאל הרחאל מצראל ומבאל יההאל ענואל מחיאל דמביה מנקאל איעאל חבויה ראהאל יבמיה הייאל מומיה".split(" ");
-const TRANS=("Vehuiah Jelial Sitael Elemiah Mahasiah Iehahel Achaiah Cahethel Haziel Aladiah Laviah Hahaiah Iezalel Mebahel Hariel Hakamiah Loviah Caliel Leuuiah Pahaliah Nelchael Ieiaiel Melahel Haiviah Nithhaiah Haaiah Ierathel Saeehiah Reiaiel Omael Lecabel Vasariah Lehuiah Lehahiah Chavakiah Manadel Haniel Haamiah Rehael Ieiazel Hahahel Mikael Veualiah Ielahiah Sealiah Ariel Asaliah Mihael Vehuel Daniel Hahasiah Imamiah Nanael Nithael Mebahiah Poiel Nemamiah Ieialel Harahel Mizrael Vmabel Iahhael Anavel Mehiel Damabiah Mavakel Eiael Habuiah Roehel Yabamiah Haiaiel Mumiah").split(" ");
+const TRANS=("Vehuiah Jelial Sitael Elemiah Mahasiah Lelahel Achaiah Cahethel Haziel Aladiah Laviah Hahaiah Iezalel Mebahel Hariel Hakamiah Loviah Caliel Leuuiah Pahaliah Nelchael Ieiaiel Melahel Haiviah Nithhaiah Haaiah Ierathel Saeehiah Reiaiel Omael Lecabel Vasariah Iehuiah Lehahiah Chavakiah Manadel Aniel Haamiah Rehael Ieiazel Hahahel Mikael Veualiah Ielahiah Sealiah Ariel Asaliah Mihael Vehuel Daniel Hahasiah Imamiah Nanael Nithael Mebahiah Poiel Nemamiah Ieialel Harahel Mizrael Vmabel Iahhael Anavel Mehiel Damabiah Manakel Eiael Habuiah Roehel Yabamiah Haiaiel Mumiah").split(" ");
 const COROS=["Serafins","Querubins","Tronos","Dominações","Potestades","Virtudes","Principados","Arcanjos","Anjos"];
 const tri=i=>nf(V[0][i])+nf(V[1][71-i])+nf(V[2][i]);
 const VNOME=["Êxodo 14:19 · da direita para a esquerda","Êxodo 14:20 · lido de trás para a frente","Êxodo 14:21 · da direita para a esquerda"];
@@ -86,8 +86,8 @@ function detNome(i){
  const t=tri(i);
  return `<div class="an-det" id="andet"><div class="tri">${t}</div><div class="nome">${NOMES[i]}</div>
   <h3>${i+1}. ${esc(TRANS[i])}</h3>
-  <p><b>Tríade</b>${t}: a ${i+1}ª letra de Êxodo 14:19 (${V[0][i]}), a ${72-i}ª de Êxodo 14:20 (${V[1][71-i]}), contada do fim, e a ${i+1}ª de Êxodo 14:21 (${V[2][i]}).</p>
-  <p><b>Nome angélico</b>a tríade com a terminação ${NOMES[i].endsWith("אל")?"-el (אל)":"-yah (יה)"}, como fez Reuchlin em 1517.</p>
+  <p><b>Tríade</b><bdi>${t}</bdi>: a ${i+1}ª letra de Êxodo 14:19 (<bdi>${V[0][i]}</bdi>), a ${72-i}ª de Êxodo 14:20 (<bdi>${V[1][71-i]}</bdi>), contada do fim, e a ${i+1}ª de Êxodo 14:21 (<bdi>${V[2][i]}</bdi>).</p>
+  <p><b>Nome angélico</b>a tríade com a terminação ${NOMES[i].endsWith("אל")?"-el (<bdi>אל</bdi>)":"-yah (<bdi>יה</bdi>)"}, como fez Reuchlin em 1517.</p>
   <p><b>Coro</b>${COROS[Math.floor(i/8)]}, nas listas modernas que dão oito anjos a cada um dos nove coros.</p>
   <p class="le" style="color:var(--pergaminho-fosco)"><b>Leitura do app</b>As listas que dão a cada anjo dias do ano e qualidades vêm de Lenain (1823) e de autores posteriores. O app não as apresenta como fato: aqui o nome é um convite a ler devagar três versículos sobre uma travessia.</p></div>`;}
 
@@ -110,7 +110,7 @@ function renderNomes(){
   `<div class="an-coros">${lista}</div>`+
   `<div class="an-ler"><h3>Como se lê</h3><p>Escreva o versículo 19 da direita para a esquerda, o 20 de trás para a frente e o 21 de novo da direita. Tome a primeira letra de cada linha, de cima para baixo: sai o primeiro nome, והו. A segunda letra de cada linha dá o segundo, e assim até 72. Rashi explica o método no Talmude, e o Sefer ha-Bahir o desenvolve.</p>
    <p>Os nomes eram nomes divinos, não anjos. Reuchlin, em 1517, acrescentou -el ou -yah a cada um, e Agrippa publicou a tabela em 1533.</p>
-   <p class="le"><b>Leitura do app</b>O app conferiu as 72 tríades contra o texto massorético, letra por letra. As letras finais (ך ם ן ף ץ) são lidas como as comuns.</p></div>`+
+   <p class="le"><b>Leitura do app</b>O app conferiu as 72 tríades contra o texto massorético, letra por letra. As letras finais (ך ם ן ף ץ) são lidas como as comuns. Os nomes em letras latinas seguem as listas modernas, acertados às letras hebraicas onde as listas trocam uma letra.</p></div>`+
   `<p class="an-ref">${esc(REF.shem||"")}</p><p class="an-ref">${esc(REF.reuchlin||"")}</p><p class="an-ref">${esc(REF.agrippa||"")}</p><p class="an-ref">${esc(REF.lenain||"")}</p>`+assina();
  liga();
  const mostra=i=>{S.nsel=i;document.getElementById("ansel").innerHTML=detNome(i);acende(i);const d=document.getElementById("andet");if(d&&d.scrollIntoView)d.scrollIntoView({behavior:"smooth",block:"nearest"});};
