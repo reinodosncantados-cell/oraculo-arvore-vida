@@ -14,6 +14,20 @@ var APPS=[
   sobre:"Jardim de 24 plantas: a pessoa escolhe a dor e a planta; tem o conto O jardim da Mestra Nada, ligado ao sexto raio."},
  {id:"oraculo",i:5,f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
   sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso."},
+ {id:"constelacao",i:2,f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",desc:"O campo sistêmico da família",
+  sobre:"Constelação guiada: a pessoa conta a questão, monta a imagem do campo e o facilitador lê o que a imagem mostra. Pede o código de acesso."},
+ {id:"mesa",i:3,f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",desc:"A mesa de trabalho do constelador",
+  sobre:"Mesa de trabalho para quem conduz constelações: escolhe o sistema e monta o campo com os representantes. Pede o código de acesso."},
+ {id:"ervas",i:4,f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
+  sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas."},
+ {id:"tapecaria",i:6,f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
+  sobre:"Uma só pergunta atravessa seis linhas do sagrado (Kardecismo, Umbanda, Xamanismo, Crística, Kabbalah e Contato estelar) até a travessia cumprida."},
+ {id:"umbanda",i:7,f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
+  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso, fontes, trilha, quiz e tutor."},
+ {id:"espiritismo",i:8,f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
+  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor."},
+ {id:"animais",i:9,f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
+  sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um e uma prática em que um animal se apresenta."},
  {id:"cartas",i:10,f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
   sobre:"Tarô com 78 cartas ilustradas e baralho cigano completo de 36 cartas, com tiragens e diário de leituras."},
  {id:"sonhos",i:11,f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
@@ -45,16 +59,9 @@ var APPS=[
  {id:"budismo",i:25,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."}
 ];
-/* Frutos que abrem em endereço próprio: aparecem no mapa, mas ainda não entram no fio. */
+/* Frutos que abrem em endereço próprio: aparecem no mapa, mas não entram no fio (o Círculo depende do login do Google no endereço dele). */
 var FORA=[
  {i:1,nome:"Círculo da Floresta",href:"https://circulo-da-floresta.vercel.app"},
- {i:2,nome:"Constelação Familiar",href:"https://constelacao-hellinger.vercel.app"},
- {i:3,nome:"Mesa para Constelador",href:"https://mesa-do-constelador.vercel.app"},
- {i:4,nome:"Ervas e Cristais",href:"https://ervas-e-cristais.vercel.app"},
- {i:6,nome:"Tapeçaria Divina",href:"https://tapecaria-divina.vercel.app"},
- {i:7,nome:"Gira de Luz",href:"https://gira-de-luz.vercel.app"},
- {i:8,nome:"Luz da Razão",href:"https://luz-da-razao.vercel.app"},
- {i:9,nome:"Animais do Poder",href:"https://animais-do-poder.vercel.app"},
  {i:14,nome:"Livros",href:"https://linktr.ee/thiagocrodrigues.livros"}
 ];
 var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[540,606],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
@@ -67,19 +74,19 @@ var TEMAS=[
   {app:"fraternidade",ir:"chama",t:"A chama do dia",faz:"Faça a chama do dia: a cor do raio, a respiração guiada e a frase.",q:"Como o corpo ficou depois da respiração?"},
   {app:"anjos",ir:"arcanjos",t:"Um nome para a semana",faz:"Compare as onze listas de arcanjos e escolha um nome para acompanhar a semana.",q:"Que nome você escolheu, e em que listas ele aparece?"},
   {app:"instrumentos",ir:"aulas",t:"O pulso que sustenta",faz:"Faça uma lição de tambor e sustente o pulso com o metrônomo.",q:"Quanto tempo você sustentou o pulso, e o que mudou?"},
-  {app:"sonhos",t:"Três manhãs de escuta",faz:"Registre os sonhos e os sinais de três manhãs.",q:"Algum sinal se repetiu?"}]},
+  {app:"umbanda",ir:"pontos",t:"Banhos e pontos",faz:"Na Gira de Luz, leia os pontos, banhos e simpatias de proteção, com a fonte de cada um.",q:"Que banho ou ponto você levaria para esta semana?"}]},
  {id:"cura",sig:"❀",nome:"Cura",intro:"Uma semana para olhar uma dor com calma e dar a ela um lugar.",est:[
   {app:"jardim",t:"Plantar a dor",faz:"Plante uma dor no jardim e leia a planta que nasceu.",q:"Que planta nasceu, e o que ela diz da sua dor?"},
   {app:"budismo",ir:"respirar",t:"Respirar",faz:"Siga os passos da respiração, um de cada vez, sem pressa.",q:"Em que passo a mente acalmou?"},
   {app:"xamanismo",ir:"praticas",t:"As práticas de cura",faz:"Leia as práticas do xamanismo e veja de que povo vem cada uma.",q:"Qual prática conversou com você, e de onde ela vem?"},
   {app:"gita",ir:"gunas",t:"As três gunas",faz:"Faça o exercício de observação das três gunas.",q:"Que guna pesou mais nos seus dias?"},
-  {app:"cartas",t:"Uma carta para a dor",faz:"Tire uma carta e guarde a leitura no diário.",q:"Que carta saiu, e o que você leva dela?"}]},
+  {app:"ervas",t:"Um banho de ervas",faz:"No Ervas e Cristais, monte um banho de ervas e leia para que serve cada erva.",q:"Que ervas você escolheu, e para quê?"}]},
  {id:"proposito",sig:"➹",nome:"Propósito",intro:"Uma semana para perguntar o que é seu de fazer.",est:[
   {app:"gita",ir:"carruagem",t:"A carruagem",faz:"Escolha um capítulo da carruagem e leia o resumo e o verso.",q:"Que verso falou do seu dever, e por quê?"},
   {app:"mitologia",ir:"jornada",t:"A jornada do herói",faz:"Percorra as sete etapas da jornada do herói.",q:"Em que etapa da jornada você está agora?"},
   {app:"filosofia",ir:"mapa",t:"Um pensador para a semana",faz:"Abra o mapa dos pensadores e escolha um para ler.",q:"O que esse pensador diria da sua escolha?"},
   {app:"caminho",t:"Uma trilha",faz:"Escolha uma trilha do Caminho Espiritual e faça a primeira estação.",q:"Que questão você escolheu como fio da trilha?"},
-  {app:"mensagem",t:"O arcano e o propósito",faz:"Leia o arcano do dia pensando no que é seu de fazer.",q:"Que frase do arcano você leva para o trabalho?"}]},
+  {app:"espiritismo",ir:"leis",t:"As leis morais",faz:"Na Luz da Razão, leia as leis morais e escolha uma para a semana.",q:"Que lei pede mais de você agora?"}]},
  {id:"silencio",sig:"◯",nome:"Silêncio e atenção",intro:"Uma semana de gestos lentos: respirar, traçar, ouvir até o fim.",est:[
   {app:"budismo",ir:"roda",t:"A roda do caminho",faz:"Percorra os oito fatores da roda do caminho.",q:"Que fator está mais fraco na sua semana?"},
   {app:"geometria",ir:"criar",t:"Traçar a Flor da Vida",faz:"Construa a Flor da Vida com compasso e régua, um círculo de cada vez.",q:"O que o traço lento fez com a sua atenção?"},
@@ -97,7 +104,7 @@ var TEMAS=[
   {app:"ocultismo",ir:"letras",t:"As correspondências",faz:"Explore as 22 correspondências e tire uma letra.",q:"Que letra saiu, e que arcano está com ela?"},
   {app:"mitologia",t:"O espelho dos arquétipos",faz:"No Mitos e Linhas, olhe os arquétipos e encontre o que mais incomoda você.",q:"Que arquétipo incomoda, e por quê?"},
   {app:"oraculo",t:"A pergunta à Árvore",faz:"Leve ao Oráculo uma pergunta sobre o que você evita olhar.",q:"Em que Sephirah a leitura tocou você?"},
-  {app:"jardim",t:"Plantar a sombra",faz:"Plante no jardim aquilo que você evitou nesta semana.",q:"O que nasceu?"}]},
+  {app:"animais",t:"O animal que se apresenta",faz:"No Animais do Poder, faça a prática em que um animal se apresenta a você.",q:"Que animal veio, e o que ele mostra do que você evita?"}]},
  {id:"estrelas",sig:"✷",nome:"As estrelas",intro:"Uma semana olhando para cima: números, raios e o contato.",est:[
   {app:"contato",ir:"historia",t:"A história do contato",faz:"Leia a história do contato.",q:"Que momento da história você não conhecia?"},
   {app:"contato",ir:"entidades",t:"Raças e autores",faz:"Leia raças e autores, sempre com o nome de quem afirma.",q:"Que autor convence você mais, e por quê?"},
@@ -109,7 +116,7 @@ var TEMAS=[
   {app:"gita",ir:"praticas",t:"As práticas da Gita",faz:"Leia as práticas e escolha uma para a semana.",q:"Que prática você escolheu?"},
   {app:"mitologia",t:"O arquétipo do amor",faz:"No Mitos e Linhas, abra o arquétipo do amor nas sete mitologias.",q:"Que figura do amor está mais perto de você?"},
   {app:"jardim",t:"Cuidar do jardim",faz:"Volte ao seu jardim e cuide do que você plantou.",q:"O que mudou desde o plantio?"},
-  {app:"cartas",t:"Uma carta para alguém",faz:"Tire uma carta pensando em alguém que você ama.",q:"Que carta saiu, e o que você diria a essa pessoa?"}]}
+  {app:"tapecaria",t:"Uma pergunta, seis linhas",faz:"Na Tapeçaria Divina, leve uma pergunta sobre o amor pelas seis linhas do sagrado.",q:"Que linha respondeu melhor à sua pergunta?"}]}
 ];
 
 var MARCOS=[
@@ -234,7 +241,10 @@ window.ARVORE={APPS:APPS,FORA:FORA,POS:POS,TEMAS:TEMAS,MARCOS:MARCOS,KEY:KEY,BAS
 instalavel();
 var id=appDaPagina();
 var pagina=(document.currentScript&&document.currentScript.getAttribute("data-pagina"))||"";
-if(id&&!pagina){
+/* Nos endereços antigos (gira-de-luz, luz-da-razao e outros) o app abre como antes, sem o fio: o caminho mora só no endereço principal. */
+var hn=location.hostname,casa=(location.host===HOST_APP||hn==="localhost"||hn==="127.0.0.1");
+if(!casa){}
+else if(id&&!pagina){
  registraVisita(id);
  var m=/[#&]ir=([a-z0-9]+)/.exec(location.hash||"");
  function inicia(){

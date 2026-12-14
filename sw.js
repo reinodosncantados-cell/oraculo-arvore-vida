@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="4f5dd3c671";
+const VERSAO="2ec3cbe272";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -48,7 +48,18 @@ const LISTA=[
 "/estudo/gita-telas.js?v=2",
 "/budismo.html",
 "/estudo/budismo-dados.js?v=1",
-"/estudo/budismo-telas.js?v=2"
+"/estudo/budismo-telas.js?v=2",
+"/constelacao.html",
+"/cartas-sistemicas.js",
+"/mesa.html",
+"/ervas.html",
+"/tapecaria.html",
+"/umbanda.html",
+"/estudo/umbanda-dados.js?v=2",
+"/estudo/estudo.js?v=5",
+"/espiritismo.html",
+"/estudo/espiritismo-dados.js?v=1",
+"/animais.html"
 ];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CORE).then(c=>Promise.all(LISTA.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));
