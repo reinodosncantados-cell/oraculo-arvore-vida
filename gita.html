@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhagavad Gita e Hinduísmo · a canção, os caminhos e as escolas</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-align:center;opacity:.85;margin-bottom:10px}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 16px;max-width:520px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 13px;border-radius:14px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a; font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script src="estudo/gita-dados.js?v=1"></script>
+<script src="estudo/estudo.js?v=6"></script><script src="estudo/gita-telas.js?v=1"></script>
+<script>
+const CODE="constelacao";
+const ARTE="bg/chesed.jpg";
+const FUND="Bhagavad Gita e Hinduísmo estuda a Gita e as tradições da Índia em três camadas: o texto (com capítulo e verso, sempre em paráfrase do app), a interpretação (o que cada comentador ou escola lê nele, sempre atribuído) e a prática (meditação, devoção, ação sem apego, apresentadas como estudo). Gita: Mahabharata, livro 6; 18 capítulos, 700 versos; Krishna 574, Arjuna 84, Sanjaya 41, Dhritarashtra 1. Datas discutidas: séculos II a I a.C. para muitos; Basham, III a.C. ou depois; Upadhyaya, V a IV a.C.; Elgood, 300 a.C. a 300 d.C.; Sargeant, II a III d.C. IEP: smṛti, não śruti; 2.50; 3.35 e 18.47; caps. 4, 9, 12 e 18.66; cap. 11; caps. 14 e 17. Comentadores: Shankara (séc. VIII), Yāmunācārya, Ramanuja, Madhva (1238 a 1317), Abhinavagupta, Dnyaneshwar (séc. XIII). Rigveda: 1.028 hinos; 10.129; 3.62.10. Mahāvākyas. Seis darśanas e as escolas nāstika. Yoga Sutras 1.2 e 2.29. Trimurti (Maitri Upanishad 5.2; Vishnu Purana 1.2.66). Puruṣārthas e āśramas (Olivelle, 1993). Wilkins (1785), Arnold (1885), Vivekananda (1893), Gandhi (1929), Prabhupada (1966, 1968, 1972), Oppenheimer (1965). Brasil: Lorenz (1924), Roviralta Borrel (1973), BBT (1995), Rogério Duarte (1999), Hare Krishna em Recife (fim dos anos 1970), Censo 2000.";
+const DOUTRINA=[
+ {h:"Uma canção dentro de um épico",p:"A Bhagavad Gita, a Canção do Senhor, é um diálogo de 700 versos no livro 6 do Mahabharata. Na véspera da batalha de Kurukshetra, Arjuna larga o arco, e Krishna, seu cocheiro, lhe responde em 18 capítulos."},
+ {h:"Hinduísmo, no plural",p:"Hinduísmo é um nome largo para muitas tradições da Índia, com textos, palavras e práticas em comum, mas sem um centro único. Por isso o app diz sempre de quem é cada ideia: segundo Shankara, para Ramanuja, segundo Gandhi."},
+ {h:"Três camadas",p:"O texto tem capítulo e verso, e aparece em paráfrase do app para você conferir numa tradução. A interpretação vem com o nome do comentador. A prática, como meditação e devoção, é apresentada como estudo."},
+ {h:"Os três caminhos",p:"Fowler e Cornille leem na Gita três caminhos: a ação sem apego (karma), a devoção (bhakti) e o conhecimento (jnana). Vivekananda, nos anos 1890, falou em quatro iogas, acrescentando a meditação (Raja)."},
+ {h:"Com cuidado",p:"A Gita se passa num campo de batalha e foi lida de modos opostos: Gandhi tirou dela a não violência, outros o dever de lutar. O app mostra as leituras e não usa a Gita para justificar violência contra ninguém."}
+];
+const ORIXAS=[
+ {n:"Krishna",d:"o cocheiro",t:"Na Gita, conduz a carruagem de Arjuna e fala 574 dos 700 versos. No capítulo 11 mostra a forma universal; em 4.7 diz que se manifesta sempre que o dharma declina.",det:[["Versos","574 de 700"],["Fonte","Bhagavad Gita 4.7, 11.32, 18.66"]]},
+ {n:"Arjuna",d:"o guerreiro",t:"Diante de parentes e mestres no outro exército, larga o arco (capítulo 1) e faz as perguntas que movem a Gita. Diz que a mente é inquieta como o vento (6.34).",det:[["Versos","84"],["Fonte","Bhagavad Gita 1; 6.34"]]},
+ {n:"Sanjaya",d:"o narrador",t:"Conta a conversa ao rei cego Dhritarashtra. A Gita é um diálogo narrado dentro de outro.",det:[["Versos","41"]]},
+ {n:"Dhritarashtra",d:"o rei cego",t:"Pai dos Kauravas, faz a única pergunta com que a Gita começa.",det:[["Versos","1"]]},
+ {n:"Brahman",d:"o absoluto",t:"Nas Upanixades, o que está por trás de tudo. Os grandes ditos afirmam que o si mesmo não está separado dele.",det:[["Fonte","Aitareya 3.3; Bṛhadāraṇyaka 1.4.10; Chāndogya 6.8.7; Māṇḍūkya 2"]]},
+ {n:"Ātman",d:"o si mesmo",t:"Na Gita, não nasce nem morre e troca de corpo como quem troca de roupa (2.20 e 2.22).",det:[["Fonte","Bhagavad Gita 2.13, 2.20, 2.22"]]},
+ {n:"Brahma, Vishnu e Shiva",d:"a Trimurti",t:"Criação, preservação e dissolução, na Maitri Upanishad 5.2 e no Vishnu Purana 1.2.66. Basham duvida que Brahma tenha sido supremo; Majumdar diz que a união das três figuras não teve grande êxito.",det:[["Fonte","Maitri Upanishad 5.2; Vishnu Purana 1.2.66"]]},
+ {n:"Savitar",d:"o sol que impulsiona",t:"A quem se dirige a Gayatri, Rigveda 3.62.10.",det:[["Fonte","Rigveda 3.62.10"]]},
+ {n:"Ishvara",d:"o Senhor",t:"Nos Yoga Sutras, a entrega a Ishvara é um caminho (1.23), e 1.24 o define como um ser especial, livre das aflições e do karma.",det:[["Fonte","Yoga Sutras 1.23 e 1.24"]]},
+ {n:"Purusha e Prakriti",d:"consciência e natureza",t:"Os dois princípios do Samkhya. Da natureza vêm as três gunas, que a Gita descreve no capítulo 14.",det:[["Fonte","Samkhya (Kapila); Bhagavad Gita 14.5"]]}
+];
+const ORIXAS_NOTA="Cada figura ou conceito traz o texto em que aparece. Quando a leitura muda de uma escola para outra, o app diz de quem é cada leitura.";
+const GUIAS=[
+ {n:"Shankara",d:"séc. VIII",t:"Escreve o comentário mais antigo que se conservou. Lê a Gita pelo Advaita: o si mesmo é Brahman.",det:[["Escola","Advaita Vedanta"]]},
+ {n:"Yāmunācārya",d:"916 a 1041 (tradicional)",t:"Divide a Gita em três grupos de seis capítulos no Gītārtha-saṅgraha.",det:[["Fonte","IEP"]]},
+ {n:"Ramanuja",d:"c. 1077 a 1157 (estudiosos)",t:"Lê a Gita pelo não dualismo qualificado e pela devoção a um Deus pessoal.",det:[["Escola","Vishishtadvaita"]]},
+ {n:"Madhva",d:"1238 a 1317",t:"Lê a Gita pelo dualismo: Deus e as almas são para sempre distintos.",det:[["Escola","Dvaita"]]},
+ {n:"Abhinavagupta",d:"comentador",t:"Autor do Gitartha-Samgraha, outro comentário clássico.",det:[["Obra","Gitartha-Samgraha"]]},
+ {n:"Dnyaneshwar",d:"séc. XIII",t:"Comenta a Gita em marata, a língua do povo, na Dnyaneshwari.",det:[["Obra","Dnyaneshwari"]]},
+ {n:"Patañjali",d:"Yoga Sutras",t:"Define o ioga como aquietar os movimentos da mente (1.2) e enumera os oito membros (2.29). Datação: Maas, c. 400 d.C.; Bryant, séculos I a II d.C.",det:[["Obra","Yoga Sutras, 195 ou 196 sutras"]]},
+ {n:"Charles Wilkins",d:"1749 a 1836",t:"Faz a primeira tradução inglesa, em 1785, com apoio de Warren Hastings.",det:[["Obra","The Bhagvat-geeta (Londres, C. Nourse, 1785)"]]},
+ {n:"Edwin Arnold",d:"1885",t:"Verte a Gita em versos ingleses.",det:[["Obra","The Song Celestial"]]},
+ {n:"Vivekananda",d:"1863 a 1902",t:"Fala em Chicago em 11 de setembro de 1893 e ensina quatro iogas: Jnana, Karma, Bhakti e Raja.",det:[["Marco","Parlamento Mundial das Religiões, 1893"]]},
+ {n:"Bal Gangadhar Tilak",d:"1856 a 1920",t:"Lê a Gita como ensino de karma yoga, a ação no mundo.",det:[["Leitura","Karma yoga"]]},
+ {n:"Gandhi",d:"Anasakti Yoga, 1929",t:"Escreve na prisão de Yeravda, em guzerate, a Gita da ação sem apego. Sabia de cor os últimos 19 versos do capítulo 2.",det:[["Obra","The Gospel of Selfless Action, trad. Mahadev Desai, 1946"]]},
+ {n:"Sri Aurobindo",d:"1872 a 1950",t:"Vê na Gita a escritura da religião do futuro.",det:[["Leitura","Espiritual e evolutiva"]]},
+ {n:"Prabhupada",d:"morreu em 1977",t:"Chega aos Estados Unidos em 1965, funda a ISKCON em 1966 e publica o Bhagavad-gita As It Is (1968 e 1972).",det:[["Obra","Bhagavad-gita As It Is; em português, Bhagavad-Gîtâ como ele é (BBT, 2. ed. 1995)"]]},
+ {n:"Rogério Duarte",d:"1999",t:"Traduz a Gita direto do sânscrito para a Companhia das Letras.",det:[["Obra","Bhagavad Gita: canção do Divino Mestre"]]},
+ {n:"Lorenz",d:"2. ed. 1924",t:"Sua tradução, pela O Pensamento, parte da versão inglesa de Yogi Ramacharaka e é a mais reeditada no Brasil, segundo Apolloni.",det:[["Obra","Bhagavad Gîtâ: a sublime canção da immortalidade"]]}
+];
+const PRATICAS=[
+ {n:"Agir sem apego ao fruto",t:"A partir de 2.47 e 2.48: fazer bem a tarefa sem fazer do resultado o motivo, e com igualdade de ânimo. Leitura do app: escolha uma tarefa do dia e repare no momento em que a ansiedade pelo resultado aparece."},
+ {n:"A lâmpada sem vento",t:"O capítulo 6 descreve o lugar limpo, a postura firme e a moderação no comer e no dormir (6.10 a 6.17), e a mente firme como lâmpada num lugar sem vento (6.19). Leitura do app: alguns minutos sentado, olhando a mente como quem olha uma chama."},
+ {n:"Prática e desapego",t:"Quando a mente foge, a Gita responde com abhyāsa e vairāgya (6.35): voltar de novo, sem brigar."},
+ {n:"Uma folha, uma flor",t:"A oferenda simples do 9.26: uma folha, uma flor, um fruto, um pouco de água, oferecidos com devoção. Leitura do app: o gesto vale pela intenção, não pelo tamanho."},
+ {n:"Observar as gunas",t:"Na aba As três gunas, o exercício de perceber sattva, rajas e tamas em si, a partir de 14.17, sem julgar, e de voltar à testemunha (14.22 a 14.25)."},
+ {n:"Os oito membros",t:"Nos Yoga Sutras 2.29: yama, niyama, āsana, prāṇāyāma, pratyāhāra, dhāraṇā, dhyāna e samādhi. A postura é só um dos oito."},
+ {n:"Ler e decorar",t:"Gandhi sabia de cor os últimos 19 versos do capítulo 2, os do firme na sabedoria. Leitura do app: ler um verso por dia numa boa tradução e comparar com outra."}
+];
+const MITOS=[
+ {n:"A Gita manda fazer guerra",m:"É um livro que justifica a violência.",t:"A cena é uma batalha, e houve quem lesse nela o dever de lutar. Gandhi leu a não violência e a ação sem apego. A disputa entre as leituras é parte da história do texto."},
+ {n:"Karma é castigo",m:"Karma é o que volta para punir.",t:"Na Gita, karma é antes de tudo ação. O karma yoga ensina a agir sem apego ao fruto (2.47)."},
+ {n:"Ioga é postura",m:"Ioga é alongar o corpo.",t:"Para Patañjali, ioga é aquietar os movimentos da mente (1.2), e a postura é um dos oito membros (2.29). Na Gita, ioga é igualdade de ânimo (2.48) e habilidade na ação (2.50)."},
+ {n:"A Gita é o texto mais antigo",m:"A Gita é o primeiro livro sagrado da Índia.",t:"Os Vedas são bem mais antigos. A Gita é smṛti, tradição lembrada, e não śruti, segundo a IEP."},
+ {n:"Hindus adoram três deuses iguais",m:"A Trimurti é o centro do hinduísmo.",t:"A Trimurti aparece em textos como a Maitri Upanishad 5.2, mas Basham e Majumdar duvidam do seu peso real. Muitas tradições se voltam a Vishnu ou a Shiva."},
+ {n:"As quatro fases sempre foram obrigatórias",m:"Todo hindu devia passar por estudante, chefe de família, eremita e renunciante.",t:"Olivelle (1993) mostra que os primeiros Dharmasutras apresentam as quatro como caminhos alternativos, não como etapas."}
+];
+const PBS=[
+ {n:"Ação sem apego",d:"Gita 2.47",t:"O direito é à ação, não aos frutos."},
+ {n:"Igualdade de ânimo",d:"Gita 2.48",t:"A igualdade diante do sucesso e do fracasso se chama ioga."},
+ {n:"Habilidade na ação",d:"Gita 2.50",t:"O ioga é habilidade na ação."},
+ {n:"O próprio dever",d:"Gita 3.35 e 18.47",t:"Melhor o próprio dever, mesmo imperfeito, que o alheio bem cumprido."},
+ {n:"O si mesmo não morre",d:"Gita 2.20",t:"Não nasce nem morre; não é morto quando o corpo morre."},
+ {n:"A oferenda simples",d:"Gita 9.26",t:"Uma folha, uma flor, um fruto, um pouco de água."},
+ {n:"Prática e desapego",d:"Gita 6.35",t:"A mente se aquieta pela prática e pelo desapego."},
+ {n:"Tu és isso",d:"Chāndogya 6.8.7",t:"O si mesmo e o absoluto não estão separados. Base do Advaita, segundo Shankara."},
+ {n:"Aquietar a mente",d:"Yoga Sutras 1.2",t:"Ioga é aquietar os movimentos da mente."},
+ {n:"Além das gunas",d:"Gita 14.22 a 14.25",t:"Ser testemunha, igual diante do elogio e da censura."}
+];
+const EXEMPLOS=["O que Krishna quer dizer em 2.47?","Qual a diferença entre Shankara e Ramanuja?","O que são as três gunas?","A Gita justifica a guerra?","Qual tradução brasileira ler?","O que são os Yoga Sutras?"];
+const HISTORIA=[
+ {h:"c. 1500 a 1000 a.C.: o Rigveda",p:"1.028 hinos em 10 livros. Flood e Witzel propõem 1500 a 1200 a.C.; Jamison e Brereton (2014) lembram que a data é discutida."},
+ {h:"Depois: as Upanixades",p:"Perguntam por Brahman e pelo si mesmo. Os grandes ditos estão na Aitareya, na Bṛhadāraṇyaka, na Chāndogya e na Māṇḍūkya."},
+ {h:"Séculos III a II a.C.: os Dharmasutras",p:"Apresentam as quatro fases da vida como caminhos alternativos (Olivelle, 1993)."},
+ {h:"Séculos V a.C. a III d.C.: a Gita",p:"Não há consenso: muitos ficam nos séculos II a I a.C.; Basham, no III a.C. ou depois; Upadhyaya, V a IV a.C.; Elgood, 300 a.C. a 300 d.C.; Sargeant, II a III d.C."},
+ {h:"Séculos I a V d.C.: os Yoga Sutras",p:"Bryant: séculos I a II d.C. para a maioria; Maas, c. 400 d.C."},
+ {h:"Séc. VIII: Shankara",p:"O comentário mais antigo da Gita que se conservou, pelo Advaita."},
+ {h:"916 a 1041: Yāmunācārya",p:"Divide a Gita em três grupos de seis capítulos (datas tradicionais)."},
+ {h:"Séculos XI a XII: Ramanuja",p:"Vishishtadvaita. Datas tradicionais 1017 a 1137; estudiosos, c. 1077 a 1157."},
+ {h:"1238 a 1317: Madhva",p:"Dvaita, o dualismo."},
+ {h:"Séc. XIII: Dnyaneshwar",p:"Comenta a Gita em marata."},
+ {h:"1785: Wilkins",p:"Primeira tradução inglesa, Londres, com apoio de Warren Hastings."},
+ {h:"1877: Aufrecht",p:"Edição do Rigveda que serve de base às contagens de hinos e versos."},
+ {h:"1885: Arnold",p:"The Song Celestial, em versos ingleses."},
+ {h:"1893: Vivekananda em Chicago",p:"Parlamento Mundial das Religiões, 11 de setembro."},
+ {h:"1924: Lorenz",p:"2ª edição da Sublime canção da immortalidade, pela O Pensamento, a partir de Yogi Ramacharaka."},
+ {h:"1929: Gandhi",p:"Anasakti Yoga, escrito em Yeravda; tradução inglesa de Mahadev Desai em 1946."},
+ {h:"1965: Prabhupada e Oppenheimer",p:"Prabhupada chega aos Estados Unidos; Oppenheimer lembra o capítulo 11 no documentário The Decision to Drop the Bomb."},
+ {h:"1966 a 1972: ISKCON",p:"Fundada em Nova York em 1966; Bhagavad-gita As It Is sai em 1968 (resumida) e 1972 (completa)."},
+ {h:"Anos 1970: Hare Krishna no Brasil",p:"Grupos em São Paulo, no Rio e em Salvador; o primeiro templo em Recife no fim da década (Ribeiro, 2010)."},
+ {h:"1973 e 1995: novas traduções",p:"Roviralta Borrel (Editora Três, 1973) e Bhagavad-Gîtâ como ele é (BBT, 2ª ed. 1995)."},
+ {h:"1999: Rogério Duarte",p:"Tradução direto do sânscrito, Companhia das Letras."},
+ {h:"2000: o Censo",p:"2.905 pessoas se declaram hinduístas no Brasil."}
+];
+const HISTORIA_FONTE="Jamison e Brereton (2014); Olivelle (1993); posições reunidas no verbete Bhagavad Gita da Wikipédia em inglês; IEP; Wilkins (1785); Arnold (1885); Gandhi e Desai (1946); Prabhupada (1968, 1972); Open Culture; Apolloni (REVER, 2006); Ribeiro (UFPB, 2010); IBGE (2000).";
+const LINHAS=[
+ {n:"Karma yoga",d:"o caminho da ação",t:"Agir sem apego ao fruto. Núcleo em 2.46 a 2.67 (IEP); destaque de Tilak e Gandhi."},
+ {n:"Bhakti yoga",d:"o caminho da devoção",t:"Capítulos 4, 9 e 12 e o verso 18.66 (IEP). Central para Ramanuja, Madhva e Prabhupada."},
+ {n:"Jnana yoga",d:"o caminho do conhecimento",t:"O si mesmo que não morre (capítulo 2) e o campo e seu conhecedor (capítulo 13). Central para Shankara."},
+ {n:"Raja yoga",d:"a meditação",t:"Nome dado por Vivekananda nos anos 1890; ligado aos Yoga Sutras e ao capítulo 6 da Gita."},
+ {n:"Advaita",d:"Shankara",t:"Não dualismo: o si mesmo é Brahman."},
+ {n:"Vishishtadvaita",d:"Ramanuja",t:"Não dualismo qualificado, com devoção a um Deus pessoal."},
+ {n:"Dvaita",d:"Madhva",t:"Dualismo: Deus e as almas distintos para sempre."},
+ {n:"Hare Krishna",d:"ISKCON, 1966",t:"A Gita da devoção a Krishna, por Prabhupada; no Brasil desde os anos 1970."}
+];
+const LINHAS_NOTA="Os caminhos não se excluem: a própria Gita fala de todos. O que muda é qual cada comentador põe no centro.";
+const ESTRUTURA=[
+ {n:"Śruti",d:"o que foi ouvido",t:"Os Vedas e as Upanixades, a revelação."},
+ {n:"Smṛti",d:"o que foi lembrado",t:"Épicos, Puranas e tratados. A Gita é smṛti (IEP)."},
+ {n:"Os quatro Vedas",d:"Rig, Yajur, Sama e Atharva",t:"Cada um liga-se a um dos quatro grandes ditos."},
+ {n:"Mahabharata",d:"o épico",t:"A Gita está no livro 6, o Bhishma Parva."},
+ {n:"Prasthanatrayi",d:"as três bases",t:"Upanixades, Brahma Sutras e Gita: cada escola de Vedanta comenta as três."},
+ {n:"Yoga Sutras",d:"Patañjali",t:"Quatro partes: Samādhi, Sādhana, Vibhūti e Kaivalya."},
+ {n:"Puranas",d:"por exemplo, o Vishnu Purana",t:"No 1.2.66, a fórmula da Trimurti."}
+];
+const DESENVOLVIMENTO=[
+ {n:"Dharma",d:"o dever",t:"O primeiro dos quatro fins da vida. Na Gita, o próprio dever (3.35)."},
+ {n:"Artha",d:"os meios",t:"Prosperidade e meios de vida."},
+ {n:"Kāma",d:"o prazer",t:"O desejo e a beleza."},
+ {n:"Mokṣa",d:"a libertação",t:"Acrescentado depois aos outros três (New World Encyclopedia)."},
+ {n:"As quatro fases",d:"āśramas",t:"Estudante, chefe de família, retirado e renunciante; alternativas nos primeiros Dharmasutras (Olivelle, 1993)."}
+];
+const GLOSSARIO=[
+ {n:"Abhyāsa",t:"Prática repetida (Gita 6.35)."},
+ {n:"Advaita",t:"Não dualismo; a leitura de Shankara."},
+ {n:"Āśrama",t:"Fase ou modo de vida."},
+ {n:"Ātman",t:"O si mesmo."},
+ {n:"Avatar",t:"A descida do divino quando o dharma declina (Gita 4.7)."},
+ {n:"Bhakti",t:"Devoção."},
+ {n:"Brahman",t:"O absoluto, nas Upanixades."},
+ {n:"Darśana",t:"Escola de filosofia; literalmente, visão."},
+ {n:"Dharma",t:"Dever, ordem, o que sustenta."},
+ {n:"Dhyāna",t:"Meditação; nome do capítulo 6 e sétimo membro do ioga em Patañjali."},
+ {n:"Guna",t:"Qualidade da natureza: sattva, rajas, tamas."},
+ {n:"Jnana",t:"Conhecimento."},
+ {n:"Kāla",t:"Tempo; Krishna diz sou o Tempo em 11.32."},
+ {n:"Karma",t:"Ação; e a consequência da ação."},
+ {n:"Mahāvākya",t:"Grande dito das Upanixades."},
+ {n:"Mokṣa",t:"Libertação."},
+ {n:"Prakṛti",t:"A natureza, de onde vêm as gunas."},
+ {n:"Śruti",t:"Revelação ouvida: Vedas e Upanixades."},
+ {n:"Smṛti",t:"Tradição lembrada: épicos, Puranas, a Gita."},
+ {n:"Svadharma",t:"O próprio dever (3.35, 18.47)."},
+ {n:"Vairāgya",t:"Desapego (Gita 6.35)."},
+ {n:"Viśvarūpa",t:"A forma universal do capítulo 11."}
+];
+const TRILHA=[
+ {t:"Comece por o que é a Gita",tela:"doutrina"},
+ {t:"Faça o primeiro módulo do curso",tela:"curso"},
+ {t:"Gire a roda da carruagem",tela:"carruagem"},
+ {t:"Veja a linha do tempo",tela:"historia"},
+ {t:"Conheça os caminhos",tela:"linhas"},
+ {t:"As figuras e os conceitos",tela:"entidades",aba:"orixas"},
+ {t:"Os comentadores e leitores",tela:"entidades",aba:"guias"},
+ {t:"Observe as três gunas",tela:"gunas"},
+ {t:"Explore o mapa das escolas",tela:"escolas"},
+ {t:"Os textos e os fins da vida",tela:"estrutura"},
+ {t:"Desfaça os mitos",tela:"mitos"},
+ {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+];
+const QUIZ=[
+ {q:"Em que livro do Mahabharata está a Gita?",ops:["Livro 6, Bhishma Parva","Livro 1","Livro 18","Fora do épico"],ok:0,ex:"Capítulos 23 a 40 na numeração usual."},
+ {q:"Quantos capítulos tem a Gita?",ops:["18","12","10","108"],ok:0,ex:"E 700 versos."},
+ {q:"Quem fala mais versos?",ops:["Krishna","Arjuna","Sanjaya","Dhritarashtra"],ok:0,ex:"574 de 700."},
+ {q:"O direito à ação, não aos frutos, está em:",ops:["2.47","18.66","11.32","9.26"],ok:0,ex:"O verso mais citado."},
+ {q:"Qual guna prende pela preguiça e pelo sono?",ops:["Tamas","Sattva","Rajas","Nenhuma"],ok:0,ex:"14.8."},
+ {q:"Qual comentador lê a Gita pelo dualismo?",ops:["Madhva","Shankara","Ramanuja","Gandhi"],ok:0,ex:"Dvaita."},
+ {q:"O comentário mais antigo conservado é de:",ops:["Shankara","Madhva","Prabhupada","Tilak"],ok:0,ex:"Século VIII."},
+ {q:"Tat tvam asi está na:",ops:["Chāndogya Upanishad","Gita","Yoga Sutras","Rigveda 10.129"],ok:0,ex:"6.8.7."},
+ {q:"Qual escola não aceita a autoridade dos Vedas?",ops:["Jainismo","Vedanta","Yoga","Mimamsa"],ok:0,ex:"Junto com Charvaka e Budismo."},
+ {q:"A primeira tradução inglesa da Gita saiu em:",ops:["1785","1885","1929","1966"],ok:0,ex:"Charles Wilkins."},
+ {q:"Gandhi escreveu seu comentário da Gita:",ops:["Na prisão, em 1929","Em Chicago, em 1893","Em Londres, em 1785","Em Nova York, em 1966"],ok:0,ex:"Anasakti Yoga, em guzerate."},
+ {q:"O primeiro templo Hare Krishna do Brasil abriu em:",ops:["Recife","São Paulo","Salvador","Porto Alegre"],ok:0,ex:"Fim dos anos 1970 (Ribeiro, 2010)."}
+];
+QUIZ.forEach((q,i)=>{const n=q.ops.length,r=(i*3+1)%n;q.ops=q.ops.slice(r).concat(q.ops.slice(0,r));q.ok=(q.ok-r+n)%n;});
+const QUIZ_TEMAS=["Mahabharata","Estrutura","Krishna","Karma yoga","Gunas","Madhva","Shankara","Upanixades","Escolas","Wilkins","Gandhi","Brasil"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+var _pop=false,_DENY={__h:1,gcap:1,gsel:1,dsel:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA sobre a Bhagavad Gita e o hinduísmo, em português do Brasil, com clareza e respeito. Não é guru nem oráculo e não fala em nome de Krishna: você explica, separa texto, interpretação e prática, e atribui cada ideia ao seu texto, comentador ou escola.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e acolhedora, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Desfaça equívocos com serenidade: karma é antes de tudo ação; ioga não é só postura (Yoga Sutras 1.2); a Gita é smṛti e os Vedas são mais antigos; hinduísmo é um nome largo para muitas tradições.
+- Atribua sempre: segundo Shankara, para Ramanuja, em Madhva, segundo Gandhi, para Prabhupada. Cite versos em paráfrase sua, com capítulo e verso, e diga que é paráfrase. Diga quando as datas são discutidas.
+- Se pedirem uma consulta, uma previsão ou uma palavra de guru, explique o que os textos e comentadores dizem, sem falar em nome de Krishna; não use a Gita para justificar violência contra alguém; nenhum ensinamento pede doações, afastamento da família ou abandono de tratamento; se houver sofrimento intenso ou ideia de fazer mal a si ou a outros, acolha e sugira alguém de confiança e um profissional de saúde (CVV 188).
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: (textos, capítulos e autores usados)
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  _pushHist();
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor,...(window.ESTUDO_TELAS||{})}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">ॐ</div><h1>Bhagavad Gita e Hinduísmo</h1><p class="sub">${sub||"a canção, os caminhos e as escolas, cada leitura com o seu autor"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const M0=[
+   ["doutrina","☀","O que é a Gita","Uma canção dentro de um épico, o hinduísmo no plural, três camadas."],
+   ["historia","✦","História","Do Rigveda aos comentadores, a Chicago, a Gandhi e ao Brasil."],
+   ["linhas","✺","Os caminhos","Ação, devoção, conhecimento, meditação e as três leituras do Vedanta."],
+   ["entidades","✶","Figuras e leitores","Krishna, Arjuna e os conceitos; os comentadores e tradutores."],
+   ["estrutura","◈","Textos e fins da vida","Śruti e smṛti, os Vedas, a Gita, os quatro fins e as quatro fases."],
+   ["praticas","☽","Práticas","Ação sem apego, a lâmpada sem vento, a oferenda simples, como estudo."],
+   ["pontos","✹","Princípios","Os versos e ditos centrais, em uma linha."],
+   ["glossario","❖","Glossário","Dharma, karma, guna, mokṣa e outros termos."],
+   ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
+   ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
+   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
+  ];
+  const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
+  app.innerHTML=cab()+`
+   <input id="qbusca" placeholder="buscar: verso, conceito, comentador..." style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
+   <div class="menu" style="margin-top:14px">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo. O texto vem com capítulo e verso, em paráfrase do app; a interpretação, com o nome de quem lê; a prática, como estudo.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const qb=document.getElementById("qbusca");
+  qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("O que é a Gita")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderEntidades(){
+  setBg(ARTE);
+  if(!S.entAba)S.entAba="orixas";
+  app.innerHTML=cab("Figuras e leitores")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="tabs" id="tabs"><span class="tab" data-a="orixas">Figuras e conceitos</span><span class="tab" data-a="guias">Comentadores e leitores</span></div>
+    <div id="lista"></div><div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lista=document.getElementById("lista");
+  function pinta(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.a===S.entAba));
+    const arr=S.entAba==="orixas"?ORIXAS:GUIAS;
+    const nota=S.entAba==="orixas"?`<p class="nota-rodape" style="margin:0 0 10px">${esc(ORIXAS_NOTA)}</p>`:"";
+    lista.innerHTML=nota+arr.map((it,i)=>`<div class="item ent" data-i="${i}" style="cursor:pointer"><h3>${esc(it.n)} <span style="float:right;opacity:.6;font-size:.72em;color:var(--ouro)">ver mais ▾</span></h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p>${it.det?`<div class="det" style="display:none;margin-top:8px;border-top:1px solid rgba(217,180,90,.22);padding-top:8px">${it.det.map(d=>`<p style="margin:5px 0"><b style="color:var(--ouro-claro)">${esc(d[0])}:</b> ${esc(d[1])}</p>`).join("")}</div>`:""}</div>`).join("");
+    lista.querySelectorAll(".ent").forEach(n=>n.addEventListener("click",()=>{const d=n.querySelector(".det");if(!d)return;const open=d.style.display!=="none";d.style.display=open?"none":"block";const s=n.querySelector("h3 span");if(s)s.textContent=open?"ver mais ▾":"ver menos ▴";}));
+  }
+  document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.entAba=t.dataset.a;pinta();});
+  pinta();
+}
+function renderPraticas(){
+  setBg(ARTE);
+  app.innerHTML=cab("Práticas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PRATICAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">As práticas são apresentadas como estudo, com o verso de onde vêm. Nenhuma substitui cuidado médico ou psicológico.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderPBS(){
+  setBg(ARTE);
+  app.innerHTML=cab("Princípios")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PBS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Cada princípio traz o verso ou o texto de onde vem, em paráfrase do app.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderHistoria(){setBg(ARTE);
+  app.innerHTML=cab("História")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${HISTORIA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}<p class="nota-rodape" style="margin-top:16px">${esc(HISTORIA_FONTE)}</p></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderLinhas(){setBg(ARTE);
+  app.innerHTML=cab("Os caminhos")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="nota-rodape" style="margin:0 0 10px">${esc(LINHAS_NOTA)}</p>
+    <div id="lista">${LINHAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderEstrutura(){setBg(ARTE);
+  app.innerHTML=cab("Textos e fins da vida")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem">Os textos</h2>
+    <div id="lista">${ESTRUTURA.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem;margin-top:18px">Os fins da vida</h2>
+    <div id="lista2">${DESENVOLVIMENTO.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Os fins da vida e as fases seguem a New World Encyclopedia e Olivelle (1993); cada item diz de onde vem.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderGlossario(){setBg(ARTE);
+  app.innerHTML=cab("Glossário")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="gf" placeholder="filtrar termo..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="glist"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const gl=document.getElementById("glist"),gf=document.getElementById("gf");
+  function pinta(f){const q=(f||"").toLowerCase();const arr=GLOSSARIO.filter(t=>!q||t.n.toLowerCase().includes(q)||t.t.toLowerCase().includes(q)).slice().sort((a,b)=>a.n.localeCompare(b.n));
+    gl.innerHTML=arr.length?arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join(""):`<p class="nota-rodape">Nenhum termo encontrado.</p>`;}
+  gf.addEventListener("input",()=>pinta(gf.value));pinta("");}
+function renderTrilha(){setBg(ARTE);
+  app.innerHTML=cab("Trilha de estudo")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:12px">um percurso sugerido para conhecer a Gita e o hinduísmo por inteiro; siga na ordem ou pule para o que quiser</p>
+    <div id="tlist">${TRILHA.map((p,i)=>`<div class="item trilha-passo" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem"><span style="color:var(--ouro);margin-right:8px">${i+1}.</span>${esc(p.t)} <span style="float:right;opacity:.6;font-size:.8em;color:var(--ouro)">abrir ›</span></h3></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("tlist").addEventListener("click",e=>{const n=e.target.closest(".trilha-passo");if(!n)return;const p=TRILHA[+n.dataset.i];if(p.aba)S.entAba=p.aba;S.tela=p.tela;render();});}
+function renderQuiz(){setBg(ARTE);
+  if(!S.quizTema){
+    const temas=[...new Set(QUIZ_TEMAS)];
+    app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <p class="sub" style="margin-bottom:12px">escolha um tema, ou responda a todos</p>
+      <div class="menu">
+        <div class="mcard" data-tema="__all"><div class="mt">Todos os temas</div><div class="md">${QUIZ.length} perguntas</div></div>
+        ${temas.map(t=>`<div class="mcard" data-tema="${esc(t)}"><div class="mt">${esc(t)}</div><div class="md">${QUIZ_TEMAS.filter(x=>x===t).length} perguntas</div></div>`).join("")}
+      </div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    volta();
+    document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.quizTema=c.dataset.tema;render();});
+    return;
+  }
+  const alvo=S.quizTema,idxs=QUIZ.map((q,i)=>i).filter(i=>alvo==="__all"||QUIZ_TEMAS[i]===alvo);
+  const titulo=alvo==="__all"?"Todos os temas":alvo;
+  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="vtema">temas ›</span></div>
+    <p class="sub" style="margin-bottom:12px">${esc(titulo)}: toque na resposta e a explicação aparece em seguida</p>
+    <div id="qlist">${idxs.map((i,k)=>{const q=QUIZ[i];return `<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>
+       <div>${q.ops.map((o,j)=>`<button class="qop" data-i="${i}" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid rgba(217,180,90,.3);background:rgba(10,8,14,.4);color:var(--pergaminho);font-family:inherit;font-size:14px;cursor:pointer">${esc(o)}</button>`).join("")}</div>
+       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`;}).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("vtema").onclick=()=>{S.quizTema=null;render();};
+  document.getElementById("qlist").addEventListener("click",e=>{const b=e.target.closest(".qop");if(!b)return;const qi=+b.dataset.i,jj=+b.dataset.j,Q=QUIZ[qi];const card=b.closest(".quizq");if(card.dataset.done)return;card.dataset.done="1";
+    card.querySelectorAll(".qop").forEach(op=>{const oj=+op.dataset.j;op.style.cursor="default";if(oj===Q.ok){op.style.borderColor="#6fae6f";op.style.background="rgba(80,150,80,.22)";}else if(oj===jj){op.style.borderColor="#c76b6b";op.style.background="rgba(170,70,70,.18)";}});
+    const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
+function renderAZ(){setBg(ARTE);
+  const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const arr=indiceBusca().filter(x=>!x.fonte).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
+  const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
+  app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">todos os verbetes em ordem alfabética; toque para abrir</p>
+    <div id="azlist">${letras.map(L=>`<div style="color:var(--ouro);font-weight:700;margin:14px 0 4px;border-bottom:1px solid var(--ouro-fosco);padding-bottom:2px">${L}</div>`+grupos[L].map(x=>`<div class="item az-item" data-tela="${esc(x.tela)}" data-aba="${esc(x.aba||"")}" style="cursor:pointer;padding:8px 12px;margin:4px 0"><h3 style="font-size:.98rem;margin:0">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.68em;opacity:.85">${esc(x.rot)}</span></h3></div>`).join("")).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("azlist").addEventListener("click",e=>{const n=e.target.closest(".az-item");if(!n)return;if(n.dataset.aba)S.entAba=n.dataset.aba;S.tela=n.dataset.tela;render();});}
+function indiceBusca(){const idx=[];
+  ORIXAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Figura",tela:"entidades",aba:"orixas"}));
+  GUIAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Leitor",tela:"entidades",aba:"guias"}));
+  LINHAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Caminho",tela:"linhas"}));
+  PRATICAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Prática",tela:"praticas"}));
+  PBS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Princípio",tela:"pontos"}));
+  ESTRUTURA.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Texto",tela:"estrutura"}));
+  DESENVOLVIMENTO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Fim da vida",tela:"estrutura"}));
+  GLOSSARIO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Glossário",tela:"glossario"}));
+  MITOS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Mito",tela:"mitos"}));
+  HISTORIA.forEach(it=>idx.push({n:it.h,t:it.p,rot:"História",tela:"historia"}));
+  (window.ESTUDO?window.ESTUDO.fontes:[]).forEach(G=>G.itens.forEach(it=>idx.push({n:it.tema,t:it.ref+" "+(it.cit||"")+" "+it.t+" "+(it.i||""),rot:it.ref,tela:"fontes",ref:it.ref,fonte:true})));
+  return idx;}
+function renderBusca(){setBg(ARTE);
+  app.innerHTML=cab("Busca")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="bf" value="${esc(S.q||"")}" placeholder="buscar..." style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="bres"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const idx=indiceBusca(),bf=document.getElementById("bf"),br=document.getElementById("bres");let res=[];
+  function pinta(){const q=(bf.value||"").trim().toLowerCase();if(!q){br.innerHTML=`<p class="nota-rodape">Digite para buscar em figuras, leitores, caminhos, práticas, textos, glossário, mitos e história.</p>`;return;}
+    res=idx.filter(x=>x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
+    br.innerHTML=res.length?res.map((x,i)=>`<div class="item bres-item" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.7em;opacity:.85">${esc(x.rot)}</span></h3><p style="margin:.2em 0 0">${esc(x.t.slice(0,150))}${x.t.length>150?"...":""}</p></div>`).join(""):`<p class="nota-rodape">Nada encontrado para "${esc(q)}".</p>`;
+    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;if(x.ref){S.fonteRef=x.ref;S.fonteG=null;}render();}));}
+  bf.addEventListener("input",()=>{S.q=bf.value;pinta();});pinta();}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre a Gita?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim(); if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{
+      const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>
