@@ -156,6 +156,7 @@
     <div class="painel">
       <div class="rotulo">Meu jardim</div>
       <p id="txtJardim">Tudo o que você plantou e ressignificou cresce aqui.</p>
+      <div id="jardimVivo"></div>
       <div class="grade" id="grade"></div>
       <div class="vazio oculto" id="vazio">Seu jardim ainda está vazio. A primeira semente espera por você.</div>
       <div class="botoes"><button class="btn ouro" id="novaSemente">Plantar uma dor</button></div>
@@ -302,8 +303,9 @@ $('ressignificar').onclick=()=>{
   cartaEm($('flor'),atual.planta);$('nomeFlor').textContent=PLANTAS[atual.planta].nome;$('lemaFlor').textContent=PLANTAS[atual.planta].lema;
   $('leitura').innerHTML="";$('leitura').append(leituraHTML(atual));$('apoio').classList.toggle('oculto',!atual.risco);
   if(!ok){const p=document.createElement('p');p.className='nota';p.textContent='Não consegui guardar no seu jardim (o navegador bloqueou o armazenamento).';$('leitura').append(p);}
-  $('relato').value="";$('nome').value="";$('plantar').disabled=true;conta();mostra('telaFlor');};
+  $('relato').value="";$('nome').value="";$('plantar').disabled=true;if(ok)novaId=atual.id;conta();mostra('telaFlor');if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(22);};
 $('outra').onclick=()=>{atual=null;mostra('telaEscrever');};
+let novaId=null;
 $('novaSemente').onclick=()=>{atual=null;mostra('telaEscrever');};
 $('verJardim').onclick=$('irJardim').onclick=abreJardim;
 $('voltaJardim').onclick=()=>VOLTAR.volta(abreJardim);
@@ -315,6 +317,7 @@ function abreJardim(){const l=carrega(),g=$('grade');g.innerHTML="";$('vazio').c
     const inf=document.createElement('div');inf.className='info';const n=document.createElement('b');n.textContent=PLANTAS[reg.planta].nome;const d=document.createElement('small');d.textContent=dataBR(reg.data);
     inf.append(n,d);if(reg.titulo){const t=document.createElement('span');t.className='tit';t.textContent=reg.titulo;inf.append(t);}
     b.append(im,inf);b.onclick=()=>abreDetalhe(reg.id);g.append(b);});
+  if(window.JARDIM_VIVO){JARDIM_VIVO.desenha($('jardimVivo'),l,novaId,abreDetalhe,PLANTAS.map(p=>p.nome));}novaId=null;
   mostra('telaJardim');}
 let detalheId=null;
 function abreDetalhe(id){const reg=carrega().find(r=>r.id===id);if(!reg)return abreJardim();detalheId=id;
@@ -332,6 +335,7 @@ VOLTAR.liga(()=>({tela:telaAtual,det:detalheId}),st=>{
 conta();
 if(location.hash==='#jardim')abreJardim();else VOLTAR.marca();
 </script>
+<script src="/arvore/jardim-vivo.js"></script>
 <script src="/arvore/fio.js"></script>
 </body>
 </html>

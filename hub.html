@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-v" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-v" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-w" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-w" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -193,7 +193,7 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='v2026.12.14-v';
+const VERSAO='v2026.12.14-w';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -315,7 +315,7 @@ function mergulhar(i){
   mg={i,t0:performance.now(),dx:vw/2-fx,dy:vh*.46-fy,s:reduz?1:5.5,ox:POS[i][0]/IW*100,oy:POS[i][1]/IH*100,ouro:[vw/2,vh*.46]};
   modo='mergulho';acorda(i,1.4);
   topo.classList.add('oculto');trilha.classList.add('oculto');dica.classList.add('oculto');seleciona(i,4000);
-  const f=FRUTOS[i];marcaVis(f.href);rots[i].classList.add('visitado');chips[i].classList.add('visitado');
+  const f=FRUTOS[i];marcaVis(f.href);if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(18);rots[i].classList.add('visitado');chips[i].classList.add('visitado');
   setTimeout(()=>{ouro.style.left=mg.ouro[0]+'px';ouro.style.top=mg.ouro[1]+'px';ouro.classList.add('on');},reduz?0:850);
   setTimeout(()=>{location.href=f.href;},reduz?500:1900);
 }
@@ -332,6 +332,7 @@ let flash=null; // volta de um app: os frutos acendem e apagam juntos, sem o per
 const VOLTA=(()=>{try{const v=sessionStorage.getItem('arvore_intro_vista')==='1';sessionStorage.setItem('arvore_intro_vista','1');return v;}catch(e){return false;}})();
 function fimIntro(semDica){
   if(modo!=='intro')return;modo='livre';cursor.alvo=0;
+  if(window.BOAS_VINDAS)BOAS_VINDAS.talvez();
   topo.classList.remove('oculto');trilha.classList.remove('oculto');if(semDica===2){ultimaAcao=performance.now();return;}
   dica.textContent='Passe o dedo pela árvore para acender os frutos · toque num fruto para entrar';dica.classList.remove('oculto');
   setTimeout(()=>{if(modo==='livre')dica.classList.add('oculto');},8000);ultimaAcao=performance.now();
@@ -414,5 +415,7 @@ monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
 
 </script>
 <script src="/arvore/fio.js" data-pagina="hub"></script>
+<script src="/arvore/raizes.js"></script>
+<script src="/arvore/boasvindas.js"></script>
 </body>
 </html>

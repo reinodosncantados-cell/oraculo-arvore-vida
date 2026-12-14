@@ -179,6 +179,7 @@ const IR={
  umbanda:{doutrina:"a doutrina e a origem",linhas:"as sete linhas",entidades:"as entidades",praticas:"as práticas de terreiro",pontos:"pontos, banhos e simpatias"},
  espiritismo:{doutrina:"a doutrina e a origem",principios:"os princípios",codificacao:"a Codificação",leis:"as leis morais",mediunidade:"a mediunidade",obras:"figuras e obras"}
 };
+function vibraOn(){try{return localStorage.getItem("arvore_vibra")!=="0";}catch(e){return true;}}
 const COM_ESTUDO=["budismo","gita","fraternidade","anjos","ocultismo","geometria","xamanismo","contato","umbanda","espiritismo"];
 function telasDe(id){const t=Object.assign({},IR[id]||{});if(COM_ESTUDO.includes(id))Object.assign(t,ESTUDO_IR,IR[id]);return t;}
 const POR_ID={};A.APPS.forEach(a=>POR_ID[a.id]=a);
@@ -236,11 +237,12 @@ function renderHome(){
   <button class="tcard" data-t="notas"><div class="tt"><b>✎</b>Anotações</div><div class="td">${P.notas.length?P.notas.length+(P.notas.length===1?" anotação guardada.":" anotações guardadas."):"O que você quer lembrar da jornada."}</div></button>
   <button class="tcard" data-t="instalar"><div class="tt"><b>⬇</b>Levar no celular</div><div class="td">Instale a Árvore como app e abra sem internet o que você já visitou.</div></button>
  </div>
- <p class="nota-rodape">Tudo isto fica só neste aparelho e neste navegador. O Círculo da Floresta e os Livros abrem fora daqui e não entram na conta.<br><span id="zera" style="cursor:pointer;text-decoration:underline">apagar o meu caminho</span></p>`;
+ <p class="nota-rodape">Tudo isto fica só neste aparelho e neste navegador. O Círculo da Floresta e os Livros abrem fora daqui e não entram na conta.<br><a href="/hub.html?apresentacao=1" style="color:inherit">rever a apresentação</a> · <span id="vibra" role="switch" aria-checked="${vibraOn()}" style="cursor:pointer;text-decoration:underline">vibração ${vibraOn()?"ligada":"desligada"}</span> · <span id="zera" style="cursor:pointer;text-decoration:underline">apagar o meu caminho</span></p>`;
  const sel=el=>{const id=el.dataset.id||("fora"+el.dataset.fora);S.sel=S.sel===id?null:id;try{history.replaceState({...S},"");}catch(e){}
   document.querySelectorAll(".fr").forEach(g=>g.classList.toggle("sel",(g.dataset.id||("fora"+g.dataset.fora))===S.sel));document.getElementById("det").innerHTML=detalhe();};
  app.querySelectorAll(".fr").forEach(g=>{g.onclick=()=>sel(g);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g);}};});
  app.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>go({tela:b.dataset.t}));
+ document.getElementById("vibra").onclick=()=>{try{localStorage.setItem("arvore_vibra",vibraOn()?"0":"1");}catch(e){}if(vibraOn())A.vibra(25);render();};
  document.getElementById("zera").onclick=()=>{if(!confirm("Apagar visitas, dias, marcos, anotações, temas e conversa deste aparelho? O progresso dentro de cada app continua."))return;try{localStorage.removeItem(A.KEY);}catch(e){}S.sel=null;render();};
 }
 
@@ -263,7 +265,7 @@ function renderTema(){
   if(!txt){P.notas=P.notas.filter(x=>x!==n);}else if(n){n.txt=txt;n.ts=Date.now();}else{P.notas.unshift({id:Date.now(),ts:Date.now(),app:tema.est[i].app,tema:k,titulo:tema.nome+": "+tema.est[i].t,txt});}
   salva();document.getElementById("sv"+i).textContent="guardado";},600);};});
  app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const i=+b.dataset.f;recarrega();const r=P.temas[sem]||(P.temas[sem]={i:A.TEMAS.indexOf(tema),f:{}});
-  if(r.f[i])delete r.f[i];else r.f[i]=Date.now();salva();render();
+  if(r.f[i])delete r.f[i];else{r.f[i]=Date.now();A.vibra(Object.keys(r.f).length>=5?[30,60,30]:22);}salva();render();
   const el=app.querySelector(`.est[data-i="${i}"]`);if(el&&r.f[i])el.classList.add("acende");});
 }
 
