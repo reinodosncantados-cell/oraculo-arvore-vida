@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometria Sagrada · formas, proporções e números</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-align:center;opacity:.85;margin-bottom:10px}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 16px;max-width:520px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 13px;border-radius:14px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a; font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script src="estudo/geometria-dados.js?v=1"></script>
+<script src="estudo/estudo.js?v=6"></script><script src="estudo/geometria-telas.js?v=1"></script>
+<script>
+const CODE="constelacao";
+const ARTE="tapecaria-art/kabbalah.jpg";
+const FUND="Geometria Sagrada estuda as formas, as proporções e os números em três camadas que não se misturam: a matemática demonstrada (Euclides: I.1 a vesica e o triângulo equilátero, VI def. 3 a extrema e média razão, XIII.8 o pentágono, XIII.18 os cinco sólidos), a tradição simbólica (os pitagóricos relatados por Aristóteles, a tetractys, Platão no Timeu, Vitrúvio, Pacioli, Kepler, o Sri Yantra, a Flor da Vida e Drunvalo Melchizedek, Lawlor) e a numerologia moderna (L. Dow Balliett, 1904), prática divinatória sem base científica. Cada leitura simbólica é atribuída ao seu autor; as críticas de Mario Livio aos exageros sobre a razão áurea são apresentadas ao lado.";
+
+const DOUTRINA=[
+ {h:"Um modo de olhar",p:"Geometria sagrada é o nome moderno para um olhar antigo: ver no círculo, no triângulo e na proporção um reflexo da ordem do mundo. Robert Lawlor a descreve como prática contemplativa, feita com compasso e régua."},
+ {h:"Três camadas",p:"A matemática se demonstra: Euclides prova que só existem cinco sólidos regulares. A tradição simboliza: Platão faz desses sólidos os elementos. A numerologia moderna atribui números a letras e datas, e é prática divinatória. O app nunca apresenta uma camada como se fosse a outra."},
+ {h:"Segundo quem",p:"Toda leitura simbólica vem com o seu autor: na tradição pitagórica relatada por Aristóteles, no Timeu de Platão, para Pacioli, para Drunvalo Melchizedek, na numerologia de Balliett. Quando o app comenta, marca como Leitura do app."},
+ {h:"Fazer com as mãos",p:"A melhor forma de estudar é construir. Na aba Criar formas você traça a vesica, a Flor da Vida, o Cubo de Metatron, o pentagrama e a espiral, passo a passo, e gira os sólidos de Platão com o dedo."},
+ {h:"Sem exagero",p:"Nem tudo é áureo. Muitas afirmações sobre o Partenon, as pirâmides e o corpo humano não resistem à medição, como mostra Mario Livio. Saber quando a proporção está lá e quando foi colocada pelo olhar é parte do estudo."}
+];
+const ORIXAS=[
+ {n:"Ponto e círculo",d:"A unidade",t:"O ponto não tem tamanho; o círculo é o ponto que gira em volta de si. Para Lawlor, é por aqui que a geometria sagrada começa.",det:[["Fonte","Lawlor, Sacred Geometry (1982)"],["Criar","Na aba Criar formas"]]},
+ {n:"Vesica piscis",d:"Dois círculos, um triângulo",t:"Dois círculos iguais, cada um passando pelo centro do outro. Euclides usa a figura para construir o triângulo equilátero. O nome vesica piscis é posterior.",det:[["Fonte","Euclides, Elementos I.1"],["Matemática","A altura da vesica é a raiz de 3 vezes o raio"]]},
+ {n:"Hexágono e estrela de seis pontas",d:"O raio seis vezes na borda",t:"Com a mesma abertura, o compasso divide o círculo em seis partes. Ligando os pontos, o hexágono; ligando um sim e um não, dois triângulos entrelaçados.",det:[["Fonte","Euclides, Elementos IV.15 (hexágono inscrito)"]]},
+ {n:"Semente da Vida",d:"Sete círculos",t:"Um círculo central e seis em volta, todos com a mesma abertura. O padrão é antigo; o nome é moderno.",det:[["Fonte","MathWorld, Seed of Life"]]},
+ {n:"Flor da Vida",d:"Dezenove círculos",t:"Círculos iguais numa rede triangular, cada um passando pelo centro dos vizinhos; na forma mais comum, 19 dentro de um círculo maior. Aparece num marfim fenício de cerca de 900 a.C., no Osireion de Abidos e nos cadernos de Leonardo.",det:[["Fonte","MathWorld, Flower of Life"],["Nova era","Drunvalo Melchizedek (1999) a apresenta como padrão da criação"]]},
+ {n:"Fruto da Vida e Cubo de Metatron",d:"Treze círculos e 78 linhas",t:"Treze círculos tirados da Flor, que se tocam sem se cruzar. Ligando todos os seus centros entre si, nasce o Cubo de Metatron, em que se veem projeções do cubo e de outros sólidos.",det:[["Fonte","MathWorld, Fruit of Life; Metatron's Cube"]]},
+ {n:"Pentagrama",d:"A estrela das diagonais",t:"As diagonais do pentágono regular se cortam em extrema e média razão. Os pitagóricos usavam o pentagrama como sinal de reconhecimento e o chamavam Saúde, segundo Luciano.",det:[["Matemática","Euclides, Elementos XIII.8"],["Tradição","Luciano, Pro lapsu inter salutandum"]]},
+ {n:"Proporção áurea",d:"Cerca de 1,618",t:"O todo está para a parte maior como a maior para a menor. Euclides a chama extrema e média razão; Pacioli, divina proporção; hoje se escreve com a letra fi.",det:[["Fonte","Euclides, Elementos VI, def. 3; Pacioli (1509)"],["Contraponto","Livio (2002) contesta muitos exageros"]]},
+ {n:"Espiral áurea",d:"Quadrados de Fibonacci",t:"Quadrados com os lados da sequência 1, 1, 2, 3, 5, 8, 13 e, dentro deles, quartos de círculo. A curva cresce sem mudar de forma.",det:[["Fonte","Fibonacci, Liber abaci (1202)"]]},
+ {n:"Tetractys",d:"Dez pontos em triângulo",t:"Fileiras de 1, 2, 3 e 4 pontos: o ponto, a linha, o plano e o sólido. Somam dez, a década perfeita. Os pitagóricos juravam por ela.",det:[["Fonte","Sexto Empírico, Contra os matemáticos VII 94"]]},
+ {n:"Sólidos de Platão",d:"As cinco formas regulares",t:"Tetraedro, octaedro, icosaedro, cubo e dodecaedro. Euclides prova que só existem estes cinco; Platão os liga ao fogo, ao ar, à água, à terra e ao todo.",det:[["Fonte","Euclides XIII.18; Platão, Timeu 53b a 56c"]]},
+ {n:"Sri Yantra",d:"Nove triângulos em volta do bindu",t:"Diagrama da tradição Shri Vidya: quatro triângulos para cima (Shiva) e cinco para baixo (Shakti), que formam 43 triângulos menores em volta do ponto central. Em volta, lótus de 8 e de 16 pétalas e um quadrado com quatro portas.",det:[["Fonte","Khanna, Yantra (1979)"],["Forma 3D","Mahameru"]]}
+];
+const ORIXAS_NOTA="Cada forma traz a sua base: a construção matemática, de onde vem o padrão e quem lhe deu sentido simbólico. As construções podem ser feitas na aba Criar formas.";
+const GUIAS=[
+ {n:"Os pitagóricos",d:"Século VI a.C. em diante",t:"Viam nos números os princípios das coisas, achavam a década perfeita e juravam pela tetractys. Quase tudo o que sabemos deles vem de autores posteriores, a começar por Aristóteles.",det:[["Fontes","Aristóteles, Metafísica I 5; Do céu I 1"]]},
+ {n:"Platão",d:"Timeu",t:"Construiu os quatro elementos com triângulos e os ligou aos sólidos regulares; o dodecaedro o deus usou para o todo.",det:[["Obra","Timeu, 53b a 56c"]]},
+ {n:"Euclides",d:"Elementos",t:"Reuniu a geometria grega numa sequência de demonstrações. Começa no triângulo equilátero feito com dois círculos e termina provando que só há cinco sólidos regulares.",det:[["Obra","Elementos, I.1 a XIII.18"]]},
+ {n:"Vitrúvio",d:"Dez livros de arquitetura",t:"Ensinou que o templo deve ter a simetria do corpo humano e descreveu o homem inscrito no círculo e no quadrado.",det:[["Obra","De architectura III, 1"]]},
+ {n:"Fibonacci",d:"Leonardo de Pisa",t:"No Liber abaci, um problema de coelhos gera a sequência 1, 1, 2, 3, 5, 8, 13. Ele a tratou como exercício menor; a fama veio séculos depois.",det:[["Obra","Liber abaci (1202)"]]},
+ {n:"Luca Pacioli",d:"A divina proporção",t:"Frade e matemático que chamou a extrema e média razão de divina proporção e a comparou à Trindade. O livro tem os sólidos desenhados por Leonardo.",det:[["Obra","De divina proportione (Veneza, 1509)"]]},
+ {n:"Leonardo da Vinci",d:"O Homem vitruviano",t:"Ilustrou Vitrúvio no Homem vitruviano, desenhou os sólidos de Pacioli e traçou padrões de círculos semelhantes à Flor da Vida nos seus cadernos.",det:[["Obras","Homem vitruviano (c. 1490); Codex Atlanticus"]]},
+ {n:"Johannes Kepler",d:"O segredo do cosmo",t:"Encaixou os cinco sólidos entre as esferas dos planetas para explicar as órbitas. O modelo falhou, mas a busca de harmonia o levou às leis planetárias.",det:[["Obra","Mysterium cosmographicum (1596)"]]},
+ {n:"L. Dow Balliett",d:"1847 a 1929",t:"Criou a numerologia moderna de nomes e datas e a apresentou como sistema ensinado por Pitágoras, ligando números a vibrações, tons e cores.",det:[["Obras","How to Attain Success Through the Strength of Vibration (1904); The Philosophy of Numbers (1908)"]]},
+ {n:"Robert Lawlor",d:"Geometria como filosofia",t:"Apresentou a geometria sagrada como prática contemplativa com compasso e régua, do ponto à proporção áurea.",det:[["Obra","Sacred Geometry: philosophy and practice (1982)"]]},
+ {n:"Drunvalo Melchizedek",d:"A Flor da Vida",t:"Popularizou a Flor da Vida como padrão da criação e o Merkaba como campo de luz trabalhado por meditação.",det:[["Obra","The Ancient Secret of the Flower of Life, v. 1 (1999)"]]},
+ {n:"Mario Livio",d:"O contraponto",t:"Astrofísico que contou a história da razão áurea e mostrou que muitas afirmações populares não resistem à medição.",det:[["Obra","The Golden Ratio (2002)"]]}
+];
+const PRATICAS=[
+ {n:"Marfim fenício, c. 900 a.C.",t:"Uma peça de marfim fenício traz a rede de círculos que hoje chamamos Flor da Vida. Fonte: MathWorld, Flower of Life."},
+ {n:"Osireion de Abidos, Egito",t:"No templo dedicado a Osíris aparecem padrões de círculos semelhantes à Flor da Vida. Fonte: MathWorld, Flower of Life."},
+ {n:"Timeu de Platão",t:"O diálogo em que os sólidos regulares viram os elementos do mundo. Fonte: Timeu, 53b a 56c."},
+ {n:"Elementos de Euclides",t:"Treze livros que vão do triângulo equilátero aos cinco sólidos. Fonte: Elementos, I.1 e XIII.18."},
+ {n:"Liber abaci, 1202",t:"O livro de Fibonacci em que aparece a sequência dos coelhos. Fonte: Liber abaci."},
+ {n:"Homem vitruviano, c. 1490",t:"O desenho de Leonardo que inscreve o corpo no círculo e no quadrado, seguindo Vitrúvio."},
+ {n:"De divina proportione, 1509",t:"O livro de Pacioli, impresso em Veneza, com os sólidos desenhados por Leonardo."},
+ {n:"Mysterium cosmographicum, 1596",t:"O livro de Kepler que encaixa os sólidos entre as órbitas dos planetas."},
+ {n:"Sri Yantra e Mahameru",t:"O diagrama de meditação da tradição Shri Vidya, no plano e em três dimensões. Fonte: Khanna, Yantra (1979)."}
+];
+const MITOS=[
+ {n:"A razão áurea está em tudo",m:"Do corpo humano às galáxias, tudo segue 1,618.",t:"Ela está demonstrada no pentágono e aparece em algumas formas naturais, mas muitas afirmações não resistem à medição. Mario Livio mostra vários exemplos."},
+ {n:"O Partenon foi desenhado pela razão áurea",m:"Os gregos usaram fi na fachada.",t:"Livio diz não estar convencido de que o Partenon tenha a ver com a razão áurea, e as medidas mudam conforme o que se escolhe medir."},
+ {n:"Pitágoras criou a numerologia",m:"A tabela de letras é pitagórica.",t:"A numerologia de nomes e datas foi organizada por L. Dow Balliett em 1904. Os pitagóricos falavam do sentido dos números, não de calcular o destino pelo nome."},
+ {n:"A Flor da Vida sempre teve esse nome",m:"Os egípcios a chamavam Flor da Vida.",t:"O padrão é antigo; o nome é moderno, popularizado pela nova era."},
+ {n:"O Homem vitruviano é a prova do corpo áureo",m:"Leonardo desenhou a razão áurea no corpo.",t:"O desenho segue as medidas de Vitrúvio, que não falam de razão áurea."},
+ {n:"Geometria sagrada é contra a ciência",m:"É crendice ou é ciência oculta.",t:"A matemática da geometria sagrada é a de Euclides. O simbolismo é tradição. Separadas, as duas podem ser estudadas com respeito."}
+];
+const PBS=[
+ {n:"Um",d:"A mônada",t:"A origem, mais princípio do que número. Fonte: Theology of Arithmetic."},
+ {n:"Dois",d:"A díade",t:"A primeira separação, a alteridade, o par de opostos. Fonte: Aristóteles, Metafísica I 5."},
+ {n:"Três",d:"A tríade",t:"Começo, meio e fim: o número do todo, dizem os pitagóricos. Fonte: Aristóteles, Do céu I 1."},
+ {n:"Quatro",d:"A tétrade",t:"A quarta fileira da tetractys: o sólido. Fonte: Sexto Empírico; Theology of Arithmetic."},
+ {n:"Cinco",d:"O pentágono",t:"No pentágono e no pentagrama mora a razão áurea. Fonte: Euclides XIII.8."},
+ {n:"Seis",d:"O hexágono",t:"O raio cabe seis vezes na borda do círculo. Fonte: Euclides IV.15."},
+ {n:"Sete",d:"A Semente",t:"Sete círculos na Semente da Vida; a leitura dos sete dias da criação é simbólica e moderna. Leitura do app."},
+ {n:"Nove",d:"O Sri Yantra",t:"Nove triângulos entrelaçados em volta do bindu. Fonte: Khanna (1979)."},
+ {n:"Dez",d:"A década",t:"A soma da tetractys, considerada perfeita pelos pitagóricos. Fonte: Aristóteles, Metafísica I 5, 986a8."},
+ {n:"11, 22 e 33",d:"Números mestres",t:"Criação da numerologia moderna, que não os reduz a um dígito. Não aparecem nas fontes antigas."}
+];
+const EXEMPLOS=["O que é a vesica piscis?","Por que só existem cinco sólidos regulares?","O que é a tetractys?","A proporção áurea está mesmo no Partenon?","Como se calcula o caminho de vida?","O que significa o Sri Yantra?"];
+const HISTORIA=[
+ {h:"Os pitagóricos",p:"Os números como princípio das coisas, a década perfeita, a tetractys e o pentagrama chamado Saúde. Chegam a nós por Aristóteles, Sexto Empírico e Luciano."},
+ {h:"Platão e Euclides",p:"No Timeu, os sólidos viram os elementos. Nos Elementos, a geometria se organiza em demonstrações, da vesica aos cinco sólidos."},
+ {h:"Roma: Vitrúvio",p:"O templo deve ter a simetria do corpo humano, inscrito no círculo e no quadrado."},
+ {h:"1202: Fibonacci",p:"No Liber abaci, a sequência dos coelhos: 1, 1, 2, 3, 5, 8, 13."},
+ {h:"Renascimento",p:"Leonardo desenha o Homem vitruviano (c. 1490). Pacioli publica a Divina proporção em Veneza (1509), com os sólidos de Leonardo."},
+ {h:"1596: Kepler",p:"Os cinco sólidos entre as órbitas dos planetas. Mais tarde, Kepler nota que as razões de Fibonacci se aproximam da razão áurea."},
+ {h:"1904: a numerologia moderna",p:"L. Dow Balliett publica o sistema de números ligado ao nome e à data, em homenagem a Pitágoras."},
+ {h:"Século XX: o renascer simbólico",p:"Lawlor (1982) apresenta a geometria sagrada como filosofia e prática. Drunvalo Melchizedek (1999) populariza a Flor da Vida e o Merkaba."},
+ {h:"2002: o contraponto",p:"Mario Livio conta a história da razão áurea e separa o que é medida do que é exagero."}
+];
+const HISTORIA_FONTE="Aristóteles, Metafísica I 5 e Do céu I 1; Sexto Empírico, Contra os matemáticos VII 94; Luciano, Pro lapsu; Platão, Timeu 53b a 56c; Euclides, Elementos; Vitrúvio III 1; Fibonacci (1202); Pacioli (1509); Kepler (1596); Balliett (1904); Lawlor (1982); Melchizedek (1999); Livio (2002); MathWorld.";
+const LINHAS=[
+ {n:"Pitagórica",d:"O número como princípio",t:"Números, música e cosmo como uma só harmonia; a tetractys e a década. Fonte: Aristóteles, Metafísica I 5."},
+ {n:"Platônica",d:"As formas e os elementos",t:"O mundo visível feito de figuras perfeitas: os sólidos do Timeu. Fonte: Timeu, 53b a 56c."},
+ {n:"Euclidiana",d:"A demonstração",t:"A camada matemática: tudo provado a partir de definições. Fonte: Elementos."},
+ {n:"Renascentista",d:"O humano como medida",t:"Vitrúvio relido por Leonardo; a divina proporção de Pacioli; o cosmo de Kepler."},
+ {n:"Tântrica indiana",d:"O yantra",t:"O diagrama como suporte de meditação e morada da deusa: o Sri Yantra. Fonte: Khanna (1979)."},
+ {n:"Nova era",d:"A Flor da Vida",t:"A Flor como padrão da criação e o Merkaba. Fonte: Melchizedek (1999)."},
+ {n:"Numerologia moderna",d:"Nome e data",t:"Prática divinatória organizada por Balliett (1904). Não é ciência."},
+ {n:"Crítica matemática",d:"Medir antes de crer",t:"Separar a proporção real da imaginada. Fonte: Livio (2002)."}
+];
+const LINHAS_NOTA="As tradições se cruzam: a nova era cita Platão, a numerologia usa o nome de Pitágoras. Mas cada uma tem a sua base, e o app diz de qual se está falando.";
+const ESTRUTURA=[
+ {n:"Matemática",d:"O que se demonstra",t:"Vale para qualquer pessoa, em qualquer época: só há cinco sólidos regulares, as diagonais do pentágono se cortam na razão áurea."},
+ {n:"Tradição simbólica",d:"O que se atribui às formas",t:"Pitagóricos, Platão, o tantrismo, a nova era. Diz o que um autor ou uma escola via na forma."},
+ {n:"Numerologia moderna",d:"Prática divinatória",t:"Atribui números a letras e datas desde 1904. O app apresenta como tradição para reflexão, sem base científica."},
+ {n:"Medição e contraponto",d:"O que resiste aos números",t:"Afirmações sobre monumentos e obras de arte que podem ser verificadas com régua. Livio mostra várias que não se confirmam."},
+ {n:"Leitura do app",d:"O comentário",t:"Quando o app comenta, marca o comentário. É uma leitura para ajudar o estudo, não uma verdade."}
+];
+const DESENVOLVIMENTO=[
+ {n:"Pergunte de que camada é",d:"A primeira pergunta",t:"Isso é demonstração, tradição ou numerologia? A resposta muda o quanto se pode confiar."},
+ {n:"Pergunte quem diz",d:"A segunda pergunta",t:"Que autor, em que obra? Aristóteles sobre os pitagóricos não é a mesma coisa que um site sobre a Flor da Vida."},
+ {n:"Desconfie do sempre",d:"O sinal de alerta",t:"A razão áurea está em tudo, todo templo antigo foi feito assim: frases que pedem medição."},
+ {n:"Número não é sentença",d:"Na numerologia",t:"Nenhum número condena nem garante. Use-o como espelho para pensar."},
+ {n:"Construa com as mãos",d:"O critério da prática",t:"Traçar a vesica e a Flor com o compasso ensina mais que ler sobre elas. É a proposta de Lawlor, e a deste app."}
+];
+const GLOSSARIO=[
+ {n:"Bindu",t:"O ponto central do Sri Yantra, imagem da origem."},
+ {n:"Compasso e régua",t:"As duas ferramentas da geometria de Euclides: o círculo e a reta."},
+ {n:"Cubo de Metatron",t:"Figura que liga entre si os 13 centros do Fruto da Vida."},
+ {n:"Década",t:"O número dez, considerado perfeito pelos pitagóricos."},
+ {n:"Díade",t:"O dois na tradição pitagórica: a alteridade."},
+ {n:"Divina proporção",t:"Nome dado por Pacioli (1509) à extrema e média razão."},
+ {n:"Dodecaedro",t:"Sólido de 12 faces pentagonais. No Timeu, usado para o todo."},
+ {n:"Extrema e média razão",t:"Nome de Euclides para a proporção áurea (Elementos VI, def. 3)."},
+ {n:"Fi",t:"Letra grega usada para a razão áurea, cerca de 1,618."},
+ {n:"Flor da Vida",t:"Rede de 19 círculos iguais; nome moderno de um padrão antigo."},
+ {n:"Fruto da Vida",t:"Treze círculos da Flor que se tocam sem se cruzar."},
+ {n:"Mahameru",t:"O Sri Yantra em três dimensões."},
+ {n:"Merkaba",t:"Para Drunvalo Melchizedek, campo de luz de dois tetraedros entrelaçados, trabalhado por meditação."},
+ {n:"Mônada",t:"O um na tradição pitagórica: a origem."},
+ {n:"Número mestre",t:"Na numerologia moderna, 11, 22 e 33, que não se reduzem."},
+ {n:"Caminho de vida",t:"Na numerologia moderna, o número tirado da data de nascimento."},
+ {n:"Sólidos platônicos",t:"Os cinco poliedros regulares: tetraedro, cubo, octaedro, dodecaedro, icosaedro."},
+ {n:"Tetractys",t:"Triângulo de dez pontos (1, 2, 3, 4) pelo qual juravam os pitagóricos."},
+ {n:"Vesica piscis",t:"A figura de dois círculos iguais, cada um passando pelo centro do outro."},
+ {n:"Yantra",t:"Diagrama de meditação da tradição indiana."}
+];
+const TRILHA=[
+ {t:"Comece pelo modo de estudar",tela:"doutrina"},
+ {t:"Faça o primeiro módulo do curso",tela:"curso"},
+ {t:"Construa a vesica e a Flor da Vida",tela:"criar"},
+ {t:"Veja a linha do tempo",tela:"historia"},
+ {t:"Conheça as tradições",tela:"linhas"},
+ {t:"As formas, cada uma com a sua fonte",tela:"entidades",aba:"orixas"},
+ {t:"Os autores",tela:"entidades",aba:"guias"},
+ {t:"Aprenda as três camadas",tela:"estrutura"},
+ {t:"Os números de 1 a 10",tela:"pontos"},
+ {t:"Calcule os seus números",tela:"numero"},
+ {t:"Desfaça os mitos",tela:"mitos"},
+ {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+];
+const QUIZ=[
+ {q:"Quantos sólidos regulares existem?",ops:["Cinco","Sete","Doze","Infinitos"],ok:0,ex:"Euclides, Elementos XIII.18."},
+ {q:"No Timeu, o cubo é:",ops:["A terra","O fogo","A água","O ar"],ok:0,ex:"O mais estável."},
+ {q:"A vesica serve, em Euclides, para construir:",ops:["O triângulo equilátero","O quadrado","O pentágono","A espiral"],ok:0,ex:"Elementos I.1."},
+ {q:"A Flor da Vida, na forma comum, tem:",ops:["19 círculos","7 círculos","13 círculos","12 círculos"],ok:0,ex:"A Semente tem 7; o Fruto, 13."},
+ {q:"A tetractys soma:",ops:["10","4","12","7"],ok:0,ex:"1 + 2 + 3 + 4."},
+ {q:"Quem chamou a razão áurea de divina proporção?",ops:["Pacioli","Euclides","Platão","Kepler"],ok:0,ex:"Em 1509."},
+ {q:"As diagonais do pentágono se cortam:",ops:["Em extrema e média razão","Ao meio","Em ângulo reto","Em três partes iguais"],ok:0,ex:"Euclides XIII.8."},
+ {q:"O pentagrama, para os pitagóricos, chamava-se:",ops:["Saúde","Fogo","Unidade","Estrela"],ok:0,ex:"Segundo Luciano."},
+ {q:"A numerologia de nomes e datas foi organizada por:",ops:["L. Dow Balliett","Pitágoras","Euclides","Pacioli"],ok:0,ex:"Em 1904."},
+ {q:"O Sri Yantra tem:",ops:["Nove triângulos entrelaçados","Doze círculos","Cinco quadrados","Uma espiral"],ok:0,ex:"Quatro para cima e cinco para baixo."},
+ {q:"Kepler usou os cinco sólidos para:",ops:["Explicar as órbitas","Fazer horóscopo","Medir pirâmides","Contar coelhos"],ok:0,ex:"Mysterium cosmographicum, 1596."},
+ {q:"Sobre o Partenon, Mario Livio:",ops:["Não está convencido de que tenha a ver com a razão áurea","Prova que é áureo","Diz que é egípcio","Nunca o menciona"],ok:0,ex:"The Golden Ratio, p. 74."}
+];
+QUIZ.forEach((q,i)=>{const n=q.ops.length,r=(i*3+1)%n;q.ops=q.ops.slice(r).concat(q.ops.slice(0,r));q.ok=(q.ok-r+n)%n;});
+const QUIZ_TEMAS=["Sólidos","Sólidos","Vesica","Flor da Vida","Pitagóricos","Proporção","Proporção","Pitagóricos","Numerologia","Oriente","Renascimento","Discernimento"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+var _pop=false,_DENY={__h:1,passo:1,_anima:1,nnome:1,ndata:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA geometria sagrada, proporção e numerologia, em português do Brasil, com clareza e respeito. Não é oráculo: você explica, separa matemática, tradição e numerologia moderna, e atribui cada leitura ao seu autor.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e acolhedora, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Separe sempre o que é demonstração matemática (Euclides), o que é tradição simbólica (pitagóricos, Platão, tantrismo, nova era) e o que é numerologia moderna (Balliett, 1904, sem base científica).
+- Não diga que a razão áurea está em toda parte; quando couber, lembre as críticas de Mario Livio. Não diga que um número traz sorte, azar ou destino.
+- Se a pergunta pedir previsão pelo número ou pela forma, explique o que a tradição diz, como convite à reflexão, e lembre que você não prevê o futuro.
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: (obras usadas)
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  _pushHist();
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor,...(window.ESTUDO_TELAS||{})}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">△ ◯ △</div><h1>Geometria Sagrada</h1><p class="sub">${sub||"formas, proporções e números, cada leitura com o seu autor"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const M0=[
+   ["doutrina","☀","Como estudar","Três camadas: matemática, tradição e numerologia."],
+   ["historia","✦","História","Dos pitagóricos a Kepler, de Balliett à nova era."],
+   ["linhas","✺","As tradições","Pitagórica, platônica, euclidiana, renascentista, tântrica, nova era."],
+   ["entidades","◈","Formas e autores","Cada forma com a sua construção e cada autor com a sua obra."],
+   ["estrutura","❖","As três camadas","Demonstração, tradição, numerologia, e como discernir."],
+   ["praticas","☽","Obras e achados","Do marfim fenício ao Mysterium de Kepler."],
+   ["pontos","✹","Os números","De um a dez na tradição, e os números mestres."],
+   ["glossario","☰","Glossário","Os termos do campo, explicados."],
+   ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
+   ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
+   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
+  ];
+  const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
+  app.innerHTML=cab()+`
+   <input id="qbusca" placeholder="buscar: forma, autor, número, termo..." style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
+   <div class="menu" style="margin-top:14px">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo. A matemática vem com o livro e a proposição; o simbolismo, com o seu autor; a numerologia é apresentada como tradição, não como ciência.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const qb=document.getElementById("qbusca");
+  qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("Como estudar")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderEntidades(){
+  setBg(ARTE);
+  if(!S.entAba)S.entAba="orixas";
+  app.innerHTML=cab("Formas e autores")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="tabs" id="tabs"><span class="tab" data-a="orixas">As formas</span><span class="tab" data-a="guias">Os autores</span></div>
+    <div id="lista"></div><div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lista=document.getElementById("lista");
+  function pinta(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.a===S.entAba));
+    const arr=S.entAba==="orixas"?ORIXAS:GUIAS;
+    const nota=S.entAba==="orixas"?`<p class="nota-rodape" style="margin:0 0 10px">${esc(ORIXAS_NOTA)}</p>`:"";
+    lista.innerHTML=nota+arr.map((it,i)=>`<div class="item ent" data-i="${i}" style="cursor:pointer"><h3>${esc(it.n)} <span style="float:right;opacity:.6;font-size:.72em;color:var(--ouro)">ver mais ▾</span></h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p>${it.det?`<div class="det" style="display:none;margin-top:8px;border-top:1px solid rgba(217,180,90,.22);padding-top:8px">${it.det.map(d=>`<p style="margin:5px 0"><b style="color:var(--ouro-claro)">${esc(d[0])}:</b> ${esc(d[1])}</p>`).join("")}</div>`:""}</div>`).join("");
+    lista.querySelectorAll(".ent").forEach(n=>n.addEventListener("click",()=>{const d=n.querySelector(".det");if(!d)return;const open=d.style.display!=="none";d.style.display=open?"none":"block";const s=n.querySelector("h3 span");if(s)s.textContent=open?"ver mais ▾":"ver menos ▴";}));
+  }
+  document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.entAba=t.dataset.a;pinta();});
+  pinta();
+}
+function renderPraticas(){
+  setBg(ARTE);
+  app.innerHTML=cab("Obras e achados")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PRATICAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Obras e achados com a fonte de cada um.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderPBS(){
+  setBg(ARTE);
+  app.innerHTML=cab("Os números")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PBS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">O sentido dos números na tradição antiga, com a fonte. Para calcular os seus, use a aba Numerologia.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderHistoria(){setBg(ARTE);
+  app.innerHTML=cab("História")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${HISTORIA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}<p class="nota-rodape" style="margin-top:16px">${esc(HISTORIA_FONTE)}</p></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderLinhas(){setBg(ARTE);
+  app.innerHTML=cab("As tradições")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="nota-rodape" style="margin:0 0 10px">${esc(LINHAS_NOTA)}</p>
+    <div id="lista">${LINHAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderEstrutura(){setBg(ARTE);
+  app.innerHTML=cab("As três camadas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem">As três camadas</h2>
+    <div id="lista">${ESTRUTURA.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem;margin-top:18px">Discernimento</h2>
+    <div id="lista2">${DESENVOLVIMENTO.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Discernir não é descrer: é saber de que camada vem cada coisa.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderGlossario(){setBg(ARTE);
+  app.innerHTML=cab("Glossário")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="gf" placeholder="filtrar termo..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="glist"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const gl=document.getElementById("glist"),gf=document.getElementById("gf");
+  function pinta(f){const q=(f||"").toLowerCase();const arr=GLOSSARIO.filter(t=>!q||t.n.toLowerCase().includes(q)||t.t.toLowerCase().includes(q)).slice().sort((a,b)=>a.n.localeCompare(b.n));
+    gl.innerHTML=arr.length?arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join(""):`<p class="nota-rodape">Nenhum termo encontrado.</p>`;}
+  gf.addEventListener("input",()=>pinta(gf.value));pinta("");}
+function renderTrilha(){setBg(ARTE);
+  app.innerHTML=cab("Trilha de estudo")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:12px">um percurso sugerido para conhecer o campo por inteiro; siga na ordem ou pule para o que quiser</p>
+    <div id="tlist">${TRILHA.map((p,i)=>`<div class="item trilha-passo" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem"><span style="color:var(--ouro);margin-right:8px">${i+1}.</span>${esc(p.t)} <span style="float:right;opacity:.6;font-size:.8em;color:var(--ouro)">abrir ›</span></h3></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("tlist").addEventListener("click",e=>{const n=e.target.closest(".trilha-passo");if(!n)return;const p=TRILHA[+n.dataset.i];if(p.aba)S.entAba=p.aba;S.tela=p.tela;render();});}
+function renderQuiz(){setBg(ARTE);
+  if(!S.quizTema){
+    const temas=[...new Set(QUIZ_TEMAS)];
+    app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <p class="sub" style="margin-bottom:12px">escolha um tema, ou responda a todos</p>
+      <div class="menu">
+        <div class="mcard" data-tema="__all"><div class="mt">Todos os temas</div><div class="md">${QUIZ.length} perguntas</div></div>
+        ${temas.map(t=>`<div class="mcard" data-tema="${esc(t)}"><div class="mt">${esc(t)}</div><div class="md">${QUIZ_TEMAS.filter(x=>x===t).length} perguntas</div></div>`).join("")}
+      </div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    volta();
+    document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.quizTema=c.dataset.tema;render();});
+    return;
+  }
+  const alvo=S.quizTema,idxs=QUIZ.map((q,i)=>i).filter(i=>alvo==="__all"||QUIZ_TEMAS[i]===alvo);
+  const titulo=alvo==="__all"?"Todos os temas":alvo;
+  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="vtema">temas ›</span></div>
+    <p class="sub" style="margin-bottom:12px">${esc(titulo)}: toque na resposta e a explicação aparece em seguida</p>
+    <div id="qlist">${idxs.map((i,k)=>{const q=QUIZ[i];return `<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>
+       <div>${q.ops.map((o,j)=>`<button class="qop" data-i="${i}" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid rgba(217,180,90,.3);background:rgba(10,8,14,.4);color:var(--pergaminho);font-family:inherit;font-size:14px;cursor:pointer">${esc(o)}</button>`).join("")}</div>
+       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`;}).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("vtema").onclick=()=>{S.quizTema=null;render();};
+  document.getElementById("qlist").addEventListener("click",e=>{const b=e.target.closest(".qop");if(!b)return;const qi=+b.dataset.i,jj=+b.dataset.j,Q=QUIZ[qi];const card=b.closest(".quizq");if(card.dataset.done)return;card.dataset.done="1";
+    card.querySelectorAll(".qop").forEach(op=>{const oj=+op.dataset.j;op.style.cursor="default";if(oj===Q.ok){op.style.borderColor="#6fae6f";op.style.background="rgba(80,150,80,.22)";}else if(oj===jj){op.style.borderColor="#c76b6b";op.style.background="rgba(170,70,70,.18)";}});
+    const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
+function renderAZ(){setBg(ARTE);
+  const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const arr=indiceBusca().filter(x=>!x.fonte).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
+  const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
+  app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">todos os verbetes em ordem alfabética; toque para abrir</p>
+    <div id="azlist">${letras.map(L=>`<div style="color:var(--ouro);font-weight:700;margin:14px 0 4px;border-bottom:1px solid var(--ouro-fosco);padding-bottom:2px">${L}</div>`+grupos[L].map(x=>`<div class="item az-item" data-tela="${esc(x.tela)}" data-aba="${esc(x.aba||"")}" style="cursor:pointer;padding:8px 12px;margin:4px 0"><h3 style="font-size:.98rem;margin:0">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.68em;opacity:.85">${esc(x.rot)}</span></h3></div>`).join("")).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("azlist").addEventListener("click",e=>{const n=e.target.closest(".az-item");if(!n)return;if(n.dataset.aba)S.entAba=n.dataset.aba;S.tela=n.dataset.tela;render();});}
+function indiceBusca(){const idx=[];
+  ORIXAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Forma",tela:"entidades",aba:"orixas"}));
+  GUIAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Autor",tela:"entidades",aba:"guias"}));
+  LINHAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Tradição",tela:"linhas"}));
+  PRATICAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Prática",tela:"praticas"}));
+  PBS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Número",tela:"pontos"}));
+  ESTRUTURA.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Camada",tela:"estrutura"}));
+  DESENVOLVIMENTO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Discernimento",tela:"estrutura"}));
+  GLOSSARIO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Glossário",tela:"glossario"}));
+  MITOS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Mito",tela:"mitos"}));
+  HISTORIA.forEach(it=>idx.push({n:it.h,t:it.p,rot:"História",tela:"historia"}));
+  (window.ESTUDO?window.ESTUDO.fontes:[]).forEach(G=>G.itens.forEach(it=>idx.push({n:it.tema,t:it.ref+" "+(it.cit||"")+" "+it.t+" "+(it.i||""),rot:it.ref,tela:"fontes",ref:it.ref,fonte:true})));
+  return idx;}
+function renderBusca(){setBg(ARTE);
+  app.innerHTML=cab("Busca")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="bf" value="${esc(S.q||"")}" placeholder="buscar..." style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="bres"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const idx=indiceBusca(),bf=document.getElementById("bf"),br=document.getElementById("bres");let res=[];
+  function pinta(){const q=(bf.value||"").trim().toLowerCase();if(!q){br.innerHTML=`<p class="nota-rodape">Digite para buscar em formas, autores, tradições, obras, números, glossário, mitos e história.</p>`;return;}
+    res=idx.filter(x=>x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
+    br.innerHTML=res.length?res.map((x,i)=>`<div class="item bres-item" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.7em;opacity:.85">${esc(x.rot)}</span></h3><p style="margin:.2em 0 0">${esc(x.t.slice(0,150))}${x.t.length>150?"...":""}</p></div>`).join(""):`<p class="nota-rodape">Nada encontrado para "${esc(q)}".</p>`;
+    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;if(x.ref){S.fonteRef=x.ref;S.fonteG=null;}render();}));}
+  bf.addEventListener("input",()=>{S.q=bf.value;pinta();});pinta();}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre geometria sagrada ou numerologia?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim(); if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{
+      const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>
