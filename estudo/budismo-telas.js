@@ -5,7 +5,7 @@
 const REF=window.BUDISMO_REFS||{};
 const css=`
 .bd-intro{max-width:540px;margin:6px auto;text-align:center}
-.bd-svg{display:block;width:100%;max-width:460px;margin:6px auto;height:auto;touch-action:manipulation}
+.bd-svg{display:block;width:100%;max-width:500px;margin:6px auto;height:auto;touch-action:manipulation}
 .bd-raio{cursor:pointer}
 .bd-raio line.vis{transition:stroke-width .3s,opacity .3s}
 .bd-raio.off line.vis,.bd-raio.off text,.bd-raio.off circle{opacity:.35}
@@ -78,16 +78,17 @@ function roda(sel){
  FAT.forEach((f,k)=>{
   const ang=(k*45-90)*Math.PI/180,co=Math.cos(ang),si=Math.sin(ang);
   const x1=cx+R1*co,y1=cy+R1*si,x2=cx+R2*co,y2=cy+R2*si;
-  const tx=cx+(R2+22)*co,ty=cy+(R2+22)*si;
-  const nm=f.n.split(" ")[0];
+  const nm=f.n.replace(/ corret[oa]$/,"");
+  const an=co>0.3?"start":(co<-0.3?"end":"middle");
+  const tx=an==="start"?x2+16:(an==="end"?x2-16:x2),ty=an==="middle"?(si<0?y2-18:y2+28):y2+4.5;
   g+=`<g class="bd-raio${sel===null?"":(sel===k?" on":" off")}" data-k="${k}">
   <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" stroke-width="30"/>
   <line class="vis" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${AGR[f.g].c}" stroke-width="3" stroke-linecap="round"/>
   <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="11" fill="${AGR[f.g].c}" stroke="rgba(240,213,138,.9)" stroke-width="1.2"/>
   <text x="${x2.toFixed(1)}" y="${(y2+4.5).toFixed(1)}" text-anchor="middle" font-size="12" fill="#1a1430" font-family="Georgia,serif">${k+1}</text>
-  <text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#f4ead2" font-family="Georgia,serif">${nm}</text></g>`;
+  <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}" font-size="12.5" fill="#f4ead2" font-family="Georgia,serif">${nm}</text></g>`;
  });
- return `<svg class="bd-svg" viewBox="-10 -10 380 380" role="img" aria-label="Roda dos oito fatores do caminho">
+ return `<svg class="bd-svg" viewBox="-48 -14 456 392" role="img" aria-label="Roda dos oito fatores do caminho">
  <g class="bd-cubo"><circle cx="180" cy="180" r="138" fill="none" stroke="rgba(240,213,138,.55)" stroke-width="2"/><circle cx="180" cy="180" r="150" fill="none" stroke="rgba(240,213,138,.18)" stroke-width="1"/></g>
  <circle cx="180" cy="180" r="40" fill="rgba(10,8,14,.6)" stroke="rgba(240,213,138,.8)" stroke-width="1.6"/>
  <text x="180" y="176" text-anchor="middle" font-size="11" fill="#f4ead2" font-family="Georgia,serif">caminho</text>
@@ -135,7 +136,7 @@ function grade(r,c){
  let h=`<div class="bd-grade"><div></div>${COLS.map(x=>`<div class="cab">${x}</div>`).join("")}`;
  VER.forEach((v,i)=>{
   h+=`<div class="lin">${i+1}. ${v.n}</div>`;
-  COLS.forEach((x,j)=>{const on=(r===i&&c===j);const lab=j===0?v.n:(j===1?v.v[1]:"Feito");
+  COLS.forEach((x,j)=>{const on=(r===i&&c===j);const lab=j===0?v.n:(j===1?v.v[1]:v.v[0][0].toUpperCase()+v.v[0].slice(1));
    h+=`<button class="bd-cel${r===null?"":(on?" on":" off")}" data-r="${i}" data-c="${j}">${lab}</button>`;});
  });
  return h+"</div>";
@@ -194,12 +195,14 @@ const METTA=[
  {g:"A mãe",t:"Como a mãe protege com a própria vida o filho único, cultivar um coração sem limites por todos os seres."},
  {g:"Sempre",t:"Em pé, andando, sentado ou deitado, manter essa boa vontade sem limites."}
 ];
+function cartaPasso(L,k){const p=L[k];return `<div class="bd-card" id="bdpcard"><div class="sub">${p.g} · passo ${k+1} de ${L.length}</div><p class="bd-passo">${p.t}</p>
+  <div class="bd-pontos">${L.map((x,i)=>`<i class="${i<k?"f":(i===k?"a":"")}"></i>`).join("")}</div>
+  <div class="bd-acoes"><button class="bd-bt" id="bdpant">‹ anterior</button><button class="bd-bt pri" id="bdpprox">${k===L.length-1?"recomeçar":"próximo ›"}</button></div></div>`;}
 function renderRespirar(){
  setBg(ARTE);
  const modo=S.rmodo==="metta"?"metta":"resp";
  const L=modo==="metta"?METTA:RESP;
  let k=modo==="metta"?S.mpasso:S.rpasso;if(typeof k!=="number"||k<0||k>=L.length)k=0;
- const p=L[k];
  const intro=modo==="metta"
   ?`O Metta Sutta (Sn 1.8) deseja o bem a todos os seres, grupo por grupo. Leia cada frase devagar, em silêncio, e passe para a próxima quando quiser.`
   :`O MN 118 ensina a atenção à respiração em dezesseis passos. Sente-se com as costas eretas, deixe a respiração vir como vier e leia um passo de cada vez.`;
@@ -207,15 +210,13 @@ function renderRespirar(){
   `<div class="bd-modos"><button class="bd-bt${modo==="resp"?" on":""}" id="bdmr">Respiração (MN 118)</button><button class="bd-bt${modo==="metta"?" on":""}" id="bdmm">Bondade (Sn 1.8)</button></div>`+
   `<p class="es-nota bd-intro">${intro}</p>`+
   `<div class="bd-sopro"><span class="a">inspira</span><div class="bd-bola"></div><span class="b">expira</span></div>`+
-  `<div class="bd-card" id="bdpcard"><div class="sub">${p.g} · passo ${k+1} de ${L.length}</div><p class="bd-passo">${p.t}</p>
-  <div class="bd-pontos">${L.map((x,i)=>`<i class="${i<k?"f":(i===k?"a":"")}"></i>`).join("")}</div>
-  <div class="bd-acoes"><button class="bd-bt" id="bdpant">‹ anterior</button><button class="bd-bt pri" id="bdpprox">${k===L.length-1?"recomeçar":"próximo ›"}</button></div></div>`+
+  cartaPasso(L,k)+
   `<p class="bd-le" style="text-align:center;max-width:540px;margin:6px auto"><b>Leitura do app</b>O círculo que cresce e diminui marca um ritmo calmo, escolhido pelo app; o sutta não dá tempos. Respire no seu próprio ritmo. É uma prática apresentada como estudo: não substitui um professor nem um tratamento, e se algo incomodar, pare.</p>`+
   `<p class="bd-ref">${esc(REF[modo==="metta"?"metta":"mn118"]||"")}</p>`+assina();
  liga();
- const vai=i=>{if(modo==="metta")S.mpasso=i;else S.rpasso=i;renderRespirar();rola("bdpcard");};
- document.getElementById("bdpant").onclick=()=>vai((k+L.length-1)%L.length);
- document.getElementById("bdpprox").onclick=()=>vai((k+1)%L.length);
+ const ligaP=k=>{document.getElementById("bdpant").onclick=()=>vai((k+L.length-1)%L.length);document.getElementById("bdpprox").onclick=()=>vai((k+1)%L.length);};
+ const vai=i=>{if(modo==="metta")S.mpasso=i;else S.rpasso=i;document.getElementById("bdpcard").outerHTML=cartaPasso(L,i);ligaP(i);rola("bdpcard");};
+ ligaP(k);
  document.getElementById("bdmr").onclick=()=>{S.rmodo="resp";renderRespirar();};
  document.getElementById("bdmm").onclick=()=>{S.rmodo="metta";renderRespirar();};
 }
