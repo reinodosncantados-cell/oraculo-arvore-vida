@@ -34,7 +34,7 @@ const css=`
 .oc-op.certo{border-color:#7fd1a0;background:rgba(60,140,90,.3)}
 .oc-op.errado{border-color:#e58f8f;background:rgba(150,50,50,.3)}
 .oc-placar{font-size:13px;color:var(--ouro);margin-top:8px}
-.oc-palco{max-width:min(300px,34vh);margin:4px auto;position:relative}
+.oc-palco{max-width:min(300px,26vh);margin:4px auto;position:relative}
 .oc-palco svg{width:100%;height:auto;display:block}
 .oc-ponto{fill:rgba(240,213,138,.12);stroke:rgba(240,213,138,.35);stroke-width:1.2;transition:all .6s}
 .oc-ponto.on{fill:#fff6d8;stroke:#f0d58a;filter:url(#ocBrilho)}
