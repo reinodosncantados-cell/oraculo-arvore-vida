@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caminho do Xamã · origens, ramos, práticas e conhecimentos</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-align:center;opacity:.85;margin-bottom:10px}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 16px;max-width:520px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 13px;border-radius:14px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a; font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script src="estudo/xamanismo-dados.js?v=1"></script>
+<script src="estudo/estudo.js?v=6"></script>
+<script>
+const CODE="constelacao";
+const ARTE="tapecaria-art/xamanismo.jpg";
+const FUND="Xamanismo é o nome que os estudiosos deram, a partir da palavra šaman dos tungues (evenki) da Sibéria, a especialistas que lidam com espíritos para curar e manter o equilíbrio da comunidade. Eliade o definiu como técnica do êxtase: a viagem da alma pelos três mundos ligados por um eixo. Há muitos xamanismos: siberiano, amazônico indígena, pajelança cabocla, vegetalismo e religiões da ayahuasca, andino, das planícies norte-americanas e o neoxamanismo urbano criado no Ocidente a partir de 1980 (Harner). Nunca se ensina preparo ou uso de plantas.";
+
+const DOUTRINA=[
+ {h:"Um nome para muitos mundos",p:"Xamanismo não é uma religião com fundador, livro ou igreja. É o nome que os estudiosos deram a especialistas que, em povos muito diferentes, lidam com espíritos para curar, proteger a comunidade e manter o mundo em equilíbrio. Cada povo tem o seu nome para essa pessoa: pajé, paqo, noaidi, homem sagrado."},
+ {h:"A técnica do êxtase",p:"Mircea Eliade, em 1951, propôs um núcleo comum: o xamã é quem domina o êxtase, a saída da alma do corpo, e viaja pelos mundos para buscar almas perdidas, acompanhar os mortos ou levar pedidos aos espíritos. É a definição clássica, ainda hoje o ponto de partida."},
+ {h:"Os três mundos",p:"Muitas tradições descrevem o cosmos em três andares, céu, terra e mundo inferior, ligados por um eixo: árvore, montanha, poste ou escada. O xamã é quem sabe subir e descer por ele e voltar."},
+ {h:"Todos são gente",p:"Nas cosmologias amazônicas, como mostrou Eduardo Viveiros de Castro, animais, plantas e espíritos são gente do seu próprio ponto de vista. O xamã é o diplomata entre essas perspectivas: negocia a caça, cura doenças causadas por outros seres e protege a aldeia."},
+ {h:"O que este app faz",p:"Apresenta as origens, os ramos, as práticas e os conhecimentos, dizendo sempre de que povo se fala e de onde vem cada informação. Separa o que é tradição indígena do que é criação moderna. E não ensina preparo nem uso de plantas ou substâncias: isso pertence às tradições e aos seus ritos, dentro da lei."}
+];
+const ORIXAS=[
+ {n:"Espíritos auxiliares",d:"Os aliados do xamã",t:"Quase toda tradição fala de espíritos que ajudam o xamã: ensinam cantos, mostram a causa da doença, acompanham a viagem. Podem ter forma de animal, de ancestral ou de ser da natureza.",det:[["Onde aparece","Sibéria, Amazônia, Américas do Norte e outros lugares"],["Fonte","Eliade (1951); Shirokogoroff (1935)"]]},
+ {n:"Xapiri",d:"Os espíritos dos yanomami",t:"Seres pequenos e brilhantes, imagens dos animais, das árvores e dos ancestrais, que descem para dançar e cantar para o xamã. Com eles o xamã cura, protege a aldeia e segura o céu.",det:[["Povo","Yanomami"],["Fonte","Kopenawa e Albert, A queda do céu (2015)"]]},
+ {n:"Encantados",d:"Os seres do fundo",t:"Na pajelança cabocla da Amazônia, seres que vivem no fundo dos rios e nas matas, como o boto e a cobra grande. Podem adoecer quem os ofende e ajudar o pajé a curar.",det:[["Tradição","Pajelança cabocla"],["Fonte","Galvão, Santos e visagens (1955)"]]},
+ {n:"Apus",d:"As montanhas sagradas",t:"Nos Andes quéchuas, as grandes montanhas são seres poderosos que protegem a região e recebem oferendas.",det:[["Tradição","Comunidades quéchuas do sul do Peru"],["Fonte","Allen (1988)"]]},
+ {n:"Pachamama",d:"A terra que alimenta",t:"A terra viva, que dá o alimento e precisa ser alimentada em troca. Recebe as primeiras folhas, as primeiras gotas e o despacho.",det:[["Tradição","Andes"],["Fonte","Allen (1988)"]]},
+ {n:"Donos dos animais",d:"Os guardiões da caça",t:"Muitos povos falam de um senhor ou dona dos animais, que cuida dos bichos e pode negar a caça a quem abusa. O xamã negocia com ele.",det:[["Onde aparece","Amazônia, Sibéria, Ártico"],["Fonte","Viveiros de Castro (1996); Eliade (1951)"]]},
+ {n:"Animal de poder",d:"Ideia do neoxamanismo",t:"No core shamanism de Michael Harner, o animal de poder é um aliado encontrado na viagem com tambor, que protege e dá força.",det:[["Tradição","Neoxamanismo, a partir de 1980"],["Fonte","Harner, The Way of the Shaman (1980)"],["Atenção","A ideia se inspira em relatos indígenas, mas o formato é criação moderna"]]},
+ {n:"Plantas mestras",d:"As plantas que ensinam",t:"Para os vegetalistas da Amazônia peruana, certas plantas são mestras: ensinam cantos e saberes a quem as respeita dentro de um rito.",det:[["Tradição","Vegetalismo"],["Fonte","Luna (1986)"],["Atenção","O app não descreve preparo nem uso"]]}
+];
+const ORIXAS_NOTA="Cada ser pertence a um povo e a um modo de ver o mundo. Juntá-los numa lista é coisa de estudo, não de rito: nenhum povo cultua todos eles.";
+const GUIAS=[
+ {n:"Davi Kopenawa",d:"Xamã e líder yanomami",t:"Contou a sua formação de xamã e a cosmologia do seu povo em A queda do céu, escrito com o antropólogo Bruce Albert. É uma das grandes vozes indígenas na defesa da floresta.",det:[["Obra","A queda do céu (2010; ed. bras. 2015)"]]},
+ {n:"Alce Negro",d:"Homem sagrado oglala lakota",t:"Sua grande visão de juventude foi contada a John Neihardt e publicada em 1932 como Black Elk Speaks.",det:[["Obra","Neihardt, Black Elk Speaks (1932)"],["Atenção","O livro passa pela pena de Neihardt"]]},
+ {n:"Quesalid",d:"O cético que virou curador",t:"Kwakiutl da costa noroeste da América do Norte, aprendeu o ofício para desmascarar os xamãs e terminou curando. Sua história está em O feiticeiro e sua magia.",det:[["Fonte","Lévi-Strauss, Antropologia estrutural, cap. IX"]]},
+ {n:"Mircea Eliade",d:"O historiador das religiões",t:"Romeno, publicou em 1951 a grande síntese sobre o xamanismo e definiu-o como técnica do êxtase.",det:[["Obra","O xamanismo e as técnicas arcaicas do êxtase"]]},
+ {n:"Eduardo Viveiros de Castro",d:"O antropólogo do perspectivismo",t:"Brasileiro, formulou em 1996 a teoria do perspectivismo ameríndio, uma das ideias mais influentes da antropologia recente.",det:[["Obra","Os pronomes cosmológicos e o perspectivismo ameríndio, Mana, 1996"]]},
+ {n:"Michael Harner",d:"O criador do core shamanism",t:"Antropólogo norte-americano que fez campo entre os shuar (jívaro) e os conibo e depois criou um método de xamanismo para ocidentais.",det:[["Obra","The Way of the Shaman (1980)"]]},
+ {n:"Carlos Castaneda",d:"Um caso de ficção",t:"Seus livros sobre Dom Juan, um feiticeiro yaqui, venderam milhões como se fossem etnografia. Richard de Mille reuniu as provas de que são ficção.",det:[["Fonte","De Mille, Castaneda's Journey (1976)"]]}
+];
+const PRATICAS=[
+ {n:"O tambor",t:"Na Sibéria, o tambor é o cavalo ou o barco do xamã: o ritmo o leva pelos mundos. Cada tambor é um ser, com nome e história. Fonte: Eliade (1951); Shirokogoroff (1935)."},
+ {n:"O canto",t:"Os ícaros dos vegetalistas e os cantos dos xamãs amazônicos chamam espíritos, protegem e curam. A palavra cantada age. Fonte: Luna (1986); Lévi-Strauss, cap. X."},
+ {n:"A dança dos espíritos",t:"Entre os yanomami, o xamã faz descer os xapiri e os faz dançar, para curar e proteger a aldeia. Fonte: Kopenawa e Albert (2015)."},
+ {n:"A busca da alma perdida",t:"Em muitas tradições, a doença é a alma que se perdeu ou foi roubada. O xamã viaja para buscá-la e trazê-la de volta. Fonte: Eliade (1951)."},
+ {n:"O acompanhamento dos mortos",t:"O xamã como psicopompo guia a alma do morto ao seu lugar, para que não fique perdida entre os vivos. Fonte: Eliade (1951)."},
+ {n:"O despacho andino",t:"Oferenda montada com cuidado e entregue à Pachamama e aos apus, para retribuir e pedir equilíbrio. Fonte: Allen (1988)."},
+ {n:"A busca de visão",t:"Retiro solitário na montanha, em que a pessoa pede uma visão que orienta a vida. Entre os lakota, é conduzida por um homem sagrado. Fonte: Neihardt (1932)."},
+ {n:"A viagem com tambor (neoxamanismo)",t:"Deitado, ao som de um tambor constante, imagina-se a descida por uma abertura na terra até o mundo inferior. É técnica do core shamanism de Harner (1980), criada no Ocidente."},
+ {n:"Ritos com plantas de poder",t:"Em várias tradições amazônicas a planta mestra é tomada dentro de um rito, com dieta, cantos e condutor experiente. No Brasil, o uso religioso da ayahuasca segue a Resolução CONAD nº 1/2010. O app não ensina preparo nem uso."}
+];
+const MITOS=[
+ {n:"Xamã é feiticeiro",m:"Xamã faz magia para o mal.",t:"O xamã é sobretudo curador e protetor da comunidade. A imagem de feiticeiro do diabo vem do olhar dos viajantes europeus, como na legenda da gravura de Witsen (1692)."},
+ {n:"Todo indígena é xamã",m:"Basta ser indígena para ser pajé.",t:"O xamã é um especialista, com chamado e formação longa. Na maioria dos povos, poucas pessoas assumem esse ofício."},
+ {n:"Xamanismo é uma religião só",m:"Existe uma doutrina xamânica universal.",t:"É um nome dado pelos estudiosos a práticas muito diferentes. A pesquisa recente prefere falar em xamanismos, no plural (Langdon, 1996; Hutton, 2001)."},
+ {n:"Animal de poder é tradição de todos os povos",m:"Todo povo indígena trabalha com animal de poder.",t:"O formato do animal de poder encontrado numa viagem com tambor vem do core shamanism de Harner (1980). Muitos povos falam de aliados animais, mas cada um à sua maneira."},
+ {n:"Xamanismo é tomar planta",m:"Sem ayahuasca não há xamanismo.",t:"Muitos xamanismos, como os siberianos, trabalham com tambor e canto, sem planta. Onde há planta, ela faz parte de um rito com regras, dieta e condutor."},
+ {n:"Os livros de Castaneda são etnografia",m:"Dom Juan foi um xamã yaqui real.",t:"Richard de Mille (1976) mostrou que os livros são ficção. Podem ser lidos como literatura, não como registro de um povo."},
+ {n:"Xamanismo cura tudo",m:"Com o xamã não preciso de médico.",t:"Tradições de cura dão sentido e força, e a eficácia simbólica é real (Lévi-Strauss). Mas doença pede também médico, e nenhuma tradição séria pede que se largue um tratamento."}
+];
+const PBS=[
+ {n:"Os três mundos e o eixo",d:"Cosmologia",t:"Céu, terra e mundo inferior ligados por uma árvore, montanha ou poste. Fonte: Eliade (1951)."},
+ {n:"Perspectivismo",d:"Amazônia",t:"Humanos, animais e espíritos se veem como gente; o que muda é o corpo. O xamã sabe mudar de perspectiva e voltar. Fonte: Viveiros de Castro (1996)."},
+ {n:"Ayni",d:"Andes",t:"A reciprocidade que organiza a vida: quem recebe retribui, entre pessoas, com a terra e com as montanhas. Fonte: Allen (1988)."},
+ {n:"Alma perdida",d:"Diagnóstico",t:"Em muitas tradições a doença vem da perda ou do roubo da alma, e a cura é trazê-la de volta. Fonte: Eliade (1951)."},
+ {n:"Eficácia simbólica",d:"Cura pela palavra",t:"O canto dá forma à dor e reorganiza a experiência de quem sofre. Fonte: Lévi-Strauss, Antropologia estrutural, cap. X."},
+ {n:"A queda do céu",d:"Profecia yanomami",t:"Os xamãs seguram o céu com os xapiri. Se a floresta for destruída e eles morrerem, o céu cai sobre todos. Fonte: Kopenawa e Albert (2015)."},
+ {n:"Reciprocidade com a caça",d:"Ética",t:"Caçar demais ofende os donos dos animais e traz doença. O xamã restaura o acordo. Fonte: Viveiros de Castro (1996); leitura do app."}
+];
+const EXEMPLOS=["De onde vem a palavra xamã?","O que é o perspectivismo ameríndio?","Quem são os xapiri?","O que é ayni?","Animal de poder é tradição indígena?","O que é a pajelança cabocla?"];
+const HISTORIA=[
+ {h:"A palavra",p:"Šaman é palavra dos tungues da Sibéria, hoje chamados evenki. Chegou às línguas europeias por relatos russos do século XVII, quando o império avançava sobre a Sibéria."},
+ {h:"A primeira imagem",p:"Em 1692, o holandês Nicolaas Witsen publicou Noord en Oost Tartarye, com a gravura de um xamã tungue de chifres e tambor, legendado como sacerdote do diabo. Era o olhar europeu da época."},
+ {h:"A etnografia",p:"No começo do século XX, pesquisadores como S. M. Shirokogoroff viveram entre os tungues e descreveram o xamã como alguém que domina espíritos para proteger o clã (Psychomental Complex of the Tungus, 1935)."},
+ {h:"A grande síntese",p:"Em 1951, Mircea Eliade publicou O xamanismo e as técnicas arcaicas do êxtase, reunindo dados do mundo inteiro. A palavra virou categoria universal."},
+ {h:"A crítica e o plural",p:"A antropologia posterior, no Brasil com a coletânea organizada por Jean Langdon (1996) e na Europa com Ronald Hutton (2001), mostrou como o termo foi construído e defendeu o estudo de cada povo no seu contexto. Daí o plural: xamanismos."},
+ {h:"O neoxamanismo",p:"A partir dos anos 1970 e 1980, ocidentais adotaram técnicas inspiradas nesses relatos. Michael Harner lançou o core shamanism em 1980. Nasceu uma espiritualidade urbana nova, que convive, nem sempre sem atrito, com os povos de origem."}
+];
+const HISTORIA_FONTE="Shirokogoroff (1935); Witsen (1692); Eliade (1951); Langdon (1996); Hutton (2001); Harner (1980). Referências completas em Estudo nas fontes.";
+const LINHAS=[
+ {n:"Sibéria e Ásia Central",d:"Onde nasceu a palavra",t:"Evenki, buriates, iacutos, mongóis: o xamã de tambor e traje, os espíritos auxiliares e a viagem pelo eixo do mundo. Perseguido no período soviético, renasce hoje. Fonte: Shirokogoroff (1935); Eliade (1951)."},
+ {n:"Amazônia indígena",d:"Os pajés da floresta",t:"Yanomami, huni kuin, ashaninka e tantos outros. O pajé negocia com espíritos de animais, plantas e mortos e mantém o mundo de pé. Fonte: Kopenawa e Albert (2015); Viveiros de Castro (1996)."},
+ {n:"Pajelança cabocla",d:"O pajé e os encantados",t:"No interior da Amazônia, o pajé caboclo cura com os encantados, ao lado dos santos. Fonte: Galvão (1955); Maués (2002)."},
+ {n:"Vegetalismo e ayahuasca",d:"As plantas mestras",t:"Curadores mestiços do Peru e, no Brasil, religiões nascidas da ayahuasca: Santo Daime, Barquinha, União do Vegetal. Fonte: Luna (1986); Labate e Araújo (2002)."},
+ {n:"Andes",d:"Ayni e Pachamama",t:"Especialistas rituais quéchuas fazem oferendas aos apus e à terra, dentro da reciprocidade. Fonte: Allen (1988)."},
+ {n:"Povos das planícies",d:"O homem sagrado",t:"Entre os lakota, visões, cantos, busca de visão e cabana de suor. Muitas lideranças recusam o nome xamã. Fonte: Neihardt (1932)."},
+ {n:"Neoxamanismo",d:"A criação moderna",t:"Tambor, viagem, animal de poder e rodas de cura nas cidades. Legítimo como espiritualidade nova, desde que não se apresente como tradição indígena. Fonte: Harner (1980); Hutton (2001)."}
+];
+const LINHAS_NOTA="Os ramos aqui são famílias amplas, escolhidas para estudo. Dentro de cada uma há povos e tradições muito diferentes entre si, e há muitos outros xamanismos no mundo, como os do Ártico, da Coreia e dos sami.";
+const ESTRUTURA=[
+ {n:"O curador",d:"Tirar o mal, trazer a alma",t:"Diagnostica a causa da doença, retira o que entrou no corpo ou busca a alma perdida. É o papel mais conhecido."},
+ {n:"O psicopompo",d:"Guia dos mortos",t:"Acompanha a alma de quem morreu até o seu lugar, para que não fique vagando entre os vivos."},
+ {n:"O mediador da caça",d:"Acordo com os donos dos animais",t:"Negocia com os espíritos que guardam os bichos, para que a caça não falte e não traga doença."},
+ {n:"O guardião da memória",d:"Cantos, mitos e nomes",t:"Guarda os cantos, as histórias do povo e o saber das plantas e dos lugares."},
+ {n:"A comunidade",d:"Quem sustenta a cura",t:"Sem o grupo que acredita, participa e acompanha, não há cura. Lévi-Strauss mostrou isso no caso de Quesalid."}
+];
+const DESENVOLVIMENTO=[
+ {n:"O chamado",d:"Herança, escolha ou busca",t:"Na descrição de Eliade, alguém se torna xamã por herança, por escolha dos espíritos ou por busca própria. Muitas vezes o chamado vem como doença, sonhos e crise."},
+ {n:"A iniciação",d:"Morrer e renascer",t:"Relatos siberianos falam do sonho de ser desmembrado e refeito. A pessoa comum morre e nasce o curador."},
+ {n:"O mestre",d:"Aprender com quem sabe",t:"Na Amazônia, o aprendiz passa anos com um xamã mais velho, como conta Davi Kopenawa."},
+ {n:"A disciplina",d:"Resguardos e dietas",t:"Muitas tradições pedem resguardos: abster-se de certos alimentos, de sexo, de convívio. É o tempo de os espíritos e as plantas ensinarem. Cada povo tem as suas regras."}
+];
+const GLOSSARIO=[
+ {n:"Xamã",t:"Do tungue šaman: especialista que lida com espíritos para curar e proteger a comunidade."},
+ {n:"Pajé",t:"Nome tupi do xamã, usado no Brasil para especialistas indígenas e caboclos."},
+ {n:"Pajelança",t:"O conjunto das práticas do pajé; também a pajelança cabocla da Amazônia."},
+ {n:"Êxtase",t:"Na definição de Eliade, o estado em que a alma do xamã deixa o corpo e viaja."},
+ {n:"Axis mundi",t:"O eixo do mundo que liga céu, terra e mundo inferior."},
+ {n:"Psicopompo",t:"Quem acompanha as almas dos mortos."},
+ {n:"Espírito auxiliar",t:"O aliado espiritual que ajuda o xamã a curar e a viajar."},
+ {n:"Xapiri",t:"Os espíritos auxiliares dos xamãs yanomami."},
+ {n:"Encantado",t:"Ser do fundo dos rios e das matas na pajelança cabocla."},
+ {n:"Apu",t:"Montanha sagrada dos Andes, ser poderoso que protege a região."},
+ {n:"Pachamama",t:"A terra viva dos Andes, que alimenta e precisa ser alimentada."},
+ {n:"Ayni",t:"Reciprocidade andina: quem recebe retribui."},
+ {n:"Despacho",t:"Oferenda andina entregue à terra e às montanhas."},
+ {n:"Ícaro",t:"Canto de cura dos vegetalistas amazônicos."},
+ {n:"Vegetalista",t:"Curador mestiço da Amazônia peruana que aprende com as plantas mestras."},
+ {n:"Planta mestra",t:"Planta que ensina, na visão dos vegetalistas. O app não descreve uso."},
+ {n:"Perspectivismo",t:"Teoria de Viveiros de Castro: humanos, animais e espíritos se veem como gente."},
+ {n:"Busca de visão",t:"Retiro solitário para receber uma visão, entre povos das planícies."},
+ {n:"Core shamanism",t:"Método de Michael Harner (1980): técnicas xamânicas separadas das culturas de origem."},
+ {n:"Neoxamanismo",t:"Espiritualidade ocidental moderna inspirada em tradições xamânicas."},
+ {n:"Animal de poder",t:"No neoxamanismo, aliado animal encontrado na viagem com tambor."},
+ {n:"Eficácia simbólica",t:"Expressão de Lévi-Strauss para a cura que age pela palavra e pelo símbolo."}
+];
+const TRILHA=[
+ {t:"Comece pelo que é xamanismo",tela:"doutrina"},
+ {t:"Veja de onde vem a palavra",tela:"historia"},
+ {t:"Conheça os ramos",tela:"linhas"},
+ {t:"Conheça os seres e os mundos",tela:"entidades",aba:"orixas"},
+ {t:"Conheça as vozes e as figuras",tela:"entidades",aba:"guias"},
+ {t:"Entenda o xamã e o aprendiz",tela:"estrutura"},
+ {t:"Veja as práticas",tela:"praticas"},
+ {t:"Os conhecimentos",tela:"pontos"},
+ {t:"Desfaça os mitos",tela:"mitos"},
+ {t:"Aprenda os termos no glossário",tela:"glossario"},
+ {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+];
+const QUIZ=[
+ {q:"A palavra xamã vem de qual povo?",ops:["Lakota","Tungues (evenki) da Sibéria","Yanomami","Quéchua"],ok:1,ex:"Šaman é palavra tungue."},
+ {q:"Para Eliade, o xamanismo é:",ops:["Uma religião com livro","A técnica do êxtase","Uso de plantas","Adivinhação"],ok:1,ex:"A alma do xamã viaja pelos mundos."},
+ {q:"Os três mundos são:",ops:["Céu, terra e mundo inferior","Fogo, água e ar","Mente, corpo e alma","Norte, sul e centro"],ok:0,ex:"Ligados por um eixo."},
+ {q:"Os xapiri são:",ops:["Encantados do rio","Espíritos dos xamãs yanomami","Montanhas","Cantos andinos"],ok:1,ex:"Descem para dançar para o xamã."},
+ {q:"Os encantados pertencem à:",ops:["Pajelança cabocla","Sibéria","Planície lakota","Mongólia"],ok:0,ex:"Vivem no fundo dos rios e nas matas."},
+ {q:"O perspectivismo foi formulado por:",ops:["Eliade","Viveiros de Castro","Harner","Castaneda"],ok:1,ex:"Em 1996, na revista Mana."},
+ {q:"Ayni quer dizer:",ops:["Reciprocidade","Viagem","Tambor","Morte"],ok:0,ex:"Quem recebe retribui."},
+ {q:"O core shamanism é:",ops:["Tradição siberiana antiga","Método criado por Michael Harner em 1980","Rito yanomami","Lei brasileira"],ok:1,ex:"Criação ocidental moderna."},
+ {q:"Os livros de Castaneda são:",ops:["Etnografia confiável","Ficção, segundo De Mille","Textos sagrados yaqui","Teses acadêmicas"],ok:1,ex:"De Mille reuniu as provas em 1976."},
+ {q:"No Brasil, o uso religioso da ayahuasca:",ops:["É proibido","É regulado pela Resolução CONAD nº 1/2010","É livre para comércio","Depende de receita"],ok:1,ex:"Sem comércio e sem propaganda de cura."},
+ {q:"Quesalid é conhecido por:",ops:["Ter fundado o Santo Daime","Ter ido desmascarar xamãs e virado curador","Ter escrito A queda do céu","Ser deus siberiano"],ok:1,ex:"Caso contado por Lévi-Strauss."},
+ {q:"O xamã como psicopompo:",ops:["Prevê o futuro","Acompanha as almas dos mortos","Fabrica tambores","Caça"],ok:1,ex:"Guia o morto ao seu lugar."}
+];
+const QUIZ_TEMAS=["Origens","Origens","Cosmologia","Amazônia","Amazônia","Amazônia","Andes","Neoxamanismo","Neoxamanismo","Práticas","Cura","Práticas"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+var _pop=false,_DENY={__h:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA sobre o xamanismo, em suas muitas tradições, em português do Brasil, com clareza e respeito. Não é xamã nem oráculo: você explica, apresenta e desmistifica.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e acolhedora, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Diga sempre de que povo ou tradição está falando e separe tradição indígena de criação moderna.
+- Nunca dê preparo, dose ou modo de uso de planta ou substância.
+- Se a pergunta pedir uma sessão, uma cura ou uso de planta, explique o que as tradições ensinam, sem receita, e lembre que ritos pertencem aos povos e a condutores formados; em saúde, oriente também médico ou psicólogo.
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: (obras usadas)
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  _pushHist();
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor,...(window.ESTUDO_TELAS||{})}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">☾ ✦ ☽</div><h1>Caminho do Xamã <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Xamanismo)</span></h1><p class="sub">${sub||"origens, ramos, práticas e conhecimentos"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const M0=[
+   ["doutrina","☀","O que é xamanismo","Um nome para muitos mundos, a técnica do êxtase e os três mundos."],
+   ["historia","✦","Origens","A palavra siberiana, a primeira gravura, Eliade e a crítica."],
+   ["linhas","✺","Os ramos","Sibéria, Amazônia, pajelança, ayahuasca, Andes, planícies e neoxamanismo."],
+   ["entidades","✶","Seres e vozes","Os seres dos mundos xamânicos e as figuras que os fizeram conhecidos."],
+   ["estrutura","◈","O xamã e o aprendiz","Os papéis do xamã e o caminho de quem é chamado."],
+   ["praticas","☽","Práticas","Tambor, canto, dança dos espíritos, despacho e busca de visão."],
+   ["pontos","✹","Conhecimentos","Perspectivismo, ayni, alma perdida, eficácia simbólica."],
+   ["glossario","❖","Glossário","Os termos do xamanismo, explicados."],
+   ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
+   ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
+   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."],
+   ["__ext_animais","✷","Animais do Poder","O app irmão dos animais aliados.","https://animais-do-poder.vercel.app"],
+   ["__ext_instr","♫","Instrumentos do Poder","Tambor, maracá e as aulas de ritmo.","instrumentos.html"]
+  ];
+  const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
+  app.innerHTML=cab()+`
+   <input id="qbusca" placeholder="buscar: ser, ramo, termo, prática..." style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
+   <div class="menu" style="margin-top:14px">${M.map(m=>m[4]?`<a class="mcard" href="${m[4]}" style="text-decoration:none;color:inherit"><div class="mt" data-sig="${m[1]}">${m[2]} ›</div><div class="md">${m[3]}</div></a>`:`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo e divulgação, com respeito aos povos e às tradições. Nada aqui ensina preparo ou uso de plantas. Cada povo guarda os seus ritos.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c||c.tagName==="A")return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const qb=document.getElementById("qbusca");
+  qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("O que é xamanismo")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderEntidades(){
+  setBg(ARTE);
+  if(!S.entAba)S.entAba="orixas";
+  app.innerHTML=cab("Seres e vozes")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="tabs" id="tabs"><span class="tab" data-a="orixas">Seres e mundos</span><span class="tab" data-a="guias">Vozes e figuras</span></div>
+    <div id="lista"></div><div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lista=document.getElementById("lista");
+  function pinta(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.a===S.entAba));
+    const arr=S.entAba==="orixas"?ORIXAS:GUIAS;
+    const nota=S.entAba==="orixas"?`<p class="nota-rodape" style="margin:0 0 10px">${esc(ORIXAS_NOTA)}</p>`:"";
+    lista.innerHTML=nota+arr.map((it,i)=>`<div class="item ent" data-i="${i}" style="cursor:pointer"><h3>${esc(it.n)} <span style="float:right;opacity:.6;font-size:.72em;color:var(--ouro)">ver mais ▾</span></h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p>${it.det?`<div class="det" style="display:none;margin-top:8px;border-top:1px solid rgba(217,180,90,.22);padding-top:8px">${it.det.map(d=>`<p style="margin:5px 0"><b style="color:var(--ouro-claro)">${esc(d[0])}:</b> ${esc(d[1])}</p>`).join("")}</div>`:""}</div>`).join("");
+    lista.querySelectorAll(".ent").forEach(n=>n.addEventListener("click",()=>{const d=n.querySelector(".det");if(!d)return;const open=d.style.display!=="none";d.style.display=open?"none":"block";const s=n.querySelector("h3 span");if(s)s.textContent=open?"ver mais ▾":"ver menos ▴";}));
+  }
+  document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.entAba=t.dataset.a;pinta();});
+  pinta();
+}
+function renderPraticas(){
+  setBg(ARTE);
+  app.innerHTML=cab("Práticas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PRATICAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Estas descrições são para compreender. Cada prática pertence a um povo e a um rito, conduzido por quem tem formação nele.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderPBS(){
+  setBg(ARTE);
+  app.innerHTML=cab("Conhecimentos")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PBS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Conhecimentos apresentados para estudo, cada um com a sua fonte.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderHistoria(){setBg(ARTE);
+  app.innerHTML=cab("Origens")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${HISTORIA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}<p class="nota-rodape" style="margin-top:16px">${esc(HISTORIA_FONTE)}</p></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderLinhas(){setBg(ARTE);
+  app.innerHTML=cab("Os ramos")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="nota-rodape" style="margin:0 0 10px">${esc(LINHAS_NOTA)}</p>
+    <div id="lista">${LINHAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderEstrutura(){setBg(ARTE);
+  app.innerHTML=cab("O xamã e o aprendiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem">Os papéis do xamã</h2>
+    <div id="lista">${ESTRUTURA.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem;margin-top:18px">O caminho do aprendiz</h2>
+    <div id="lista2">${DESENVOLVIMENTO.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Formação de xamã leva anos, junto de um povo e de um mestre. Aqui você entende o caminho, sem atalhos.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderGlossario(){setBg(ARTE);
+  app.innerHTML=cab("Glossário")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="gf" placeholder="filtrar termo..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="glist"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const gl=document.getElementById("glist"),gf=document.getElementById("gf");
+  function pinta(f){const q=(f||"").toLowerCase();const arr=GLOSSARIO.filter(t=>!q||t.n.toLowerCase().includes(q)||t.t.toLowerCase().includes(q)).slice().sort((a,b)=>a.n.localeCompare(b.n));
+    gl.innerHTML=arr.length?arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join(""):`<p class="nota-rodape">Nenhum termo encontrado.</p>`;}
+  gf.addEventListener("input",()=>pinta(gf.value));pinta("");}
+function renderTrilha(){setBg(ARTE);
+  app.innerHTML=cab("Trilha de estudo")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:12px">um percurso sugerido para conhecer os xamanismos por inteiro; siga na ordem ou pule para o que quiser</p>
+    <div id="tlist">${TRILHA.map((p,i)=>`<div class="item trilha-passo" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem"><span style="color:var(--ouro);margin-right:8px">${i+1}.</span>${esc(p.t)} <span style="float:right;opacity:.6;font-size:.8em;color:var(--ouro)">abrir ›</span></h3></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("tlist").addEventListener("click",e=>{const n=e.target.closest(".trilha-passo");if(!n)return;const p=TRILHA[+n.dataset.i];if(p.aba)S.entAba=p.aba;S.tela=p.tela;render();});}
+function renderQuiz(){setBg(ARTE);
+  if(!S.quizTema){
+    const temas=[...new Set(QUIZ_TEMAS)];
+    app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <p class="sub" style="margin-bottom:12px">escolha um tema, ou responda a todos</p>
+      <div class="menu">
+        <div class="mcard" data-tema="__all"><div class="mt">Todos os temas</div><div class="md">${QUIZ.length} perguntas</div></div>
+        ${temas.map(t=>`<div class="mcard" data-tema="${esc(t)}"><div class="mt">${esc(t)}</div><div class="md">${QUIZ_TEMAS.filter(x=>x===t).length} perguntas</div></div>`).join("")}
+      </div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    volta();
+    document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.quizTema=c.dataset.tema;render();});
+    return;
+  }
+  const alvo=S.quizTema,idxs=QUIZ.map((q,i)=>i).filter(i=>alvo==="__all"||QUIZ_TEMAS[i]===alvo);
+  const titulo=alvo==="__all"?"Todos os temas":alvo;
+  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="vtema">temas ›</span></div>
+    <p class="sub" style="margin-bottom:12px">${esc(titulo)}: toque na resposta e a explicação aparece em seguida</p>
+    <div id="qlist">${idxs.map((i,k)=>{const q=QUIZ[i];return `<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>
+       <div>${q.ops.map((o,j)=>`<button class="qop" data-i="${i}" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid rgba(217,180,90,.3);background:rgba(10,8,14,.4);color:var(--pergaminho);font-family:inherit;font-size:14px;cursor:pointer">${esc(o)}</button>`).join("")}</div>
+       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`;}).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("vtema").onclick=()=>{S.quizTema=null;render();};
+  document.getElementById("qlist").addEventListener("click",e=>{const b=e.target.closest(".qop");if(!b)return;const qi=+b.dataset.i,jj=+b.dataset.j,Q=QUIZ[qi];const card=b.closest(".quizq");if(card.dataset.done)return;card.dataset.done="1";
+    card.querySelectorAll(".qop").forEach(op=>{const oj=+op.dataset.j;op.style.cursor="default";if(oj===Q.ok){op.style.borderColor="#6fae6f";op.style.background="rgba(80,150,80,.22)";}else if(oj===jj){op.style.borderColor="#c76b6b";op.style.background="rgba(170,70,70,.18)";}});
+    const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
+function renderAZ(){setBg(ARTE);
+  const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const arr=indiceBusca().filter(x=>!x.fonte).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
+  const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
+  app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">todos os verbetes em ordem alfabética; toque para abrir</p>
+    <div id="azlist">${letras.map(L=>`<div style="color:var(--ouro);font-weight:700;margin:14px 0 4px;border-bottom:1px solid var(--ouro-fosco);padding-bottom:2px">${L}</div>`+grupos[L].map(x=>`<div class="item az-item" data-tela="${esc(x.tela)}" data-aba="${esc(x.aba||"")}" style="cursor:pointer;padding:8px 12px;margin:4px 0"><h3 style="font-size:.98rem;margin:0">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.68em;opacity:.85">${esc(x.rot)}</span></h3></div>`).join("")).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("azlist").addEventListener("click",e=>{const n=e.target.closest(".az-item");if(!n)return;if(n.dataset.aba)S.entAba=n.dataset.aba;S.tela=n.dataset.tela;render();});}
+function indiceBusca(){const idx=[];
+  ORIXAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Ser",tela:"entidades",aba:"orixas"}));
+  GUIAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Figura",tela:"entidades",aba:"guias"}));
+  LINHAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Ramo",tela:"linhas"}));
+  PRATICAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Prática",tela:"praticas"}));
+  PBS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Conhecimento",tela:"pontos"}));
+  ESTRUTURA.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Papel",tela:"estrutura"}));
+  DESENVOLVIMENTO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Aprendiz",tela:"estrutura"}));
+  GLOSSARIO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Glossário",tela:"glossario"}));
+  MITOS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Mito",tela:"mitos"}));
+  HISTORIA.forEach(it=>idx.push({n:it.h,t:it.p,rot:"História",tela:"historia"}));
+  (window.ESTUDO?window.ESTUDO.fontes:[]).forEach(G=>G.itens.forEach(it=>idx.push({n:it.tema,t:it.ref+" "+(it.cit||"")+" "+it.t+" "+(it.i||""),rot:it.ref,tela:"fontes",ref:it.ref,fonte:true})));
+  return idx;}
+function renderBusca(){setBg(ARTE);
+  app.innerHTML=cab("Busca")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="bf" value="${esc(S.q||"")}" placeholder="buscar..." style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="bres"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const idx=indiceBusca(),bf=document.getElementById("bf"),br=document.getElementById("bres");let res=[];
+  function pinta(){const q=(bf.value||"").trim().toLowerCase();if(!q){br.innerHTML=`<p class="nota-rodape">Digite para buscar em seres, figuras, ramos, práticas, conhecimentos, glossário, mitos e origens.</p>`;return;}
+    res=idx.filter(x=>x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
+    br.innerHTML=res.length?res.map((x,i)=>`<div class="item bres-item" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.7em;opacity:.85">${esc(x.rot)}</span></h3><p style="margin:.2em 0 0">${esc(x.t.slice(0,150))}${x.t.length>150?"...":""}</p></div>`).join(""):`<p class="nota-rodape">Nada encontrado para "${esc(q)}".</p>`;
+    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;if(x.ref){S.fonteRef=x.ref;S.fonteG=null;}render();}));}
+  bf.addEventListener("input",()=>{S.q=bf.value;pinta();});pinta();}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre o xamanismo?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim(); if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{
+      const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>

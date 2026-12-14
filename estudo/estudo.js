@@ -137,7 +137,7 @@ function refsCompactas(){const out=[];E.fontes.forEach(G=>G.itens.forEach(it=>ou
 function montaPrompt(modo,hist,pergunta){
   const consulta=modo==="consulta";
   const conversa=hist.slice(-8).map(m=>(m.de==="eu"?"PESSOA: ":"VOCÊ: ")+m.txt).join("\n\n");
-  return `Você conversa em português do Brasil, com clareza, calor humano e respeito, sobre ${E.app==="espiritismo"?"o Espiritismo":"a Umbanda"}. ${consulta?"Modo CONSULTA: a pessoa traz algo que está vivendo e quer refletir à luz da religião.":"Modo ESTUDO: você é um tutor que ensina e conversa, não um oráculo."}
+  return `Você conversa em português do Brasil, com clareza, calor humano e respeito, sobre ${E.sobre||(E.app==="espiritismo"?"o Espiritismo":"a Umbanda")}. ${consulta?"Modo CONSULTA: a pessoa traz algo que está vivendo e quer refletir à luz da religião.":"Modo ESTUDO: você é um tutor que ensina e conversa, não um oráculo."}
 BASE QUE VOCÊ OBEDECE:
 ${E.baseTutor}
 ${consulta?E.consulta.regras+"\n":""}REFERÊNCIAS VERIFICADAS (as únicas que você pode citar com número, capítulo ou edição):
@@ -146,7 +146,7 @@ REGRAS:
 - ${consulta?"Responda com fôlego, entre 300 e 500 palavras, em parágrafos curtos, acolhendo primeiro e depois refletindo.":"Responda entre 180 e 320 palavras, em parágrafos curtos, explicando com densidade e exemplos."}
 - Converse: leve em conta o que já foi dito abaixo e termine com uma pergunta curta que convide a pessoa a seguir (sobre o que ela pensa, vive ou quer aprofundar).
 - Não invente citações nem números de pergunta, capítulo, página ou edição. Cite com número só o que está na lista acima. Fora dela, cite a obra ou o autor sem número, ou diga que é uma leitura sua (interpretação).
-- ${E.app==="umbanda"?"A Umbanda não tem autoridade central: quando falar de prática, cor, dia ou linha, diga que varia de casa para casa. Exu é guardião, não demônio.":"Fale da doutrina como Kardec a apresenta; quando trouxer autores posteriores (Chico Xavier, Emmanuel, André Luiz, Divaldo), diga que são obras complementares, não da codificação."}
+- ${E.regraApp?E.regraApp:E.app==="umbanda"?"A Umbanda não tem autoridade central: quando falar de prática, cor, dia ou linha, diga que varia de casa para casa. Exu é guardião, não demônio.":"Fale da doutrina como Kardec a apresenta; quando trouxer autores posteriores (Chico Xavier, Emmanuel, André Luiz, Divaldo), diga que são obras complementares, não da codificação."}
 - Se a pessoa falar em se ferir, em suicídio ou em perigo, acolha e indique, antes de tudo, o CVV pelo telefone 188 (gratuito, 24 horas) ou o SAMU 192.
 - Não prescreva remédio nem desaconselhe tratamento médico ou psicológico.
 - Não use travessão. Não use listas com marcadores nem asteriscos ou outra marcação; escreva em prosa simples.
@@ -205,8 +205,8 @@ function renderConversa(){
 
 window.ESTUDO_TELAS={fontes:renderFontes,curso:renderCurso,tutor:renderConversa};
 window.ESTUDO_MENU=[
- ["curso","❋","Curso em módulos","Oito módulos em ordem, com exercícios e progresso guardado no aparelho."],
- ["fontes","❦","Estudo nas fontes",E.app==="espiritismo"?"Kardec por obra, parte e pergunta, com o que é texto e o que é leitura.":"Bibliografia, tradição de terreiro e o que varia de casa para casa."],
- ["tutor","❂","Conversa",E.app==="espiritismo"?"Estude com o tutor ou peça uma orientação à luz da doutrina.":"Estude com o tutor ou converse sobre o que está vivendo."]
+ ["curso","❋","Curso em módulos",E.menuCurso||"Oito módulos em ordem, com exercícios e progresso guardado no aparelho."],
+ ["fontes","❦","Estudo nas fontes",E.menuFontes||(E.app==="espiritismo"?"Kardec por obra, parte e pergunta, com o que é texto e o que é leitura.":"Bibliografia, tradição de terreiro e o que varia de casa para casa.")],
+ ["tutor","❂","Conversa",E.menuTutor||(E.app==="espiritismo"?"Estude com o tutor ou peça uma orientação à luz da doutrina.":"Estude com o tutor ou converse sobre o que está vivendo.")]
 ];
 })();
