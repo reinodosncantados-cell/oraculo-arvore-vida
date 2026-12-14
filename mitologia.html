@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitos e Linhas</title>
+<meta name="description" content="Mitos e Linhas: o espelho dos arquétipos em sete mitologias, cruzado com orixás, tarô e Cabala, e a jornada do herói em sete etapas.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--perg:#ece0c8;--perg-f:#c3b490;--painel:rgba(10,8,28,.76);--violeta:#b9a4f0;--verde:#8fd49a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--perg);overflow-x:hidden;font-size:18px}
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1000px 600px at 50% -10%,#2a1f4a 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#1a2a3a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1a3d 0%,transparent 55%),
+     linear-gradient(180deg,#0a0818,#0d1020)}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('mito-art/fundo.jpg') center/cover no-repeat;opacity:.6}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.35) 0%,rgba(7,6,22,.6) 45%,rgba(7,6,22,.82) 100%)}
+  .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;min-height:100vh;padding:22px 16px 60px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
+  .topbar a{color:var(--ouro-claro);text-decoration:none;opacity:.85}
+  .crista{font-size:26px;color:var(--ouro-claro);text-align:center;text-shadow:0 0 16px rgba(217,180,90,.8)}
+  h1{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(24px,6.6vw,38px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.15;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px #000}
+  .sub{font-style:italic;text-align:center;font-size:17px;margin:6px 0 18px}
+  .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .painel+.painel{margin-top:14px}
+  .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:22px;color:var(--ouro-claro);letter-spacing:1px;margin-bottom:8px;line-height:1.25}
+  h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);letter-spacing:1px;margin:14px 0 6px}
+  p{line-height:1.55}p+p{margin-top:9px}
+  .oculto{display:none!important}
+  .nota{font-size:15px;color:var(--perg-f);font-style:italic;margin-top:10px}
+  .selo{display:inline-block;font-size:12px;letter-spacing:1px;padding:2px 9px;border-radius:999px;border:1px solid rgba(240,213,138,.4);color:var(--perg-f);margin-top:8px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.2px;padding:11px 16px;border-radius:999px;border:1px solid rgba(217,180,90,.55);background:rgba(20,14,48,.85);color:var(--ouro-claro);cursor:pointer;line-height:1.3}
+  .btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 18px rgba(217,180,90,.4)}
+  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .voltar{background:none;border:0;color:var(--ouro-claro);font:inherit;font-size:15px;cursor:pointer;margin-bottom:8px}
+  .barra{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#c99a3c,#f0d58a)}
+  .prog{font-size:14px;color:var(--perg-f)}
+  .portal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(217,180,90,.28);background:rgba(16,12,40,.72);color:var(--perg);cursor:pointer;font:inherit}
+  .portal+.portal{margin-top:8px}
+  .portal .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(217,180,90,.5);font-family:'Cinzel',serif;font-size:15px;color:var(--ouro-claro)}
+  .portal.feito .n{background:rgba(185,164,240,.2);border-color:var(--violeta);color:var(--violeta)}
+  .portal b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);display:block}
+  .portal small{display:block;color:var(--perg-f);font-size:15px}
+  .tempos{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+  .tempos span{font-size:12px;letter-spacing:1px;padding:3px 9px;border-radius:999px;border:1px solid rgba(217,180,90,.25);color:var(--perg-f)}
+  .tempos span.on{border-color:var(--ouro-claro);color:var(--ouro-claro)}
+  .dica{color:var(--perg-f);margin-top:6px}
+  .ops{display:grid;gap:8px;margin-top:12px}
+  .op{text-align:left;padding:14px;border-radius:12px;border:1px solid rgba(217,180,90,.35);background:rgba(20,14,48,.8);color:var(--perg);font:inherit;font-size:18px;line-height:1.45;cursor:pointer}
+  .op:hover,.op:focus{border-color:var(--ouro-claro)}
+  .retrato{float:right;width:110px;height:140px;object-fit:cover;border-radius:12px;border:1px solid rgba(240,213,138,.45);margin:0 0 8px 12px}
+  .datas{font-size:15px;color:var(--perg-f);margin-top:-4px}
+  blockquote.trecho{margin:14px 0 6px;padding:10px 14px;border-left:3px solid var(--ouro);background:rgba(240,213,138,.06);border-radius:0 10px 10px 0;font-size:20px;line-height:1.45;font-style:italic;color:#f6ecd6}
+  blockquote.trecho.curto{font-size:17px}
+  blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--perg-f);margin-top:8px;line-height:1.4}
+  .duelo .lado b{font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro)}
+  .duelo .retrato{width:84px;height:106px}
+  .fala{clear:both;margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04)}
+  .fala b{font-family:'Cinzel',serif;font-weight:400;font-size:13px;letter-spacing:1.5px;color:var(--ouro);text-transform:uppercase}
+  .fala.r{border:1px solid rgba(185,164,240,.4);margin-right:22px}
+  .fala.f{border:1px solid rgba(240,213,138,.4);margin-left:22px}
+  .exerc h2{margin-top:4px}
+  /* mapa */
+  #svgMapa{display:block;width:100%;height:auto;margin-top:8px;touch-action:manipulation}
+  .lig{stroke:rgba(217,180,90,.18);stroke-width:1.4;stroke-dasharray:3 4}
+  .lig.on{stroke:#f0d58a;stroke-width:2.2;stroke-dasharray:none;filter:drop-shadow(0 0 4px rgba(240,213,138,.8))}
+  .no{cursor:pointer}
+  .no circle{fill:rgba(20,14,48,.92);stroke:rgba(217,180,90,.35);stroke-width:1.5;transition:all .3s}
+  .no .sig{fill:rgba(240,213,138,.45);font-size:17px;text-anchor:middle}
+  .no .nm{fill:rgba(236,224,200,.55);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.5px;text-anchor:middle}
+  .no.on circle{fill:rgba(240,213,138,.22);stroke:#f0d58a;stroke-width:2;filter:drop-shadow(0 0 8px rgba(240,213,138,.9))}
+  .no.on .sig{fill:#fff3cf}.no.on .nm{fill:#f0d58a}
+  .no.foco circle{stroke:#fff;stroke-width:3}
+  .ligacao{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid rgba(217,180,90,.25);background:rgba(16,12,40,.7);color:var(--perg);font:inherit;cursor:pointer}
+  .ligacao.on{border-color:rgba(240,213,138,.6)}
+  .ligacao b{font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro);display:block}
+  .ligacao span{display:block;line-height:1.45}
+  .ligacao small{font-size:12px;color:var(--perg-f);letter-spacing:1px}
+  footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
+  footer a{color:var(--perg-f)}
+  .porta{display:block;width:100%;text-align:left;padding:16px;border-radius:14px;border:1px solid rgba(217,180,90,.45);background:rgba(20,14,48,.82);color:var(--perg);cursor:pointer;font:inherit}
+  .porta+.porta{margin-top:10px}
+  .porta b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);display:block;margin-bottom:3px}
+  .porta small{display:block;color:var(--perg-f);font-size:16px;line-height:1.4}
+  .cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+  .carta{text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(217,180,90,.3);background:rgba(16,12,40,.78);color:var(--perg);font:inherit;cursor:pointer;min-height:84px}
+  .carta .mt{font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ouro)}
+  .carta .dn{display:block;font-family:'Cinzel',serif;font-size:17px;color:var(--ouro-claro);margin-top:6px}
+  .carta.virada{border-color:rgba(240,213,138,.6);background:rgba(40,30,70,.8)}
+  .carta.fechada .dn{color:rgba(240,213,138,.35)}
+  .detalhe{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(240,213,138,.35);background:rgba(255,255,255,.04)}
+  .detalhe b{font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro)}
+  .linha{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid rgba(217,180,90,.25);background:rgba(16,12,40,.7)}
+  .linha+.linha{margin-top:8px}
+  .linha img{flex:0 0 58px;width:58px;height:96px;object-fit:cover;border-radius:6px;border:1px solid rgba(240,213,138,.4)}
+  .linha .lt{font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ouro)}
+  .linha b{font-family:'Cinzel',serif;font-weight:400;font-size:17px;color:var(--ouro-claro);display:block}
+  .linha p{font-size:17px}
+  .linha .ref{font-size:13px;color:var(--perg-f);margin-top:4px;line-height:1.4}
+  .linha a{color:var(--ouro-claro);font-size:14px}
+  .tipo{display:inline-block;font-size:11px;letter-spacing:1px;padding:2px 8px;border-radius:999px;margin-top:6px;border:1px solid}
+  .tipo.hist{color:var(--verde);border-color:rgba(143,212,154,.5)}
+  .tipo.terreiro{color:var(--violeta);border-color:rgba(185,164,240,.5)}
+  .tipo.la{color:var(--perg-f);border-color:rgba(195,180,144,.45)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font:inherit;font-size:15px;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,180,90,.35);background:rgba(16,12,40,.75);color:var(--perg);cursor:pointer}
+  .chip.on{border-color:var(--ouro-claro);color:var(--ouro-claro);background:rgba(240,213,138,.12)}
+  .etapas .portal .n{font-size:13px}
+  .certo{color:var(--verde)}.errado{color:#f0a48a}
+  .placar{font-size:14px;color:var(--perg-f);margin-top:8px}
+  #svgRoda,#svgRoda2{display:block;width:100%;max-width:440px;height:auto;margin:6px auto 0;touch-action:manipulation}
+  .no .nm{font-size:12px}
+  .centro{fill:rgba(240,213,138,.5);font-family:'Cinzel',serif;font-size:12px;letter-spacing:1px;text-anchor:middle}
+  .no.on circle{fill:rgba(240,213,138,.22)}
+  .contagem{fill:#1a1230;font-size:10px;text-anchor:middle;font-family:'Cinzel',serif}
+  .bolha{fill:#f0d58a}
+  .pratica{border-color:rgba(185,164,240,.45)}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="cosmos"></div><div class="arte"></div>
+<div class="wrap">
+  <div class="topbar"><a href="hub.html">← Árvore da Vida</a><span></span></div>
+  <div class="crista">⚚</div>
+  <h1>Mitos e Linhas</h1>
+  <div class="sub">as mesmas forças em muitos panteões</div>
+
+  <section id="t-inicio">
+    <div class="painel">
+      <p>Os povos deram nomes diferentes às mesmas forças. O guerreiro grego se chama Ares, o iorubá se chama Ogum. Aqui você encontra essas forças em sete mitologias e vê onde elas reaparecem nos orixás, no tarô e na Árvore da Vida.</p>
+      <p>Cada força que você visita ou escolhe acende uma roda. Tudo fica guardado só neste aparelho.</p>
+      <div class="barra"><i id="progBarra" style="width:0"></i></div><div class="prog" id="progTxt"></div>
+    </div>
+    <div class="painel">
+      <button class="porta" id="abreEspelho"><b>Espelho dos arquétipos</b><small>Escolha uma força e vire as cartas: quem a encarna em cada mitologia e em que orixá, arcano e sephira ela reaparece.</small></button>
+      <button class="porta" id="abreJornada"><b>Jornada do herói</b><small>Sete etapas, cada uma com um mito de um povo diferente, uma escolha sua e uma prática de uma linha espiritual.</small></button>
+      <div class="botoes"><button class="btn" id="abreJogo">Jogo do espelho</button><button class="btn" id="abrePanteoes">Os panteões</button></div>
+    </div>
+    <div class="painel"><div class="rotulo">Como ler as ligações</div>
+      <p><span class="tipo hist">Fonte histórica</span> a ligação foi feita por um autor antigo ou por uma tradição escrita, e a obra e a passagem vêm indicadas.</p>
+      <p><span class="tipo terreiro">Tradição de terreiro</span> correspondência viva nos terreiros, que muda conforme a região e a casa.</p>
+      <p><span class="tipo la">Leitura comparada do app</span> semelhança de arquétipo proposta pelo app, sem fonte que a afirme.</p>
+      <p class="nota">Os trechos citados foram conferidos e trazem a obra e a passagem. Quando a fonte é estrangeira, a tradução para o português é do app. Resumos dos deuses e das etapas são do app.</p></div>
+  </section>
+  <section id="t-espelho" class="oculto">
+    <button class="voltar" id="eVolta">← início</button>
+    <div class="painel"><div class="rotulo">Espelho dos arquétipos</div><p id="rodaTxt"></p>
+      <svg id="svgRoda" viewBox="0 0 400 400" role="group" aria-label="Roda dos arquétipos"></svg>
+      <div class="botoes"><button class="btn ouro" id="sorteiaArq">Sortear uma força</button></div></div>
+  </section>
+  <section id="t-arq" class="oculto"></section>
+  <section id="t-jornada" class="oculto"></section>
+  <section id="t-etapa" class="oculto"></section>
+  <section id="t-retorno" class="oculto"></section>
+  <section id="t-jogo" class="oculto"></section>
+  <section id="t-panteoes" class="oculto"></section>
+
+  <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
+</div>
+<script>
+const VERSAO='2026.12.14-a';document.getElementById('ver').textContent=VERSAO;
+const LA='Leitura do app';
+const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
+const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
+const HER=p=>`HERÓDOTO. Histórias, II, ${p} (trad. inglesa de A. D. Godley). Tradução do app.`;
+const ANCHIETA='ANCHIETA, José de. Carta ao padre Diogo Laínes, São Vicente, 1560. In: Cartas: correspondência ativa e passiva. São Paulo: Loyola, 1984, p. 144-145.';
+const COUTO='MAGALHÃES, Couto de. O selvagem. 3. ed. São Paulo: Companhia Editora Nacional, 1935 [1876], p. 157-158.';
+const PRANDI='PRANDI, Reginaldo; VALLADO, Armando. Xangô, rei de Oió. In: BARRETTI FILHO, Aulo (org.). Dos yorùbá ao candomblé kétu. São Paulo: Edusp, 2010, v. 1, p. 141-161.';
+const CAMP=s=>`CAMPBELL, Joseph. O herói de mil faces (1949), ${s}.`;
+const GIRA='https://gira-de-luz.vercel.app',BARALHO='cartas.html',ORACULO='index.html';
+/* ───────── Mitologias ───────── */
+const MITO={gr:'Grega',no:'Nórdica',eg:'Egípcia',io:'Iorubá',tu:'Tupi e amazônica',hi:'Hindu',ce:'Celta'};
+const ORDEM=['gr','no','eg','io','tu','hi','ce'];
+/* ───────── Arquétipos ─────────
+   deuses: [mitologia, nome, resumo do app, ponte histórica opcional {t, ref, la}] */
+const ARQ={
+ guerreiro:{nome:'O Guerreiro',curto:'Guerreiro',sig:'♂︎',
+  ess:'A força que enfrenta, protege e abre caminho. Seu perigo é a fúria que esquece por que luta.',
+  deuses:[
+   ['gr','Ares','O deus grego da guerra em seu lado bruto: o combate pelo combate, temido até pelos outros deuses.'],
+   ['no','Tyr','Deus nórdico da guerra e da palavra empenhada. Perde a mão na boca do lobo Fenrir para que o lobo seja preso.'],
+   ['eg','Sekhmet','A leoa enviada por Rá para punir os homens, cuja fúria quase não consegue parar.'],
+   ['io','Ogum','Orixá do ferro e da guerra, que abre os caminhos com o facão.'],
+   ['hi','Durga','A deusa montada no leão, que vence o demônio búfalo que nenhum deus conseguia vencer.'],
+   ['ce','Morrígan','A deusa irlandesa que paira sobre o campo de batalha e anuncia quem vai cair.']],
+  linhas:[
+   {l:'Orixá',i:'Ogum e São Jorge',t:'Nos terreiros, Ogum é festejado com São Jorge, em 23 de abril.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Arcano',i:'XVI · A Torre',n:16,t:'O Liber 777 dá à Torre o planeta Marte e, entre os deuses gregos, Ares.',k:'hist',ref:R777(27),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Sephira',i:'Geburah, o Rigor',t:'O Liber 777 põe Marte em Geburah, com Ares e Hades como deuses gregos.',k:'hist',ref:R777(5),a:ORACULO,an:'Oráculo da Árvore'}]},
+ mae:{nome:'A Grande Mãe',curto:'Grande Mãe',sig:'♁︎',
+  ess:'A força que gera, nutre e acolhe de volta. Seu perigo é segurar demais o que precisa crescer.',
+  deuses:[
+   ['gr','Deméter','A deusa do trigo e da colheita. Quando perde a filha Perséfone, a terra deixa de dar fruto.'],
+   ['no','Frigg','Esposa de Odin, senhora da casa e do destino, que conhece o futuro e não o revela.'],
+   ['eg','Ísis','A grande mãe do Egito, que procura o marido morto e cria o filho Hórus escondida.',{t:'Heródoto escreve que Ísis “é Deméter na língua grega”.',ref:HER('59')}],
+   ['io','Iemanjá','A mãe das águas e dos orixás, senhora do mar.'],
+   ['tu','Guaraci','Nas notas de Couto de Magalhães, o Sol é “a mãe de todos os viventes”. O nome junta guará, vivente, e cy, mãe.',{t:'“O Sol é a mãe de todos os viventes [...] a Lua é a mãe de todos os vegetais.”',ref:COUTO}],
+   ['hi','Devi','A Deusa, que aparece como Parvati, a esposa amorosa de Shiva, e como mãe do mundo.'],
+   ['ce','Danu','A mãe dos Tuatha Dé Danann, o povo dos deuses da Irlanda, que leva o nome dela.']],
+  linhas:[
+   {l:'Orixá',i:'Iemanjá e Nossa Senhora',t:'Nos terreiros, Iemanjá é festejada em 2 de fevereiro ou em 8 de dezembro, conforme a região.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Sephira',i:'Binah, o Entendimento',t:'O Liber 777 lista em Binah Cibele, Deméter, Reia e Hera, as grandes mães gregas.',k:'hist',ref:R777(3),a:ORACULO,an:'Oráculo da Árvore'},
+   {l:'Arcano',i:'III · A Imperatriz',n:3,t:'A mulher coroada no meio dos trigais lembra Deméter e Ísis. O 777 liga a carta a Vênus, e o app a lê também como a mãe.',k:'la',a:BARALHO,an:'Baralho Vivo'}]},
+ mensageiro:{nome:'O Mensageiro',curto:'Mensageiro',sig:'☿︎',
+  ess:'A força que liga os mundos, leva a palavra e inventa a escrita. Seu perigo é falar sem ter vivido.',
+  deuses:[
+   ['gr','Hermes','O mensageiro dos deuses, guia das almas e patrono das estradas e da palavra.'],
+   ['no','Odin','O pai dos deuses, que dá um olho por sabedoria e se pendura na árvore para ganhar as runas.',{t:'Tácito escreve dos germanos: “Mercúrio é o deus que eles mais cultuam.” A leitura corrente vê aqui Wodan, o Odin dos nórdicos.',ref:'TÁCITO. Germânia, 9. Tradução do app.',la:1}],
+   ['eg','Thoth','O deus íbis da escrita, da medida e do saber, escriba dos deuses.',{t:'Cícero conta que o quinto Mercúrio fugiu para o Egito, “deu aos egípcios as leis e as letras” e lá se chama Theuth.',ref:'CÍCERO. Da natureza dos deuses, III, 56. Tradução do app.'}],
+   ['io','Exu','O orixá que leva as oferendas e as mensagens entre os humanos e os outros orixás.'],
+   ['hi','Agni','O fogo do sacrifício, que leva aos deuses o que os homens oferecem.',{t:'“Escolhemos Agni, o mensageiro, o arauto.”',ref:'Rigveda, I, 12, 1 (trad. inglesa de R. T. H. Griffith, 1896). Tradução do app.'}],
+   ['ce','Lugh','O deus irlandês de muitos ofícios, que entra no salão dos deuses por saber fazer de tudo.',{t:'César escreve dos gauleses: “Cultuam sobretudo Mercúrio.” Muitos estudiosos leem nesse Mercúrio o deus Lug.',ref:'CÉSAR. Guerra das Gálias, VI, 17. Tradução do app.',la:1}]],
+  linhas:[
+   {l:'Arcano',i:'I · O Mago',n:1,t:'O Liber 777 dá ao Mago o planeta Mercúrio e, entre os deuses gregos, Hermes.',k:'hist',ref:R777(12),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Sephira',i:'Hod, o Esplendor',t:'O Liber 777 põe Mercúrio e Hermes em Hod.',k:'hist',ref:R777(8),a:ORACULO,an:'Oráculo da Árvore'},
+   {l:'Orixá',i:'Exu, o que abre a comunicação',t:'Nos terreiros, Exu é saudado primeiro, porque é ele quem leva a mensagem.',k:'terreiro',a:GIRA,an:'Gira de Luz'}]},
+ trapaceiro:{nome:'O Trapaceiro',curto:'Trapaceiro',sig:'✕',
+  ess:'A força da encruzilhada, que quebra a regra e obriga tudo a mudar. Seu perigo é o truque que só serve a si mesmo.',
+  deuses:[
+   ['gr','Hermes menino','No primeiro dia de vida, rouba o gado de Apolo e faz os bois andarem de costas para despistar.'],
+   ['no','Loki','O deus ardiloso que salva e trai os deuses, e cujos filhos virão no fim do mundo.'],
+   ['eg','Set','O deus do deserto e da tempestade, que prende o irmão Osíris numa arca com uma armadilha.',{t:'“Tífon mediu em segredo o corpo de Osíris e mandou fazer uma bela arca do mesmo tamanho.”',ref:'PLUTARCO. Sobre Ísis e Osíris, 13 (trad. inglesa de F. C. Babbitt, Loeb, 1936). Tradução do app.'}],
+   ['io','Exu','O senhor da encruzilhada, que pode virar a ordem das coisas e cobra o que lhe é devido.',{t:'Na leitura dos missionários e do sincretismo, Exu foi “confundido com o diabo cristão”.',ref:'MENDES; CAVAS. Revista África(s), v. 4, n. 8, 2017, p. 169, nota 26.'}],
+   ['tu','Jabuti','O pequeno jabuti dos contos indígenas, que vence os mais fortes com astúcia e paciência.'],
+   ['hi','Krishna menino','O menino que rouba a manteiga das vaqueiras e engana a todos com um sorriso.'],
+   ['ce','Gwydion','O mago galês que, com ilusões, consegue porcos de outro reino e provoca uma guerra.']],
+  linhas:[
+   {l:'Orixá',i:'Exu na encruzilhada',t:'Nos terreiros, a encruzilhada é o lugar de Exu.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Arcano',i:'0 · O Louco',n:0,t:'O andarilho sem número, que dá o passo fora da regra, lembra o trapaceiro. A ligação é do app.',k:'la',a:BARALHO,an:'Baralho Vivo'}]},
+ raio:{nome:'O Senhor do Céu e do Raio',curto:'Raio',sig:'♃︎',
+  ess:'A força que reina, julga e faz justiça. Seu perigo é o poder que queima o que devia proteger.',
+  deuses:[
+   ['gr','Zeus','O rei dos deuses do Olimpo, senhor do céu e do raio.'],
+   ['no','Thor','O deus do trovão, com o martelo que volta à mão, protetor dos homens.'],
+   ['eg','Amon','O deus oculto de Tebas, rei dos deuses no Egito.',{t:'Heródoto anota que “os egípcios chamam Zeus de Amon”.',ref:HER('42')}],
+   ['io','Xangô','O orixá do trovão e da justiça, que teria sido o quarto rei de Oió.',{t:'“Segundo a mitologia, Xangô teria sido o quarto rei da cidade de Oió, que foi o mais poderoso dos impérios iorubás.”',ref:PRANDI}],
+   ['tu','Tupã','O trovão para os povos tupi, nome que os missionários usaram para falar de Deus.'],
+   ['hi','Indra','O rei dos deuses védicos, que com o raio liberta as águas presas pela serpente.'],
+   ['ce','Taranis','O deus gaulês do trovão, representado com a roda.']],
+  linhas:[
+   {l:'Orixá',i:'Xangô e São Jerônimo',t:'Nos terreiros, Xangô é festejado com São Jerônimo, em 30 de setembro.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Arcano',i:'X · A Roda da Fortuna',n:10,t:'O Liber 777 dá à Roda o planeta Júpiter e, entre os deuses gregos, Zeus.',k:'hist',ref:R777(21),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Sephira',i:'Chesed, a Misericórdia',t:'O Liber 777 põe Júpiter em Chesed, com Poseidon e Zeus.',k:'hist',ref:R777(4),a:ORACULO,an:'Oráculo da Árvore'}]},
+ amor:{nome:'O Amor e as Águas Doces',curto:'Amor',sig:'♀︎',
+  ess:'A força que atrai, une e faz florescer. Seu perigo é o desejo que esquece o outro.',
+  deuses:[
+   ['gr','Afrodite','A deusa do amor e da beleza, nascida da espuma do mar.'],
+   ['no','Freyja','A deusa do amor e da magia, que chora lágrimas de ouro pelo marido ausente.'],
+   ['eg','Hathor','A deusa vaca do amor, da música e da alegria.'],
+   ['io','Oxum','A senhora dos rios e das águas doces, do ouro e da fertilidade.'],
+   ['tu','Rudá','Em Couto de Magalhães, um dos três deuses superiores, ao lado do Sol e da Lua: “Perudá ou Rudá, o deus do amor”.',{t:'“Existem três deuses superiores: o Sol, que é o criador de todos os viventes; a Lua, que é a criadora de todos os vegetais; e Perudá ou Rudá, o deus do amor.”',ref:COUTO}],
+   ['hi','Kamadeva','O deus do desejo, com o arco de cana-de-açúcar e as flechas de flores.'],
+   ['ce','Aengus','O jovem deus irlandês do amor, que procura a moça dos seus sonhos.']],
+  linhas:[
+   {l:'Orixá',i:'Oxum e Nossa Senhora da Conceição',t:'Em muitas casas, Oxum é festejada em 8 de dezembro.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Arcano',i:'III · A Imperatriz',n:3,t:'O Liber 777 dá à Imperatriz o planeta Vênus e, entre os deuses gregos, Afrodite.',k:'hist',ref:R777(14),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Sephira',i:'Netzach, a Vitória',t:'O Liber 777 põe Vênus em Netzach, com Afrodite e Nike.',k:'hist',ref:R777(7),a:ORACULO,an:'Oráculo da Árvore'}]},
+ morte:{nome:'A Morte e o Renascimento',curto:'Morte e vida',sig:'♇︎',
+  ess:'A força que encerra para que algo novo comece. Seu perigo é o apego ao que já morreu.',
+  deuses:[
+   ['gr','Hades e Perséfone','O senhor dos mortos e a moça que desce ao seu reino e volta a cada primavera.'],
+   ['no','Hel','A senhora do reino dos mortos, meio viva e meio morta.'],
+   ['eg','Osíris','O rei morto pelo irmão, recomposto por Ísis, que passa a reinar sobre os mortos.',{t:'Heródoto escreve que “Osíris é, na língua grega, Dioniso”, o deus que morre e renasce.',ref:HER('144')}],
+   ['io','Omolu','O orixá coberto de palha, senhor da doença e da cura.'],
+   ['hi','Yama','O primeiro mortal a morrer, que se tornou o juiz e senhor dos mortos.'],
+   ['ce','Arawn','O rei de Annwn, o outro mundo galês, que troca de lugar com um homem por um ano.',{t:'“Sou Arawn, rei de Annwvyn.”',ref:'Mabinogi, Primeiro Ramo, Pwyll, príncipe de Dyfed (trad. inglesa de Lady Charlotte Guest). Tradução do app.'}]],
+  linhas:[
+   {l:'Orixá',i:'Omolu e São Roque',t:'Nos terreiros, Omolu é festejado com São Roque, em 16 de agosto.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Arcano',i:'XIII · A Morte',n:13,t:'O Liber 777 dá à Morte o signo de Escorpião e, entre os deuses gregos, Ares, Apolo Pítio e Tânatos.',k:'hist',ref:R777(24),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Arcano',i:'XX · O Julgamento',n:20,t:'O Liber 777 dá ao Julgamento o elemento Fogo e, entre os deuses gregos, Hades.',k:'hist',ref:R777(31),a:BARALHO,an:'Baralho Vivo'}]},
+ cacador:{nome:'O Caçador e a Floresta',curto:'Caçador',sig:'☽︎',
+  ess:'A força que conhece a mata, espera e acerta o alvo. Seu perigo é tirar da floresta mais do que ela dá.',
+  deuses:[
+   ['gr','Ártemis','A caçadora virgem, senhora dos bichos selvagens e da lua.'],
+   ['no','Skadi','A deusa das montanhas e da neve, que caça com arco e esquis.'],
+   ['io','Oxóssi','O orixá caçador, rei da mata, que acerta o alvo com uma só flecha.'],
+   ['tu','Curupira','O guardião da mata, de pés virados, que castiga quem caça sem respeito. Anchieta o descreve com os olhos de missionário, como demônio.',{t:'“uns demônios que os brasis chamam corupira, que muitas vezes no mato cometem os índios, e os ferem com açoites, atormentam e matam.”',ref:ANCHIETA}],
+   ['ce','Cernunnos','O deus gaulês dos chifres de cervo, senhor dos animais.']],
+  linhas:[
+   {l:'Orixá',i:'Oxóssi e São Sebastião',t:'Nos terreiros do Rio, Oxóssi é festejado com São Sebastião, em 20 de janeiro.',k:'terreiro',a:GIRA,an:'Gira de Luz'},
+   {l:'Arcano',i:'XIV · A Temperança',n:14,t:'O Liber 777 dá à Temperança o signo de Sagitário e “Apolo, Ártemis (caçadores)”.',k:'hist',ref:R777(25),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Arcano',i:'II · A Sacerdotisa',n:2,t:'O Liber 777 dá à Sacerdotisa a Lua e, entre os deuses gregos, Ártemis e Hécate.',k:'hist',ref:R777(13),a:BARALHO,an:'Baralho Vivo'},
+   {l:'Sephira',i:'Yesod, o Fundamento',t:'O Liber 777 põe a Lua em Yesod, com Zeus e Diana de Éfeso.',k:'hist',ref:R777(9),a:ORACULO,an:'Oráculo da Árvore'}]}
+};
+const AIDS=Object.keys(ARQ);
+AIDS.forEach((id,k)=>{const ang=-Math.PI/2+k*2*Math.PI/AIDS.length;ARQ[id].x=Math.round(200+140*Math.cos(ang));ARQ[id].y=Math.round(196+140*Math.sin(ang));});
+const LIG=[
+ {a:'mensageiro',b:'trapaceiro',l:'Hermes e Exu aparecem nas duas forças: quem leva a mensagem também pode virar o jogo.',k:'la'},
+ {a:'guerreiro',b:'morte',l:'O Liber 777 junta Ares e Hades em Geburah, o Rigor.',k:'hist',ref:R777(5)},
+ {a:'mae',b:'amor',l:'A Imperatriz é de Vênus no 777, e o app a lê também como a mãe.',k:'la'},
+ {a:'raio',b:'cacador',l:'O Liber 777 põe Zeus e Diana de Éfeso juntos em Yesod, a Lua.',k:'hist',ref:R777(9)},
+ {a:'mae',b:'morte',l:'Ísis procura e recompõe Osíris; Deméter chora Perséfone no reino dos mortos.',k:'la'},
+ {a:'raio',b:'mae',l:'No 777, Binah lista Hera entre as grandes mães; ela é a rainha ao lado de Zeus.',k:'la'},
+ {a:'cacador',b:'guerreiro',l:'O arco serve ao caçador e ao guerreiro; no 777, a Temperança de Sagitário tem Apolo e Ártemis caçadores.',k:'la'}
+];
+/* ───────── Jornada do herói ───────── */
+const ETAPAS=[
+ {id:'chamado',nome:'O chamado à aventura',camp:CAMP('Parte I, cap. I, seção 1'),m:'hi',heroi:'Arjuna',
+  expl:'Algo rompe a vida de sempre e pede uma resposta. O herói ainda não sabe que já começou a partir.',
+  ep:'No campo de Kurukshetra, Arjuna olha os dois exércitos e vê, dos dois lados, parentes, mestres e amigos. Larga o arco e diz que não vai lutar. Krishna, seu cocheiro, responde.',
+  tr:{txt:'Não cedas à fraqueza, ó filho de Prithā!',ref:'Bhagavad Gita, II, 3 (versão inglesa de Swami Swarupananda, 1909). Tradução do app.'},
+  perg:'Diante de uma luta que você não pediu, o que te move?',
+  ops:[['Cumprir o meu dever, mesmo com medo','guerreiro','Você responde como Krishna pede a Arjuna: a ação vem do dever, não da vontade de vencer.'],
+       ['Proteger quem eu amo','mae','Você parte pelos outros. É o cuidado que faz o herói levantar o arco.'],
+       ['Entender primeiro o sentido da luta','mensageiro','Você quer a palavra antes do gesto, e é isso o que Krishna dá a Arjuna: um ensinamento inteiro antes da batalha.']],
+  pr:{linha:'Yoga, na Bhagavad Gita',t:'A ação sem apego ao fruto',txt:'Escolha uma tarefa de hoje e faça-a inteira. Cada vez que vier a pergunta “vai dar certo?”, volte à tarefa sem responder.',tr:{txt:'Teu direito é só à ação, nunca aos seus frutos.',ref:'Bhagavad Gita, II, 47 (mesma versão). Tradução do app.'}}},
+ {id:'auxilio',nome:'O auxílio sobrenatural',camp:CAMP('Parte I, cap. I, seção 3'),m:'gr',heroi:'Perseu',
+  expl:'Quem aceita o chamado encontra um guia que dá o que falta para a travessia.',
+  ep:'Perseu precisa trazer a cabeça da Medusa. Hermes e Atena o guiam até as filhas de Fórcis, que indicam as ninfas. Delas ele recebe as sandálias aladas, a bolsa e o elmo de Hades, que torna invisível. De Hermes recebe uma foice de aço.',
+  tr:{txt:'Guiado por Hermes e Atena, chegou às filhas de Fórcis.',ref:'APOLODORO. Biblioteca, II, 4, 2 (ed. J. G. Frazer, Loeb, 1921). Tradução do app.'},
+  perg:'Qual destes presentes você aceitaria primeiro?',
+  ops:[['As sandálias aladas, para ir aonde for preciso','mensageiro','Você escolhe o presente de Hermes: a mobilidade de quem passa entre os mundos.'],
+       ['O elmo de Hades, para passar sem ser visto','morte','Você escolhe o elmo do senhor dos mortos. Há travessias que só se fazem em silêncio.'],
+       ['A foice, para cortar o que precisa ser cortado','guerreiro','Você escolhe a lâmina. O guerreiro sabe que nem todo nó se desata.']],
+  pr:{linha:'Tarô, O Mago',t:'Os quatro instrumentos',txt:'Na mesa do Mago estão o bastão, a taça, a espada e o ouro. Escreva, para cada um, o que você tem hoje: uma vontade (bastão), um afeto (taça), uma ideia clara (espada) e um recurso concreto (ouro). São os presentes que você já recebeu.',nota:'Leitura dos quatro naipes proposta pelo app.'}},
+ {id:'limiar',nome:'A passagem pelo primeiro limiar',camp:CAMP('Parte I, cap. I, seção 4'),m:'tu',heroi:'Quem entra na mata',
+  expl:'Na fronteira do mundo conhecido há um guardião. Ele pode barrar, enganar ou deixar passar.',
+  ep:'Para os povos da mata, o Curupira guarda os bichos e as árvores. Confunde quem caça demais e faz o caminho andar em círculos. Os missionários o chamaram de demônio, mas o que ele guarda é a floresta.',
+  tr:{txt:'uns demônios que os brasis chamam corupira, que muitas vezes no mato cometem os índios, e os ferem com açoites, atormentam e matam.',ref:ANCHIETA+' O olhar é o do missionário.'},
+  perg:'Na beira da mata, o que você faz?',
+  ops:[['Peço licença e sigo as pegadas com atenção','cacador','Você entra como o caçador que respeita a mata. O guardião deixa passar quem não toma mais do que precisa.'],
+       ['Deixo uma oferenda e espero a resposta','mae','Você entra pedindo à terra, como quem pede à mãe.'],
+       ['Desconfio do caminho e procuro outra trilha','trapaceiro','Você sabe que o guardião engana. Às vezes é preciso ser mais esperto que a armadilha.']],
+  pr:{linha:'Xamanismo',t:'Pedir licença',txt:'Antes de entrar num lugar novo hoje, seja uma sala, uma conversa ou uma mata, pare na porta e peça licença em silêncio. Se quiser, ouça a batida de jornada no app Instrumentos do Poder antes de começar.',link:'instrumentos.html',linkTxt:'Abrir Instrumentos do Poder',nota:'Prática sugerida pelo app.'}},
+ {id:'ventre',nome:'O ventre da baleia',camp:CAMP('Parte I, cap. I, seção 5'),m:'eg',heroi:'Osíris',
+  expl:'O herói é engolido pelo desconhecido. Parece o fim, mas é uma gestação.',
+  ep:'Set, com setenta e dois cúmplices, faz uma arca do tamanho exato de Osíris e promete dá-la a quem couber nela. Osíris deita, a tampa é pregada e a arca vai para o Nilo. Ísis procura o marido por toda parte e recolhe os pedaços.',
+  tr:{txt:'Osíris entrou nela e se deitou, e os conjurados correram e fecharam a tampa.',ref:'PLUTARCO. Sobre Ísis e Osíris, 13 (trad. inglesa de F. C. Babbitt, Loeb, 1936). Tradução do app.'},
+  perg:'Quando tudo se desfaz, o que você faz?',
+  ops:[['Espero no escuro até a hora de renascer','morte','Você aceita a arca como Osíris: o que morre ali volta como senhor de outro mundo.'],
+       ['Junto os pedaços, como Ísis','mae','Você recolhe o que se espalhou. É a mãe que refaz o corpo.'],
+       ['Descubro o truque e mudo as regras do jogo','trapaceiro','Você enxerga a armadilha de Set. Quem conhece o truque pode desfazê-lo.']],
+  pr:{linha:'Cabala, Binah',t:'Recolher as partes',txt:'Em Binah, a Árvore da Vida dá forma ao que estava solto. Escreva num papel as partes de você que se espalharam nos últimos tempos: projetos largados, vínculos esquecidos, talentos parados. Escolha uma para trazer de volta esta semana.',nota:'Prática sugerida pelo app.'}},
+ {id:'apoteose',nome:'A apoteose',camp:CAMP('Parte I, cap. II, seção 5'),m:'io',heroi:'Xangô',
+  expl:'O herói passa por uma morte e é elevado. O humano se torna maior do que era.',
+  ep:'Xangô, rei de Oió, destronou o irmão e reinou com poder. Brincando com o raio, incendiou o próprio palácio e viu morrer os seus. Foi para a floresta e se enforcou. O povo, então, gritou que o rei não tinha morrido, e Xangô passou a ser cultuado como orixá.',
+  tr:{txt:'Em minutos, a orgulhosa cidade de Oió virou cinzas.',ref:PRANDI},
+  extra:{txt:'O grito “Oba ko so!”, “O rei não se enforcou!”, deu origem à saudação “Obá Kossô”, que ainda se ouve nos templos dos orixás.',ref:PRANDI},
+  perg:'Diante do poder que pode destruir, o que você faz?',
+  ops:[['Assumo o que causei e reparo','raio','Você escolhe a justiça de Xangô: o rei que responde pelo próprio raio.'],
+       ['Deixo morrer o que precisa morrer','morte','Você aceita a queda como passagem. Do rei morto nasce o orixá.'],
+       ['Ouço quem foi ferido antes de decidir','amor','Você põe o afeto antes da sentença. A justiça também é cuidado.']],
+  pr:{linha:'Umbanda e Candomblé',t:'Uma decisão justa',txt:'Antes de dormir, lembre de uma decisão que você tomou hoje. Pergunte: foi justa com todos os que ela tocou? Se não foi, escolha um gesto de reparo para amanhã.',nota:'Prática sugerida pelo app, a partir de Xangô como orixá da justiça na tradição de terreiro.'}},
+ {id:'bencao',nome:'A bênção última',camp:CAMP('Parte I, cap. II, seção 6'),m:'no',heroi:'Odin',
+  expl:'O herói conquista o que veio buscar, e o preço é ele mesmo.',
+  ep:'Odin se pendura na árvore do mundo por nove noites, ferido de lança, sem comer nem beber, oferecido a si mesmo. No fim, olha para baixo e toma as runas.',
+  tr:{txt:'Sei que pendi da árvore batida pelo vento, nove noites inteiras, ferido de lança e oferecido a Odin, eu mesmo a mim mesmo, na árvore de que ninguém sabe de que raiz brota.',ref:'Hávamál, estrofe 139 na tradução inglesa de H. A. Bellows (1923); estrofe 138 na numeração de Neckel. Tradução do app.'},
+  perg:'O que você está disposto a dar pelo conhecimento?',
+  ops:[['Meu tempo e o meu silêncio','mensageiro','Você paga como Odin: horas paradas na árvore até que a palavra venha.'],
+       ['Meu orgulho','morte','Você aceita morrer um pouco para saber. Odin se dá a si mesmo.'],
+       ['Minha segurança: vou ao desconhecido','cacador','Você sai do conhecido como quem entra na mata atrás da presa.']],
+  pr:{linha:'Tradição nórdica',t:'Nove minutos',txt:'Sente-se em silêncio por nove minutos com uma única pergunta que importa para você agora. Não procure resposta. No fim, escreva a primeira palavra que vier, como quem tira uma runa.',nota:'Prática sugerida pelo app. Não envolve jejum.'}},
+ {id:'dois',nome:'O senhor dos dois mundos',camp:CAMP('Parte I, cap. III, seção 5'),m:'ce',heroi:'Pwyll',
+  expl:'O herói volta e sabe andar entre o mundo de cá e o de lá sem se perder em nenhum.',
+  ep:'Pwyll ofende Arawn, rei do outro mundo, e para reparar aceita trocar de lugar com ele. Com a forma de Arawn, governa Annwn por um ano e cumpre o trato com lealdade. Volta com o título de senhor de Annwn.',
+  tr:{txt:'Porei sobre ti a minha forma e a minha semelhança, e isso será pelo espaço de um ano a partir de amanhã.',ref:'Mabinogi, Primeiro Ramo, Pwyll, príncipe de Dyfed (trad. inglesa de Lady Charlotte Guest). Tradução do app.'},
+  perg:'De volta para casa, o que você faz com o que aprendeu?',
+  ops:[['Cumpro a palavra dada','guerreiro','Você honra o trato como Pwyll. A lealdade é a força do guerreiro em tempo de paz.'],
+       ['Ensino o que vi do outro lado','mensageiro','Você volta como quem traz notícia. O mensageiro liga os dois mundos.'],
+       ['Cuido do que é meu com mais amor','amor','Você volta para os seus. O outro mundo ensinou a amar este.']],
+  pr:{linha:'Tradição celta',t:'Um trato de trinta dias',txt:'Faça uma promessa pequena e possível, só para você, e cumpra-a por trinta dias. Marque cada dia. Pwyll mostrou que a palavra mantida abre o caminho entre os mundos.',nota:'Prática sugerida pelo app.'}}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ───────── Progresso no aparelho ───────── */
+const PK='mitos_v1';
+const carrega=()=>{try{const o=JSON.parse(localStorage.getItem(PK)||'{}');return{vis:o.vis||{},rev:o.rev||{},jor:o.jor||{},jogo:o.jogo||{a:0,t:0}}}catch(e){return{vis:{},rev:{},jor:{},jogo:{a:0,t:0}}}};
+let P=carrega();
+const grava=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function contagem(){const c={};AIDS.forEach(a=>c[a]=0);for(const e of ETAPAS){const r=P.jor[e.id];if(r&&r.op!=null)c[e.ops[r.op][1]]++;}return c;}
+function acesos(){const c=contagem(),s=new Set();AIDS.forEach(a=>{if(P.vis[a]||c[a])s.add(a);});return s;}
+const etapasFeitas=()=>ETAPAS.filter(e=>P.jor[e.id]&&P.jor[e.id].op!=null).length;
+/* ───────── Telas ───────── */
+const NAV={tela:'inicio',a:null,e:null,m:null};
+const TELAS=['inicio','espelho','arq','jornada','etapa','retorno','jogo','panteoes'];
+function mostra(t){NAV.tela=t;TELAS.forEach(x=>$('t-'+x).classList.toggle('oculto',x!==t));scrollTo(0,0);}
+function trecho(x,cls){return `<blockquote class="trecho ${cls||''}">“${esc(x.txt)}”<cite>${esc(x.ref)}</cite></blockquote>`;}
+function imagem(id){return `<img class="retrato" src="mito-art/${id}.jpg" alt="" onerror="this.remove()">`;}
+function tipo(k){return `<span class="tipo ${k}">${esc(TIPO[k])}</span>`;}
+
+function inicio(){
+  NAV.a=null;NAV.e=null;
+  const n=acesos().size,f=etapasFeitas();
+  $('progTxt').textContent=`${n} de ${AIDS.length} forças acesas · ${f} de ${ETAPAS.length} etapas da jornada`;
+  $('progBarra').style.width=Math.round(100*(n+f)/(AIDS.length+ETAPAS.length))+'%';
+  $('abreJornada').querySelector('b').textContent=f===ETAPAS.length?'Jornada do herói ✓':f?`Jornada do herói · etapa ${f+1} de ${ETAPAS.length}`:'Jornada do herói';
+  mostra('inicio');
+}
+/* ───────── Roda dos arquétipos ───────── */
+function roda(svg,destaque,comContagem){
+  const ac=acesos(),c=contagem();
+  const linhas=LIG.map(l=>{const A=ARQ[l.a],B=ARQ[l.b],on=ac.has(l.a)&&ac.has(l.b);return `<line class="lig${on?' on':''}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;}).join('');
+  const nos=AIDS.map(id=>{const A=ARQ[id],dy=A.y>200?40:-30;
+    return `<g class="no${ac.has(id)?' on':''}${id===destaque?' foco':''}" data-a="${id}" tabindex="0" role="button" aria-label="${esc(A.nome)}"><circle cx="${A.x}" cy="${A.y}" r="22"/><text class="sig" x="${A.x}" y="${A.y+6}">${A.sig}</text><text class="nm" x="${A.x}" y="${A.y+dy}">${esc(A.curto)}</text>${comContagem&&c[id]?`<circle class="bolha" cx="${A.x+17}" cy="${A.y-17}" r="8"/><text class="contagem" x="${A.x+17}" y="${A.y-13.5}">${c[id]}</text>`:''}</g>`;}).join('');
+  svg.innerHTML=linhas+`<text class="centro" x="200" y="200">o espelho</text>`+nos;
+  svg.querySelectorAll('.no').forEach(g=>{g.onclick=()=>arquetipo(g.dataset.a);g.onkeydown=e=>{if(e.key==='Enter')arquetipo(g.dataset.a);};});
+}
+function espelho(destaque){
+  NAV.a=null;NAV.e=null;
+  roda($('svgRoda'),destaque);
+  const n=acesos().size;
+  $('rodaTxt').textContent=n?`${n} de ${AIDS.length} forças acesas. As linhas acendem quando as duas pontas já estão acesas. Toque numa força para abri-la.`:'Toque numa força para abri-la, ou sorteie uma. Cada força que você visita acende na roda.';
+  mostra('espelho');VOLTAR.marca();
+}
+function arquetipo(id){
+  const A=ARQ[id];if(!A)return;NAV.a=id;NAV.e=null;
+  if(!P.vis[id]){P.vis[id]=1;grava();}
+  const rev=P.rev[id]||[],tot=A.deuses.length,ac=acesos();
+  const cartas=A.deuses.map((d,k)=>{const v=rev.includes(k);return `<button class="carta ${v?'virada':'fechada'}" data-k="${k}"><span class="mt">${esc(MITO[d[0]])}</span><span class="dn">${v?esc(d[1]):'?'}</span></button>`;}).join('');
+  const lg=LIG.filter(l=>l.a===id||l.b===id).map(l=>{const o=l.a===id?l.b:l.a;return `<button class="ligacao${ac.has(o)?' on':''}" data-a="${o}"><b>${ARQ[o].sig} ${esc(ARQ[o].nome)}</b><span>${esc(l.l)}</span><small>${esc(TIPO[l.k])}</small>${l.ref?`<small> · ${esc(l.ref)}</small>`:''}</button>`;}).join('');
+  $('t-arq').innerHTML=`<button class="voltar" id="aVolta">← espelho</button>
+   <div class="painel">${imagem(id)}<div class="rotulo">Força</div><h2>${A.sig} ${esc(A.nome)}</h2><p>${esc(A.ess)}</p><p class="selo">${LA}</p></div>
+   <div class="painel"><div class="rotulo" id="rotRev">Vire as cartas · ${rev.length} de ${tot}</div><p class="dica" style="margin-top:0">Antes de virar, tente adivinhar quem encarna esta força em cada mitologia.</p><div class="cartas">${cartas}</div><div id="detArq"></div>
+    <div class="botoes">${rev.length<tot?'<button class="btn" id="virarTudo">Virar todas</button>':''}</div></div>
+   <div class="painel"><div class="rotulo">Nas linhas espirituais</div>${A.linhas.map(L=>`<div class="linha">${L.n!=null?`<img src="taro-art-leve/${String(L.n).padStart(2,'0')}.jpg" alt="" onerror="this.remove()">`:''}<div><span class="lt">${esc(L.l)}</span><b>${esc(L.i)}</b><p>${esc(L.t)}</p>${tipo(L.k)}${L.ref?`<div class="ref">${esc(L.ref)}</div>`:''}${L.a?`<div class="ref"><a href="${L.a}">Ver no app ${esc(L.an)}</a></div>`:''}</div></div>`).join('')}</div>
+   <div class="painel"><div class="rotulo">Vizinhos no espelho</div>${lg}</div>`;
+  mostra('arq');VOLTAR.marca();
+  $('aVolta').onclick=()=>VOLTAR.volta(()=>espelho(id));
+  $('t-arq').querySelectorAll('.carta').forEach(b=>b.onclick=()=>vira(id,+b.dataset.k));
+  if($('virarTudo'))$('virarTudo').onclick=()=>{P.rev[id]=A.deuses.map((d,k)=>k);grava();arquetipo(id);};
+  $('t-arq').querySelectorAll('.ligacao').forEach(b=>b.onclick=()=>arquetipo(b.dataset.a));
+}
+function vira(id,k){
+  const A=ARQ[id],rev=P.rev[id]||(P.rev[id]=[]);
+  if(!rev.includes(k)){rev.push(k);grava();
+    const b=$('t-arq').querySelector(`.carta[data-k="${k}"]`);b.classList.remove('fechada');b.classList.add('virada');b.querySelector('.dn').textContent=A.deuses[k][1];
+    $('rotRev').textContent=`Vire as cartas · ${rev.length} de ${A.deuses.length}`;
+    if(rev.length===A.deuses.length&&$('virarTudo'))$('virarTudo').remove();}
+  $('detArq').innerHTML=deusDet(A.deuses[k]);
+}
+function deusDet(d){const p=d[3];
+  return `<div class="detalhe"><div class="rotulo">${esc(MITO[d[0]])}</div><b>${esc(d[1])}</b><p>${esc(d[2])}</p><p class="selo">${LA}: resumo</p>${p?`<h3>${p.la?'Ponte histórica, com leitura corrente':'Ponte histórica'}</h3>${trecho({txt:p.t,ref:p.ref},'curto')}`:''}</div>`;}
+/* ───────── Jornada ───────── */
+function jornada(){
+  NAV.a=null;NAV.e=null;const f=etapasFeitas();
+  $('t-jornada').innerHTML=`<button class="voltar" id="jVolta">← início</button>
+   <div class="painel"><div class="rotulo">Jornada do herói</div><p>Joseph Campbell mostrou que os heróis de muitos povos passam pelas mesmas etapas. Aqui cada etapa é contada por um mito de um povo diferente. Você escolhe como responderia, e a sua escolha acende uma força no espelho. No fim de cada etapa há uma prática de uma linha espiritual.</p>
+    <div class="barra"><i style="width:${Math.round(100*f/ETAPAS.length)}%"></i></div><div class="prog">${f} de ${ETAPAS.length} etapas</div></div>
+   <div class="painel etapas">${ETAPAS.map((e,i)=>{const r=P.jor[e.id],feito=r&&r.op!=null;const liberada=i===0||(P.jor[ETAPAS[i-1].id]&&P.jor[ETAPAS[i-1].id].op!=null);
+     return `<button class="portal${feito?' feito':''}" data-e="${e.id}"${liberada||feito?'':' disabled style="opacity:.45;cursor:default"'}><span class="n">${feito?ARQ[e.ops[r.op][1]].sig:i+1}</span><span><b>${esc(e.nome)}</b><small>${esc(MITO[e.m])} · ${esc(e.heroi)}${liberada||feito?'':' · abre depois da etapa anterior'}</small></span></button>`;}).join('')}
+    ${f===ETAPAS.length?'<div class="botoes"><button class="btn ouro" id="verRetorno">O retorno</button></div>':''}</div>`;
+  mostra('jornada');VOLTAR.marca();
+  $('jVolta').onclick=()=>VOLTAR.volta(inicio);
+  $('t-jornada').querySelectorAll('.portal:not([disabled])').forEach(b=>b.onclick=()=>etapa(b.dataset.e));
+  if($('verRetorno'))$('verRetorno').onclick=retorno;
+}
+function proximaEtapa(){return ETAPAS.find(e=>!(P.jor[e.id]&&P.jor[e.id].op!=null));}
+function etapa(id){
+  const e=ETAPAS.find(x=>x.id===id);if(!e)return;NAV.e=id;NAV.a=null;
+  const i=ETAPAS.indexOf(e),r=P.jor[id]||{},esc_=r.op!=null,feito=r.pr===hoje();
+  let h=`<button class="voltar" id="etVolta">← todas as etapas</button>
+   <div class="painel"><div class="rotulo">Etapa ${i+1} de ${ETAPAS.length} · ${esc(MITO[e.m])}</div><h2>${esc(e.nome)}</h2><p>${esc(e.expl)}</p><p class="nota">${esc(e.camp)} Resumo da etapa pelo app.</p></div>
+   <div class="painel">${imagem('etapa-'+e.id)}<div class="rotulo">${esc(e.heroi)}</div><p>${esc(e.ep)}</p><p class="selo">${LA}: resumo</p>${trecho(e.tr)}${e.extra?trecho(e.extra,'curto'):''}</div>
+   <div class="painel"><div class="rotulo">A sua escolha</div><h3 style="margin-top:0">${esc(e.perg)}</h3>`;
+  if(!esc_){h+=`<div class="ops">${e.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o[0])}</button>`).join('')}</div></div>`;}
+  else{const o=e.ops[r.op],A=ARQ[o[1]];
+    h+=`<p class="dica">Você escolheu: <i>${esc(o[0])}</i></p><p style="margin-top:8px">${esc(o[2])}</p><p class="selo">${LA}</p>
+     <button class="ligacao on" id="verArq"><b>${A.sig} ${esc(A.nome)}</b><span>acendeu no espelho</span></button>
+     <div class="botoes"><button class="btn" id="trocar">Escolher de novo</button></div></div>
+    <div class="painel pratica"><div class="rotulo">Prática · ${esc(e.pr.linha)}</div><h2>${esc(e.pr.t)}</h2><p>${esc(e.pr.txt)}</p>${e.pr.tr?trecho(e.pr.tr,'curto'):''}${e.pr.nota?`<p class="nota">${esc(e.pr.nota)}</p>`:''}${e.pr.link?`<p style="margin-top:8px"><a href="${e.pr.link}" style="color:var(--ouro-claro)">${esc(e.pr.linkTxt)}</a></p>`:''}
+     <div class="botoes"><button class="btn${feito?'':' ouro'}" id="fiz">${feito?'Feito hoje ✓':'Fiz a prática'}</button>${i<ETAPAS.length-1?'<button class="btn" id="prox">Próxima etapa →</button>':'<button class="btn" id="verRetorno2">O retorno →</button>'}</div></div>`;}
+  $('t-etapa').innerHTML=h;mostra('etapa');VOLTAR.marca();
+  $('etVolta').onclick=()=>VOLTAR.volta(jornada);
+  $('t-etapa').querySelectorAll('.op').forEach(b=>b.onclick=()=>{P.jor[id]={op:+b.dataset.k,pr:(P.jor[id]||{}).pr||null};grava();etapa(id);});
+  if($('trocar'))$('trocar').onclick=()=>{P.jor[id]={op:null,pr:r.pr||null};grava();etapa(id);};
+  if($('verArq'))$('verArq').onclick=()=>arquetipo(e.ops[r.op][1]);
+  if($('fiz'))$('fiz').onclick=()=>{P.jor[id].pr=P.jor[id].pr===hoje()?null:hoje();grava();etapa(id);};
+  if($('prox'))$('prox').onclick=()=>etapa(ETAPAS[i+1].id);
+  if($('verRetorno2'))$('verRetorno2').onclick=retorno;
+}
+function retorno(){
+  NAV.a=null;NAV.e=null;
+  const c=contagem(),max=Math.max(...Object.values(c)),top=AIDS.filter(a=>c[a]===max&&max>0),f=etapasFeitas();
+  const pr=ETAPAS.filter(e=>P.jor[e.id]&&P.jor[e.id].pr).length;
+  $('t-retorno').innerHTML=`<button class="voltar" id="rVolta">← todas as etapas</button>
+   <div class="painel"><div class="rotulo">O retorno</div><h2>${f===ETAPAS.length?'Você voltou com o que veio buscar':'A jornada ainda não terminou'}</h2>
+    <p>${f===ETAPAS.length?'Nas sete etapas, as suas escolhas acenderam estas forças. Os números mostram quantas vezes cada uma respondeu por você.':'Termine as sete etapas para ver o seu espelho completo.'}</p>
+    <svg id="svgRoda2" viewBox="0 0 400 400" role="group" aria-label="Forças acesas na jornada"></svg>
+    ${top.length?`<p style="margin-top:8px">A força que mais respondeu por você foi <b style="color:var(--ouro-claro)">${top.map(a=>esc(ARQ[a].nome)).join(' e ')}</b>. ${esc(top.length>1?'Elas':'Ela')} é a primeira a visitar no espelho.</p><p class="selo">${LA}</p>`:''}
+    <p class="prog" style="margin-top:10px">${pr} de ${ETAPAS.length} práticas feitas</p>
+    <div class="botoes">${top.length?`<button class="btn ouro" id="abreTop">Abrir ${esc(ARQ[top[0]].curto)}</button>`:''}<button class="btn" id="recomeca">Recomeçar a jornada</button></div></div>`;
+  roda($('svgRoda2'),top[0],true);
+  mostra('retorno');VOLTAR.marca();
+  $('rVolta').onclick=()=>VOLTAR.volta(jornada);
+  if($('abreTop'))$('abreTop').onclick=()=>arquetipo(top[0]);
+  $('recomeca').onclick=()=>{if(!confirm('Apagar as escolhas da jornada neste aparelho?'))return;P.jor={};grava();jornada();};
+}
+/* ───────── Jogo do espelho ───────── */
+const TODOS=(()=>{const m={};AIDS.forEach(a=>ARQ[a].deuses.forEach(d=>{const k=d[0]+'|'+d[1].replace(' menino','');(m[k]=m[k]||{m:d[0],n:d[1].replace(' menino',''),arqs:[],d:d}).arqs.push(a);}));return Object.values(m);})();
+let JOGO=null;
+function jogo(){
+  NAV.a=null;NAV.e=null;
+  if(!JOGO||JOGO.resp!=null&&JOGO.prox){const x=TODOS[Math.floor(Math.random()*TODOS.length)];
+    const outros=AIDS.filter(a=>!x.arqs.includes(a)).sort(()=>Math.random()-.5).slice(0,3);
+    JOGO={x,ops:[x.arqs[0],...outros].sort(()=>Math.random()-.5),resp:null,prox:false};}
+  const J=JOGO,x=J.x;
+  let h=`<button class="voltar" id="gVolta">← início</button><div class="painel"><div class="rotulo">Jogo do espelho</div><p class="dica" style="margin-top:0">Que força este deus encarna?</p><h2 style="margin-top:6px">${esc(x.n)}</h2><div class="datas">mitologia ${esc(MITO[x.m]).toLowerCase()}</div>
+   <div class="ops">${J.ops.map(a=>{let cls='';if(J.resp!=null){if(x.arqs.includes(a))cls=' style="border-color:var(--verde)"';else if(a===J.resp)cls=' style="border-color:#f0a48a"';}return `<button class="op" data-a="${a}"${cls}${J.resp!=null?' disabled':''}>${ARQ[a].sig} ${esc(ARQ[a].nome)}</button>`;}).join('')}</div>`;
+  if(J.resp!=null){const ok=x.arqs.includes(J.resp);
+    h+=`<p style="margin-top:12px" class="${ok?'certo':'errado'}">${ok?'Acertou.':'Não foi desta vez.'} No app, ${esc(x.n)} está em ${x.arqs.map(a=>esc(ARQ[a].nome)).join(' e em ')}.</p>${deusDet(x.d)}
+     <div class="botoes"><button class="btn ouro" id="outro">Outro deus</button><button class="btn" id="verA">Abrir a força</button></div>`;}
+  h+=`<p class="placar">${P.jogo.a} acertos em ${P.jogo.t} rodadas, neste aparelho</p></div>`;
+  $('t-jogo').innerHTML=h;mostra('jogo');VOLTAR.marca();
+  $('gVolta').onclick=()=>VOLTAR.volta(inicio);
+  $('t-jogo').querySelectorAll('.op:not([disabled])').forEach(b=>b.onclick=()=>{J.resp=b.dataset.a;P.jogo.t++;if(x.arqs.includes(J.resp))P.jogo.a++;grava();jogo();});
+  if($('outro'))$('outro').onclick=()=>{J.prox=true;jogo();};
+  if($('verA'))$('verA').onclick=()=>arquetipo(x.arqs[0]);
+}
+/* ───────── Panteões ───────── */
+function panteoes(m){
+  m=m||NAV.m||'gr';NAV.m=m;NAV.a=null;NAV.e=null;
+  const lista=[];AIDS.forEach(a=>ARQ[a].deuses.forEach((d,k)=>{if(d[0]===m)lista.push([a,d,k]);}));
+  $('t-panteoes').innerHTML=`<button class="voltar" id="pVolta">← início</button>
+   <div class="painel"><div class="rotulo">Os panteões</div><p>Escolha um povo e veja os seus deuses no espelho.</p><div class="chips">${ORDEM.map(k=>`<button class="chip${k===m?' on':''}" data-m="${k}">${esc(MITO[k])}</button>`).join('')}</div></div>
+   <div class="painel"><div class="rotulo">Mitologia ${esc(MITO[m]).toLowerCase()}</div>${lista.map(([a,d])=>`<button class="ligacao" data-a="${a}"><b>${esc(d[1])}</b><span>${esc(d[2])}</span><small>${ARQ[a].sig} ${esc(ARQ[a].nome)}${d[3]?' · ponte histórica':''}</small></button>`).join('')}
+    <p class="selo">${LA}: resumos</p></div>`;
+  mostra('panteoes');VOLTAR.marca();
+  $('pVolta').onclick=()=>VOLTAR.volta(inicio);
+  $('t-panteoes').querySelectorAll('.chip').forEach(b=>b.onclick=()=>panteoes(b.dataset.m));
+  $('t-panteoes').querySelectorAll('.ligacao').forEach(b=>b.onclick=()=>arquetipo(b.dataset.a));
+}
+/* Voltar do celular: cada tela interna entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const pilha=[];
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;
+  if(ignora){ignora=false;ult=JSON.stringify(fn.chave());pilha[d]=ult;return;}
+  pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());pilha[d]=JSON.stringify(s);});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){d=0;pilha[0]=k;try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
+    else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+VOLTAR.liga(()=>({t:NAV.tela,a:NAV.a,e:NAV.e}),st=>{
+  P=carrega();
+  if(st.t==='espelho')espelho();else if(st.t==='arq'&&st.a)arquetipo(st.a);else if(st.t==='jornada')jornada();else if(st.t==='etapa'&&st.e)etapa(st.e);
+  else if(st.t==='retorno')retorno();else if(st.t==='jogo')jogo();else if(st.t==='panteoes')panteoes(NAV.m);else inicio();});
+$('abreEspelho').onclick=()=>espelho();
+$('abreJornada').onclick=()=>jornada();
+$('abreJogo').onclick=jogo;$('abrePanteoes').onclick=()=>panteoes('gr');
+$('eVolta').onclick=()=>VOLTAR.volta(inicio);
+$('sorteiaArq').onclick=()=>{const nv=AIDS.filter(a=>!P.vis[a]),l=nv.length?nv:AIDS;arquetipo(l[Math.floor(Math.random()*l.length)]);};
+inicio();VOLTAR.marca();
+</script>
+</body>
+</html>
