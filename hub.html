@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-w" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-w" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.14-x" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.14-x" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -193,7 +193,7 @@ const POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='v2026.12.14-w';
+const VERSAO='v2026.12.14-x';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -203,7 +203,7 @@ const marcaVis=h=>{try{const v=getVis();if(v.indexOf(h)<0){v.push(h);localStorag
 const carta=$('carta');
 const cv=document.createElement('canvas');carta.insertBefore(cv,carta.firstChild);
 const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false})||cv.getContext('experimental-webgl');
-if(!gl){location.replace('hub2d.html');throw new Error('sem webgl');}
+if(!gl){location.replace('hub2d.html'+location.search);throw new Error('sem webgl');}
 const VS=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -259,7 +259,7 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
-let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');gl.useProgram(prog);}catch(e){console.error(e);location.replace('hub2d.html');throw e;}
+let prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');gl.useProgram(prog);}catch(e){console.error(e);location.replace('hub2d.html'+location.search);throw e;}
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const aLoc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
 const U={};['uArte','uRel','uRes','uRf','uT','uTilt'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));U.uLuz=gl.getUniformLocation(prog,'uLuz[0]');U.uFr=gl.getUniformLocation(prog,'uFr[0]');U.uAp=gl.getUniformLocation(prog,'uAp[0]');U.uVis=gl.getUniformLocation(prog,'uVis[0]');
@@ -408,7 +408,7 @@ async function monta(){
   else if(DUR===0)fimIntro();
   requestAnimationFrame(frame);
 }
-monta().catch(e=>{console.error(e);location.replace('hub2d.html');});
+monta().catch(e=>{console.error(e);location.replace('hub2d.html'+location.search);});
 
 {const rb=document.getElementById('recomeca');if(rb)rb.addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem(VKEY);}catch(_){}
   rots.forEach(r=>r.classList.remove('visitado'));chips.forEach(c=>c.classList.remove('visitado'));rb.textContent='caminho recomeçado';setTimeout(()=>{rb.textContent='recomeçar o caminho';},2500);});}

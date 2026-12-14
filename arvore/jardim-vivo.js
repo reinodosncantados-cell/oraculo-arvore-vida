@@ -101,7 +101,7 @@ function jardim(alvo,lista,idNovo,aoTocar,nomes){
  /* posições: a mais antiga primeiro, espalhadas pela razão áurea */
  var ord=lista.slice().sort(function(a,b){return a.id-b.id;}),pl=[];
  ord.forEach(function(reg,k){var r=rng(reg.id%2147483647),f=F[reg.planta]||F[0],arv=/arvore|baoba|salgueiro|bambu/.test(f.t);
-  var x=34+((k*.6180339+.13)%1)*532,y=arv?CH+2+r()*12:CH+10+r()*48,esc=.62+(y-CH)/58*.55;pl.push({reg:reg,f:f,x:x,y:y,esc:esc,r:r,k:k});});
+  var x=34+((k*.6180339+.13)%1)*532,y=arv?CH+2+r()*12:CH+10+r()*48,esc=(.62+(y-CH)/58*.55)*1.38;pl.push({reg:reg,f:f,x:x,y:y,esc:esc,r:r,k:k});});
  pl.sort(function(a,b){return a.y-b.y;});
  var novo=null;
  pl.forEach(function(p){
