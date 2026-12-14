@@ -39,7 +39,7 @@ const css=`
 .gt-slider{max-width:460px;margin:10px auto;width:100%;box-sizing:border-box}
 .gt-slider label{display:flex;justify-content:space-between;font-size:14px;color:var(--pergaminho);margin-bottom:3px}
 .gt-slider label span{color:var(--pergaminho-fosco);font-size:12.5px}
-.gt-slider input{width:100%}
+.gt-slider input{width:100%;accent-color:#d9b45a}
 `;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -128,13 +128,13 @@ function triangulo(sel,pt){
  const [a,b,c]=GUNAS;
  let g="";
  GUNAS.forEach((u,k)=>{
-  const ty=k===0?u.y-26:u.y+38;
+  const ty=k===0?u.y-30:u.y+38;
   g+=`<g class="gt-guna${sel===null?"":(sel===k?" on":" off")}" data-k="${k}">
   <circle cx="${u.x}" cy="${u.y}" r="22" fill="${u.c}" fill-opacity=".9" stroke="rgba(240,213,138,.9)" stroke-width="1.4"/>
   <text x="${u.x}" y="${ty}" text-anchor="middle" font-size="15" fill="#f4ead2" font-family="Georgia,serif">${u.n}</text></g>`;
  });
  const ponto=pt?`<circle class="gt-ponto" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="9" fill="#fffbe8" stroke="#f0d58a" stroke-width="2"/><circle class="gt-ponto" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="16" fill="none" stroke="rgba(255,251,232,.45)"/>`:"";
- return `<svg class="gt-svg" viewBox="0 0 360 320" role="img" aria-label="Triângulo das três gunas">
+ return `<svg class="gt-svg" viewBox="0 -16 360 336" role="img" aria-label="Triângulo das três gunas">
  <defs><linearGradient id="gtgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6edc8" stop-opacity=".22"/><stop offset="1" stop-color="#4b5bb0" stop-opacity=".18"/></linearGradient></defs>
  <polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}" fill="url(#gtgr)" stroke="rgba(240,213,138,.6)" stroke-width="1.5"/>
  <circle cx="180" cy="189" r="5" fill="none" stroke="rgba(240,213,138,.7)"/>
