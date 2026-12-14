@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escolas de Mistério · ocultismo, teosofia e Golden Dawn</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-align:center;opacity:.85;margin-bottom:10px}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 16px;max-width:520px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 13px;border-radius:14px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a; font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script src="estudo/ocultismo-dados.js?v=1"></script>
+<script src="estudo/estudo.js?v=6"></script><script src="estudo/ocultismo-telas.js?v=1"></script>
+<script>
+const CODE="constelacao";
+const ARTE="bg/daath.jpg";
+const FUND="Escolas de Mistério estuda o ocultismo ocidental em três camadas: a história (o que se documenta, com data e edição), a doutrina (o que cada escola ensina, sempre atribuída) e a prática (como cada escola praticava, apresentada como estudo). Hermetismo (Ficino, 1463; Casaubon, 1614; o Caibalion, Chicago, 1908); Agrippa (Colônia, 1533); os manifestos rosa-cruzes (1614 a 1616); o Sefer Yetzirah e o tarô (Court de Gébelin; Lévi, 1854 e 1856; baralho Rider, 1909); a Teosofia (Sociedade Teosófica, Nova York, 1875; Ísis sem véu, 1877; A Doutrina Secreta, 1888); a Golden Dawn (Londres, 1888; Regardie, 1937 a 1940); Dion Fortune (1935); Crowley e Thelema (Liber AL, Cairo, 1904; Magick, 1929); as críticas (Hodgson, 1885; Harrison, 1997; Guénon, 1921) e o Brasil (Círculo Esotérico da Comunhão do Pensamento, São Paulo, 1909). O estudo acadêmico segue Faivre (1994) e Hanegraaff (2013).";
+
+const DOUTRINA=[
+ {h:"Esoterismo e ocultismo",p:"Esoterismo ocidental é o nome que os historiadores dão a uma família de correntes: hermetismo, cabala cristã, alquimia, rosa-cruz, teosofia, ordens mágicas. Ocultismo é o nome mais usado para as correntes do século XIX em diante, como Lévi, a Teosofia e a Golden Dawn, que se apresentavam como ciência do oculto."},
+ {h:"Seis traços",p:"Antoine Faivre reconhece essas correntes por quatro traços: correspondências entre todas as coisas, natureza viva, imaginação e mediações, transmutação da pessoa. E por dois secundários: a concordância entre as tradições e a transmissão de mestre a discípulo."},
+ {h:"Três camadas",p:"A história se documenta, com data e edição. A doutrina é o que cada escola ensina, e vem com o nome dela. A prática é como cada escola fazia, e aqui é apresentada como estudo. O app nunca apresenta uma camada como se fosse a outra."},
+ {h:"Segundo quem",p:"Quando uma escola diz que o seu livro vem do antigo Egito ou de mestres ocultos, o app diz que é ela quem diz, e conta o que os historiadores encontraram. Quando o app comenta, marca como Leitura do app."},
+ {h:"Com as mãos e com ética",p:"Explore as 22 correspondências e faça a Cruz Cabalística, passo a passo. As próprias escolas ensinam que o conhecimento oculto não serve para dominar ninguém: aqui não se ensina magia para prejudicar."}
+];
+const ORIXAS=[
+ {n:"Hermetismo",d:"Hermes Trismegisto",t:"Tratados gregos atribuídos a Hermes, traduzidos por Ficino em 1463 e datados da época helenística por Casaubon em 1614. A ideia central: uma sabedoria antiga e perene, e o vínculo entre o alto e o baixo.",det:[["Fontes","Ficino (1463); Casaubon (1614)"],["Moderno","O Caibalion (Chicago, 1908)"]]},
+ {n:"Magia renascentista",d:"Os três mundos",t:"Agrippa reúne a magia natural, a celeste e a cerimonial: as virtudes descem do mundo intelectual ao celeste e ao elemental.",det:[["Obra","De occulta philosophia (Colônia, 1533)"]]},
+ {n:"Rosa-cruz",d:"A fraternidade invisível",t:"Três manifestos anunciam a irmandade de Christian Rosenkreutz e uma iniciação alquímica. A lenda gerou séculos de ordens que se dizem rosa-cruzes.",det:[["Fontes","Fama (Kassel, 1614); Confessio (1615); Bodas Químicas (1616)"]]},
+ {n:"Sociedade Teosófica",d:"Nova York, 1875",t:"Fundada por Blavatsky, Olcott, Judge e outros, com três objetivos: fraternidade universal, estudo comparado de religião, filosofia e ciência, e investigação das leis não explicadas da natureza.",det:[["Sede","Adyar, Índia, desde c. 1880"],["Obras","Ísis sem véu (1877); A Doutrina Secreta (1888)"]]},
+ {n:"Golden Dawn",d:"Londres, 1888",t:"A Ordem Hermética da Aurora Dourada organizou a magia cerimonial moderna: graus pela Árvore da Vida, correspondências, tarô, o ritual do pentagrama.",det:[["Fundadores","Woodman, Westcott e Mathers"],["Fonte","Regardie (1937 a 1940)"]]},
+ {n:"Thelema",d:"Cairo, 1904",t:"A corrente de Aleister Crowley, a partir do Livro da Lei: faze o que tu queres há de ser tudo da Lei; amor é a lei, amor sob vontade.",det:[["Obras","Liber AL (1904); Magick in Theory and Practice (1929)"]]},
+ {n:"Fraternidade da Luz Interior",d:"Dion Fortune",t:"Fundada por Dion Fortune nos anos 1920, depois de ela passar pela Alpha et Omega, herdeira da Golden Dawn. Ensina a cabala de modo didático.",det:[["Obra","The Mystical Qabalah (1935)"]]},
+ {n:"Comunhão do Pensamento",d:"São Paulo, 1909",t:"Círculo esotérico fundado por Antônio Olívio Rodrigues, ligado à Ordem Martinista. A sua Editora Pensamento difundiu o esoterismo no Brasil.",det:[["Fonte","Apolloni, REVER n. 4 (2006)"]]}
+];
+const ORIXAS_NOTA="Cada escola traz a sua data, os seus fundadores e a obra de referência. A doutrina de cada uma é apresentada como dela.";
+const GUIAS=[
+ {n:"Marsilio Ficino",d:"1433 a 1499",t:"Traduziu os tratados herméticos para o latim em 1463, a pedido de Cosimo de' Medici, e abriu o caminho do hermetismo na Europa.",det:[["Obra","Pimander (1463)"]]},
+ {n:"Cornelius Agrippa",d:"Os três livros",t:"Sistematizou a magia do Renascimento em três mundos: elemental, celeste e intelectual.",det:[["Obra","De occulta philosophia (Colônia, 1533)"]]},
+ {n:"Éliphas Lévi",d:"A alta magia",t:"Ligou o tarô à cabala em dois volumes de 22 capítulos e fez da magia uma ciência oculta que reconcilia religião e razão.",det:[["Obra","Dogme (1854) e Rituel (1856) de la haute magie"]]},
+ {n:"Helena P. Blavatsky",d:"1831 a 1891",t:"Cofundadora da Sociedade Teosófica. Ensinou uma Religião da Sabedoria comum a todas as tradições e escreveu a Doutrina Secreta.",det:[["Obras","Ísis sem véu (1877); A Doutrina Secreta (1888); A Voz do Silêncio (1889)"]]},
+ {n:"Henry Steel Olcott",d:"O organizador",t:"Coronel americano, cofundador e primeiro presidente da Sociedade Teosófica; levou a sede para Adyar, na Índia.",det:[["Fundação","Nova York, 1875"]]},
+ {n:"W. W. Westcott",d:"Os manuscritos cifrados",t:"Decifrou em 1887 os Cipher Manuscripts e foi um dos três fundadores da Golden Dawn.",det:[["Templo","Isis-Urania, Londres, 1888"]]},
+ {n:"S. L. MacGregor Mathers",d:"O ritualista",t:"Cofundador da Golden Dawn; a insatisfação com a sua liderança levou à ruptura de 1900, e ele seguiu com a Alpha et Omega.",det:[["Ordem","Golden Dawn; Alpha et Omega"]]},
+ {n:"A. E. Waite",d:"O tarô de 1909",t:"Membro da Golden Dawn, concebeu com Pamela Colman Smith o baralho Rider e escreveu o seu guia.",det:[["Obras","Baralho Rider (1909); The Pictorial Key to the Tarot (1911)"]]},
+ {n:"Pamela Colman Smith",d:"A artista",t:"Membro da Golden Dawn, desenhou as 78 cartas do baralho Rider.",det:[["Obra","Baralho Rider (Londres, 1909)"]]},
+ {n:"Aleister Crowley",d:"1875 a 1947",t:"Passou pela Golden Dawn, escreveu o Livro da Lei e fundou Thelema. Definiu magick como ciência e arte de causar mudança conforme a vontade.",det:[["Obras","Liber AL (1904); Liber 777 (1909); Magick (1929)"]]},
+ {n:"Israel Regardie",d:"O revelador",t:"Secretário de Crowley e depois membro da Stella Matutina, publicou os rituais da Golden Dawn para que o sistema não se perdesse; foi muito criticado por quebrar o juramento.",det:[["Obra","The Golden Dawn (Chicago, 1937 a 1940)"]]},
+ {n:"Dion Fortune",d:"A cabala para todos",t:"Iniciada na Alpha et Omega em 1919, fundou a sua fraternidade e explicou a Árvore da Vida para leitores comuns.",det:[["Obras","Psychic Self-Defence (1930); The Mystical Qabalah (1935)"]]},
+ {n:"René Guénon",d:"O crítico tradicionalista",t:"Defensor das tradições religiosas antigas, chamou a teosofia de pseudorreligião.",det:[["Obra","Le théosophisme (Paris, 1921)"]]}
+];
+const PRATICAS=[
+ {n:"A Cruz Cabalística",t:"Seis palavras hebraicas e cinco pontos do corpo: testa, pés, ombro direito, ombro esquerdo, coração. Abre e fecha o ritual do pentagrama. Fonte: Regardie (1937), v. 1. Faça na aba Cruz Cabalística."},
+ {n:"O Ritual Menor do Pentagrama",t:"Cruz, quatro pentagramas com nomes divinos (YHVH, Adonai, Eheieh, AGLA), quatro arcanjos (Rafael, Miguel, Gabriel, Uriel) e Cruz de novo. Fonte: Regardie (1937), v. 1."},
+ {n:"As correspondências",t:"Tabelas que ligam letras, arcanos, astros, cores e deuses. Fonte: Crowley, Liber 777 (1909) e Magick (1929), Apêndice V. Explore na aba Correspondências."},
+ {n:"O tarô como livro",t:"Desde Court de Gébelin, os arcanos maiores são lidos como um livro de sabedoria, e não só como jogo. Lévi os liga à cabala."},
+ {n:"O estudo comparado",t:"Um dos três objetivos da Sociedade Teosófica é estudar e comparar religiões, filosofias e ciências. Fonte: os três objetivos."},
+ {n:"Meditação sobre os princípios",t:"Leitura do app: escolha um dos sete princípios do Caibalion por dia e procure-o na sua vida. Veja a aba Princípios."},
+ {n:"O diário",t:"Registrar por escrito as práticas e o que acontece. O diário de Crowley da viagem a Lisboa, em 1930, foi publicado em 2012. Fonte: Pasi (2012)."},
+ {n:"A proteção psíquica",t:"Dion Fortune escreveu um livro sobre como reconhecer e se defender do que chamava ataques psíquicos. Fonte: Psychic Self-Defence (1930)."}
+];
+const MITOS=[
+ {n:"O Corpus Hermeticum é do Egito dos faraós",m:"Os textos de Hermes são mais antigos que Moisés.",t:"Casaubon mostrou em 1614 que o grego dos tratados é da época helenística, posterior a Platão."},
+ {n:"O Caibalion é um texto egípcio",m:"Foi passado de boca em boca desde o Egito.",t:"Foi publicado em Chicago em 1908, por autores que assinaram como Três Iniciados."},
+ {n:"O tarô veio do Egito",m:"Os arcanos são as páginas do livro de Thoth.",t:"A tese é de Court de Gébelin, no século XVIII, sem prova. As cartas mais antigas conhecidas são italianas."},
+ {n:"Ocultismo é satanismo",m:"Toda magia é culto ao mal.",t:"As escolas deste app falam de sabedoria, equilíbrio e transformação. A Cruz Cabalística é o fecho do Pai-Nosso em hebraico."},
+ {n:"Faze o que tu queres é fazer qualquer coisa",m:"Thelema autoriza todo capricho.",t:"Para Crowley, a vontade verdadeira é o propósito de cada um, e o mesmo livro diz amor sob vontade (I:57)."},
+ {n:"Blavatsky foi provada fraude",m:"O caso está encerrado desde 1885.",t:"O relatório Hodgson a acusou, mas a revisão de Vernon Harrison (1997) apontou falhas graves nele. A questão dos fenômenos segue em aberto."}
+];
+const PBS=[
+ {n:"Mentalismo",d:"Caibalion",t:"O Todo é Mente; o Universo é Mental. Fonte: Caibalion, cap. II."},
+ {n:"Correspondência",d:"Caibalion",t:"O que está em cima é como o que está embaixo; o que está embaixo é como o que está em cima. Fonte: Caibalion, cap. II."},
+ {n:"Vibração",d:"Caibalion",t:"Nada está parado; tudo se move; tudo vibra. Fonte: Caibalion, cap. II."},
+ {n:"Polaridade",d:"Caibalion",t:"Tudo é duplo; tudo tem polos; os opostos são idênticos em natureza, diferentes em grau. Fonte: Caibalion, cap. II."},
+ {n:"Ritmo",d:"Caibalion",t:"Tudo flui, para fora e para dentro; tudo tem as suas marés; o balanço do pêndulo se manifesta em tudo. Fonte: Caibalion, cap. II."},
+ {n:"Causa e efeito",d:"Caibalion",t:"Toda causa tem o seu efeito; todo efeito tem a sua causa; tudo acontece de acordo com a Lei. Fonte: Caibalion, cap. II."},
+ {n:"Gênero",d:"Caibalion",t:"O gênero está em tudo; tudo tem os princípios masculino e feminino. Fonte: Caibalion, cap. II."},
+ {n:"O Princípio absoluto",d:"Doutrina Secreta, 1ª proposição",t:"Um princípio onipresente, eterno, ilimitado e imutável, sobre o qual toda especulação é impossível. Fonte: Blavatsky (1888), v. 1, p. 14."},
+ {n:"A eternidade do universo",d:"Doutrina Secreta, 2ª proposição",t:"O universo como plano sem limites, onde mundos aparecem e desaparecem em ciclos. Fonte: Blavatsky (1888), v. 1, p. 16."},
+ {n:"A identidade das almas",d:"Doutrina Secreta, 3ª proposição",t:"A identidade fundamental de todas as almas com a Alma Universal. Fonte: Blavatsky (1888), v. 1, p. 17."}
+];
+const EXEMPLOS=["O que é a Golden Dawn?","Quem foi Madame Blavatsky?","O que significa faze o que tu queres?","Por que o tarô tem 22 arcanos maiores?","O Caibalion é mesmo egípcio?","Como se faz a Cruz Cabalística?"];
+const HISTORIA=[
+ {h:"1463: Hermes em Florença",p:"Ficino traduz os tratados herméticos a pedido de Cosimo de' Medici. A Europa passa a crer numa sabedoria anterior a Moisés."},
+ {h:"1533: os três livros",p:"Agrippa publica em Colônia a De occulta philosophia: a magia em três mundos."},
+ {h:"1614: dois golpes",p:"Em Kassel, a Fama anuncia a fraternidade rosa-cruz. Em Londres, Casaubon data o Corpus Hermeticum da época helenística."},
+ {h:"Século XVIII: o tarô egípcio",p:"Court de Gébelin afirma que o tarô é um livro egípcio. Sem prova, mas a ideia muda o destino das cartas."},
+ {h:"1854 e 1856: Lévi",p:"Dogma e ritual da alta magia, em 22 capítulos paralelos aos arcanos."},
+ {h:"1875: a Sociedade Teosófica",p:"Blavatsky, Olcott, Judge e outros a fundam em Nova York. Em 1877 sai Ísis sem véu; em 1888, A Doutrina Secreta."},
+ {h:"1885: o relatório Hodgson",p:"A Sociedade de Pesquisas Psíquicas acusa Blavatsky de fraude. Em 1997, Harrison mostra falhas no relatório."},
+ {h:"1888: a Golden Dawn",p:"Westcott, Woodman e Mathers abrem em Londres o templo Isis-Urania. Em 1900, a ordem rompe com Mathers."},
+ {h:"1904: o Livro da Lei",p:"No Cairo, Crowley escreve Liber AL, base de Thelema."},
+ {h:"1908 e 1909: Caibalion e Rider",p:"Sai em Chicago o Caibalion. Em Londres, o baralho de Waite e Pamela Colman Smith. Em São Paulo, nasce a Comunhão do Pensamento."},
+ {h:"1929 e 1930: magick e Pessoa",p:"Crowley publica Magick in Theory and Practice e, em Lisboa, encontra Fernando Pessoa."},
+ {h:"1935 a 1940: a abertura",p:"Dion Fortune publica A Cabala Mística; Regardie revela os rituais da Golden Dawn em quatro volumes."},
+ {h:"Hoje: o estudo acadêmico",p:"Faivre (1994) e Hanegraaff (2013) fazem do esoterismo um campo de estudo histórico sério."}
+];
+const HISTORIA_FONTE="Ficino (1463); Agrippa (1533); Fama (1614); Casaubon (1614); Court de Gébelin (1773 a 1782); Lévi (1854; 1856); Sociedade Teosófica (1875); Blavatsky (1877; 1888; 1889); Hodgson (1885); Golden Dawn (1888); Liber AL (1904); Caibalion (1908); Rider (1909); Apolloni (2006); Crowley (1929); Pasi (2012); Fortune (1935); Regardie (1937 a 1940); Harrison (1997); Faivre (1994); Hanegraaff (2013).";
+const LINHAS=[
+ {n:"Hermética",d:"O alto e o baixo",t:"Uma sabedoria perene e a correspondência entre o cosmo e a pessoa. Fonte: Corpus Hermeticum (Ficino, 1463); Caibalion (1908)."},
+ {n:"Mágica renascentista",d:"Os três mundos",t:"A magia natural, celeste e cerimonial. Fonte: Agrippa (1533)."},
+ {n:"Rosa-cruz",d:"A reforma interior",t:"A fraternidade secreta, a alquimia espiritual e a reforma do mundo. Fonte: os manifestos (1614 a 1616)."},
+ {n:"Cabala cristã e ocultista",d:"As letras e a Árvore",t:"O Sefer Yetzirah e a Árvore da Vida relidos fora do judaísmo, de Lévi à Golden Dawn."},
+ {n:"Teosófica",d:"A Religião da Sabedoria",t:"Unidade das religiões, ciclos cósmicos, carma e reencarnação. Fonte: Blavatsky (1877; 1888)."},
+ {n:"Magia cerimonial",d:"Graus e rituais",t:"Iniciação pela Árvore, correspondências e ritual. Fonte: Golden Dawn, via Regardie (1937 a 1940)."},
+ {n:"Thelema",d:"A vontade verdadeira",t:"Cada pessoa é uma estrela com a sua órbita. Fonte: Liber AL (1904)."},
+ {n:"Estudo acadêmico",d:"Entender sem aderir",t:"O esoterismo como objeto de história. Fonte: Faivre (1994); Hanegraaff (2013)."}
+];
+const LINHAS_NOTA="As correntes se cruzam: a Golden Dawn bebe de Lévi e da rosa-cruz, a Teosofia do hermetismo e do Oriente, Thelema da Golden Dawn. Mas cada uma tem a sua data e a sua obra, e o app diz de qual se está falando.";
+const ESTRUTURA=[
+ {n:"0=0 Neófito",d:"Primeira Ordem",t:"O grau de entrada, antes da primeira sephira."},
+ {n:"1=10 Zelator",d:"Malkuth, o Reino",t:"A décima sephira, a base da Árvore. Na notação, o primeiro número é o grau e o segundo, a sephira."},
+ {n:"2=9 Theoricus",d:"Yesod, o Fundamento",t:"A nona sephira."},
+ {n:"3=8 Practicus",d:"Hod, o Esplendor",t:"A oitava sephira."},
+ {n:"4=7 Philosophus",d:"Netzach, a Vitória",t:"A sétima sephira. Fecha a Primeira Ordem."},
+ {n:"5=6 Adeptus Minor",d:"Tiphareth, a Beleza",t:"A Segunda Ordem, ativa desde 1892, começa no centro da Árvore."},
+ {n:"6=5 Adeptus Major",d:"Geburah, a Força",t:"O segundo grau da Segunda Ordem."},
+ {n:"7=4 Adeptus Exemptus",d:"Chesed, a Misericórdia",t:"O último grau da Segunda Ordem."},
+ {n:"8=3 a 10=1",d:"Terceira Ordem",t:"Magister Templi (Binah), Magus (Chokmah) e Ipsissimus (Kether): os graus da Terceira Ordem."}
+];
+const DESENVOLVIMENTO=[
+ {n:"De que camada é?",d:"A primeira pergunta",t:"História, doutrina ou prática? A resposta muda o quanto se pode confiar."},
+ {n:"Quem diz?",d:"A segunda pergunta",t:"Que autor, em que obra, em que ano? Blavatsky em 1888 não é um site de hoje."},
+ {n:"Com que prova?",d:"A terceira pergunta",t:"A origem egípcia, os mestres ocultos e os fenômenos são afirmações das escolas. A história pede documento."},
+ {n:"Para quê?",d:"A pergunta ética",t:"Conhecimento que serve para dominar, amarrar ou prejudicar alguém não é o que as escolas ensinam como caminho."},
+ {n:"Equilíbrio",d:"O cuidado com a mente",t:"Se a prática trouxer medo ou angústia, pare e procure ajuda de confiança. O equilíbrio vem antes de qualquer técnica."}
+];
+const GLOSSARIO=[
+ {n:"Adepto",t:"Na Golden Dawn, o membro da Segunda Ordem, a partir do grau 5=6."},
+ {n:"Aiwass",t:"O ser que, segundo Crowley, ditou o Livro da Lei em 1904."},
+ {n:"Arcano maior",t:"Cada um dos 22 trunfos do tarô, do Louco ao Mundo."},
+ {n:"Árvore da Vida",t:"O diagrama de dez sephiroth e 22 caminhos usado pela cabala e pelas ordens ocultistas."},
+ {n:"Caibalion",t:"Livro de 1908 que resume o hermetismo em sete princípios."},
+ {n:"Correspondências",t:"Ligações entre coisas de planos diferentes: letra, arcano, astro, cor, planta."},
+ {n:"Cruz Cabalística",t:"Prática de abertura da Golden Dawn: seis palavras hebraicas e cinco pontos do corpo."},
+ {n:"Estâncias de Dzyan",t:"Os versos que Blavatsky diz comentar na Doutrina Secreta."},
+ {n:"Esoterismo",t:"Para os historiadores, a família de correntes que inclui hermetismo, alquimia, rosa-cruz, teosofia e ordens mágicas."},
+ {n:"Golden Dawn",t:"Ordem Hermética da Aurora Dourada, fundada em Londres em 1888."},
+ {n:"Hermes Trismegisto",t:"O três vezes grande, a quem se atribuíram os tratados herméticos."},
+ {n:"Letras mães",t:"Aleph, Mem e Shin: ar, água e fogo, segundo o Sefer Yetzirah."},
+ {n:"Magick",t:"Grafia de Crowley: a ciência e a arte de causar mudança de acordo com a vontade."},
+ {n:"Neófito",t:"O grau de entrada da Golden Dawn, 0=0."},
+ {n:"Ocultismo",t:"O nome mais usado para as correntes esotéricas do século XIX em diante, que se apresentavam como ciência do oculto."},
+ {n:"Pentagrama",t:"A estrela de cinco pontas, traçada no ar no ritual da Golden Dawn."},
+ {n:"Rosa-cruz",t:"A fraternidade anunciada pelos manifestos de 1614 a 1616 e as ordens que se dizem herdeiras dela."},
+ {n:"Sephira",t:"Cada uma das dez esferas da Árvore da Vida; no plural, sephiroth."},
+ {n:"Teosofia",t:"A doutrina da Sociedade Teosófica, fundada em 1875 por Blavatsky, Olcott e Judge."},
+ {n:"Thelema",t:"Palavra grega para vontade; a corrente fundada por Crowley a partir do Livro da Lei."},
+ {n:"Vontade verdadeira",t:"Em Thelema, o propósito próprio de cada pessoa, diferente do capricho."}
+];
+const TRILHA=[
+ {t:"Comece por como estudar",tela:"doutrina"},
+ {t:"Faça o primeiro módulo do curso",tela:"curso"},
+ {t:"Veja a linha do tempo",tela:"historia"},
+ {t:"Conheça as correntes",tela:"linhas"},
+ {t:"As escolas, cada uma com a sua data",tela:"entidades",aba:"orixas"},
+ {t:"Os autores",tela:"entidades",aba:"guias"},
+ {t:"Os sete princípios e as três proposições",tela:"pontos"},
+ {t:"Explore as 22 correspondências",tela:"letras"},
+ {t:"Os graus da Golden Dawn",tela:"estrutura"},
+ {t:"Faça a Cruz Cabalística",tela:"cruz"},
+ {t:"Desfaça os mitos",tela:"mitos"},
+ {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+];
+const QUIZ=[
+ {q:"A Sociedade Teosófica foi fundada em:",ops:["Nova York, 1875","Londres, 1888","Adyar, 1880","Paris, 1854"],ok:0,ex:"Por Blavatsky, Olcott, Judge e outros."},
+ {q:"A Doutrina Secreta abre com:",ops:["Três proposições fundamentais","Sete princípios","22 arcanos","Dez sephiroth"],ok:0,ex:"Proêmio, v. 1, p. 14 a 17."},
+ {q:"A Golden Dawn abriu o templo Isis-Urania em:",ops:["Londres, 1888","Cairo, 1904","Kassel, 1614","São Paulo, 1909"],ok:0,ex:"Westcott, Woodman e Mathers."},
+ {q:"Quem publicou os rituais da Golden Dawn?",ops:["Israel Regardie","Blavatsky","Ficino","Court de Gébelin"],ok:0,ex:"Entre 1937 e 1940."},
+ {q:"No sistema da Golden Dawn, Aleph é:",ops:["O Louco e o ar","O Mago e Mercúrio","O Mundo e Saturno","O Sol e o Sol"],ok:0,ex:"Chave 11."},
+ {q:"\"O que está em cima é como o que está embaixo\" é o princípio de:",ops:["Correspondência","Ritmo","Mentalismo","Gênero"],ok:0,ex:"Caibalion, cap. II."},
+ {q:"O Caibalion foi publicado em:",ops:["Chicago, 1908","Alexandria, século II","Florença, 1463","Londres, 1888"],ok:0,ex:"Pela Yogi Publication Society."},
+ {q:"Casaubon, em 1614, mostrou que o Corpus Hermeticum:",ops:["É da época helenística","É do Egito dos faraós","É de Moisés","É de Ficino"],ok:0,ex:"Pela língua grega."},
+ {q:"Para Crowley, magick é:",ops:["A ciência e a arte de causar mudança de acordo com a vontade","Prever o futuro","Truque de palco","Transformar chumbo em ouro"],ok:0,ex:"Magick in Theory and Practice (1929)."},
+ {q:"Na Cruz Cabalística, ve-Geburah se diz tocando:",ops:["O ombro direito","A testa","Os pés","O coração"],ok:0,ex:"E ve-Gedulah no ombro esquerdo."},
+ {q:"O grau 5=6 da Golden Dawn corresponde a:",ops:["Tiphareth","Malkuth","Kether","Yesod"],ok:0,ex:"Adeptus Minor, início da Segunda Ordem."},
+ {q:"O Círculo Esotérico da Comunhão do Pensamento nasceu em:",ops:["São Paulo, 1909","Lisboa, 1930","Rio, 1875","Recife, 1888"],ok:0,ex:"Fundado por Antônio Olívio Rodrigues."}
+];
+QUIZ.forEach((q,i)=>{const n=q.ops.length,r=(i*3+1)%n;q.ops=q.ops.slice(r).concat(q.ops.slice(0,r));q.ok=(q.ok-r+n)%n;});
+const QUIZ_TEMAS=["Teosofia","Teosofia","Golden Dawn","Golden Dawn","Correspondências","Hermetismo","Hermetismo","Hermetismo","Thelema","Prática","Golden Dawn","Brasil"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+var _pop=false,_DENY={__h:1,lmodo:1,lgr:1,lsel:1,cpasso:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA sobre o ocultismo ocidental e as escolas de mistério, em português do Brasil, com clareza e respeito. Não é oráculo e não passa trabalhos de magia: você explica, separa história, doutrina e prática, e atribui cada ensinamento ao seu autor.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e acolhedora, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Desfaça preconceitos com serenidade: ocultismo não é satanismo; explique cada escola nos seus próprios termos e diga quando a história contesta a origem que ela alega.
+- Atribua sempre: segundo Blavatsky, na Golden Dawn conforme Regardie, para Crowley, no Caibalion. Não afirme como fato mestres ocultos, origens egípcias ou efeitos de rituais.
+- Se pedirem um trabalho, feitiço ou ritual para alguém, explique o que as escolas ensinam e não prescreva magia para prejudicar, dominar ou amarrar ninguém; se houver medo intenso, acolha e sugira ajuda de confiança.
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: (obras usadas)
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  _pushHist();
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor,...(window.ESTUDO_TELAS||{})}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">☿ ✚ ☿</div><h1>Escolas de Mistério</h1><p class="sub">${sub||"o ocultismo ocidental, cada ensinamento com o seu autor"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const M0=[
+   ["doutrina","☀","Como estudar","Esoterismo, ocultismo e três camadas: história, doutrina, prática."],
+   ["historia","✦","História","De Hermes em Florença à Golden Dawn, Thelema e o Brasil."],
+   ["linhas","✺","As correntes","Hermética, rosa-cruz, cabala, teosofia, magia cerimonial, Thelema."],
+   ["entidades","◈","Escolas e autores","Cada ordem com a sua data e cada autor com a sua obra."],
+   ["estrutura","❖","Os graus","A escada da Golden Dawn pela Árvore da Vida, e o discernimento."],
+   ["praticas","☽","Práticas","Os rituais e os métodos de estudo de cada escola."],
+   ["pontos","✹","Princípios","Os sete do Caibalion e as três proposições de Blavatsky."],
+   ["glossario","❉","Glossário","Os termos do campo, explicados."],
+   ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
+   ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
+   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
+  ];
+  const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
+  app.innerHTML=cab()+`
+   <input id="qbusca" placeholder="buscar: escola, autor, letra, termo..." style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
+   <div class="menu" style="margin-top:14px">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo. A história vem com data e edição; a doutrina, com o nome de quem ensina; a prática, como estudo.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const qb=document.getElementById("qbusca");
+  qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("Como estudar")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderEntidades(){
+  setBg(ARTE);
+  if(!S.entAba)S.entAba="orixas";
+  app.innerHTML=cab("Escolas e autores")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="tabs" id="tabs"><span class="tab" data-a="orixas">As escolas</span><span class="tab" data-a="guias">Os autores</span></div>
+    <div id="lista"></div><div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lista=document.getElementById("lista");
+  function pinta(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.a===S.entAba));
+    const arr=S.entAba==="orixas"?ORIXAS:GUIAS;
+    const nota=S.entAba==="orixas"?`<p class="nota-rodape" style="margin:0 0 10px">${esc(ORIXAS_NOTA)}</p>`:"";
+    lista.innerHTML=nota+arr.map((it,i)=>`<div class="item ent" data-i="${i}" style="cursor:pointer"><h3>${esc(it.n)} <span style="float:right;opacity:.6;font-size:.72em;color:var(--ouro)">ver mais ▾</span></h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p>${it.det?`<div class="det" style="display:none;margin-top:8px;border-top:1px solid rgba(217,180,90,.22);padding-top:8px">${it.det.map(d=>`<p style="margin:5px 0"><b style="color:var(--ouro-claro)">${esc(d[0])}:</b> ${esc(d[1])}</p>`).join("")}</div>`:""}</div>`).join("");
+    lista.querySelectorAll(".ent").forEach(n=>n.addEventListener("click",()=>{const d=n.querySelector(".det");if(!d)return;const open=d.style.display!=="none";d.style.display=open?"none":"block";const s=n.querySelector("h3 span");if(s)s.textContent=open?"ver mais ▾":"ver menos ▴";}));
+  }
+  document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.entAba=t.dataset.a;pinta();});
+  pinta();
+}
+function renderPraticas(){
+  setBg(ARTE);
+  app.innerHTML=cab("Práticas")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PRATICAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">As práticas são apresentadas como estudo, com a fonte de cada uma.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderPBS(){
+  setBg(ARTE);
+  app.innerHTML=cab("Princípios")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PBS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Os sete princípios estão no Caibalion (1908), cap. II; as três proposições, no Proêmio da Doutrina Secreta (1888).</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderHistoria(){setBg(ARTE);
+  app.innerHTML=cab("História")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${HISTORIA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}<p class="nota-rodape" style="margin-top:16px">${esc(HISTORIA_FONTE)}</p></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderLinhas(){setBg(ARTE);
+  app.innerHTML=cab("As correntes")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="nota-rodape" style="margin:0 0 10px">${esc(LINHAS_NOTA)}</p>
+    <div id="lista">${LINHAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderEstrutura(){setBg(ARTE);
+  app.innerHTML=cab("Os graus e o discernimento")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem">Os graus da Golden Dawn</h2>
+    <div id="lista">${ESTRUTURA.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem;margin-top:18px">Discernimento</h2>
+    <div id="lista2">${DESENVOLVIMENTO.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Fonte dos graus: Regardie, The Golden Dawn (1937 a 1940). Discernir não é descrer: é saber de que camada vem cada coisa.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderGlossario(){setBg(ARTE);
+  app.innerHTML=cab("Glossário")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="gf" placeholder="filtrar termo..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="glist"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const gl=document.getElementById("glist"),gf=document.getElementById("gf");
+  function pinta(f){const q=(f||"").toLowerCase();const arr=GLOSSARIO.filter(t=>!q||t.n.toLowerCase().includes(q)||t.t.toLowerCase().includes(q)).slice().sort((a,b)=>a.n.localeCompare(b.n));
+    gl.innerHTML=arr.length?arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join(""):`<p class="nota-rodape">Nenhum termo encontrado.</p>`;}
+  gf.addEventListener("input",()=>pinta(gf.value));pinta("");}
+function renderTrilha(){setBg(ARTE);
+  app.innerHTML=cab("Trilha de estudo")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:12px">um percurso sugerido para conhecer o campo por inteiro; siga na ordem ou pule para o que quiser</p>
+    <div id="tlist">${TRILHA.map((p,i)=>`<div class="item trilha-passo" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem"><span style="color:var(--ouro);margin-right:8px">${i+1}.</span>${esc(p.t)} <span style="float:right;opacity:.6;font-size:.8em;color:var(--ouro)">abrir ›</span></h3></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("tlist").addEventListener("click",e=>{const n=e.target.closest(".trilha-passo");if(!n)return;const p=TRILHA[+n.dataset.i];if(p.aba)S.entAba=p.aba;S.tela=p.tela;render();});}
+function renderQuiz(){setBg(ARTE);
+  if(!S.quizTema){
+    const temas=[...new Set(QUIZ_TEMAS)];
+    app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <p class="sub" style="margin-bottom:12px">escolha um tema, ou responda a todos</p>
+      <div class="menu">
+        <div class="mcard" data-tema="__all"><div class="mt">Todos os temas</div><div class="md">${QUIZ.length} perguntas</div></div>
+        ${temas.map(t=>`<div class="mcard" data-tema="${esc(t)}"><div class="mt">${esc(t)}</div><div class="md">${QUIZ_TEMAS.filter(x=>x===t).length} perguntas</div></div>`).join("")}
+      </div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    volta();
+    document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.quizTema=c.dataset.tema;render();});
+    return;
+  }
+  const alvo=S.quizTema,idxs=QUIZ.map((q,i)=>i).filter(i=>alvo==="__all"||QUIZ_TEMAS[i]===alvo);
+  const titulo=alvo==="__all"?"Todos os temas":alvo;
+  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="vtema">temas ›</span></div>
+    <p class="sub" style="margin-bottom:12px">${esc(titulo)}: toque na resposta e a explicação aparece em seguida</p>
+    <div id="qlist">${idxs.map((i,k)=>{const q=QUIZ[i];return `<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>
+       <div>${q.ops.map((o,j)=>`<button class="qop" data-i="${i}" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid rgba(217,180,90,.3);background:rgba(10,8,14,.4);color:var(--pergaminho);font-family:inherit;font-size:14px;cursor:pointer">${esc(o)}</button>`).join("")}</div>
+       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`;}).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("vtema").onclick=()=>{S.quizTema=null;render();};
+  document.getElementById("qlist").addEventListener("click",e=>{const b=e.target.closest(".qop");if(!b)return;const qi=+b.dataset.i,jj=+b.dataset.j,Q=QUIZ[qi];const card=b.closest(".quizq");if(card.dataset.done)return;card.dataset.done="1";
+    card.querySelectorAll(".qop").forEach(op=>{const oj=+op.dataset.j;op.style.cursor="default";if(oj===Q.ok){op.style.borderColor="#6fae6f";op.style.background="rgba(80,150,80,.22)";}else if(oj===jj){op.style.borderColor="#c76b6b";op.style.background="rgba(170,70,70,.18)";}});
+    const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
+function renderAZ(){setBg(ARTE);
+  const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const arr=indiceBusca().filter(x=>!x.fonte).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
+  const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
+  app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">todos os verbetes em ordem alfabética; toque para abrir</p>
+    <div id="azlist">${letras.map(L=>`<div style="color:var(--ouro);font-weight:700;margin:14px 0 4px;border-bottom:1px solid var(--ouro-fosco);padding-bottom:2px">${L}</div>`+grupos[L].map(x=>`<div class="item az-item" data-tela="${esc(x.tela)}" data-aba="${esc(x.aba||"")}" style="cursor:pointer;padding:8px 12px;margin:4px 0"><h3 style="font-size:.98rem;margin:0">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.68em;opacity:.85">${esc(x.rot)}</span></h3></div>`).join("")).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("azlist").addEventListener("click",e=>{const n=e.target.closest(".az-item");if(!n)return;if(n.dataset.aba)S.entAba=n.dataset.aba;S.tela=n.dataset.tela;render();});}
+function indiceBusca(){const idx=[];
+  ORIXAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Escola",tela:"entidades",aba:"orixas"}));
+  GUIAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Autor",tela:"entidades",aba:"guias"}));
+  LINHAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Corrente",tela:"linhas"}));
+  PRATICAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Prática",tela:"praticas"}));
+  PBS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Princípio",tela:"pontos"}));
+  ESTRUTURA.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Grau",tela:"estrutura"}));
+  DESENVOLVIMENTO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Discernimento",tela:"estrutura"}));
+  GLOSSARIO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Glossário",tela:"glossario"}));
+  MITOS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Mito",tela:"mitos"}));
+  HISTORIA.forEach(it=>idx.push({n:it.h,t:it.p,rot:"História",tela:"historia"}));
+  (window.ESTUDO?window.ESTUDO.fontes:[]).forEach(G=>G.itens.forEach(it=>idx.push({n:it.tema,t:it.ref+" "+(it.cit||"")+" "+it.t+" "+(it.i||""),rot:it.ref,tela:"fontes",ref:it.ref,fonte:true})));
+  return idx;}
+function renderBusca(){setBg(ARTE);
+  app.innerHTML=cab("Busca")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="bf" value="${esc(S.q||"")}" placeholder="buscar..." style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="bres"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const idx=indiceBusca(),bf=document.getElementById("bf"),br=document.getElementById("bres");let res=[];
+  function pinta(){const q=(bf.value||"").trim().toLowerCase();if(!q){br.innerHTML=`<p class="nota-rodape">Digite para buscar em escolas, autores, correntes, práticas, graus, glossário, mitos e história.</p>`;return;}
+    res=idx.filter(x=>x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
+    br.innerHTML=res.length?res.map((x,i)=>`<div class="item bres-item" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.7em;opacity:.85">${esc(x.rot)}</span></h3><p style="margin:.2em 0 0">${esc(x.t.slice(0,150))}${x.t.length>150?"...":""}</p></div>`).join(""):`<p class="nota-rodape">Nada encontrado para "${esc(q)}".</p>`;
+    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;if(x.ref){S.fonteRef=x.ref;S.fonteG=null;}render();}));}
+  bf.addEventListener("input",()=>{S.q=bf.value;pinta();});pinta();}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre ocultismo e escolas de mistério?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim(); if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{
+      const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>
