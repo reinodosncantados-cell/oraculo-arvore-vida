@@ -114,7 +114,8 @@
   .fr.sel .aro{stroke:#fff;stroke-width:7}
   .fr text{font:40px Georgia,serif;fill:#f6ecd4;text-anchor:middle;dominant-baseline:central;pointer-events:none}
   .fr.fora text,.fr:not(.visto):not(.feito) text{fill:rgba(246,236,212,.5)}
-  .fio-linha{fill:none;stroke:rgba(240,213,138,.75);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 18;filter:url(#brilho);animation:corre 3s linear infinite}
+  .fio-brilho{fill:none;stroke:rgba(240,213,138,.55);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;filter:url(#brilho)}
+  .fio-linha{fill:none;stroke:#f6dc92;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16 14;animation:corre 3s linear infinite}
   @keyframes corre{to{stroke-dashoffset:-64}}
   @media (prefers-reduced-motion:reduce){.fio-linha{animation:none}}
   .legenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12.5px;color:var(--pergaminho-fosco);margin:9px auto 0;max-width:420px}
@@ -201,7 +202,7 @@ function render(){recarrega();({home:renderHome,tema:renderTema,tutor:renderTuto
 function estado(a){const r=P.apps[a.id];if(A.concluido(r))return "feito";if(r&&r.n)return "visto";return "";}
 function mapaSVG(){
  const vis=A.APPS.filter(a=>P.apps[a.id]&&P.apps[a.id].n).sort((x,y)=>P.apps[x.id].p-P.apps[y.id].p);
- const fio=vis.length>1?`<polyline class="fio-linha" points="${vis.map(a=>A.POS[a.i].join(",")).join(" ")}"/>`:"";
+ const pts=vis.map(a=>A.POS[a.i].join(",")).join(" "),fio=vis.length>1?`<polyline class="fio-brilho" points="${pts}"/><polyline class="fio-linha" points="${pts}"/>`:"";
  const fr=A.APPS.map(a=>{const e=estado(a),[x,y]=A.POS[a.i];
   return `<g class="fr ${e}${S.sel===a.id?" sel":""}" data-id="${a.id}" role="button" tabindex="0" aria-label="${esc(a.nome)}"><circle class="luz" cx="${x}" cy="${y}" r="70"/><circle class="aro" cx="${x}" cy="${y}" r="46"/><text x="${x}" y="${y}">${esc(a.sig)}</text><circle cx="${x}" cy="${y}" r="62" fill="transparent"/></g>`;}).join("");
  const fora=A.FORA.map(f=>{const [x,y]=A.POS[f.i];return `<g class="fr fora${S.sel==="fora"+f.i?" sel":""}" data-fora="${f.i}" role="button" tabindex="0" aria-label="${esc(f.nome)}"><circle class="aro" cx="${x}" cy="${y}" r="40"/><circle cx="${x}" cy="${y}" r="58" fill="transparent"/></g>`;}).join("");
@@ -296,11 +297,12 @@ function promptGuia(q,comNotas){
  return `Você é o guia da Árvore da Vida, um conjunto de apps de estudo espiritual. Fala em português do Brasil, com calor e clareza, em até 170 palavras.
 O seu papel: conversar sobre a jornada da pessoa pelos apps e sugerir o próximo passo, olhando o caminho dela. Você não é oráculo nem mestre e não afirma nenhuma doutrina como verdade. Quando mencionar uma ideia de uma tradição, diga de que tradição, texto ou autor ela vem, como os apps fazem. Para aprofundar uma doutrina, indique o tutor de dentro do app (tela tutor).
 Regras:
+- Vá direto ao ponto: sem saudação, sem elogio à pessoa e sem frases de efeito. Trate por você.
 - Nunca use travessão.
 - Não invente apps, telas, cursos, citações ou fontes que não estão no catálogo.
 - Para indicar um app, escreva [[id]] ou [[id#tela]], só com os ids e as telas do catálogo. O app transforma isso em botão. Indique no máximo dois apps por resposta.
 - Se a pessoa trouxer sofrimento grave, acolha e sugira também procurar alguém de confiança ou um profissional.
-- Termine com uma linha isolada no formato: Fonte: (os apps do catálogo em que você se apoiou, ou "leitura do guia")
+- Termine com uma linha isolada no formato: Fonte: (os nomes dos apps do catálogo que você indicou ou em que se apoiou; "leitura do guia" só se não usou nenhum)
 
 CATÁLOGO DOS APPS:
 ${catalogo()}
