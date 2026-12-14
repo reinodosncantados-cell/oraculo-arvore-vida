@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato Estelar · história, seres e ufologia</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--painel:rgba(8,6,22,.6)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);min-height:100%;overflow-x:hidden}
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity .7s;opacity:0;z-index:0}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,22,.82) 0%,rgba(7,6,22,.4) 20%,rgba(7,6,22,.52) 50%,rgba(7,6,22,.8) 82%,rgba(7,6,22,.95) 100%)}
+  .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:30px 20px 46px}
+  .crista{font-size:16px;color:var(--ouro-claro);letter-spacing:5px;text-align:center;text-shadow:0 0 14px rgba(217,180,90,.8),0 2px 4px #000;margin-bottom:6px}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(28px,7vw,42px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:15px;color:var(--pergaminho);margin-top:8px;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:22px auto 22px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent);transform:translateY(-50%)}
+  .divisor::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);color:var(--ouro-claro);font-size:14px;text-shadow:0 0 12px rgba(217,180,90,.9)}
+  .menu{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto;width:100%}
+  .mcard{display:block;text-align:left;cursor:pointer;border:1px solid rgba(217,180,90,.4);border-radius:12px;padding:16px 18px;background:rgba(8,6,22,.55);backdrop-filter:blur(4px);transition:all .18s}
+  .mcard:hover{border-color:var(--ouro);background:rgba(217,180,90,.09);transform:translateY(-2px)}
+  .mcard .mt{font-family:'Cinzel',Georgia,serif;font-size:16px;letter-spacing:.8px;color:var(--ouro-claro);display:flex;align-items:center;gap:9px}
+  .mcard .mt::before{content:attr(data-sig);font-size:17px}
+  .mcard .md{font-size:14px;color:var(--pergaminho-fosco);margin-top:5px;line-height:1.45}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .voltar{font-size:13px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85}
+  .voltar:hover{opacity:1}
+  .step{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-align:center;opacity:.85;margin-bottom:10px}
+  .bloco-texto{max-width:560px;margin:0 auto}
+  .bloco-texto h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);letter-spacing:.5px;margin:22px 0 8px}
+  .bloco-texto p{font-size:16px;line-height:1.66;margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 16px;max-width:520px}
+  .tab{font-size:12.5px;letter-spacing:.4px;color:var(--pergaminho-fosco);padding:6px 13px;border-radius:14px;border:1px solid rgba(217,180,90,.3);cursor:pointer;background:rgba(8,6,22,.4)}
+  .tab.ativa{color:var(--ouro-claro);border-color:var(--ouro);background:rgba(217,180,90,.15)}
+  .item{background:rgba(8,6,22,.5);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:520px;backdrop-filter:blur(4px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .item h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);letter-spacing:.5px;margin-bottom:3px}
+  .item .dom{font-size:12.5px;color:var(--ouro);font-style:italic;margin-bottom:7px}
+  .item p{font-size:15px;line-height:1.56}
+  .item .mito{color:var(--pergaminho-fosco);font-style:italic;margin-bottom:6px}
+  .item .mito::before{content:"Mito: ";color:#e0a; font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  textarea{width:100%;min-height:80px;resize:none;font-family:inherit;font-size:17px;line-height:1.5;color:var(--pergaminho);background:var(--painel);border:1px solid rgba(217,180,90,.55);border-radius:4px;padding:15px 16px;outline:none;box-shadow:0 0 22px rgba(0,0,0,.45) inset}
+  textarea::placeholder{color:rgba(195,180,144,.6);font-style:italic}
+  textarea:focus{border-color:var(--ouro);box-shadow:0 0 22px rgba(0,0,0,.45) inset,0 0 16px rgba(217,180,90,.35)}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:2.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:13px 32px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6)}
+  .centrado{text-align:center;margin-top:16px}
+  .revelacao{background:rgba(8,6,22,.52);border:1px solid rgba(217,180,90,.3);border-radius:14px;padding:20px 18px;margin:16px auto;max-width:540px;backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .rev-texto{font-size:16px;line-height:1.62}
+  .rev-fonte{margin-top:12px;font-size:13px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .ex{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  .ex:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+  .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
+  .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
+  .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
+  .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="wrap" id="app"></div>
+<script src="estudo/contato-dados.js?v=1"></script>
+<script src="estudo/estudo.js?v=6"></script>
+<script>
+const CODE="constelacao";
+const ARTE="tapecaria-art/contato-estelar.jpg";
+const FUND="Contato Estelar estuda a história dos relatos sobre seres de outros mundos e as narrativas espirituais sobre eles. Separa documento oficial (Blue Book, Operação Prato, Noite Oficial dos OVNIs), relato pessoal (Arnold, Adamski, caso Hill), canalização (Ashtar de Van Tassel, Ra na Lei do Um, pleiadianos de Marciniak), hipótese (Sitchin, Temple, Vallée) e a narrativa espírita de Capela (Emmanuel, Armond). Os eixos atuais são Jan Val Ellam e Rodrigo Romo. Toda ideia é atribuída ao seu autor, sem apresentar como fato que esses seres existem ou não.";
+
+const DOUTRINA=[
+ {h:"Um campo de muitas vozes",p:"Seres estelares, ufologia e contato não formam uma religião. São documentos de governos, relatos de testemunhas, textos que se dizem ditados por seres de fora, hipóteses de autores e as críticas a tudo isso. Cada voz tem a sua base, e o app diz qual é."},
+ {h:"Segundo quem",p:"Aqui nada é afirmado como fato sobre raças ou mundos. O app escreve segundo a Lei do Um, para Rodrigo Romo, no relato de Adamski, conforme o relatório da FAB. Assim dá para estudar a sério sem acreditar em tudo e sem zombar de nada."},
+ {h:"Quatro tipos de texto",p:"Documento oficial registra o que um governo viu e concluiu. Relato pessoal conta o que alguém diz ter vivido. Canalização transmite palavras atribuídas a um ser. Hipótese é a tese de um autor. Misturar os quatro é o erro mais comum do campo."},
+ {h:"Os eixos e o panorama",p:"Os eixos deste app são dois autores brasileiros de hoje, Jan Val Ellam e Rodrigo Romo. Em volta deles, o panorama: os contatados dos anos 1950, as canalizações de Ra e das Plêiades, os antigos astronautas e a narrativa espírita de Capela. E, ao lado, a história da ufologia."},
+ {h:"Sem medo e sem datas",p:"Muitas mensagens marcaram datas para pousos, colheitas ou catástrofes que não aconteceram. O app não marca data, não anuncia fim do mundo e não diz a ninguém que foi escolhido ou que corre perigo."}
+];
+const ORIXAS=[
+ {n:"Venusianos",d:"Os irmãos do espaço dos anos 1950",t:"Segundo George Adamski, seres humanos de Vênus, como o piloto Orthon, que ele disse ter encontrado em 1952 no deserto da Califórnia, vinham trazer uma mensagem de paz e alertar contra a guerra nuclear.",det:[["Fonte","Adamski e Leslie, Flying Saucers Have Landed (1953)"],["Atenção","A superfície de Vênus tem calor e pressão incompatíveis com a vida descrita"]]},
+ {n:"Comando Ashtar",d:"A frota de Ashtar",t:"Segundo George Van Tassel, Ashtar seria o comandante de uma frota que entrou no sistema solar em 18 de julho de 1952. Depois dele, muitos canalizadores passaram a falar em nome do Comando Ashtar.",det:[["Fonte","Van Tassel, I Rode a Flying Saucer (1952)"],["Atenção","Previsões de pousos em massa feitas em nome de Ashtar, como as de 1994, não se cumpriram"]]},
+ {n:"Ra",d:"Um complexo de memória social",t:"Na Lei do Um, Ra se apresenta como um grupo que evoluiu em conjunto e fala no plural. Ensina que tudo é um só Criador infinito e que a consciência passa por sete densidades.",det:[["Fonte","Elkins, Rueckert e McCarty, The Law of One (sessões de 1981 a 1984)"],["Tipo de texto","Canalização"]]},
+ {n:"Pleiadianos",d:"Os seres das Plêiades",t:"Segundo os ensinamentos canalizados por Barbara Marciniak, um coletivo das Plêiades que ajuda a humanidade a lembrar que é Família de Luz e a criar uma nova Terra.",det:[["Fonte","Marciniak, Bringers of the Dawn (1992)"],["Tipo de texto","Canalização"]]},
+ {n:"Seres de Sírius",d:"Os mestres dos dogon",t:"Segundo Robert Temple, seres vindos do sistema de Sírius teriam ensinado aos antepassados dos dogon, no Mali, o saber sobre Sírius B.",det:[["Fonte","Temple, The Sirius Mystery (1976)"],["Atenção","Antropólogos como Walter van Beek contestam a base etnográfica"]]},
+ {n:"Anunnaki",d:"Os de Nibiru",t:"Segundo Zecharia Sitchin, habitantes do planeta Nibiru que teriam chegado à Terra há cerca de 450 mil anos e criado o ser humano por engenharia genética.",det:[["Fonte","Sitchin, The 12th Planet (1976)"],["Atenção","Assiriólogos rejeitam as traduções de Sitchin"]]},
+ {n:"Cinzentos",d:"Os seres dos relatos de abdução",t:"Nos relatos de abdução, seres pequenos, de pele acinzentada e olhos grandes. A imagem se firmou com o caso Hill e com a capa de Communion, de Whitley Strieber, que chama esses seres de visitantes.",det:[["Fonte","Fuller (1966); Strieber (1987); Mack (1994)"],["Tipo de texto","Relato pessoal, muitas vezes sob hipnose"]]},
+ {n:"Capelinos",d:"Os espíritos exilados",t:"Na narrativa espírita, espíritos de um mundo do sistema de Capela, degredados na Terra para aprender e ajudar povos menos adiantados.",det:[["Fonte","Emmanuel, A caminho da luz, cap. III; Armond, Os exilados da Capela (1951)"],["Tipo de texto","Obra mediúnica e síntese doutrinária"]]},
+ {n:"Orionianos",d:"Os impérios de Órion",t:"Na série Confederação Intergaláctica, de Rodrigo Romo, civilizações da constelação de Órion e os seus impérios protagonizam uma saga de conquistas e guerras entre mundos.",det:[["Fonte","Romo, Ventos de Órion (2007)"],["Tipo de texto","Canalização, segundo o autor"]]},
+ {n:"Shtareer",d:"O mentor de Rodrigo Romo",t:"Segundo Rodrigo Romo, o mentor que o acompanha desde os 6 anos e de quem vêm os ensinamentos da Confederação Intergaláctica.",det:[["Fonte","Romo, site oficial; Ventos de Órion (2007)"]]},
+ {n:"Deuses e anjos como visitantes",d:"A leitura de Jan Val Ellam",t:"Para Jan Val Ellam, figuras de anjos e deuses antigos podem ser lidas como seres de fora que interferiram na evolução humana. Em O quarto logos, Sophia é apresentada como Cristo Cósmico.",det:[["Fonte","Ellam, Fator extraterrestre (2004); O quarto logos (2017)"],["Atenção","O autor diz escrever sem pretender estabelecer verdades"]]}
+];
+const ORIXAS_NOTA="Cada ser desta lista pertence a um autor ou a uma corrente. Juntá-los numa só lista é coisa de estudo: os autores muitas vezes discordam entre si, e o app não os harmoniza.";
+const GUIAS=[
+ {n:"Jan Val Ellam",d:"Eixo deste app",t:"Nome literário de Rogério de Almeida Freitas, autor de mais de 50 livros, segundo entrevista de 2023. Parte da narrativa espírita de Capela e da ufologia e propõe uma leitura própria de anjos, deuses e do Cristo.",det:[["Obras","Caminhos espirituais (2002); Fator extraterrestre (2004); O quarto logos (2017)"]]},
+ {n:"Rodrigo Romo",d:"Eixo deste app",t:"Nascido em Santiago do Chile e radicado no Brasil desde os 5 anos, segundo o próprio site. Autor da série Confederação Intergaláctica, que diz ter recebido do mentor Shtareer.",det:[["Obras","Os avatares cósmicos (2004); Ventos de Órion (2007)"]]},
+ {n:"George Adamski",d:"O primeiro grande contatado",t:"Disse ter encontrado Orthon, de Vênus, em 1952. Seus livros venderam muito e criaram a figura do contatado.",det:[["Obras","Flying Saucers Have Landed (1953); Inside the Space Ships (1955)"],["Críticas","Moseley, Ruppelt e Carpenter"]]},
+ {n:"George Van Tassel",d:"O homem da Giant Rock",t:"Mecânico de aviação que disse receber mensagens de Ashtar, promoveu convenções no deserto de 1953 a 1971 e começou o Integratron.",det:[["Obra","I Rode a Flying Saucer (1952)"]]},
+ {n:"J. Allen Hynek",d:"O astrônomo dos contatos imediatos",t:"Assessorou a Força Aérea dos EUA e criou a classificação dos contatos imediatos.",det:[["Obra","The UFO Experience (1972)"]]},
+ {n:"Jacques Vallée",d:"Do folclore ao disco voador",t:"Pesquisador francês que ligou os relatos de discos às lendas de fadas e propôs uma leitura do fenômeno para além da visita de outro planeta.",det:[["Obras","Passport to Magonia (1969); Confrontations (1990)"]]},
+ {n:"Carla Rueckert",d:"A voz de Ra",t:"Com Don Elkins e Jim McCarty, conduziu as 106 sessões da Lei do Um, transmitindo em transe as respostas de Ra.",det:[["Obra","The Law of One (1981 a 1984)"]]},
+ {n:"Barbara Marciniak",d:"A voz das Plêiades",t:"Canalizadora norte-americana dos ensinamentos atribuídos a um coletivo pleiadiano.",det:[["Obra","Bringers of the Dawn (1992)"]]},
+ {n:"Emmanuel e Chico Xavier",d:"A narrativa de Capela",t:"Na obra psicografada por Chico Xavier e atribuída ao espírito Emmanuel, a história do exílio dos espíritos de Capela.",det:[["Obra","A caminho da luz, cap. III"]]},
+ {n:"Edgard Armond",d:"A síntese espírita",t:"Organizou a narrativa de Capela com a sequência de raças-mães.",det:[["Obra","Os exilados da Capela (1951)"]]},
+ {n:"Zecharia Sitchin",d:"Os anunnaki",t:"Popularizou a tese dos anunnaki e de Nibiru a partir de suas leituras de textos sumérios.",det:[["Obra","The 12th Planet (1976)"],["Críticas","Heiser, Fritze, James"]]},
+ {n:"John E. Mack",d:"O psiquiatra das abduções",t:"Professor de Harvard que entrevistou pessoas que relatavam abdução e defendeu levá-las a sério como experiência.",det:[["Obra","Abduction (1994)"]]}
+];
+const PRATICAS=[
+ {n:"Monte Rainier, 1947",t:"O piloto Kenneth Arnold relata nove objetos voando em fila. A imprensa cria o disco voador. Fonte: caso Arnold, 24 jun. 1947."},
+ {n:"Roswell, 1947",t:"Os destroços achados perto de Roswell, no Novo México, viram o caso mais famoso da cultura popular. Em 1994, a Força Aérea dos EUA fala em balão de projeto secreto; muitos ufólogos discordam. Fonte: estudo da Força Aérea, 1994."},
+ {n:"Desert Center, 1952",t:"Adamski diz ter encontrado Orthon, de Vênus. Começa a era dos contatados. Fonte: Adamski e Leslie (1953)."},
+ {n:"Giant Rock, 1952 a 1971",t:"Van Tassel recebe mensagens de Ashtar e reúne milhares de pessoas no deserto. Fonte: Van Tassel (1952)."},
+ {n:"New Hampshire, 1961",t:"Betty e Barney Hill relatam tempo perdido e, sob hipnose, um encontro a bordo. Nasce o modelo dos relatos de abdução. Fonte: Fuller (1966)."},
+ {n:"Fim do Blue Book, 1969",t:"Depois de 12.618 relatos, 701 sem explicação, a Força Aérea dos EUA encerra o projeto sem achar prova de veículo extraterrestre. Fonte: National Archives."},
+ {n:"Colares, 1977",t:"A FAB investiga as luzes do chupa-chupa no Pará, na Operação Prato. Fonte: documentos no Arquivo Nacional."},
+ {n:"As sessões de Ra, 1981 a 1984",t:"Cento e seis sessões dão origem à Lei do Um. Fonte: Elkins, Rueckert e McCarty."},
+ {n:"Noite Oficial dos OVNIs, 1986",t:"Vinte e um objetos em quatro estados, cinco caças no ar e um ministro que diz não haver explicação técnica. Fonte: Ministério da Aeronáutica, documentos no Arquivo Nacional."}
+];
+const MITOS=[
+ {n:"Não identificado é alienígena",m:"Se o governo não explicou, era nave de outro planeta.",t:"Não identificado quer dizer que os dados não bastaram para explicar. O Blue Book teve 701 casos assim e concluiu que não havia prova de veículo extraterrestre."},
+ {n:"Toda canalização diz a mesma coisa",m:"Ra, Ashtar, pleiadianos e Capela contam a mesma história.",t:"As narrativas divergem em origem, propósito e cosmologia. Juntá-las numa só doutrina apaga o que cada autor propõe."},
+ {n:"A data está marcada",m:"Os seres virão em tal dia.",t:"Várias datas anunciadas em nome de Ashtar, como os pousos previstos para 1994, não se cumpriram. Mensagem com data marcada pede cautela redobrada."},
+ {n:"As fotos de Adamski provam",m:"As naves fotografadas por Adamski são reais.",t:"Investigadores apontaram montagem; em 2012, Joel Carpenter comparou a nave ao refletor de uma lanterna a gás dos anos 1930."},
+ {n:"Os sumérios conheciam doze planetas",m:"Os selos sumérios mostram Nibiru.",t:"Os especialistas dizem que os selos mostram cinco planetas e que as traduções de Sitchin não se sustentam."},
+ {n:"Hipnose traz a memória exata",m:"O que surge na hipnose é o que aconteceu.",t:"O próprio psiquiatra do caso Hill concluiu por uma aberração psicológica, e céticos apontam que memórias podem se formar sob hipnose. O relato merece escuta, não certeza automática."},
+ {n:"Quem estuda tem que acreditar",m:"Estudar seres estelares é aceitar que existem.",t:"Dá para estudar com respeito uma narrativa, conhecer seus autores e críticas, e decidir por conta própria. É o que este app propõe."}
+];
+const PBS=[
+ {n:"Lei do Um",d:"Ra",t:"Tudo é um só Criador infinito que se conhece pelo livre-arbítrio. Fonte: The Law of One."},
+ {n:"Densidades",d:"Ra",t:"A consciência evolui por sete densidades; a terceira é a da escolha, a quarta a do amor e da compreensão. Fonte: The Law of One."},
+ {n:"Serviço ao outro e serviço a si",d:"Ra",t:"Os dois caminhos de polarização da terceira densidade. Fonte: The Law of One."},
+ {n:"Colheita",d:"Ra",t:"A passagem para a quarta densidade, sem data marcada nas sessões. Fonte: The Law of One."},
+ {n:"Família de Luz",d:"Pleiadianos",t:"A humanidade lembrando a sua origem e criando uma nova Terra, além do medo. Fonte: Marciniak (1992), segundo a editora."},
+ {n:"Exílio de Capela",d:"Espiritismo",t:"Espíritos de outro sistema degredados na Terra para aprender. Fonte: Emmanuel, cap. III; Armond (1951)."},
+ {n:"Contatos imediatos",d:"Hynek",t:"Primeiro grau, ver de perto; segundo, efeito físico; terceiro, presença de seres. Fonte: Hynek (1972)."},
+ {n:"O fenômeno muda de roupa",d:"Vallée",t:"O mesmo fenômeno se mostraria como fadas, anjos ou naves, conforme a época. Fonte: Vallée (1969)."},
+ {n:"Primeiro contato oficial",d:"Jan Val Ellam",t:"A volta de Jesus lida como primeiro contato oficial da humanidade, com Sophia como Cristo Cósmico. Fonte: O quarto logos (2017)."},
+ {n:"Nova Terra",d:"Rodrigo Romo",t:"Na série Confederação Intergaláctica, o horizonte de uma Terra renovada, ligada à Fraternidade Branca. Fonte: Ventos de Órion (2007), segundo a editora."}
+];
+const EXEMPLOS=["O que é a Lei do Um?","O que diz a narrativa de Capela?","Quem é Shtareer?","O que concluiu o Project Blue Book?","O que foi a Noite Oficial dos OVNIs?","Como Jan Val Ellam lê os anjos?"];
+const HISTORIA=[
+ {h:"1947: o disco voador",p:"Kenneth Arnold relata nove objetos perto do Monte Rainier, e a imprensa cria a expressão disco voador. No mesmo verão, o caso Roswell."},
+ {h:"Anos 1950: os contatados",p:"Adamski diz ter encontrado Orthon, de Vênus (1952). Van Tassel recebe Ashtar e reúne milhares de pessoas na Giant Rock. Nasce a figura do irmão do espaço."},
+ {h:"Capela no Brasil",p:"Na literatura espírita brasileira, Emmanuel, por Chico Xavier, conta o exílio dos espíritos de Capela, e Edgard Armond organiza a narrativa em Os exilados da Capela (1951)."},
+ {h:"1961 a 1972: abdução e método",p:"O caso Hill (1961) cria o modelo do relato de abdução. O Blue Book fecha em 1969. Vallée liga discos ao folclore (1969) e Hynek classifica os contatos imediatos (1972)."},
+ {h:"1976: os antigos astronautas",p:"Sitchin lança os anunnaki e Nibiru; Temple, os dogon e Sírius. A ideia de deuses vindos do céu ganha o mundo."},
+ {h:"Brasil oficial",p:"A FAB investiga as luzes de Colares na Operação Prato (1977). Em 1986, a Noite Oficial dos OVNIs leva caças ao ar e o ministro admite não ter explicação técnica."},
+ {h:"1981 a 1994: canalização e abdução",p:"As sessões de Ra (1981 a 1984), os pleiadianos de Marciniak (1992), Communion de Strieber (1987) e Abduction de Mack (1994)."},
+ {h:"Os eixos de hoje",p:"Rodrigo Romo publica a série Confederação Intergaláctica nos anos 2000, e Jan Val Ellam, de Caminhos espirituais (2002) a O quarto logos (2017), propõe a sua leitura de Capela, anjos e contato."}
+];
+const HISTORIA_FONTE="Caso Arnold (1947); estudo de Roswell (1994); Adamski e Leslie (1953); Van Tassel (1952); Emmanuel, cap. III; Armond (1951); Fuller (1966); Blue Book; Vallée (1969); Hynek (1972); Sitchin (1976); Temple (1976); Operação Prato e Noite Oficial (Arquivo Nacional); Lei do Um; Marciniak (1992); Strieber (1987); Mack (1994); Romo; Ellam. Referências completas em Estudo nas fontes.";
+const LINHAS=[
+ {n:"Ufologia de pesquisa",d:"Os que buscaram método",t:"Hynek classificou os relatos; Vallée buscou padrões entre discos e folclore. Trabalham com casos e dados. Fonte: Hynek (1972); Vallée (1969)."},
+ {n:"Documentos oficiais",d:"O que os governos registraram",t:"Blue Book nos EUA; Operação Prato e Noite Oficial dos OVNIs no Brasil. Registram relatos e conclusões, inclusive quando não há explicação. Fonte: National Archives; Arquivo Nacional."},
+ {n:"Os contatados",d:"Irmãos do espaço",t:"Adamski, Van Tassel e muitos depois deles disseram encontrar seres que traziam mensagens de paz. Fonte: Adamski (1953); Van Tassel (1952)."},
+ {n:"Canalização",d:"Palavras ditadas",t:"Ra na Lei do Um, os pleiadianos de Marciniak, o Comando Ashtar. Textos atribuídos a seres e transmitidos por pessoas em transe ou inspiração. Fonte: Lei do Um; Marciniak (1992)."},
+ {n:"Antigos astronautas",d:"Deuses que vieram do céu",t:"Releituras de mitos antigos como lembrança de visitantes. Sitchin e os anunnaki, Temple e Sírius. Fonte: Sitchin (1976); Temple (1976)."},
+ {n:"Literatura de abdução",d:"Tempo perdido",t:"Relatos de pessoas levadas a bordo, muitas vezes recuperados sob hipnose. Fonte: Fuller (1966); Strieber (1987); Mack (1994)."},
+ {n:"Espiritismo e Capela",d:"Exílio e aprendizado",t:"A narrativa dos espíritos exilados de Capela, na literatura espírita brasileira. Fonte: Emmanuel, cap. III; Armond (1951)."},
+ {n:"Os eixos brasileiros de hoje",d:"Jan Val Ellam e Rodrigo Romo",t:"Dois autores que unem espiritualidade, contato e cosmologia, cada um com a sua obra. Fonte: Ellam (2002, 2004, 2017); Romo (2004, 2007)."}
+];
+const LINHAS_NOTA="As correntes se cruzam: muitos canalizadores citam Capela, Sírius ou Órion, e muitos ufólogos discutem os contatados. Mas cada uma tem a sua base, e é bom saber de qual se está falando.";
+const ESTRUTURA=[
+ {n:"Documento oficial",d:"O que um governo registrou",t:"Mostra o que foi visto e concluído por um órgão público. Pode deixar casos sem explicação sem com isso provar a origem extraterrestre."},
+ {n:"Relato pessoal",d:"O que alguém diz ter vivido",t:"Pode ser sincero e ainda ter outra explicação. Pede escuta e cruzamento com outras fontes."},
+ {n:"Canalização",d:"Palavras atribuídas a um ser",t:"Diz o que o canalizador transmite. O app registra como texto daquela fonte, não como fato verificado."},
+ {n:"Hipótese",d:"A tese de um autor",t:"Vale o que valem as suas provas. Por isso o app traz as críticas ao lado."},
+ {n:"Leitura do app",d:"O comentário",t:"Quando o app comenta, marca o comentário. É uma leitura para ajudar o estudo, não uma verdade."}
+];
+const DESENVOLVIMENTO=[
+ {n:"Pergunte quem diz",d:"A primeira pergunta",t:"Antes de qualquer coisa: quem afirma isso, em que obra, e com base em quê?"},
+ {n:"Desconfie de datas",d:"O sinal de alerta",t:"Mensagens com data marcada para salvação ou catástrofe falharam muitas vezes na história do campo."},
+ {n:"Desconfie do medo",d:"O que paralisa",t:"Ensinamento que deixa você com medo, isolado ou dependente de alguém merece cautela."},
+ {n:"Ouça a crítica",d:"Estudar inteiro",t:"Conhecer um autor é conhecer também quem discorda dele."},
+ {n:"Fique com o que eleva",d:"O critério do coração",t:"Muitos leitores guardam dessas narrativas o que faz bem: a unidade, o serviço ao outro, a Terra como escola. O resto pode ficar em estudo."}
+];
+const GLOSSARIO=[
+ {n:"OVNI",t:"Objeto voador não identificado. Em inglês, UFO; hoje também UAP."},
+ {n:"Disco voador",t:"Expressão criada pela imprensa em 1947, a partir do relato de Kenneth Arnold."},
+ {n:"Ufologia",t:"O estudo dos relatos de OVNIs, feito por pesquisadores de formação muito variada."},
+ {n:"Contatado",t:"Quem diz ter encontrado e conversado com seres de outros mundos, como Adamski."},
+ {n:"Abduzido",t:"Quem relata ter sido levado a bordo de uma nave contra a vontade."},
+ {n:"Canalização",t:"Transmissão de palavras atribuídas a um ser, por alguém em transe ou inspiração."},
+ {n:"Contato imediato",t:"Classificação de Hynek: primeiro grau, ver de perto; segundo, efeito físico; terceiro, presença de seres. O quarto, abdução, é de Vallée."},
+ {n:"Complexo de memória social",t:"Na Lei do Um, um grupo de seres que evoluiu junto e partilha a memória, como Ra."},
+ {n:"Densidade",t:"Na Lei do Um, cada um dos sete níveis de luz e consciência."},
+ {n:"Colheita",t:"Na Lei do Um, a passagem para a quarta densidade."},
+ {n:"Comando Ashtar",t:"A frota de Ashtar, nas mensagens de Van Tassel e de canalizadores posteriores."},
+ {n:"Capelinos",t:"Na narrativa espírita, espíritos exilados de um mundo do sistema de Capela."},
+ {n:"Anunnaki",t:"Na tese de Sitchin, os habitantes de Nibiru; nos textos mesopotâmicos, um grupo de deuses."},
+ {n:"Nibiru",t:"Na tese de Sitchin, um planeta de órbita de 3.600 anos."},
+ {n:"Pleiadianos",t:"Seres das Plêiades nas canalizações, como as de Marciniak."},
+ {n:"Shtareer",t:"O mentor de Rodrigo Romo, segundo o autor."},
+ {n:"Confederação Intergaláctica",t:"A série de Rodrigo Romo e a organização de mundos que ela descreve."},
+ {n:"Cristo Cósmico",t:"Em O quarto logos, de Jan Val Ellam, o título dado a Sophia."},
+ {n:"Chupa-chupa",t:"Nome dado em Colares, no Pará, às luzes investigadas na Operação Prato."},
+ {n:"Blue Book",t:"Projeto da Força Aérea dos EUA que reuniu relatos de 1947 a 1969."},
+ {n:"Antigos astronautas",t:"Teoria de que visitantes do espaço inspiraram mitos e civilizações antigas."}
+];
+const TRILHA=[
+ {t:"Comece pelo modo de estudar",tela:"doutrina"},
+ {t:"Faça o primeiro módulo do curso",tela:"curso"},
+ {t:"Veja a linha do tempo do contato",tela:"historia"},
+ {t:"Conheça as correntes",tela:"linhas"},
+ {t:"Conheça as raças e os seres, cada um com a sua fonte",tela:"entidades",aba:"orixas"},
+ {t:"Conheça as vozes e os autores",tela:"entidades",aba:"guias"},
+ {t:"Aprenda a distinguir os tipos de fonte",tela:"estrutura"},
+ {t:"Percorra os casos marcantes",tela:"praticas"},
+ {t:"As ideias-chave",tela:"pontos"},
+ {t:"Desfaça os mitos",tela:"mitos"},
+ {t:"Aprenda os termos no glossário",tela:"glossario"},
+ {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+];
+const QUIZ=[
+ {q:"A expressão disco voador foi criada:",ops:["Por Kenneth Arnold","Pela imprensa em 1947","Pela NASA","Por Adamski"],ok:1,ex:"Arnold falava do movimento."},
+ {q:"O Blue Book concluiu que:",ops:["Havia naves alienígenas","Não havia prova de veículo extraterrestre","Roswell era nave","Todos os casos foram explicados"],ok:1,ex:"Ficaram 701 não identificados, sem prova de nave."},
+ {q:"Orthon, segundo Adamski, vinha de:",ops:["Vênus","Sírius","Capela","Órion"],ok:0,ex:"Relato de 1952."},
+ {q:"Ashtar surge nas mensagens de:",ops:["Van Tassel","Emmanuel","Sitchin","Hynek"],ok:0,ex:"Em 1952."},
+ {q:"Na Lei do Um, Ra é:",ops:["Um deus egípcio adorado","Um complexo de memória social","Uma nave","Um planeta"],ok:1,ex:"Segundo as sessões."},
+ {q:"Contato imediato de terceiro grau é:",ops:["Luz no céu","Efeito físico","Presença de seres","Abdução"],ok:2,ex:"Classificação de Hynek."},
+ {q:"Os anunnaki são tese de:",ops:["Sitchin","Vallée","Romo","Marciniak"],ok:0,ex:"The 12th Planet, 1976."},
+ {q:"A narrativa dos exilados de Capela está em:",ops:["Emmanuel e Armond","Hynek","Adamski","Temple"],ok:0,ex:"Literatura espírita brasileira."},
+ {q:"A Operação Prato foi no:",ops:["Pará","Rio Grande do Sul","Amazonas","São Paulo"],ok:0,ex:"Colares, 1977."},
+ {q:"Shtareer é, segundo Rodrigo Romo:",ops:["Um planeta","O seu mentor","Uma raça","Uma nave"],ok:1,ex:"Desde os 6 anos, segundo ele."},
+ {q:"Em O quarto logos, Sophia é apresentada como:",ops:["Cristo Cósmico","Rainha de Órion","Uma pleiadiana","Uma nave-mãe"],ok:0,ex:"Segundo Jan Val Ellam."},
+ {q:"Diante de uma mensagem com data marcada, o app sugere:",ops:["Acreditar","Cautela redobrada","Avisar todo mundo","Mudar de casa"],ok:1,ex:"Muitas datas não se cumpriram."}
+];
+const QUIZ_TEMAS=["Ufologia","Documentos","Contatados","Contatados","Canalização","Ufologia","Antigos astronautas","Capela","Brasil","Eixos","Eixos","Discernimento"];
+
+const app=document.getElementById("app");
+const bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB");
+let topo=bgA,baixo=bgB;
+const S={tela:"home"};
+var _pop=false,_DENY={__h:1};
+function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
+var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
+window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
+function setBg(src){if(topo.dataset.src===src)return;baixo.style.backgroundImage="url('"+src+"')";baixo.dataset.src=src;baixo.classList.add('on');topo.classList.remove('on');const t=topo;topo=baixo;baixo=t;}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function chamaProxy(prompt){
+  const r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||("http_"+r.status));}
+  const j=await r.json();return (j.text||"").trim();
+}
+function promptTutor(q){
+  return `Você é um tutor que ENSINA sobre a história do contato, a ufologia e as narrativas sobre seres estelares, em português do Brasil, com clareza e respeito. Não é canalizador nem oráculo: você explica, apresenta e atribui cada ideia ao seu autor.
+BASE QUE VOCÊ OBEDECE:
+${FUND}
+REGRAS:
+- Responda de forma didática e acolhedora, explicando o conceito com densidade mas conciso (130 a 180 palavras).
+- Atribua toda afirmação sobre seres, raças ou mundos ao autor ou à obra; nunca apresente como fato.
+- Não marque datas, não alimente medo e separe documento, relato, canalização e hipótese.
+- Se a pergunta pedir mensagem pessoal de um ser estelar ou previsão, explique o que as fontes dizem e lembre que você não canaliza nem prevê; se houver medo ou angústia, sugira com carinho um profissional de saúde.
+- Não use travessão.
+- Termine com uma linha isolada no formato: Fonte: (obras usadas)
+PERGUNTA: ${q}`;
+}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
+
+function render(){
+  _pushHist();
+  const r={home:renderHome,busca:renderBusca,doutrina:renderDoutrina,historia:renderHistoria,linhas:renderLinhas,entidades:renderEntidades,estrutura:renderEstrutura,praticas:renderPraticas,pontos:renderPBS,glossario:renderGlossario,mitos:renderMitos,az:renderAZ,trilha:renderTrilha,quiz:renderQuiz,tutor:renderTutor,...(window.ESTUDO_TELAS||{})}[S.tela];
+  r(); window.scrollTo(0,0);
+}
+function cab(sub){return `<div class="crista">✧ ✦ ✧</div><h1>Contato Estelar <span style="font-size:.5em;opacity:.72;letter-spacing:.06em">(Seres estelares)</span></h1><p class="sub">${sub||"história, seres e ufologia, cada ideia com o seu autor"}</p><div class="divisor"></div>`;}
+function volta(){document.getElementById("volta").onclick=()=>history.back();}
+
+function renderHome(){
+  setBg(ARTE);
+  const M0=[
+   ["doutrina","☀","Como estudar","Quatro tipos de texto e a regra do segundo quem."],
+   ["historia","✦","História do contato","De 1947 aos autores de hoje, numa linha do tempo."],
+   ["linhas","✺","As correntes","Ufologia, documentos, contatados, canalização, antigos astronautas, Capela."],
+   ["entidades","✶","Raças e autores","Os seres de cada narrativa e as vozes que os apresentaram."],
+   ["estrutura","◈","Tipos de fonte","Documento, relato, canalização, hipótese, e como discernir."],
+   ["praticas","☽","Casos marcantes","Monte Rainier, Roswell, Giant Rock, Colares, a Noite Oficial."],
+   ["pontos","✹","Ideias-chave","Densidades, colheita, exílio de Capela, contatos imediatos."],
+   ["glossario","❖","Glossário","Os termos do campo, explicados."],
+   ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
+   ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
+   ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
+   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
+   ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
+  ];
+  const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
+  app.innerHTML=cab()+`
+   <input id="qbusca" placeholder="buscar: ser, autor, caso, termo..." style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px">
+   <div class="menu" style="margin-top:14px">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
+   <p class="nota-rodape">Material de estudo. Cada ideia vem com o seu autor ou a sua obra; nada aqui é apresentado como fato sobre seres de outros mundos.</p>
+   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const qb=document.getElementById("qbusca");
+  qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
+}
+function renderDoutrina(){
+  setBg(ARTE);
+  app.innerHTML=cab("Como estudar")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${DOUTRINA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderEntidades(){
+  setBg(ARTE);
+  if(!S.entAba)S.entAba="orixas";
+  app.innerHTML=cab("Raças e autores")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="tabs" id="tabs"><span class="tab" data-a="orixas">Raças e seres</span><span class="tab" data-a="guias">Vozes e autores</span></div>
+    <div id="lista"></div><div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const lista=document.getElementById("lista");
+  function pinta(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("ativa",t.dataset.a===S.entAba));
+    const arr=S.entAba==="orixas"?ORIXAS:GUIAS;
+    const nota=S.entAba==="orixas"?`<p class="nota-rodape" style="margin:0 0 10px">${esc(ORIXAS_NOTA)}</p>`:"";
+    lista.innerHTML=nota+arr.map((it,i)=>`<div class="item ent" data-i="${i}" style="cursor:pointer"><h3>${esc(it.n)} <span style="float:right;opacity:.6;font-size:.72em;color:var(--ouro)">ver mais ▾</span></h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p>${it.det?`<div class="det" style="display:none;margin-top:8px;border-top:1px solid rgba(217,180,90,.22);padding-top:8px">${it.det.map(d=>`<p style="margin:5px 0"><b style="color:var(--ouro-claro)">${esc(d[0])}:</b> ${esc(d[1])}</p>`).join("")}</div>`:""}</div>`).join("");
+    lista.querySelectorAll(".ent").forEach(n=>n.addEventListener("click",()=>{const d=n.querySelector(".det");if(!d)return;const open=d.style.display!=="none";d.style.display=open?"none":"block";const s=n.querySelector("h3 span");if(s)s.textContent=open?"ver mais ▾":"ver menos ▴";}));
+  }
+  document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.entAba=t.dataset.a;pinta();});
+  pinta();
+}
+function renderPraticas(){
+  setBg(ARTE);
+  app.innerHTML=cab("Casos marcantes")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PRATICAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Os casos trazem o que os documentos e os relatos dizem. As explicações variam, e o app diz de quem é cada uma.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderPBS(){
+  setBg(ARTE);
+  app.innerHTML=cab("Ideias-chave")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${PBS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Ideias apresentadas para estudo, cada uma com a sua fonte.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderMitos(){
+  setBg(ARTE);
+  app.innerHTML=cab("Desmistificando")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div id="lista">${MITOS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="mito">${esc(it.m)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+}
+function renderHistoria(){setBg(ARTE);
+  app.innerHTML=cab("História do contato")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto">${HISTORIA.map(b=>`<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join("")}<p class="nota-rodape" style="margin-top:16px">${esc(HISTORIA_FONTE)}</p></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderLinhas(){setBg(ARTE);
+  app.innerHTML=cab("As correntes")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="nota-rodape" style="margin:0 0 10px">${esc(LINHAS_NOTA)}</p>
+    <div id="lista">${LINHAS.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderEstrutura(){setBg(ARTE);
+  app.innerHTML=cab("Tipos de fonte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem">Os tipos de fonte</h2>
+    <div id="lista">${ESTRUTURA.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <h2 style="text-align:center;color:var(--ouro-claro);font-weight:400;font-size:1.15rem;margin-top:18px">Discernimento</h2>
+    <div id="lista2">${DESENVOLVIMENTO.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><div class="dom">${esc(it.d)}</div><p>${esc(it.t)}</p></div>`).join("")}</div>
+    <p class="nota-rodape">Discernir não é descrer: é saber de onde vem cada coisa para escolher com liberdade.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();}
+function renderGlossario(){setBg(ARTE);
+  app.innerHTML=cab("Glossário")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="gf" placeholder="filtrar termo..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="glist"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const gl=document.getElementById("glist"),gf=document.getElementById("gf");
+  function pinta(f){const q=(f||"").toLowerCase();const arr=GLOSSARIO.filter(t=>!q||t.n.toLowerCase().includes(q)||t.t.toLowerCase().includes(q)).slice().sort((a,b)=>a.n.localeCompare(b.n));
+    gl.innerHTML=arr.length?arr.map(it=>`<div class="item"><h3>${esc(it.n)}</h3><p>${esc(it.t)}</p></div>`).join(""):`<p class="nota-rodape">Nenhum termo encontrado.</p>`;}
+  gf.addEventListener("input",()=>pinta(gf.value));pinta("");}
+function renderTrilha(){setBg(ARTE);
+  app.innerHTML=cab("Trilha de estudo")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:12px">um percurso sugerido para conhecer o campo por inteiro; siga na ordem ou pule para o que quiser</p>
+    <div id="tlist">${TRILHA.map((p,i)=>`<div class="item trilha-passo" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem"><span style="color:var(--ouro);margin-right:8px">${i+1}.</span>${esc(p.t)} <span style="float:right;opacity:.6;font-size:.8em;color:var(--ouro)">abrir ›</span></h3></div>`).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("tlist").addEventListener("click",e=>{const n=e.target.closest(".trilha-passo");if(!n)return;const p=TRILHA[+n.dataset.i];if(p.aba)S.entAba=p.aba;S.tela=p.tela;render();});}
+function renderQuiz(){setBg(ARTE);
+  if(!S.quizTema){
+    const temas=[...new Set(QUIZ_TEMAS)];
+    app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+      <p class="sub" style="margin-bottom:12px">escolha um tema, ou responda a todos</p>
+      <div class="menu">
+        <div class="mcard" data-tema="__all"><div class="mt">Todos os temas</div><div class="md">${QUIZ.length} perguntas</div></div>
+        ${temas.map(t=>`<div class="mcard" data-tema="${esc(t)}"><div class="mt">${esc(t)}</div><div class="md">${QUIZ_TEMAS.filter(x=>x===t).length} perguntas</div></div>`).join("")}
+      </div>
+      <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+    volta();
+    document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.quizTema=c.dataset.tema;render();});
+    return;
+  }
+  const alvo=S.quizTema,idxs=QUIZ.map((q,i)=>i).filter(i=>alvo==="__all"||QUIZ_TEMAS[i]===alvo);
+  const titulo=alvo==="__all"?"Todos os temas":alvo;
+  app.innerHTML=cab("Quiz")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span class="voltar" id="vtema">temas ›</span></div>
+    <p class="sub" style="margin-bottom:12px">${esc(titulo)}: toque na resposta e a explicação aparece em seguida</p>
+    <div id="qlist">${idxs.map((i,k)=>{const q=QUIZ[i];return `<div class="item quizq" data-i="${i}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>
+       <div>${q.ops.map((o,j)=>`<button class="qop" data-i="${i}" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid rgba(217,180,90,.3);background:rgba(10,8,14,.4);color:var(--pergaminho);font-family:inherit;font-size:14px;cursor:pointer">${esc(o)}</button>`).join("")}</div>
+       <div class="qex" style="display:none;margin-top:6px;color:var(--pergaminho-fosco);font-size:14px"></div></div>`;}).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("vtema").onclick=()=>{S.quizTema=null;render();};
+  document.getElementById("qlist").addEventListener("click",e=>{const b=e.target.closest(".qop");if(!b)return;const qi=+b.dataset.i,jj=+b.dataset.j,Q=QUIZ[qi];const card=b.closest(".quizq");if(card.dataset.done)return;card.dataset.done="1";
+    card.querySelectorAll(".qop").forEach(op=>{const oj=+op.dataset.j;op.style.cursor="default";if(oj===Q.ok){op.style.borderColor="#6fae6f";op.style.background="rgba(80,150,80,.22)";}else if(oj===jj){op.style.borderColor="#c76b6b";op.style.background="rgba(170,70,70,.18)";}});
+    const ex=card.querySelector(".qex");ex.style.display="block";ex.innerHTML=(jj===Q.ok?"<b style='color:#8fcf8f'>Certo. </b>":"<b style='color:#e0a0a0'>Não é essa. </b>")+esc(Q.ex);});}
+function renderAZ(){setBg(ARTE);
+  const norm=s=>(s||"#").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const arr=indiceBusca().filter(x=>!x.fonte).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+  const grupos={};arr.forEach(x=>{const L=norm(x.n[0]);(grupos[L]=grupos[L]||[]).push(x);});
+  const letras=Object.keys(grupos).sort((a,b)=>a.localeCompare(b,"pt"));
+  app.innerHTML=cab("Índice A-Z")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="sub" style="margin-bottom:10px">todos os verbetes em ordem alfabética; toque para abrir</p>
+    <div id="azlist">${letras.map(L=>`<div style="color:var(--ouro);font-weight:700;margin:14px 0 4px;border-bottom:1px solid var(--ouro-fosco);padding-bottom:2px">${L}</div>`+grupos[L].map(x=>`<div class="item az-item" data-tela="${esc(x.tela)}" data-aba="${esc(x.aba||"")}" style="cursor:pointer;padding:8px 12px;margin:4px 0"><h3 style="font-size:.98rem;margin:0">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.68em;opacity:.85">${esc(x.rot)}</span></h3></div>`).join("")).join("")}</div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  document.getElementById("azlist").addEventListener("click",e=>{const n=e.target.closest(".az-item");if(!n)return;if(n.dataset.aba)S.entAba=n.dataset.aba;S.tela=n.dataset.tela;render();});}
+function indiceBusca(){const idx=[];
+  ORIXAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Ser",tela:"entidades",aba:"orixas"}));
+  GUIAS.forEach(it=>idx.push({n:it.n,t:it.t+" "+(it.det?it.det.map(d=>d[1]).join(" "):""),rot:"Autor",tela:"entidades",aba:"guias"}));
+  LINHAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Corrente",tela:"linhas"}));
+  PRATICAS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Prática",tela:"praticas"}));
+  PBS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Ideia",tela:"pontos"}));
+  ESTRUTURA.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Fonte",tela:"estrutura"}));
+  DESENVOLVIMENTO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Discernimento",tela:"estrutura"}));
+  GLOSSARIO.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Glossário",tela:"glossario"}));
+  MITOS.forEach(it=>idx.push({n:it.n,t:it.t,rot:"Mito",tela:"mitos"}));
+  HISTORIA.forEach(it=>idx.push({n:it.h,t:it.p,rot:"História",tela:"historia"}));
+  (window.ESTUDO?window.ESTUDO.fontes:[]).forEach(G=>G.itens.forEach(it=>idx.push({n:it.tema,t:it.ref+" "+(it.cit||"")+" "+it.t+" "+(it.i||""),rot:it.ref,tela:"fontes",ref:it.ref,fonte:true})));
+  return idx;}
+function renderBusca(){setBg(ARTE);
+  app.innerHTML=cab("Busca")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <input id="bf" value="${esc(S.q||"")}" placeholder="buscar..." style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid var(--ouro-fosco);background:rgba(10,8,14,.5);color:var(--pergaminho);font-family:inherit;font-size:15px;margin-bottom:10px">
+    <div id="bres"></div>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  volta();
+  const idx=indiceBusca(),bf=document.getElementById("bf"),br=document.getElementById("bres");let res=[];
+  function pinta(){const q=(bf.value||"").trim().toLowerCase();if(!q){br.innerHTML=`<p class="nota-rodape">Digite para buscar em seres, autores, correntes, casos, ideias, glossário, mitos e história.</p>`;return;}
+    res=idx.filter(x=>x.n.toLowerCase().includes(q)||x.t.toLowerCase().includes(q));
+    br.innerHTML=res.length?res.map((x,i)=>`<div class="item bres-item" data-i="${i}" style="cursor:pointer"><h3 style="font-size:1rem">${esc(x.n)} <span style="float:right;color:var(--ouro);font-size:.7em;opacity:.85">${esc(x.rot)}</span></h3><p style="margin:.2em 0 0">${esc(x.t.slice(0,150))}${x.t.length>150?"...":""}</p></div>`).join(""):`<p class="nota-rodape">Nada encontrado para "${esc(q)}".</p>`;
+    br.querySelectorAll(".bres-item").forEach(n=>n.addEventListener("click",()=>{const x=res[+n.dataset.i];if(x.aba)S.entAba=x.aba;S.tela=x.tela;if(x.ref){S.fonteRef=x.ref;S.fonteG=null;}render();}));}
+  bf.addEventListener("input",()=>{S.q=bf.value;pinta();});pinta();}
+function renderTutor(){
+  setBg(ARTE);
+  app.innerHTML=cab("Pergunte")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <div class="bloco-texto" style="max-width:500px">
+      <textarea id="perg" placeholder="O que você quer entender sobre seres estelares e ufologia?"></textarea>
+      <div class="centrado"><button class="btn" id="go">PERGUNTAR</button></div>
+      <div class="exemplos" id="ex">${EXEMPLOS.map(q=>`<span class="ex">${esc(q)}</span>`).join("")}</div>
+    </div>
+    <div id="alvo"></div>`;
+  volta();
+  const perg=document.getElementById("perg"),alvo=document.getElementById("alvo");
+  document.getElementById("ex").addEventListener("click",e=>{const x=e.target.closest(".ex");if(!x)return;perg.value=x.textContent;responder();});
+  document.getElementById("go").onclick=responder;
+  async function responder(){
+    const q=perg.value.trim(); if(!q){perg.focus();return;}
+    alvo.innerHTML=`<div class="carregando"><span class="pulsa">o tutor prepara a resposta...</span></div>`;
+    try{
+      const bruto=await chamaProxy(promptTutor(q));const r=separaFonte(bruto);
+      alvo.innerHTML=`<div class="revelacao"><div class="rev-texto">${esc(r.corpo).replace(/\n+/g,"<br><br>")}</div>${r.fonte?`<div class="rev-fonte">Fonte: ${esc(r.fonte)}</div>`:""}</div>`;
+    }catch(err){alvo.innerHTML=`<div class="revelacao">Não consegui responder agora (${esc(err.message)}). Tente de novo em instantes.</div>`;}
+  }
+}
+render();
+</script>
+</body>
+</html>
