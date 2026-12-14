@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="4d9abaaefa";
+const VERSAO="7b2b13962d";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -63,7 +63,8 @@ const LISTA=[
 "/estudo/estudo.js?v=5",
 "/espiritismo.html",
 "/estudo/espiritismo-dados.js?v=1",
-"/animais.html"
+"/animais.html",
+"/ayahuasca.html"
 ];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CORE).then(c=>Promise.all(LISTA.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));

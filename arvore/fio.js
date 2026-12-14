@@ -14,6 +14,8 @@ var APPS=[
   sobre:"Jardim de 24 plantas: a pessoa escolhe a dor e a planta; tem o conto O jardim da Mestra Nada, ligado ao sexto raio."},
  {id:"oraculo",i:5,f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
   sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso."},
+ {id:"circulo",i:1,f:"ayahuasca.html",nome:"Círculo da Floresta",sig:"🜂",desc:"Ayahuasca, rito e integração",
+  sobre:"Comunidade de quem trabalha com ayahuasca: agenda de trabalhos, experiências e relatos, rede de apoio e publicação. Pede entrada com a conta Google."},
  {id:"constelacao",i:2,f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",desc:"O campo sistêmico da família",
   sobre:"Constelação guiada: a pessoa conta a questão, monta a imagem do campo e o facilitador lê o que a imagem mostra. Pede o código de acesso."},
  {id:"mesa",i:3,f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",desc:"A mesa de trabalho do constelador",
@@ -59,9 +61,8 @@ var APPS=[
  {id:"budismo",i:25,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."}
 ];
-/* Frutos que abrem em endereço próprio: aparecem no mapa, mas não entram no fio (o Círculo depende do login do Google no endereço dele). */
+/* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
- {i:1,nome:"Círculo da Floresta",href:"https://circulo-da-floresta.vercel.app"},
  {i:14,nome:"Livros",href:"https://linktr.ee/thiagocrodrigues.livros"}
 ];
 var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[540,606],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
