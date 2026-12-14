@@ -4,7 +4,7 @@
 const REF=window.OCULTISMO_REFS||{};
 const css=`
 .oc-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto}
-.oc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-width:540px;margin:8px auto}
+.oc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;width:100%;box-sizing:border-box;max-width:540px;margin:8px auto}
 .oc-letra{cursor:pointer;border:1px solid rgba(217,180,90,.35);border-radius:12px;padding:8px 4px 7px;background:rgba(8,6,22,.58);text-align:center;transition:transform .15s,border-color .15s}
 .oc-letra:hover{border-color:var(--ouro);transform:translateY(-2px)}
 .oc-letra .h{font-family:'Times New Roman',serif;font-size:34px;line-height:1.05;color:var(--ouro-claro);text-shadow:0 0 12px rgba(240,213,138,.35)}
