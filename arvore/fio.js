@@ -243,6 +243,8 @@ var id=appDaPagina();
 var pagina=(document.currentScript&&document.currentScript.getAttribute("data-pagina"))||"";
 /* Nos endereços antigos (gira-de-luz, luz-da-razao e outros) o app abre como antes, sem o fio: o caminho mora só no endereço principal. */
 var hn=location.hostname,casa=(location.host===HOST_APP||hn==="localhost"||hn==="127.0.0.1");
+/* O link que a Mesa gera para o cliente abre a mesma página: na tela do cliente não há fio. */
+if(id==="mesa"&&(/[?&]s=/.test(location.search)||location.hash==="#cliente"))casa=false;
 if(!casa){}
 else if(id&&!pagina){
  registraVisita(id);
