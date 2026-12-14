@@ -165,7 +165,7 @@
   <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
 </div>
 <script>
-const VERSAO='2026.12.14-a';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.14-b';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -437,7 +437,7 @@ function vira(id,k){
   $('detArq').innerHTML=deusDet(A.deuses[k]);
 }
 function deusDet(d){const p=d[3];
-  return `<div class="detalhe"><div class="rotulo">${esc(MITO[d[0]])}</div><b>${esc(d[1])}</b><p>${esc(d[2])}</p><p class="selo">${LA}: resumo</p>${p?`<h3>${p.la?'Ponte histórica, com leitura corrente':'Ponte histórica'}</h3>${trecho({txt:p.t,ref:p.ref},'curto')}`:''}</div>`;}
+  return `<div class="detalhe"><div class="rotulo">${esc(MITO[d[0]])}</div><b>${esc(d[1])}</b><p>${esc(d[2])}</p><p class="selo">${LA}: resumo</p>${p?`<h3>${p.la?'Ponte histórica, com leitura corrente':'Ponte histórica'}</h3><blockquote class="trecho curto">${esc(p.t)}<cite>${esc(p.ref)}</cite></blockquote>`:''}</div>`;}
 /* ───────── Jornada ───────── */
 function jornada(){
   NAV.a=null;NAV.e=null;const f=etapasFeitas();
@@ -458,7 +458,7 @@ function etapa(id){
   const i=ETAPAS.indexOf(e),r=P.jor[id]||{},esc_=r.op!=null,feito=r.pr===hoje();
   let h=`<button class="voltar" id="etVolta">← todas as etapas</button>
    <div class="painel"><div class="rotulo">Etapa ${i+1} de ${ETAPAS.length} · ${esc(MITO[e.m])}</div><h2>${esc(e.nome)}</h2><p>${esc(e.expl)}</p><p class="nota">${esc(e.camp)} Resumo da etapa pelo app.</p></div>
-   <div class="painel">${imagem('etapa-'+e.id)}<div class="rotulo">${esc(e.heroi)}</div><p>${esc(e.ep)}</p><p class="selo">${LA}: resumo</p>${trecho(e.tr)}${e.extra?trecho(e.extra,'curto'):''}</div>
+   <div class="painel">${imagem('etapa-'+e.id)}<div class="rotulo">${esc(e.heroi)}</div><p>${esc(e.ep)}</p><p class="selo">${LA}: resumo</p>${trecho(e.tr)}${e.extra?`<blockquote class="trecho curto">${esc(e.extra.txt)}<cite>${esc(e.extra.ref)}</cite></blockquote>`:''}</div>
    <div class="painel"><div class="rotulo">A sua escolha</div><h3 style="margin-top:0">${esc(e.perg)}</h3>`;
   if(!esc_){h+=`<div class="ops">${e.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o[0])}</button>`).join('')}</div></div>`;}
   else{const o=e.ops[r.op],A=ARQ[o[1]];
