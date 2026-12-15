@@ -209,7 +209,7 @@ function mapaSVG(){
  const fr=A.APPS.map(a=>{const e=estado(a),[x,y]=A.POS[a.i];
   return `<g class="fr ${e}${S.sel===a.id?" sel":""}" data-id="${a.id}" role="button" tabindex="0" aria-label="${esc(a.nome)}"><circle class="luz" cx="${x}" cy="${y}" r="70"/><circle class="aro" cx="${x}" cy="${y}" r="46"/><text x="${x}" y="${y}">${esc(a.sig)}</text><circle cx="${x}" cy="${y}" r="62" fill="transparent"/></g>`;}).join("");
  const fora=A.FORA.map(f=>{const [x,y]=A.POS[f.i];return `<g class="fr fora${S.sel==="fora"+f.i?" sel":""}" data-fora="${f.i}" role="button" tabindex="0" aria-label="${esc(f.nome)}"><circle class="aro" cx="${x}" cy="${y}" r="40"/><circle cx="${x}" cy="${y}" r="58" fill="transparent"/></g>`;}).join("");
- return `<div class="mapa"><img src="hub-art/arvore14.jpg" alt="A Árvore da Vida com os seus frutos" width="1080" height="1920">
+ return `<div class="mapa"><img src="hub-art/arvore14.jpg?v=v2026.12.15-e" alt="A Árvore da Vida com os seus frutos" width="1080" height="1920">
   <svg viewBox="0 0 1080 1920" aria-label="Mapa dos frutos"><defs><filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>${fio}${fora}${fr}</svg></div>
   <div class="legenda"><span><i style="background:rgba(160,100,255,.55);border:1px solid #cdb0ff"></i>já aberto</span><span><i style="background:#f0d58a"></i>concluído</span><span><i style="border:1px dashed rgba(236,224,200,.5)"></i>endereço próprio</span><span>a linha dourada é o seu fio</span></div>`;
 }
