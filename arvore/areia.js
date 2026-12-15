@@ -21,6 +21,9 @@ function ehVoltar(el){
  var clicavel=tag==="A"||tag==="BUTTON"||el.getAttribute("role")==="button"||(el.classList&&el.classList.contains("voltar"));
  if(!clicavel)return false;
  if(el.classList&&el.classList.contains("voltar"))return true;
+ var rot=(el.getAttribute("aria-label")||el.getAttribute("title")||"");
+ if(/anterior/i.test(rot)||/^(b|p)?ant$/i.test(el.id||""))return false;
+ if(/^voltar\b/i.test(rot))return true;
  var t=(el.textContent||"").replace(/\s+/g," ").trim();
  if(!t||t.length>48)return false;
  return /^(←|‹|«|⟵)/.test(t)||/^voltar\b/i.test(t);
