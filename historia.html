@@ -113,7 +113,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
  document.querySelector("footer").innerHTML='Texto e animações originais. As trilhas seguem, como roteiro, a <i>History of Western Philosophy</i> de Bertrand Russell (1945) e <i>Sapiens</i> de Yuval Noah Harari (2011), que não são reproduzidos aqui.<br>Elaborado por Thiago Cabral Rodrigues';}</script>
 <script src="/historia/cenas.js?v=2"></script>
 <script src="/historia/anim.js?v=2"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=1"><\/script><script src="/historia/sapiens-anim.js?v=1"><\/script>');</script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=2"><\/script><script src="/historia/sapiens-anim.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -185,7 +185,7 @@ function inicio(){
       <button class="btn" id="bSobre">${esc(T.bSobre)}</button>
     </div>
   </div>
-  <div class="painel"><div class="rotulo">As sete eras</div>
+  <div class="painel"><div class="rotulo">${S.tr==="sap"?"As quatro partes do livro":"As sete eras"}</div>
     ${ERAS.map(e=>{const tot=CENAS.filter(c=>c.era===e.id).length,v=nVistas(c=>c.era===e.id);
       return `<button class="era" style="--c:${e.cor}" data-e="${e.id}"><b>${esc(e.nome)}</b><small>${esc(e.quando)} · ${v} de ${tot} cenas</small></button>`;}).join("")}
   </div>`;

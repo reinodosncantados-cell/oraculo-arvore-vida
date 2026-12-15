@@ -37,7 +37,7 @@ var SAP_MARCOS=[
 ];
 var SAP_CENAS=[
 /* ---------------- Parte Um ---------------- */
-{id:"sap_animal",era:"s1",quem:"O gênero Homo",curto:"Homo",titulo:"Um animal insignificante",quando:"c. 2,5 milhões a 70 mil anos atrás",ano:-2500000,onde:"África, Europa e Ásia",
+{id:"sap_animal",era:"s1",quem:"O gênero Homo",curto:"Um animal qualquer",titulo:"Um animal insignificante",quando:"c. 2,5 milhões a 70 mil anos atrás",ano:-2500000,onde:"África, Europa e Ásia",
  mundo:"Durante cerca de dois milhões de anos, várias espécies humanas viveram ao mesmo tempo: neandertais na Europa, Homo erectus na Ásia, o pequeno Homo floresiensis na ilha de Flores, os denisovanos e o Homo sapiens na África.",
  ideia:["Harari começa lembrando que “humano” já designou muitas espécies, e que a solidão atual do Homo sapiens é a exceção. Cérebro grande, andar ereto e infância longa custaram caro e, por muito tempo, não puseram o Homo no topo da cadeia alimentar.",
   "O uso regular do fogo, há cerca de 300 mil anos, permitiu cozinhar e digerir com menos esforço. Quanto ao destino das outras espécies humanas, Harari expõe duas teorias, a do cruzamento e a da substituição, e conclui que houve um pouco de cada."],
