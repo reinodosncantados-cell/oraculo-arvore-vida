@@ -81,28 +81,36 @@ function colhe(W,H){
   }
  }
  if("letterSpacing" in g)g.letterSpacing="0px";
- /* imagens da própria casa (as de fora não podem ser lidas) */
- var imgs=document.images;
- for(var i=0;i<imgs.length;i++){
+ /* imagens da própria casa (as de fora não podem ser lidas), numa folha à parte:
+    as letras têm a sua cota de grãos e não se perdem no meio da figura */
+ var cv2=document.createElement("canvas");cv2.width=W;cv2.height=H;
+ var g2=cv2.getContext("2d",{willReadFrequently:true}),temImg=false,imgs=document.images;
+ for(var i=0;g2&&i<imgs.length;i++){
   var im=imgs[i];if(!im.complete||!im.naturalWidth)continue;
   var src=im.currentSrc||im.src;
   if(!(src.indexOf(location.origin+"/")===0||/^data:/i.test(src)))continue;
   var b=im.getBoundingClientRect();if(b.width<6||b.height<6||b.bottom<0||b.top>H||b.right<0||b.left>W)continue;
   var ci=getComputedStyle(im);if(!visivel(im,ci))continue;
-  try{g.globalAlpha=Math.min(1,parseFloat(ci.opacity)||1);g.drawImage(im,b.left,b.top,b.width,b.height);}catch(e){}
+  try{g2.globalAlpha=Math.min(1,parseFloat(ci.opacity)||1);g2.drawImage(im,b.left,b.top,b.width,b.height);temImg=true;}catch(e){}
  }
- g.globalAlpha=1;
- var d;try{d=g.getImageData(0,0,W,H).data;}catch(e){return null;}
- var MAX=W*H>600000?17000:10000,passo=2,xs=[],ys=[],cs2=[];
- for(var y=0;y<H;y+=passo)for(var x=(y>>1)&1;x<W;x+=passo){
+ var grande=W*H>600000,out={n:0,x:[],y:[],c:[]};
+ amostra(g,W,H,1,grande?15000:9000,out);
+ if(temImg)amostra(g2,W,H,3,grande?9000:5000,out);
+ return out.n?out:null;
+}
+function amostra(g,W,H,passo,MAX,out){
+ var d;try{d=g.getImageData(0,0,W,H).data;}catch(e){return;}
+ var xs=[],ys=[],cs=[];
+ for(var y=0;y<H;y+=passo)for(var x=passo>1?(y/passo&1):0;x<W;x+=passo){
   var k=(y*W+x)*4,a=d[k+3];if(a<70)continue;
-  xs.push(x);ys.push(y);cs2.push((a<<24)|(d[k+2]<<16)|(d[k+1]<<8)|d[k]);
+  xs.push(x);ys.push(y);cs.push((a<<24)|(d[k+2]<<16)|(d[k+1]<<8)|d[k]);
  }
- var tot=xs.length;if(!tot)return null;
+ var tot=xs.length;
  /* sorteio sem repetir, até o teto */
  if(tot>MAX){for(var j=0;j<MAX;j++){var q=j+Math.floor(Math.random()*(tot-j));
-  var t=xs[j];xs[j]=xs[q];xs[q]=t;t=ys[j];ys[j]=ys[q];ys[q]=t;t=cs2[j];cs2[j]=cs2[q];cs2[q]=t;}tot=MAX;}
- return {n:tot,x:xs,y:ys,c:cs2};
+  var t=xs[j];xs[j]=xs[q];xs[q]=t;t=ys[j];ys[j]=ys[q];ys[q]=t;t=cs[j];cs[j]=cs[q];cs[q]=t;}tot=MAX;}
+ for(var i=0;i<tot;i++){out.x.push(xs[i]);out.y.push(ys[i]);out.c.push(cs[i]);}
+ out.n+=tot;
 }
 
 /* ---------- o vento ---------- */
