@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="7b2b13962d";
+const VERSAO="h15a";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -12,8 +12,8 @@ const LISTA=[
 "/arvore/icone-512.png",
 "/arvore/icone-180.png",
 "/hub.html",
-"/hub-art/arvore14.jpg?v=v2026.12.14-x",
-"/hub-art/relevo.jpg?v=v2026.12.14-x",
+"/hub-art/arvore14.jpg?v=v2026.12.15-a",
+"/hub-art/relevo.jpg?v=v2026.12.15-a",
 "/hub2d.html",
 "/arvore/raizes.js",
 "/arvore/boasvindas.js",
@@ -53,6 +53,10 @@ const LISTA=[
 "/budismo.html",
 "/estudo/budismo-dados.js?v=1",
 "/estudo/budismo-telas.js?v=2",
+"/historia.html",
+"/historia/cenas.js",
+"/historia/anim.js",
+"/filo-art/fundo.jpg",
 "/constelacao.html",
 "/cartas-sistemicas.js",
 "/mesa.html",
