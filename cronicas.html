@@ -12,6 +12,9 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
   body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--perg);overflow-x:hidden;font-size:18px}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease}
+  .arte.on{opacity:.45}
+  .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.45) 0%,rgba(7,6,22,.7) 45%,rgba(7,6,22,.88) 100%)}
   .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
      radial-gradient(1000px 600px at 50% -10%,#2a1f4a 0%,transparent 60%),
      radial-gradient(900px 560px at 10% 110%,#1a2a3a 0%,transparent 55%),
@@ -88,7 +91,7 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div class="cosmos"></div>
+<div class="cosmos"></div><div class="arte" id="arte"></div>
 <div class="wrap">
   <div class="topbar"><a href="hub.html">← Árvore da Vida</a><span></span></div>
   <main id="app"></main>
@@ -114,9 +117,23 @@ function anoTxt(a){if(a<=-1e9)return "há c. "+Math.round(-a/1e9)+" bilhões de 
   return a<0?(-a).toLocaleString("pt-BR")+" a.C.":String(a);}
 function nVistas(f){return CENAS.filter(c=>P.vistas[c.id]&&(!f||f(c))).length;}
 
+/* Fundos pintados: um geral e um por era (cronicas-art/fundo.jpg, e1.jpg a e9.jpg). Se a imagem da era faltar, fica o geral. */
+const ARTE={atual:null,ok:{}};
+function fundo(nome){const el=$("arte");if(!el||ARTE.atual===nome)return;ARTE.atual=nome;
+ const usa=n=>{if(ARTE.atual!==nome&&n!=="fundo")return;el.style.backgroundImage="url('/cronicas-art/"+n+".jpg?v=1')";el.classList.add("on");};
+ if(ARTE.ok[nome]===true){usa(nome);return;}
+ if(ARTE.ok[nome]===false){if(nome!=="fundo")fundoGeral();return;}
+ const im=new Image();im.onload=()=>{ARTE.ok[nome]=true;if(ARTE.atual===nome)usa(nome);};
+ im.onerror=()=>{ARTE.ok[nome]=false;if(ARTE.atual===nome&&nome!=="fundo")fundoGeral();};
+ im.src="/cronicas-art/"+nome+".jpg?v=1";}
+function fundoGeral(){const el=$("arte");if(ARTE.ok.fundo===true){el.style.backgroundImage="url('/cronicas-art/fundo.jpg?v=1')";el.classList.add("on");return;}
+ if(ARTE.ok.fundo===false){el.classList.remove("on");return;}
+ const im=new Image();im.onload=()=>{ARTE.ok.fundo=true;if(ARTE.atual==="fundo"||ARTE.ok[ARTE.atual]===false)fundoGeral();};im.onerror=()=>{ARTE.ok.fundo=false;el.classList.remove("on");};im.src="/cronicas-art/fundo.jpg?v=1";}
 function render(){
   PALCO.para();parar();
   const t=S.tela;
+  { const eid=t==="cena"&&S.c&&IDX[S.c]!=null?CENAS[IDX[S.c]].era:(t==="era"&&S.era&&ERA[S.era]?S.era:null);
+    if(eid)fundo(eid);else{ARTE.atual="fundo";fundoGeral();} }
   if(t==="cena"&&S.c&&IDX[S.c]!=null)cena(S.c);
   else if(t==="era"&&S.era&&ERA[S.era])era(S.era);
   else if(t==="linha")linha();
