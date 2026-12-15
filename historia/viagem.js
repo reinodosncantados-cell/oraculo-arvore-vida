@@ -4,7 +4,7 @@
 const NS="http://www.w3.org/2000/svg",KX=.82;
 const X=lon=>lon*KX,Y=lat=>-lat;
 function precisaMundo(cb){if(window.MUNDO)return cb();let s=document.querySelector("script[data-mundo]");
-  if(!s){s=document.createElement("script");s.src="/historia/mundo.js?v=2";s.dataset.mundo=1;document.head.appendChild(s);}
+  if(!s){s=document.createElement("script");s.src="/historia/mundo.js?v=3";s.dataset.mundo=1;document.head.appendChild(s);}
   s.addEventListener("load",()=>cb());s.addEventListener("error",()=>cb(true));}
 window.precisaMundo=precisaMundo;
 function lugaresDe(id){const L=(window.LUGARES||{})[id];if(!L)return {pts:[]};if(Array.isArray(L))return {pts:L};return {pts:[],caixa:L.caixa,rot:L.rot};}
@@ -157,7 +157,7 @@ function quadro(now){if(!V.on)return;V.raf=requestAnimationFrame(quadro);passoCa
   const pulso=.5+.5*Math.sin(now/420);
   (V.pins||[]).forEach(p=>{p.pt.setAttribute("r",(6*k).toFixed(4));const f=((now/1600)+p.j*.3)%1;p.anel.setAttribute("r",(6*k+f*22*k).toFixed(4));p.anel.setAttribute("stroke-opacity",(1-f).toFixed(3));});
   (V.rots||[]).forEach(r=>{const fs=(r.grande?20:15)*k;r.t.setAttribute("font-size",fs.toFixed(4));r.t.setAttribute("stroke-width",(4*k).toFixed(4));
-    if(!r.grande){r.t.setAttribute("x",(r.x+10*k).toFixed(4));r.t.setAttribute("y",(r.y-9*k).toFixed(4));}});
+    if(!r.grande){const dir=V.cam.x+w/2-14*k,lw=(r.t.textContent.length*.5+1)*fs,fim=r.x+10*k+lw>dir;r.t.setAttribute("text-anchor",fim?"end":"start");r.t.setAttribute("x",(fim?r.x-10*k:r.x+10*k).toFixed(4));r.t.setAttribute("y",(r.y-9*k).toFixed(4));}});
   if(V.auto&&!V.to&&now>V.autoAt&&now-V.idle>4000)avanca();}
 
 window.viagem=function(){
