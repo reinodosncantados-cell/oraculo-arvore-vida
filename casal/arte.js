@@ -1,0 +1,141 @@
+// Ilustrações do Diário de um Relacionamento: cenas em SVG, sem imagens externas.
+// Cada cena tem 400 x 160 e se anima só com CSS (classes a-*).
+(function () {
+  const defs = `
+  <linearGradient id="g-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9c4"/><stop offset=".6" stop-color="#f8e6d6"/><stop offset="1" stop-color="#f7efe8"/></linearGradient>
+  <linearGradient id="g-noite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f3a"/><stop offset="1" stop-color="#8a4f4f"/></linearGradient>
+  <linearGradient id="g-salvia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5eee0"/><stop offset="1" stop-color="#f7efe8"/></linearGradient>
+  <radialGradient id="g-sol"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".55" stop-color="#f6b98a"/><stop offset="1" stop-color="#f6b98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g-luz"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>`;
+  const cor = (id, x, y, s = 1, c = "#c0614a", cls = "") =>
+    `<g transform="translate(${x} ${y}) scale(${s})"><path class="${cls}" d="M0 6C-6 0-12-2-12-8a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 6-6 8-12 14z" fill="${c}"/></g>`;
+  // Duas pessoas estilizadas, sem marca de gênero: cabeça e corpo arredondados, inclinadas uma para a outra.
+  const par = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <g class="a-inclina-e"><path d="M-30 40c0-22 8-34 20-34s20 12 20 34z" fill="#c0614a"/><circle cx="-10" cy="-6" r="11" fill="#7a4a3e"/></g>
+    <g class="a-inclina-d"><path d="M-2 40c0-20 8-31 19-31s19 11 19 31z" fill="#7f9a7a"/><circle cx="17" cy="-2" r="10" fill="#4f3a34"/></g>
+    <path d="M2 24c3 3 6 3 9 0" stroke="#3a2b2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const coracoesSobem = (n, x0, larg, y) => Array.from({ length: n }, (_, i) =>
+    `<g class="a-sobe" style="animation-delay:${(i * 1.3).toFixed(1)}s">${cor("", x0 + (i * larg) / n, y, .7 + (i % 3) * .2, i % 2 ? "#e8a99a" : "#c0614a")}</g>`).join("");
+  const brilhos = pts => pts.map(([x, y, d]) => `<g transform="translate(${x} ${y})"><path class="a-pisca" style="animation-delay:${d}s" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2z" fill="#f2c46d"/></g>`).join("");
+
+  const ARTE = {
+    entrada: `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>${defs}</defs>
+      <circle cx="200" cy="96" r="92" fill="url(#g-sol)" class="a-respira"/>
+      <path d="M0 200c80-30 160-34 200-30s120 10 200 30v20H0z" fill="#e9c9b5"/>
+      <path d="M200 176V96" stroke="#7a4a3e" stroke-width="9" stroke-linecap="round"/>
+      <path d="M200 132l-26-22M200 120l30-26" stroke="#7a4a3e" stroke-width="6" stroke-linecap="round"/>
+      <g class="a-balanca"><circle cx="200" cy="74" r="46" fill="#7f9a7a" opacity=".85"/><circle cx="166" cy="96" r="30" fill="#8faa88"/><circle cx="236" cy="92" r="32" fill="#8faa88"/>
+      ${cor("", 186, 64, 1.1)}${cor("", 220, 84, .9, "#e8a99a")}${cor("", 168, 92, .8, "#e8a99a")}${cor("", 240, 58, .8)}</g>
+      ${[0, 1, 2, 3].map(i => `<g class="a-cai" style="animation-delay:${i * 1.7}s">${cor("", 150 + i * 34, 110, .7, i % 2 ? "#c0614a" : "#e8a99a")}</g>`).join("")}
+      ${par(200, 162, .95)}</svg>`,
+
+    hoje: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-ceu)"/>
+      <g class="a-gira" style="transform-origin:300px 70px">${Array.from({ length: 12 }, (_, i) => `<rect x="298" y="18" width="4" height="16" rx="2" fill="#f6c89a" transform="rotate(${i * 30} 300 70)"/>`).join("")}</g>
+      <circle cx="300" cy="70" r="40" fill="url(#g-sol)"/><circle cx="300" cy="70" r="22" fill="#f7c27e"/>
+      <g class="a-nuvem"><ellipse cx="80" cy="40" rx="30" ry="9" fill="#fff" opacity=".8"/><ellipse cx="96" cy="34" rx="18" ry="9" fill="#fff" opacity=".8"/></g>
+      <path d="M0 132c70-30 140-32 220-16s130 20 180 6v38H0z" fill="#e8bfa8"/>
+      <path d="M0 146c90-20 190-20 260-8s100 10 140 4v18H0z" fill="#d9a58c"/>
+      ${par(130, 104, .9)}${coracoesSobem(3, 112, 50, 70)}</svg>`,
+
+    adois: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-salvia)"/>
+      <path d="M0 140h400v20H0z" fill="#c9d6c2"/>
+      ${[0, 1, 2].map(i => `<circle class="a-fumaca" style="animation-delay:${i * 1.2}s" cx="246" cy="34" r="${6 + i}" fill="#fff" opacity=".7"/>`).join("")}
+      <rect x="236" y="38" width="14" height="26" fill="#a94f3a"/>
+      <path d="M150 80l70-46 70 46z" fill="#c0614a"/><rect x="160" y="78" width="120" height="64" rx="4" fill="#fffaf5"/>
+      <rect x="174" y="92" width="26" height="22" rx="3" fill="#ffd98a" class="a-luz"/><rect x="240" y="92" width="26" height="22" rx="3" fill="#ffd98a" class="a-luz" style="animation-delay:1.4s"/>
+      <rect x="208" y="104" width="24" height="38" rx="3" fill="#7a4a3e"/>${cor("", 220, 86, .8)}
+      <path d="M20 66q70 18 120 0" stroke="#7a6560" stroke-width="1.5" fill="none"/>
+      <g class="a-balanca-l" style="transform-origin:52px 72px"><path d="M42 72h20v18H42z" fill="#e8a99a"/><path d="M42 72l-6 6M62 72l6 6" stroke="#e8a99a" stroke-width="6" stroke-linecap="round"/></g>
+      <g class="a-balanca-l" style="transform-origin:104px 72px;animation-delay:.8s"><path d="M94 72h20v18H94z" fill="#7f9a7a"/><path d="M94 72l-6 6M114 72l6 6" stroke="#7f9a7a" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="translate(318 96)"><rect width="56" height="44" rx="6" fill="#fffaf5" stroke="#ead9cc"/><path d="M10 14l5 5 9-10M10 32l5 5 9-10" stroke="#7f9a7a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 15h18M30 33h14" stroke="#ead9cc" stroke-width="3" stroke-linecap="round"/></g></svg>`,
+
+    presente: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-ceu)"/>
+      ${brilhos([[150, 40, 0], [260, 30, .7], [290, 80, 1.4], [120, 90, 2.1], [330, 50, 1]])}
+      <rect x="166" y="84" width="76" height="58" rx="6" fill="#c0614a"/><rect x="198" y="84" width="12" height="58" fill="#f2c46d"/>
+      <g class="a-tampa" style="transform-origin:204px 84px"><rect x="160" y="70" width="88" height="18" rx="5" fill="#a94f3a"/><rect x="198" y="70" width="12" height="18" fill="#f2c46d"/>
+      <path d="M204 70c-14-20-34-12-24-2 6 6 24 2 24 2zM204 70c14-20 34-12 24-2-6 6-24 2-24 2z" fill="#f2c46d"/></g>
+      <g transform="translate(84 70)"><g class="a-balanca"><path d="M0 70L-6 10M0 70L6 12M0 70L-16 20M0 70L14 24" stroke="#7f9a7a" stroke-width="3"/>
+      <circle cx="-6" cy="10" r="9" fill="#e8a99a"/><circle cx="6" cy="10" r="8" fill="#c0614a"/><circle cx="-16" cy="20" r="8" fill="#f2c46d"/><circle cx="14" cy="22" r="8" fill="#e8a99a"/>
+      <path d="M-12 50h24l-6 24h-12z" fill="#fffaf5" stroke="#ead9cc"/></g></g>
+      <g transform="translate(316 86)"><g class="a-flutua"><rect x="-26" y="-18" width="52" height="36" rx="4" fill="#fffaf5" stroke="#e8a99a"/><path d="M-26-18L0 4l26-22" stroke="#e8a99a" fill="none" stroke-width="2"/>${cor("", 0, 2, .7)}</g></g>
+      <path d="M0 146h400v14H0z" fill="#e8bfa8"/></svg>`,
+
+    diario: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-salvia)"/>
+      <circle cx="322" cy="56" r="44" fill="url(#g-luz)" class="a-respira"/>
+      <path d="M316 82c-6-10 6-16 6-28 6 10 10 18 4 28z" fill="#f2a65a" class="a-chama"/><rect x="310" y="82" width="22" height="46" rx="3" fill="#fffaf5" stroke="#ead9cc"/>
+      <path d="M100 136l100-12 100 12V66l-100-12-100 12z" fill="#fffaf5" stroke="#ead9cc" stroke-width="2"/><path d="M200 54v70" stroke="#ead9cc" stroke-width="2"/>
+      ${[0, 1, 2, 3].map(i => `<path d="M116 ${78 + i * 12}q36-4 70-2" stroke="#c9b6aa" stroke-width="2" fill="none"/>`).join("")}
+      <path class="a-escreve" d="M214 78q36-4 70 2M214 90q30-3 60 1M214 102q36-4 66 2" stroke="#a94f3a" stroke-width="2" fill="none" stroke-dasharray="200" stroke-dashoffset="200"/>
+      <g class="a-caneta"><path d="M268 112l34-40 6 5-34 40-8 3z" fill="#7a4a3e"/></g>
+      <g transform="translate(70 92)"><rect x="-14" y="0" width="28" height="22" rx="4" fill="#7f9a7a"/><path d="M-8 0v-7a8 8 0 0 1 16 0v7" stroke="#7f9a7a" stroke-width="4" fill="none"/><circle cy="10" r="3" fill="#fffaf5"/></g></svg>`,
+
+    escola: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-ceu)"/>
+      ${brilhos([[60, 30, .2], [340, 36, 1.1], [300, 110, 2], [90, 120, 1.6]])}
+      <g transform="translate(130 80)"><g class="a-gira-l"><circle r="42" fill="#fffaf5" stroke="#e8a99a" stroke-width="3"/>
+      <path d="M0-36L7 0 0 36-7 0z" fill="#c0614a"/><path d="M-36 0L0-7 36 0 0 7z" fill="#e8a99a"/></g><circle r="5" fill="#3a2b2b"/></g>
+      <g transform="translate(220 92)"><rect width="110" height="16" rx="3" fill="#7f9a7a"/><rect x="6" y="-16" width="100" height="16" rx="3" fill="#c0614a"/><rect x="-2" y="-32" width="104" height="16" rx="3" fill="#e8a99a"/>
+      <path d="M12 4h70M18-12h60M10-28h70" stroke="#fffaf5" stroke-width="2"/></g>
+      <g class="a-flutua" style="animation-delay:.6s">${cor("", 290, 40, 1)}</g>
+      <path d="M0 140h400v20H0z" fill="#e8bfa8"/></svg>`,
+
+    apimentar: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-noite)"/>
+      ${Array.from({ length: 14 }, (_, i) => `<circle class="a-pisca" style="animation-delay:${(i * .37) % 3}s" cx="${(i * 53) % 400}" cy="${12 + (i * 29) % 70}" r="${1 + (i % 3) * .6}" fill="#ffe6c8"/>`).join("")}
+      <circle cx="330" cy="40" r="20" fill="#ffe6c8"/><circle cx="340" cy="34" r="18" fill="url(#g-noite)"/>
+      ${[[150, 84], [250, 94]].map(([x, y], i) => `<circle cx="${x}" cy="${y - 20}" r="38" fill="url(#g-luz)" class="a-respira" style="animation-delay:${i}s"/>
+      <path class="a-chama" style="animation-delay:${i * .5}s" d="M${x} ${y}c-8-10 0-18 0-30 8 10 10 20 0 30z" fill="#f2a65a"/>
+      <rect x="${x - 10}" y="${y}" width="20" height="${150 - y}" rx="3" fill="#fffaf5"/>`).join("")}
+      ${cor("", 200, 112, 1.4, "#e8a99a", "a-pulsa")}
+      <path d="M0 150h400v10H0z" fill="#3a2b2b" opacity=".4"/></svg>`,
+
+    guia: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
+      <rect width="400" height="160" fill="url(#g-salvia)"/>
+      <circle cx="200" cy="70" r="70" fill="url(#g-luz)" opacity=".6" class="a-respira"/>
+      <g class="a-balanca">
+      <path d="M200 120V54" stroke="#5f7a5a" stroke-width="4"/>
+      <path d="M200 96c-30-4-44-22-40-36 18 2 36 14 40 36z" fill="#7f9a7a"/><path d="M200 84c28-4 42-22 38-36-18 2-34 14-38 36z" fill="#8faa88"/>
+      <path d="M200 62c-18-6-24-20-18-30 12 4 20 14 18 30z" fill="#9db795"/><path d="M200 58c14-8 18-22 12-30-10 6-14 16-12 30z" fill="#7f9a7a"/></g>
+      <path d="M170 118h60l-8 32h-44z" fill="#c0614a"/><rect x="166" y="114" width="68" height="8" rx="3" fill="#a94f3a"/>
+      ${[0, 1, 2].map(i => `<g class="a-sobe" style="animation-delay:${i * 1.6}s"><circle cx="${176 + i * 24}" cy="60" r="3" fill="#f2c46d"/></g>`).join("")}
+      <path d="M0 150h400v10H0z" fill="#c9d6c2"/></svg>`
+  };
+
+  // Jardim do casal: cresce com o que os dois fazem juntos (tarefas, mural, presentes, práticas).
+  function jardim(n) {
+    const fase = n >= 30 ? 5 : n >= 18 ? 4 : n >= 10 ? 3 : n >= 5 ? 2 : n >= 2 ? 1 : 0;
+    const flores = [[-30, 74], [28, 66], [-8, 46], [40, 92], [-44, 98], [12, 30]].slice(0, Math.max(0, fase - 1) + (fase >= 4 ? 2 : 0));
+    const altura = [8, 34, 58, 78, 92, 100][fase];
+    return { fase, svg: `<svg viewBox="-80 0 160 150" class="jardim-svg" aria-hidden="true">
+      <ellipse cx="0" cy="136" rx="62" ry="8" fill="#e8d3c3"/>
+      <g class="a-balanca">
+      ${fase === 0 ? `<ellipse cx="0" cy="128" rx="7" ry="5" fill="#a07a5a"/>` : `<path d="M0 130V${130 - altura}" stroke="#5f7a5a" stroke-width="4" stroke-linecap="round"/>`}
+      ${fase >= 1 ? `<path d="M0 ${130 - altura * .4}c-20-2-30-14-28-24 14 2 26 10 28 24z" fill="#7f9a7a"/><path d="M0 ${130 - altura * .55}c20-2 30-14 28-24-14 2-26 10-28 24z" fill="#8faa88"/>` : ""}
+      ${fase >= 2 ? `<path d="M0 ${130 - altura * .75}c-18 0-26-12-24-20 12 0 22 8 24 20z" fill="#9db795"/><path d="M0 ${130 - altura * .85}c16-2 24-12 22-20-12 2-20 8-22 20z" fill="#7f9a7a"/>` : ""}
+      ${flores.map(([x, y], i) => `<g class="a-surge" style="animation-delay:${i * .15}s"><path d="M0 ${130 - altura * .6}L${x} ${y}" stroke="#5f7a5a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="9" fill="${i % 2 ? "#e8a99a" : "#c0614a"}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#f2c46d"/></g>`).join("")}
+      ${fase >= 3 ? `<g transform="translate(0 ${126 - altura}) scale(1.1)"><path d="M0 6C-6 0-12-2-12-8a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 6-6 8-12 14z" fill="#c0614a" class="a-pulsa"/></g>` : ""}
+      </g>
+      <path d="M-34 130h68l-8 18h-52z" fill="#c0614a"/></svg>` };
+  }
+
+  // Corações que sobem da tela quando algo bom acontece.
+  function festa(x, y) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cx = x ?? innerWidth / 2, cy = y ?? innerHeight * .6;
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElement("span");
+      s.className = "festa"; s.textContent = ["❤", "♥", "✦", "❀"][i % 4];
+      s.style.left = cx + "px"; s.style.top = cy + "px";
+      s.style.setProperty("--dx", (Math.random() * 160 - 80).toFixed(0) + "px");
+      s.style.setProperty("--dy", (-120 - Math.random() * 120).toFixed(0) + "px");
+      s.style.color = ["#c0614a", "#e8a99a", "#f2c46d", "#7f9a7a"][i % 4];
+      s.style.animationDelay = (i * 40) + "ms";
+      document.body.appendChild(s); setTimeout(() => s.remove(), 1700);
+    }
+  }
+  window.ARTE = ARTE; window.JARDIM = jardim; window.FESTA = festa;
+})();

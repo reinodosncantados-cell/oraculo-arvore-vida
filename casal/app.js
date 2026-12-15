@@ -170,7 +170,7 @@ function montarDemo() {
 function telaEntrar() {
   nav.hidden = true;
   app.innerHTML = `<div class="tela entrada">
-    <div class="logo">${svgCoracoes()}</div>
+    <div class="logo ${window.ARTE ? "cena" : ""}">${window.ARTE ? window.ARTE.entrada : svgCoracoes()}</div>
     <h1>Diário de um Relacionamento</h1>
     <p class="lead">Um lugar para o casal cuidar do dia a dia: tarefas a dois, práticas que aproximam, presentes, uma escola sobre o outro e um diário que só você lê.</p>
     ${DEMO ? `<p>Escolha quem você é na barra de cima.</p>` : `<button class="bt grande" id="g">Entrar com Google</button>`}
@@ -315,8 +315,38 @@ function montarNav() {
   $$("button", nav).forEach(b => b.onclick = () => { vibra(8); if (S.tela !== b.dataset.a) ir(b.dataset.a); });
 }
 const naoAbertos = () => presentes.filter(p => p.para === user.uid && !p.aberto).length;
+const LINHAS = {
+  adois: "O que é dos dois, dividido às claras.",
+  presente: "Um gesto pequeno, na hora certa.",
+  diario: "Escreva sem filtro. Só você lê.",
+  escola: "Entender o outro também se aprende.",
+  apimentar: "Desejo com conversa e consentimento.",
+  guia: "Uma conversa para clarear a cabeça."
+};
+function dataHoje() {
+  try { const t = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); return t[0].toUpperCase() + t.slice(1); } catch (e) { return ""; }
+}
+function heroi() {
+  const A = window.ARTE; if (!A || S.sub || !A[S.tela]) return "";
+  const linha = S.tela === "hoje" ? dataHoje() : LINHAS[S.tela] || "";
+  return `<div class="heroi h-${S.tela}">${A[S.tela]}${linha ? `<p>${esc(linha)}</p>` : ""}</div>`;
+}
 function cab(titulo, extra = "") {
-  return `<header class="cab"><h1>${esc(titulo)}</h1><button class="perf" id="perf" aria-label="Perfil">${esc((meuNome()[0] || "?").toUpperCase())}</button></header>${extra}`;
+  return `<header class="cab"><h1>${esc(titulo)}</h1><button class="perf" id="perf" aria-label="Perfil">${esc((meuNome()[0] || "?").toUpperCase())}</button></header>${heroi()}${extra}`;
+}
+const festa = (el) => { if (!window.FESTA) return; let x, y; if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; } window.FESTA(x, y); };
+function pontosDoCasal() {
+  const fp = semanaDoc && semanaDoc.feita ? Object.keys(semanaDoc.feita).length : 0;
+  const hist = semanaDoc && semanaDoc.hist ? Math.max(0, semanaDoc.hist.length - 1) : 0;
+  return tarefas.filter(t => t.feitoEm).length + mural.length + presentes.length + fp + hist;
+}
+function cartaoJardim() {
+  if (!window.JARDIM) return "";
+  const n = pontosDoCasal(), j = window.JARDIM(n);
+  const nomes = ["Uma semente", "O broto", "As primeiras folhas", "A primeira flor", "Um canteiro", "Um jardim florido"];
+  const prox = [2, 5, 10, 18, 30][j.fase];
+  return `<div class="card jardim"><div>${j.svg}</div><div><div class="eti">O jardim de vocês</div><h3>${nomes[j.fase]}</h3>
+    <p class="mini">Cresce com o que vocês fazem juntos: tarefas feitas, bilhetes no mural, presentes e práticas da semana.${prox ? ` Faltam ${prox - n} gestos para a próxima fase.` : ""}</p></div></div>`;
 }
 function ligarCab() { const p = $("#perf"); if (p) p.onclick = () => ir("perfil"); }
 
@@ -342,6 +372,7 @@ function telaHoje() {
       <div class="linha">${[user.uid, par()].filter(Boolean).map(u => `<span class="selo ${feitaPr[u] ? "on" : ""}">${feitaPr[u] ? "✓" : "○"} ${esc(u === user.uid ? "Você" : p)}</span>`).join("")}
       ${feitaPr[user.uid] ? "" : `<button class="bt mini-bt" id="fiz">Fizemos</button>`}</div>
       <p class="fonte">${fonte(pr.f)}</p></div>` : ""}
+    ${p ? cartaoJardim() : ""}
     ${lp.length ? `<div class="card"><div class="eti">Para cuidar de ${esc(p)}</div><p>${esc(p)} se sente mais cuidado(a) com <b>${lp.map(nomeLing).join(" e ")}</b>. ${esc(sugestaoPara(lp))}</p><button class="bt claro" id="irpres">Mandar um presente</button></div>` : ""}
     <div class="card"><div class="eti">Lembrete do dia</div><p>${esc(lemb.t)}</p><p class="fonte">${fonte(lemb.f)}</p></div>
     <div class="card"><div class="eti">Dica do dia</div><p>${esc(dica.t)}</p><p class="fonte">${fonte(dica.f)}</p></div>
@@ -354,12 +385,13 @@ function telaHoje() {
   ligarCab();
   const c = $("#copia"); if (c) c.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(`${location.origin}${location.pathname}?c=${cid}`); aviso("Link copiado."); };
   const ab = $("#abrir"); if (ab) ab.onclick = () => ir("presente", "recebidos");
-  const f = $("#fiz"); if (f) f.onclick = async () => { vibra(); try { await store.salvarComum(cid, "semana", { feita: { [user.uid]: Date.now() } }); } catch (e) { erroDb(e); } };
+  const f = $("#fiz"); if (f) f.onclick = async () => { vibra(); festa(f); try { await store.salvarComum(cid, "semana", { feita: { [user.uid]: Date.now() } }); } catch (e) { erroDb(e); } };
   const ip = $("#irpres"); if (ip) ip.onclick = () => ir("presente");
   const l = $("#lic"); if (l) l.onclick = () => ir("escola", lic.trilha.id, lic.licao.id);
   $("#tar").onclick = () => ir("adois");
   $("#madd").onclick = async () => {
     const t = $("#mtxt").value.trim(); if (!t) return;
+    festa($("#madd"));
     try { await store.salvarItem(cid, "mural", novoId(), { texto: t, de: user.uid, em: Date.now() }); $("#mtxt").value = ""; vibra(); } catch (e) { erroDb(e); }
   };
 }
@@ -400,7 +432,7 @@ function telaAdois() {
   </div>`;
   ligarCab();
   $$(".tarefa input[type=checkbox]").forEach(ch => ch.onchange = async () => {
-    const id = ch.closest(".tarefa").dataset.id; vibra();
+    const id = ch.closest(".tarefa").dataset.id; vibra(); if (ch.checked) festa(ch);
     try { await store.salvarItem(cid, "tarefas", id, ch.checked ? { feitoEm: Date.now(), feitoPor: user.uid } : { feitoEm: null, feitoPor: null }); } catch (e) { erroDb(e); }
   });
   $$(".tarefa select").forEach(sel => sel.onchange = async () => { try { await store.salvarItem(cid, "tarefas", sel.closest(".tarefa").dataset.id, { dono: sel.value }); } catch (e) { erroDb(e); } });
@@ -478,7 +510,7 @@ function telaMontar() {
     if (g.id === "musica") { link = ($("#lk").value || "").trim(); if (link && !/^https:\/\//i.test(link)) return aviso("O link precisa começar com https://"); }
     try {
       await store.salvarItem(cid, "presentes", novoId(), { tipo: g.id, texto, link, de: user.uid, para: par(), em: Date.now(), aberto: false, vale: !!g.vale, resgatado: false });
-      vibra(30); aviso(`Mandado para ${p}.`); ir("presente", null, null, true);
+      vibra(30); festa(); aviso(`Mandado para ${p}.`); ir("presente", null, null, true);
     } catch (e) { erroDb(e); }
   };
 }
@@ -497,7 +529,7 @@ function telaRecebidos() {
   ligarCab();
   $("#vt").onclick = () => history.back();
   $$(".embrulhado").forEach(b => b.onclick = async () => {
-    const id = b.closest(".recebido").dataset.id; vibra(40);
+    const id = b.closest(".recebido").dataset.id; vibra(40); festa(b);
     b.classList.add("abrindo");
     setTimeout(async () => { try { await store.salvarItem(cid, "presentes", id, { aberto: true, abertoEm: Date.now() }); } catch (e) { erroDb(e); } }, 450);
   });
