@@ -20,14 +20,14 @@
 
   const ARTE = {
     entrada: `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>${defs}</defs>
-      <circle cx="200" cy="96" r="92" fill="url(#g-sol)" class="a-respira"/>
-      <path d="M0 200c80-30 160-34 200-30s120 10 200 30v20H0z" fill="#e9c9b5"/>
-      <path d="M200 176V96" stroke="#7a4a3e" stroke-width="9" stroke-linecap="round"/>
-      <path d="M200 132l-26-22M200 120l30-26" stroke="#7a4a3e" stroke-width="6" stroke-linecap="round"/>
-      <g class="a-balanca"><circle cx="200" cy="74" r="46" fill="#7f9a7a" opacity=".85"/><circle cx="166" cy="96" r="30" fill="#8faa88"/><circle cx="236" cy="92" r="32" fill="#8faa88"/>
-      ${cor("", 186, 64, 1.1)}${cor("", 220, 84, .9, "#e8a99a")}${cor("", 168, 92, .8, "#e8a99a")}${cor("", 240, 58, .8)}</g>
-      ${[0, 1, 2, 3].map(i => `<g class="a-cai" style="animation-delay:${i * 1.7}s">${cor("", 150 + i * 34, 110, .7, i % 2 ? "#c0614a" : "#e8a99a")}</g>`).join("")}
-      ${par(200, 162, .95)}</svg>`,
+      <circle cx="200" cy="100" r="96" fill="url(#g-sol)" class="a-respira"/>
+      <ellipse cx="200" cy="206" rx="170" ry="26" fill="#ecd2c1"/>
+      <path d="M158 196V108" stroke="#7a4a3e" stroke-width="10" stroke-linecap="round"/>
+      <path d="M158 150l-24-20M158 134l26-24" stroke="#7a4a3e" stroke-width="6" stroke-linecap="round"/>
+      <g class="a-balanca"><circle cx="124" cy="104" r="30" fill="#8faa88"/><circle cx="194" cy="100" r="32" fill="#8faa88"/><circle cx="158" cy="80" r="44" fill="#7f9a7a"/>
+      ${cor("", 146, 70, 1.1)}${cor("", 182, 94, .9, "#e8a99a")}${cor("", 124, 100, .8, "#e8a99a")}${cor("", 196, 64, .8)}</g>
+      ${[0, 1, 2, 3].map(i => `<g class="a-cai" style="animation-delay:${i * 1.7}s">${cor("", 120 + i * 28, 122, .7, i % 2 ? "#c0614a" : "#e8a99a")}</g>`).join("")}
+      ${par(246, 166, .95)}${coracoesSobem(3, 232, 40, 128)}</svg>`,
 
     hoje: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
       <rect width="400" height="160" fill="url(#g-ceu)"/>
@@ -36,7 +36,7 @@
       <g class="a-nuvem"><ellipse cx="80" cy="40" rx="30" ry="9" fill="#fff" opacity=".8"/><ellipse cx="96" cy="34" rx="18" ry="9" fill="#fff" opacity=".8"/></g>
       <path d="M0 132c70-30 140-32 220-16s130 20 180 6v38H0z" fill="#e8bfa8"/>
       <path d="M0 146c90-20 190-20 260-8s100 10 140 4v18H0z" fill="#d9a58c"/>
-      ${par(130, 104, .9)}${coracoesSobem(3, 112, 50, 70)}</svg>`,
+      ${par(196, 96, 1.05)}${coracoesSobem(3, 178, 50, 62)}</svg>`,
 
     adois: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
       <rect width="400" height="160" fill="url(#g-salvia)"/>
@@ -110,10 +110,11 @@
     const fase = n >= 30 ? 5 : n >= 18 ? 4 : n >= 10 ? 3 : n >= 5 ? 2 : n >= 2 ? 1 : 0;
     const flores = [[-30, 74], [28, 66], [-8, 46], [40, 92], [-44, 98], [12, 30]].slice(0, Math.max(0, fase - 1) + (fase >= 4 ? 2 : 0));
     const altura = [8, 34, 58, 78, 92, 100][fase];
-    return { fase, svg: `<svg viewBox="-80 0 160 150" class="jardim-svg" aria-hidden="true">
+    const y0 = Math.max(0, 70 - altura);
+    return { fase, svg: `<svg viewBox="-80 ${y0} 160 ${150 - y0}" class="jardim-svg" aria-hidden="true">
       <ellipse cx="0" cy="136" rx="62" ry="8" fill="#e8d3c3"/>
       <g class="a-balanca">
-      ${fase === 0 ? `<ellipse cx="0" cy="128" rx="7" ry="5" fill="#a07a5a"/>` : `<path d="M0 130V${130 - altura}" stroke="#5f7a5a" stroke-width="4" stroke-linecap="round"/>`}
+      ${fase === 0 ? `<ellipse cx="0" cy="128" rx="7" ry="5" fill="#a07a5a"/><path d="M0 126c-2-8-10-12-16-10 2 8 10 12 16 10zM0 126c2-8 10-12 16-10-2 8-10 12-16 10z" fill="#8faa88"/>` : `<path d="M0 130V${130 - altura}" stroke="#5f7a5a" stroke-width="4" stroke-linecap="round"/>`}
       ${fase >= 1 ? `<path d="M0 ${130 - altura * .4}c-20-2-30-14-28-24 14 2 26 10 28 24z" fill="#7f9a7a"/><path d="M0 ${130 - altura * .55}c20-2 30-14 28-24-14 2-26 10-28 24z" fill="#8faa88"/>` : ""}
       ${fase >= 2 ? `<path d="M0 ${130 - altura * .75}c-18 0-26-12-24-20 12 0 22 8 24 20z" fill="#9db795"/><path d="M0 ${130 - altura * .85}c16-2 24-12 22-20-12 2-20 8-22 20z" fill="#7f9a7a"/>` : ""}
       ${flores.map(([x, y], i) => `<g class="a-surge" style="animation-delay:${i * .15}s"><path d="M0 ${130 - altura * .6}L${x} ${y}" stroke="#5f7a5a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="9" fill="${i % 2 ? "#e8a99a" : "#c0614a"}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#f2c46d"/></g>`).join("")}
