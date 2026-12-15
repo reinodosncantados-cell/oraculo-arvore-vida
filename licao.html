@@ -1985,7 +1985,7 @@ const SCN={
   props:[['win',22,30,13],['win',78,30,13],['lampin',8,66,5],['plant',93,68,5],['sofa',50,64,22],['cat',36,82,7]]},
  cachorros:{n:'Quintal dos cachorrinhos',e:'🐶',sky:'linear-gradient(#bfe0ff,#fff6e6 60%)',top:'#93cf6b',hi:'#ade07f',edge:'#a8743f',path:'#efd6a0',
   pal:{b:'#ffe3b0',r:'#e2574c',w:'#fff',d:'#8a5a33',a:'#ffd23f'},
-  props:[['fence',50,30,44],['doghouse',33,46,9],['swing',88,44,10],['ball',62,70,3.5],['pup',37,60,8,0],['pup',64,58,7,1],['pup',11,78,6,2],['pup',90,76,6,3],['flower',8,82,3,'#ffd23f'],['flower',94,90,3]]},
+  props:[['fence',50,30,44],['doghouse',33,46,9],['swing',88,44,10],['ball',62,70,3.5],['pup',37,60,8,0],['pup',64,58,7,1],['pup',18,74,6,2],['pup',85,72,6,3],['flower',8,82,3,'#ffd23f'],['flower',94,90,3]]},
  verde:{n:'Família da casa verde',e:'💚',sky:'linear-gradient(#bfe6ff,#f2fbe9 60%)',top:'#7fc35e',hi:'#98d277',edge:'#8a5a33',path:'#e6d4a6',
   pal:{b:'#e9f6dc',r:'#2e7d4f',w:'#fff',d:'#2e7d4f',a:'#6cc48a'},
   props:[['greenhouse',13,40,18],['tree',90,42,11,'#3f8a4a'],['veg',88,73,10],['person','pai',33,58,4],['person','mae',38,58,4],['person','kid',42,60,3],['person','kid2',63,60,3],['flower',34,74,3,'#ffd23f'],['flower',40,76,3],['bush',66,50,9]]}
@@ -2022,13 +2022,15 @@ const wPct=(y,s)=>s.room?y:20+y*.78;
 let WPOS={x:50,y:79},bT=0,walkT=0,walking=null;
 function bubbleShow(){const b=$('#hBubble');if(!b)return;b.classList.remove('off');clearTimeout(bT);bT=setTimeout(()=>b.classList.add('off'),6500)}
 function cena(){return SCN[S.cena]||SCN.fazenda}
-function renderWorld(){const s=cena();const W=$('#world');if(!W)return;W.style.setProperty('--wsky',s.sky);W.dataset.cena=S.cena||'fazenda';
+function wUnit(){const W=$('#world');if(!W)return;const r=W.getBoundingClientRect();if(r.width)W.style.setProperty('--u',(Math.min(r.width,r.height*1.15)/100).toFixed(2)+'px')}
+addEventListener('resize',wUnit);
+function renderWorld(){const s=cena();const W=$('#world');if(!W)return;wUnit();W.style.setProperty('--wsky',s.sky);W.dataset.cena=S.cena||'fazenda';
  let h='<div class="wsky">'+(s.room?'':'<i class="wcl" style="top:6%;left:8%"></i><i class="wcl" style="top:12%;left:60%;animation-delay:-30s"></i>')+'</div><div class="isl" style="'+(s.room?'left:0;right:0;top:0;bottom:0;filter:none':'')+'">'+islandSVG(s)+'</div>';
- s.props.forEach(p=>{const [x,y,w]=propPos(p);h+='<span class="wp" style="left:'+x+'%;top:'+wPct(y,s)+'%;width:'+w+'%;z-index:'+Math.round(wPct(y,s))+'">'+propSVG(p)+'</span>'});
+ s.props.forEach(p=>{const [x,y,w]=propPos(p);h+='<span class="wp" style="left:'+x+'%;top:'+wPct(y,s)+'%;width:calc(var(--u,1%) * '+w+');z-index:'+Math.round(wPct(y,s))+'">'+propSVG(p)+'</span>'});
  $('#wPaint').innerHTML=h;
- PLACES.forEach(([k,id,x,y,w,mx])=>{const b=$('#'+id);if(!b)return;b.style.left=x+'%';b.style.top=wPct(y,s)+'%';b.style.width='clamp(70px,'+w+'%,'+mx+'px)';b.style.zIndex=Math.round(wPct(y,s))+2;b.querySelector('.art').innerHTML=BLD[k](s.pal,!!s.room)});
+ PLACES.forEach(([k,id,x,y,w,mx])=>{const b=$('#'+id);if(!b)return;b.style.left=x+'%';b.style.top=wPct(y,s)+'%';b.style.width='clamp(70px,calc(var(--u,1%) * '+w+'),'+mx+'px)';b.style.zIndex=Math.round(wPct(y,s))+2;b.querySelector('.art').innerHTML=BLD[k](s.pal,!!s.room)});
  wPlace(WPOS.x,WPOS.y,0);bubbleShow();
- document.querySelectorAll('#sceneDock button').forEach(b=>b.classList.toggle('on',b.dataset.c===(S.cena||'fazenda')));
+ document.querySelectorAll('#sceneDock button').forEach(b=>{const on=b.dataset.c===(S.cena||'fazenda');b.classList.toggle('on',on);if(on){const d=$('#sceneDock');d.scrollLeft=Math.max(0,b.offsetLeft-d.clientWidth/2+b.offsetWidth/2)}});
 }
 function wPlace(x,y,ms){const w=$('#walker');if(!w)return;const s=cena();w.style.transitionDuration=(ms||0)+'ms';w.style.left=x+'%';w.style.bottom=(100-wPct(y,s))+'%';w.style.zIndex=Math.round(wPct(y,s))+3}
 function walkTo(x,y,cb){const W=$('#world'),wk=$('#walker');clearTimeout(walkT);
