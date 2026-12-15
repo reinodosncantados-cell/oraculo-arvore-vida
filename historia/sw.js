@@ -1,6 +1,6 @@
 /* História em Cenas: guarda o app para abrir sem internet (só no domínio próprio). */
-const V="cenas-12";
-const LISTA=["/historia-em-cenas","/historia/sapiens.js?v=2","/historia/sapiens-anim.js?v=2","/historia.html","/historia/cenas.js?v=2","/historia/anim.js?v=2","/historia/lugares.js?v=2","/historia/profundo.js?v=1","/historia/viagem.js?v=8","/historia/mundo.js?v=3","/historia/sapiens-profundo.js?v=1","/historia/cronicas.js?v=1","/historia/cronicas-anim.js?v=1","/cronicas-art/fundo.jpg?v=2","/historia/manifest.json","/historia/icone-192.png","/historia/icone-512.png"];
+const V="cenas-13";
+const LISTA=["/historia-em-cenas","/historia/sapiens.js?v=2","/historia/sapiens-anim.js?v=2","/historia.html","/historia/cenas.js?v=2","/historia/anim.js?v=2","/historia/lugares.js?v=2","/historia/profundo.js?v=1","/historia/viagem.js?v=9","/historia/mundo.js?v=3","/historia/sapiens-profundo.js?v=1","/historia/cronicas.js?v=1","/historia/cronicas-anim.js?v=1","/cronicas-art/fundo.jpg?v=2","/historia/manifest.json","/historia/icone-192.png","/historia/icone-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(LISTA.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="cenas-run").map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{

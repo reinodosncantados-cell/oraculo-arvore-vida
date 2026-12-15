@@ -109,6 +109,8 @@ function tecla(e){if(!V.on)return;if(e.key==="ArrowRight"||e.key===" "||e.key===
 function dica(t){const d=document.getElementById("vgDica");if(d){d.textContent=t;d.classList.toggle("on",!!t);}}
 
 function batidas(c){const pr=(window.PROF||{})[c.id],b=[{h:c.titulo,p:esc(c.mundo)}];
+  if(S.tr==="cro"){b.push({h:"A leitura de Sitchin",p:c.ideia.map(esc).join(" ")});
+    if(c.critica&&c.critica.length)b.push({h:"O que dizem os especialistas",p:c.critica.map(x=>`<p>${esc(x)}</p>`).join("")});return b;}
   b.push({h:pr&&pr.tese?pr.tese:c.ideia[0].replace(/\.\s.*$/,"."),p:c.ideia.map(esc).join(" ")});
   if(pr&&pr.arg&&pr.arg.length)b.push({h:"O argumento, passo a passo",p:"<ol>"+pr.arg.map(s=>`<li>${esc(s)}</li>`).join("")+"</ol>"});
   if(pr&&pr.obj)b.push({h:"A objeção mais forte",p:`<p>${esc(pr.obj)}</p>${pr.resp?`<p class="vg-resp"><b>Resposta.</b> ${esc(pr.resp)}</p>`:""}`});
