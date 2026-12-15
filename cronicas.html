@@ -121,15 +121,15 @@ function nVistas(f){return CENAS.filter(c=>P.vistas[c.id]&&(!f||f(c))).length;}
 /* Fundos pintados: um geral e um por era (cronicas-art/fundo.jpg, e1.jpg a e9.jpg). Se a imagem da era faltar, fica o geral. */
 const ARTE={atual:null,ok:{}};
 function fundo(nome){const el=$("arte");if(!el||ARTE.atual===nome)return;ARTE.atual=nome;
- const usa=n=>{if(ARTE.atual!==nome&&n!=="fundo")return;el.style.backgroundImage="url('/cronicas-art/"+n+".jpg?v=1')";el.classList.add("on");};
+ const usa=n=>{if(ARTE.atual!==nome&&n!=="fundo")return;el.style.backgroundImage="url('/cronicas-art/"+n+".jpg?v=2')";el.classList.add("on");};
  if(ARTE.ok[nome]===true){usa(nome);return;}
  if(ARTE.ok[nome]===false){if(nome!=="fundo")fundoGeral();return;}
  const im=new Image();im.onload=()=>{ARTE.ok[nome]=true;if(ARTE.atual===nome)usa(nome);};
  im.onerror=()=>{ARTE.ok[nome]=false;if(ARTE.atual===nome&&nome!=="fundo")fundoGeral();};
- im.src="/cronicas-art/"+nome+".jpg?v=1";}
-function fundoGeral(){const el=$("arte");if(ARTE.ok.fundo===true){el.style.backgroundImage="url('/cronicas-art/fundo.jpg?v=1')";el.classList.add("on");return;}
+ im.src="/cronicas-art/"+nome+".jpg?v=2";}
+function fundoGeral(){const el=$("arte");if(ARTE.ok.fundo===true){el.style.backgroundImage="url('/cronicas-art/fundo.jpg?v=2')";el.classList.add("on");return;}
  if(ARTE.ok.fundo===false){el.classList.remove("on");return;}
- const im=new Image();im.onload=()=>{ARTE.ok.fundo=true;if(ARTE.atual==="fundo"||ARTE.ok[ARTE.atual]===false)fundoGeral();};im.onerror=()=>{ARTE.ok.fundo=false;el.classList.remove("on");};im.src="/cronicas-art/fundo.jpg?v=1";}
+ const im=new Image();im.onload=()=>{ARTE.ok.fundo=true;if(ARTE.atual==="fundo"||ARTE.ok[ARTE.atual]===false)fundoGeral();};im.onerror=()=>{ARTE.ok.fundo=false;el.classList.remove("on");};im.src="/cronicas-art/fundo.jpg?v=2";}
 function render(){
   PALCO.para();parar();
   const t=S.tela;
