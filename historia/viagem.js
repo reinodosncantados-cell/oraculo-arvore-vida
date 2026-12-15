@@ -29,7 +29,7 @@ window.miniMapa=function(el,id,lista){precisaMundo(err=>{if(err||!el.isConnected
    <path d="${MUNDO}" fill="#2b2445" stroke="#d9b45a" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/>
    ${viz.map(o=>`<circle cx="${X(o.p[1])}" cy="${Y(o.p[2])}" r="${3*k}" fill="#c3b490" opacity=".55"/><text x="${X(o.p[1])+5*k}" y="${Y(o.p[2])+4*k}" font-size="${10*k}" fill="#c3b490" opacity=".75" font-family="EB Garamond,serif" style="paint-order:stroke" stroke="#0a0f1e" stroke-width="${3*k}">${o.c.curto||o.c.quem.split(" ")[0]}</text>`).join("")}
    ${pts.length>1?`<path d="M${pts.map(p=>p[0]+" "+p[1]).join("L")}" fill="none" stroke="var(--era)" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`:""}
-   ${pts.map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${5*k}" fill="var(--era)" stroke="#0a0f1e" stroke-width="${1.5*k}"/><text x="${p[0]+7*k}" y="${p[1]-6*k}" font-size="${13*k}" fill="#f6ecd6" font-family="EB Garamond,serif" style="paint-order:stroke" stroke="#0a0f1e" stroke-width="${3.5*k}">${p[2]}</text>`).join("")}
+   ${pts.map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${5*k}" fill="var(--era)" stroke="#0a0f1e" stroke-width="${1.5*k}"/>${(()=>{const f=p[0]+7*k+(p[2].length*.5+1)*13*k>vb[0]+w-4*k;return `<text x="${f?p[0]-7*k:p[0]+7*k}" y="${f?p[1]+15*k:p[1]-6*k}" text-anchor="${f?"end":"start"}" font-size="${13*k}"`;})()} fill="#f6ecd6" font-family="EB Garamond,serif" style="paint-order:stroke" stroke="#0a0f1e" stroke-width="${3.5*k}">${p[2]}</text>`).join("")}
    ${L.caixa?`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="${16*k}" fill="#f6ecd6" font-family="Cinzel,serif" style="paint-order:stroke" stroke="#0a0f1e" stroke-width="${4*k}">${L.rot||""}</text>`:""}
   </svg>`;});};
 
