@@ -176,12 +176,15 @@ svg [class^="a-"],svg [class*=" a-"]{transform-box:fill-box;transform-origin:cen
 .anima .tela>:nth-child(2){animation-delay:.05s}.anima .tela>:nth-child(3){animation-delay:.1s}.anima .tela>:nth-child(4){animation-delay:.15s}.anima .tela>:nth-child(5){animation-delay:.2s}.anima .tela>:nth-child(n+6){animation-delay:.25s}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}
 @media (min-width:900px){.heroi svg{height:190px}}
+.rodape{max-width:640px;margin:4px auto 0;padding:6px 20px 18px;text-align:center;font-size:12.5px;color:var(--tinta);opacity:.6}
+.rodape a{color:inherit}
 @media (min-width:900px){body{font-size:17px}.tela{padding:20px 24px 30px}#nav button{max-width:110px;font-size:.78rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-tela="carregando">
 <div id="app"></div>
+<footer class="rodape">Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></footer>
 <nav id="nav" hidden></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/casal/dados.js?v=3"></script>
