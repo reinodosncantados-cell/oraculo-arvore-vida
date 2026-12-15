@@ -144,6 +144,7 @@ input[type=range]{width:100%;accent-color:var(--terra)}
 .heroi svg{display:block;width:100%;height:150px}
 .heroi p{position:absolute;left:12px;top:10px;margin:0;padding:4px 12px;border-radius:999px;background:rgba(255,250,245,.88);font-family:Fraunces,Georgia,serif;font-size:.95rem;color:var(--tinta);backdrop-filter:blur(4px)}
 .h-apimentar p{background:rgba(58,43,43,.65);color:#ffe6c8}
+.h-adois p,.h-escola p{top:auto;bottom:10px}
 .tela>.heroi{margin:0 0 14px}
 .logo.cena svg{width:min(360px,92vw);height:auto;filter:none}
 .jardim{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;background:linear-gradient(160deg,#f6faf3,#fffaf5)}
@@ -169,7 +170,7 @@ svg [class^="a-"],svg [class*=" a-"]{transform-box:fill-box;transform-origin:cen
 .a-caneta{animation:a-caneta 5s ease-in-out infinite}@keyframes a-caneta{0%{transform:translate(-50px,-30px)}60%{transform:translate(0,0)}85%{transform:translate(0,0)}100%{transform:translate(-50px,-30px)}}
 .a-pulsa{animation:a-pulsa 1.8s ease-in-out infinite}@keyframes a-pulsa{20%{transform:scale(1.12)}40%{transform:scale(1)}}
 .a-surge{animation:a-surge .7s ease-out both}@keyframes a-surge{from{transform:scale(0);opacity:0}}
-.festa{position:fixed;z-index:50;pointer-events:none;font-size:20px;animation:festa 1.5s ease-out both}
+.festa{position:fixed;z-index:50;pointer-events:none;font-size:26px;animation:festa 1.5s ease-out both}
 @keyframes festa{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(25deg);opacity:0}}
 .anima .tela>.card,.anima .tela>button.card,.anima .heroi{animation:entra .45s ease-out both}
 .anima .tela>:nth-child(2){animation-delay:.05s}.anima .tela>:nth-child(3){animation-delay:.1s}.anima .tela>:nth-child(4){animation-delay:.15s}.anima .tela>:nth-child(5){animation-delay:.2s}.anima .tela>:nth-child(n+6){animation-delay:.25s}
