@@ -783,7 +783,7 @@ function telaPerfil() {
     <div class="card"><div class="eti">Casal</div><p>${p ? `Conectado com <b>${esc(p)}</b>.` : `Esperando o seu par. Código: <b class="codigo">${esc(cid)}</b>`}</p></div>
     <div class="card"><div class="eti">Formas de carinho</div><p>Você: <b>${minhasLing().map(nomeLing).join(" e ") || "não escolhido"}</b>${p ? `<br>${esc(p)}: <b>${lingPar().map(nomeLing).join(" e ") || "não escolhido"}</b>` : ""}</p><button class="bt claro" id="pl">Refazer o teste ou mudar</button></div>
     <div class="card"><div class="eti">Onde ficam os dados</div>
-      <p>${store.demo ? "No modo de demonstração, tudo fica só neste navegador." : "No Firebase (Google), no mesmo projeto do Círculo da Floresta, com regras que só deixam cada pessoa ler a própria parte privada."}</p>
+      <p>${store.demo ? "No modo de demonstração, tudo fica só neste navegador." : "No Firebase (Google), num projeto só do Diário, com regras que só deixam cada pessoa ler a própria parte privada."}</p>
       <p><b>Só seu:</b> diário, suas respostas completas do jogo, a conversa com o Guia (esta fica só neste aparelho) e o que você leu na Escola.</p>
       <p><b>Do casal:</b> nomes, check-list, mural, presentes, prática da semana, formas de carinho, contagem de temas por semana (sem texto e sem autor) e os itens marcados com sim ou talvez no jogo.</p>
       <p><b>Guia:</b> quando você manda uma mensagem, ela e seus três relatos mais recentes vão para o Gemini (Google) para gerar a resposta.</p></div>
