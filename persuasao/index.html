@@ -126,7 +126,7 @@ footer{max-width:1080px;margin:auto;padding:0 16px 40px;color:var(--soft);font-s
 <script>
 const AREAS={trab:["Trabalho e vendas","clientes, propostas, colegas"],lid:["Liderança e equipe","delegar, dar retorno, alinhar"],neg:["Negociação e clientes","acordos, objeções, conflitos de interesse"],fam:["Família e relação a dois","casa, filhos, parceria"],soc:["Amizades e vida social","conhecer gente, convidar, manter laços"]};
 const FORCAS={escutar:["Escutar","as pessoas se abrem comigo"],explicar:["Explicar com clareza","organizo ideias para os outros"],dados:["Argumentar com dados","gosto de prova e de número"],historias:["Contar histórias","prendo a atenção narrando"],humor:["Deixar o clima leve","faço rir, desarmo tensão"],calma:["Manter a calma","não me altero fácil"]};
-const DIFS={pedir:["Pedir o que eu quero","fico sem jeito de pedir"],objecao:["Lidar com objeções","travo quando ouço não"],conflito:["Conversas difíceis","evito ou me exalto"],primeira:["Primeira impressão","demoro a criar conexão"],grupo:["Falar para grupos","perco a força diante de muitos"],ouvido:["Ser levado a sério","sinto que não me ouvem"]};
+const DIFS={pedir:["Pedir o que eu quero","fico sem jeito de pedir"],objecao:["Lidar com objeções","travo quando ouço não"],conflito:["Conversas difíceis","evito ou me exalto"],primeira:["Primeira impressão","demoro a criar conexão"],grupo:["Falar para grupos","perco a força diante de muitos"],ouvido:["Ter peso na conversa","sinto que não me ouvem"]};
 const SABE={carnegie:"Carnegie",cialdini:"Cialdini",pnl:"PNL",hipnose:"Hipnose"};
 const FORCA_LICAO={escutar:"espelho",explicar:"retorica",dados:"moldura",historias:"historia",humor:"afinidade",calma:"rotular"};
 const DIF_LICOES={pedir:["porque","livre","cnv","consistencia"],objecao:["espelho","calibradas","acompanhar","rotular"],conflito:["rotular","cnv","profunda","pico"],primeira:["interesse","nome","afinidade","pico"],grupo:["retorica","historia","prova","rotas"],ouvido:["motivacional","acompanhar","rotas","retorica"]};
@@ -462,7 +462,7 @@ function vPasso(n){
 <p class="muted small" style="margin-top:14px">Você é livre para pular esta e todas as outras perguntas. O que você responder fica só neste aparelho.</p></div>`;
     const go=()=>{S.nome=$("nm").value.trim().slice(0,30);save();location.hash="passo-2"};
     $("ok").onclick=go;$("nm").onkeydown=e=>{if(e.key==="Enter")go()};$("pula").onclick=()=>{S.nome="";save();location.hash="passo-2"};$("nm").focus();return}
-  const cfg={2:["area",AREAS,`${S.nome?nm()+", em":"Em"} que parte da vida você mais quer ser ouvido?`,"Os exemplos de cada lição vão sair daí.","passo-3"],
+  const cfg={2:["area",AREAS,`${S.nome?nm()+", em":"Em"} que parte da vida você mais quer ter voz?`,"Os exemplos de cada lição vão sair daí.","passo-3"],
     3:["forca",FORCAS,"O que você já faz bem numa conversa?","O caminho começa por aí.","passo-4"],
     4:["dif",DIFS,"E o que mais custa para você?","As lições que tratam disso sobem no seu caminho.","passo-5"]}[n];
   if(cfg){if(n===2&&S.nome)mark("nome");if(n===3)mark("forca");
@@ -559,7 +559,7 @@ function pico(id,nx){
   const n=feitas(),l=LB[id];
   const o=document.createElement("div");o.className="overlay";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Lição concluída");
   o.innerHTML=`<div class="peak"><svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${Array.from({length:12},(_,i)=>`<rect x="57" y="6" width="6" height="${i%2?18:28}" rx="3" fill="#fff" transform="rotate(${i*30} 60 60)"/>`).join("")}<circle cx="60" cy="60" r="22" fill="#fff"/><path d="M49 60l8 8 15-16" stroke="var(--red)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h2>${S.nome?nm()+", mais":"Mais"} uma no caminho</h2><p>${n===L.length?"Você concluiu as 26 lições.":`Já são ${n} de ${L.length}.`} A frase que vale guardar desta: ${esc(l.p.split(", porque")[0])}.</p>
+<h2>${S.nome?nm()+", mais":"Mais"} uma no caminho</h2><p>${n===L.length?"Você concluiu as 26 lições.":`${n===1?"Já é":"Já são"} ${n} de ${L.length}.`} A frase que vale guardar desta: ${esc(l.p.split(", porque")[0])}.</p>
 <div>${nx&&!S.feitas[nx]?`<a class="btn" href="#l-${nx}" id="pnx">Próxima: ${esc(LB[nx].t)}</a>`:""}<a class="btn ghost" href="#caminho" id="pcm">Voltar ao caminho</a></div></div>`;
   document.body.appendChild(o);const close=()=>o.remove();
   o.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));o.onclick=e=>{if(e.target===o)close()};
@@ -658,5 +658,4 @@ function render(){
 }
 addEventListener("hashchange",render);render();
 }
-</script>
-</body></html>
+</script></body></html>
