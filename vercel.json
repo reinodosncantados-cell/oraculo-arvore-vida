@@ -158,6 +158,17 @@
       ],
       "destination": "/licao.html",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "atlas-dos-mundos.vercel.app"
+        }
+      ],
+      "destination": "/atlas-dos-mundos",
+      "permanent": false
     }
   ],
   "headers": [
@@ -213,6 +224,14 @@
     {
       "source": "/historia-em-cenas/",
       "destination": "/historia.html"
+    },
+    {
+      "source": "/atlas-dos-mundos",
+      "destination": "/atlas.html"
+    },
+    {
+      "source": "/atlas-dos-mundos/",
+      "destination": "/atlas.html"
     }
   ]
 }
