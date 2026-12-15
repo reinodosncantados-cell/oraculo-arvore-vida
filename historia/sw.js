@@ -1,10 +1,10 @@
-/* Filosofia em Cenas: guarda o app para abrir sem internet (só no domínio próprio). */
-const V="cenas-1";
-const LISTA=["/filosofia-em-cenas","/historia.html","/historia/cenas.js?v=2","/historia/anim.js?v=2","/historia/manifest.json","/historia/icone-192.png","/historia/icone-512.png"];
+/* História em Cenas: guarda o app para abrir sem internet (só no domínio próprio). */
+const V="cenas-2";
+const LISTA=["/historia-em-cenas","/historia/sapiens.js?v=1","/historia/sapiens-anim.js?v=1","/historia.html","/historia/cenas.js?v=2","/historia/anim.js?v=2","/historia/manifest.json","/historia/icone-192.png","/historia/icone-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(LISTA.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="cenas-run").map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
   const req=e.request;if(req.method!=="GET"||new URL(req.url).origin!==location.origin||req.url.includes("/api/")||req.url.includes("/_vercel/"))return;
-  if(req.mode==="navigate"){e.respondWith(fetch(req).catch(async()=>(await caches.match("/filosofia-em-cenas"))||(await caches.match("/historia.html"))||Response.error()));return;}
+  if(req.mode==="navigate"){e.respondWith(fetch(req).catch(async()=>(await caches.match("/historia-em-cenas"))||(await caches.match("/historia.html"))||Response.error()));return;}
   e.respondWith((async()=>{const hit=await caches.match(req);const rede=fetch(req).then(async r=>{if(r&&r.ok){const c=await caches.open("cenas-run");c.put(req,r.clone());}return r;}).catch(()=>null);return hit||(await rede)||Response.error();})());
 });

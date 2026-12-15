@@ -112,7 +112,18 @@
           "value": "filosofia-em-cenas.vercel.app"
         }
       ],
-      "destination": "/filosofia-em-cenas",
+      "destination": "/historia-em-cenas",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "historia-em-cenas.vercel.app"
+        }
+      ],
+      "destination": "/historia-em-cenas",
       "permanent": false
     },
     {
@@ -183,6 +194,14 @@
     {
       "source": "/diario-do-casal",
       "destination": "/casal.html"
+    },
+    {
+      "source": "/historia-em-cenas",
+      "destination": "/historia.html"
+    },
+    {
+      "source": "/historia-em-cenas/",
+      "destination": "/historia.html"
     }
   ]
 }
