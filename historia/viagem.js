@@ -68,7 +68,7 @@ function monta(){
     <button class="vg-abre" id="vgAbre">cena ↗</button></div></div>`;
   document.body.appendChild(ov);document.body.style.overflow="hidden";
   const svg=ov.querySelector("#vgM");
-  svg.appendChild(el("rect",{x:-200,y:-100,width:400,height:200,fill:"#060913"}));
+  svg.appendChild(el("rect",{x:-3000,y:-2000,width:6000,height:4000,fill:"#060913"}));
   svg.appendChild(el("path",{d:grat(),stroke:"#8fa8d0","stroke-opacity":".07",fill:"none","vector-effect":"non-scaling-stroke"}));
   svg.appendChild(el("path",{d:MUNDO,fill:"#000","fill-opacity":".35",stroke:"#000","stroke-opacity":".5","stroke-width":"7","vector-effect":"non-scaling-stroke"}));
   svg.appendChild(el("path",{d:MUNDO,fill:"#2b2445",stroke:"#d9b45a","stroke-opacity":".55","stroke-width":"1","vector-effect":"non-scaling-stroke"}));
