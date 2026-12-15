@@ -171,8 +171,8 @@ svg [class^="a-"],svg [class*=" a-"]{transform-box:fill-box;transform-origin:cen
 .a-surge{animation:a-surge .7s ease-out both}@keyframes a-surge{from{transform:scale(0);opacity:0}}
 .festa{position:fixed;z-index:50;pointer-events:none;font-size:20px;animation:festa 1.5s ease-out both}
 @keyframes festa{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(25deg);opacity:0}}
-.tela>.card,.tela>.heroi,.tela>button.card{animation:entra .45s ease-out both}
-.tela>:nth-child(2){animation-delay:.05s}.tela>:nth-child(3){animation-delay:.1s}.tela>:nth-child(4){animation-delay:.15s}.tela>:nth-child(5){animation-delay:.2s}.tela>:nth-child(n+6){animation-delay:.25s}
+.anima .tela>.card,.anima .tela>button.card,.anima .heroi{animation:entra .45s ease-out both}
+.anima .tela>:nth-child(2){animation-delay:.05s}.anima .tela>:nth-child(3){animation-delay:.1s}.anima .tela>:nth-child(4){animation-delay:.15s}.anima .tela>:nth-child(5){animation-delay:.2s}.anima .tela>:nth-child(n+6){animation-delay:.25s}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}
 @media (min-width:900px){.heroi svg{height:190px}}
 @media (min-width:900px){body{font-size:17px}.tela{padding:20px 24px 30px}#nav button{max-width:110px;font-size:.78rem}}
@@ -185,6 +185,6 @@ svg [class^="a-"],svg [class*=" a-"]{transform-box:fill-box;transform-origin:cen
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/casal/dados.js?v=3"></script>
 <script src="/casal/arte.js?v=2"></script>
-<script type="module" src="/casal/app.js?v=3"></script>
+<script type="module" src="/casal/app.js?v=4"></script>
 </body>
 </html>

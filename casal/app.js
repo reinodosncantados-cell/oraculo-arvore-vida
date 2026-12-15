@@ -346,7 +346,7 @@ function cartaoJardim() {
   const nomes = ["Uma semente", "O broto", "As primeiras folhas", "A primeira flor", "Um canteiro", "Um jardim florido"];
   const prox = [2, 5, 10, 18, 30][j.fase];
   return `<div class="card jardim"><div>${j.svg}</div><div><div class="eti">O jardim de vocês</div><h3>${nomes[j.fase]}</h3>
-    <p class="mini">Cresce com o que vocês fazem juntos: tarefas feitas, bilhetes no mural, presentes e práticas da semana.${prox ? ` Faltam ${prox - n} gestos para a próxima fase.` : ""}</p></div></div>`;
+    <p class="mini">Cresce com o que vocês fazem juntos: tarefas feitas, bilhetes no mural, presentes e práticas da semana.${prox ? ` ${prox - n === 1 ? "Falta 1 gesto" : `Faltam ${prox - n} gestos`} para a próxima fase.` : ""}</p></div></div>`;
 }
 function ligarCab() { const p = $("#perf"); if (p) p.onclick = () => ir("perfil"); }
 
@@ -806,6 +806,7 @@ function telaPerfil() {
 
 // ---------- render ----------
 function render() {
+  if (_topo) { document.body.classList.add("anima"); clearTimeout(render.t); render.t = setTimeout(() => document.body.classList.remove("anima"), 900); }
   desenhar(); topo();
 }
 function desenhar() {
