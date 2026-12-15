@@ -89,6 +89,53 @@
   .solo .arte{display:none}
   .solo .cosmos{background:radial-gradient(1000px 600px at 50% -10%,#2b2346 0%,transparent 60%),radial-gradient(900px 560px at 10% 110%,#16283a 0%,transparent 55%),linear-gradient(180deg,#0b0a1c,#0e1224)}
   .marca{font-family:Cinzel,serif;color:var(--ouro-claro);letter-spacing:2px;font-size:14px}
+  /* viagem pelo mapa */
+  #vg{position:fixed;inset:0;z-index:60;background:#080c19;color:var(--perg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .vg-mapa{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .vg-sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(5,6,14,.96) 0%,rgba(5,6,14,.82) 30%,rgba(5,6,14,.25) 55%,rgba(5,6,14,0) 66%),linear-gradient(to bottom,rgba(5,6,14,.6),rgba(5,6,14,0) 18%)}
+  .vg-relogio{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:18px;right:70px;pointer-events:none}
+  .vg-ano{font-family:'Cinzel',serif;font-size:clamp(24px,7vw,40px);color:var(--ouro-claro);line-height:1.05;text-shadow:0 0 18px rgba(0,0,0,.8);transition:opacity .35s,filter .35s}
+  .vg-ano.troca{opacity:0;filter:blur(6px)}
+  .vg-loc{margin-top:8px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--perg-f);transition:opacity .5s;text-shadow:0 0 10px #000}
+  .vg-loc::before{content:"";display:block;width:18px;height:1px;background:var(--era);margin-bottom:7px}
+  .vg-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;width:44px;height:44px;border:0;background:none;color:var(--perg);font-size:20px;opacity:.7;cursor:pointer}
+  .vg-rosto{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);right:14px;width:68px;height:68px;border-radius:50%;object-fit:cover;border:1.5px solid var(--era);box-shadow:0 0 20px rgba(0,0,0,.7)}
+  .vg-cap{position:absolute;left:0;right:0;bottom:0;padding:0 18px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:8px}
+  .vg-h{font-size:clamp(22px,5.6vw,34px);line-height:1.15;color:#f6ecd6;max-width:22em;min-height:1.15em;text-shadow:0 1px 18px rgba(0,0,0,.7)}
+  .vg-h .w{display:inline-block;white-space:pre;opacity:0;transform:translateY(.3em);filter:blur(5px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1),filter .7s}
+  .vg-h .w.on{opacity:1;transform:none;filter:none}
+  .vg-h.sai .w{opacity:0!important;transition-duration:.35s!important;transition-delay:0s!important}
+  .vg-p{font-size:17px;line-height:1.48;max-width:36em;max-height:34vh;overflow-y:auto;opacity:0;transition:opacity .8s;color:#ece0c8;text-shadow:0 0 12px #000;touch-action:pan-y}
+  .vg-p.on{opacity:.95}
+  .vg-p ol{padding-left:22px}.vg-p li+li{margin-top:5px}.vg-p p+p{margin-top:8px}.vg-resp b{color:var(--ouro-claro);font-weight:400;font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px}
+  .vg-mais{display:flex;gap:12px;align-items:center;min-height:14px}
+  .vg-pips{display:flex;gap:6px}.vg-pips i{width:5px;height:5px;border-radius:50%;background:#ece0c8;opacity:.3}.vg-pips i.on{opacity:1;background:var(--era)}
+  .vg-dica{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);opacity:0;transition:opacity .8s}.vg-dica.on{opacity:1}
+  .vg-nav{display:flex;align-items:center;gap:8px;height:44px}
+  .vg-b{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(217,180,90,.4);background:rgba(10,8,28,.6);color:var(--ouro-claro);font-size:16px;cursor:pointer}
+  .vg-b:disabled{opacity:.25}.vg-b.on{background:var(--ouro);color:#1a1230}
+  .vg-tl{position:relative;flex:1;height:40px;cursor:pointer;touch-action:none;outline:none}
+  .vg-tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(236,224,200,.2)}
+  .vg-era{position:absolute;top:calc(50% + 6px);height:2px;opacity:.65;border-radius:1px}
+  .vg-tk{position:absolute;top:calc(50% - 6px);width:1.5px;height:12px;margin-left:-.75px;opacity:.3;pointer-events:none}
+  .vg-tk.feito{opacity:.85}
+  .vg-cur{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2px solid #080c19;box-shadow:0 0 0 1px var(--ouro-claro),0 0 14px var(--ouro);transition:left .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .vg-n{font-size:13px;color:var(--perg-f);min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+  .vg-abre{height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(217,180,90,.55);background:rgba(10,8,28,.6);color:var(--ouro-claro);font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+  .vg-rot{paint-order:stroke;stroke:#080c19;stroke-linejoin:round;opacity:0;animation:vgrot .9s ease forwards}
+  @keyframes vgrot{to{opacity:1}}
+  .vg-rotap{stroke-dasharray:1200;stroke-dashoffset:1200;animation:vgrota 2.4s .6s ease forwards}
+  @keyframes vgrota{to{stroke-dashoffset:0}}
+  @media (min-width:900px){.vg-cap{padding-left:44px;padding-right:44px}.vg-relogio{left:44px;top:30px}.vg-p{max-height:30vh}}
+  @media (max-width:520px){.vg-abre{padding:0 9px}.vg-n{display:none}}
+  @media (prefers-reduced-motion:reduce){.vg-h .w{transition-duration:.01s}.vg-rotap{animation-duration:.01s}}
+  /* aprofundamento na página da cena */
+  .mini{margin:10px -6px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(217,180,90,.3);background:#0a0f1e;min-height:60px}
+  ol.passos{margin:6px 0 0;padding-left:24px}ol.passos li{line-height:1.5}ol.passos li+li{margin-top:6px}ol.passos li:last-child{color:var(--ouro-claro)}
+  .debate{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid rgba(240,154,138,.35);background:rgba(240,154,138,.05)}
+  .debate.r{border-color:rgba(143,212,154,.35);background:rgba(143,212,154,.05)}
+  .debate b{font-family:'Cinzel',serif;font-weight:400;font-size:13px;letter-spacing:1.2px;color:var(--ouro-claro);display:block;margin-bottom:4px}
+  ul.ler{margin-top:6px;padding-left:20px}ul.ler li{line-height:1.45}ul.ler li+li{margin-top:4px}
   @media (min-width:900px){.wrap{max-width:820px}.palco{margin:12px auto 0;max-width:620px}}
 </style>
 <script>
@@ -113,7 +160,10 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
  document.querySelector("footer").innerHTML='Texto e animações originais. As trilhas seguem, como roteiro, a <i>History of Western Philosophy</i> de Bertrand Russell (1945) e <i>Sapiens</i> de Yuval Noah Harari (2011), que não são reproduzidos aqui.<br>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>';}</script>
 <script src="/historia/cenas.js?v=2"></script>
 <script src="/historia/anim.js?v=2"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=2"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script>');</script>
+<script src="/historia/lugares.js?v=1"></script>
+<script src="/historia/profundo.js?v=1"></script>
+<script src="/historia/viagem.js?v=1"></script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=2"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -147,9 +197,10 @@ function ultDe(){const u=(P.ultT||{})[S.tr]||(S.tr==="filo"?P.ult:null);return u
 function nVistas(f){return CENAS.filter(c=>P.vistas[c.id]&&(!f||f(c))).length;}
 
 function render(){
-  PALCO.para();parar();
+  PALCO.para();parar();if(window.VGfecha)VGfecha();
   const t=S.tela;
-  if(t==="cena"&&S.c&&IDX[S.c]!=null)cena(S.c);
+  if(t==="viagem"&&window.viagem)viagem();
+  else if(t==="cena"&&S.c&&IDX[S.c]!=null)cena(S.c);
   else if(t==="era"&&S.era&&ERA[S.era])era(S.era);
   else if(t==="linha")linha();
   else if(t==="sobre")sobre();
@@ -181,6 +232,7 @@ function inicio(){
     <div class="prog">${n} de ${CENAS.length} cenas vistas</div>
     <div class="botoes">
       <button class="btn ouro" id="bCont">${n?"Continuar":"Começar"}: ${esc(curto(CENAS[IDX[cont]]))}</button>
+      <button class="btn ouro" id="bViagem">Viagem pelo mapa</button>
       <button class="btn" id="bLinha">Linha do tempo</button>
       <button class="btn" id="bSobre">${esc(T.bSobre)}</button>
     </div>
@@ -192,6 +244,7 @@ function inicio(){
   if($("vv"))$("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"portal"}));
   $("bCont").onclick=()=>ir({tela:"cena",c:cont});
   $("bLinha").onclick=()=>ir({tela:"linha"});
+  $("bViagem").onclick=()=>ir({tela:"viagem",c:cont});
   $("bSobre").onclick=()=>ir({tela:"sobre"});
   document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>ir({tela:"era",era:b.dataset.e}));
 }
@@ -229,7 +282,7 @@ function cena(id){
   const i=IDX[id],c=CENAS[i],e=ERA[c.era],ant=CENAS[i-1],prox=CENAS[i+1];
   S.tela="cena";S.c=id;P.vistas[id]=1;if(S.tr==="filo")P.ult=id;P.ultT=P.ultT||{};P.ultT[S.tr]=id;grava();
   document.documentElement.style.setProperty("--era",e.cor);
-  const certa=P.certas[id];
+  const certa=P.certas[id],pr=(window.PROF||{})[id];
   $("app").innerHTML=`<button class="voltar" id="vv">← ${esc(e.nome)}</button>
   <div class="painel">
     <span class="tag">${i+1} de ${CENAS.length} · ${esc(e.nome)}</span>
@@ -239,12 +292,17 @@ function cena(id){
     <div class="palco" style="clear:both"><svg id="palco" viewBox="0 0 360 220" role="img" aria-label="${esc(c.titulo)}"></svg><div class="legenda" id="leg"></div></div>
     <div class="ctrl"><button class="btn" id="bRep">↻ repetir</button><button class="btn" id="bOuvir">▶ ouvir</button></div>
   </div>
-  <div class="painel"><div class="rotulo">O mundo ao redor</div><p>${esc(c.mundo)}</p></div>
+  <div class="painel"><div class="rotulo">O mundo ao redor</div><p>${esc(c.mundo)}</p>
+    <div class="mini" id="mini"></div>
+    <div class="botoes"><button class="btn" id="bVg">Ver na viagem pelo mapa</button></div></div>
   <div class="painel"><div class="rotulo">A ideia</div>${c.ideia.map(p=>`<p>${esc(p)}</p>`).join("")}
     <blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote>
     ${c.olhar?`<h3>Outro olhar</h3><p>${esc(c.olhar)}</p>`:""}
     <p class="nota">${c.russell?`No livro de ${T.livro}: ${esc(c.russell)}.`:esc(T.alem)}</p>
   </div>
+  ${pr&&pr.arg?`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`:""}
+  ${pr&&pr.obj?`<div class="painel"><div class="rotulo">Debate</div><div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}</div>`:""}
+  ${pr&&pr.ler&&pr.ler.length?`<div class="painel"><div class="rotulo">Para ir além</div><ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
   <div class="painel"><div class="rotulo">Para pensar</div><p>${esc(c.pensar.q)}</p>
     <div class="ops" id="ops">${c.pensar.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join("")}</div>
     <p class="nota" id="exp" style="display:none"></p>
@@ -259,6 +317,8 @@ function cena(id){
   <div class="nav"><button class="btn" id="bAnt" ${ant?"":"disabled"}>← ${ant?esc(curto(ant)):""}</button><button class="btn ouro" id="bProx" ${prox?"":"disabled"}>${prox?esc(curto(prox)):"fim"} →</button></div>`;
   $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"era",era:c.era}));
   PALCO.monta($("palco"),id);legendas(c);
+  if(window.miniMapa)miniMapa($("mini"),id,CENAS);
+  $("bVg").onclick=()=>ir({tela:"viagem",c:id});
   $("bRep").onclick=()=>{PALCO.monta($("palco"),id);legendas(c);};
   $("bOuvir").onclick=function(){ouvir(c,this);};
   const mostraResp=k=>{document.querySelectorAll("#ops .op").forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===c.pensar.c)b.classList.add("certa");else if(kk===k)b.classList.add("errada");});
@@ -287,7 +347,8 @@ async function pergunta(c){
   const prompt=`Você é ${T.tutor}. Responda de forma clara e rigorosa, em até 180 palavras, sem travessão. ${T.refs}; se não tiver certeza da referência, escreva [conferir]. Não cite Lenio Streck. Não invente citações literais.
 Cena: "${c.titulo}", ${c.quem} (${c.quando}).
 Resumo da cena: ${c.ideia.join(" ")}
-Trecho mostrado: "${c.trecho.t}" (${c.trecho.ref}).
+Trecho mostrado: "${c.trecho.t}" (${c.trecho.ref}).${(window.PROF||{})[c.id]&&PROF[c.id].arg?`
+Argumento resumido no app: ${PROF[c.id].arg.join(" ")}`:""}
 Pergunta do leitor: ${q}`;
   try{
     let r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
