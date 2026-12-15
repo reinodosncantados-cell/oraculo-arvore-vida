@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A sutil arte da persuasão</title>
+<meta name="claude:search" content="Curso prático de persuasão e influência em português, com 26 lições em seis trilhas: Carnegie, Cialdini, retórica de Aristóteles, linguagem de Erickson e PNL com o que a pesquisa mostrou, entrevista motivacional e ética. A leitura se adapta ao perfil de quem usa, cada lição traz prática do dia, exemplos por área da vida e fontes, e uma página de bastidores revela as técnicas que o próprio app usou. Inclui treino de conversa com o Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131318);--ink:light-dark(#17171d,#f1efea);--soft:light-dark(#55545e,#b9b7c2);
+--panel:light-dark(#f2f0ed,#1e1e26);--line:light-dark(#dedbd6,#33323d);
+--red:light-dark(#cf3b28,#ff6f5c);--redbg:light-dark(#fbe7e3,#3a1d19);
+--teal:light-dark(#0f5e63,#6cc3c4);--tealbg:light-dark(#e2f0ef,#15302f);
+--amber:light-dark(#8a5a00,#f0b95b);--amberbg:light-dark(#fbf0db,#3a2c12);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,7vw,50px);font-weight:800}
+h2{font-size:clamp(24px,4.6vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 .9em}
+a{color:var(--teal)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:6px;padding:8px 16px;flex-wrap:wrap}
+.brand{font-family:Archivo;font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);margin-right:auto;padding:8px 0}
+.brand b{color:var(--red)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--soft);padding:10px 10px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{color:var(--ink);background:var(--panel)}
+nav .cnt{margin-left:6px;background:var(--red);color:var(--on);border-radius:20px;font-size:12px;padding:1px 7px}
+main{max-width:1080px;margin:auto;padding:20px 16px 80px}
+.wrap{max-width:720px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--on)}
+.btn.go:hover{filter:brightness(1.07)}
+.link{background:none;border:0;color:var(--teal);text-decoration:underline;padding:10px 4px;min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin:8px 0 28px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;max-width:420px}}
+.gift{background:var(--tealbg);border-radius:16px;padding:18px 20px;margin:18px 0}
+.gift strong{color:var(--teal)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0 18px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:64px}
+.opt b{display:block;font-family:Archivo;font-size:17px}
+.opt span{color:var(--soft);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--red);background:var(--redbg)}
+.field{width:100%;max-width:420px;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea.field{max-width:none;min-height:96px;font-size:16px;resize:vertical}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{height:6px;flex:1;border-radius:4px;background:var(--line)}.steps i.on{background:var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:18px;padding:20px}
+.card.hot{background:var(--red);color:var(--on)}
+.card.hot .btn{background:var(--on);color:#7a1f13;border-color:var(--on)}
+.card.hot .muted{color:#ffe1dc}
+.prog{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:8px;transition:width .6s}
+.path{list-style:none;padding:0;margin:0}
+.path li{border-bottom:1px solid var(--line)}
+.path a{display:flex;gap:12px;align-items:center;padding:12px 4px;text-decoration:none;color:var(--ink);min-height:52px}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--soft)}
+.done .dot{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.next .dot{border-color:var(--red);color:var(--red)}
+.path small{display:block;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px;margin:2px 4px 2px 0}
+.ev-forte{background:var(--tealbg);color:var(--teal)}.ev-boa{background:var(--tealbg);color:var(--teal)}
+.ev-mista{background:var(--amberbg);color:var(--amber)}.ev-fraca{background:var(--redbg);color:var(--red)}
+.ev-teoria{background:var(--panel);color:var(--soft)}
+.trilha{font-weight:700;color:var(--red);font-size:15px;margin-bottom:6px}
+.hook{font-family:Archivo;font-weight:800;font-size:clamp(28px,5.6vw,42px);line-height:1.1;margin:4px 0 10px}
+.lesson section{margin:26px 0}
+.lesson h3{margin-bottom:8px}
+.foryou{border-left:6px solid var(--red);background:var(--redbg);border-radius:0 16px 16px 0;padding:16px 18px}
+.practice{background:var(--tealbg);border-radius:16px;padding:18px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.backstage{border:2px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--soft)}
+.src{font-size:15px;color:var(--soft)}
+details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.demo{border:2px solid var(--teal);border-radius:16px;padding:16px 18px}
+.demo .out{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap}
+.overlay{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;z-index:20;padding:16px}
+.peak{background:var(--red);color:var(--on);border-radius:22px;padding:28px 24px;max-width:480px;width:100%;text-align:center}
+.peak h2{font-size:clamp(30px,7vw,44px)}
+.peak .btn{background:var(--on);color:#7a1f13;border-color:var(--on);margin:6px}
+.peak .btn.ghost{background:transparent;color:var(--on)}
+.burst{width:120px;height:120px;margin:0 auto 6px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--red);color:var(--on);border-bottom-right-radius:4px}
+.msg.ot{align-self:flex-start;background:var(--panel);border-bottom-left-radius:4px}
+.msg.ev{align-self:stretch;max-width:none;background:var(--tealbg)}
+.refs li{margin-bottom:10px}
+.used li{margin-bottom:14px}
+.used b{color:var(--red)}
+.big{font-family:Archivo;font-weight:800;font-size:clamp(44px,10vw,72px);line-height:1;color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.tabs button[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.thread{stroke:var(--ink);stroke-width:3;fill:none;stroke-dasharray:6 7;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-52}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.peak{animation:pop .35s ease-out}
+@media(prefers-reduced-motion:reduce){.thread,.peak{animation:none}.prog i{transition:none}}
+footer{max-width:1080px;margin:auto;padding:0 16px 40px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#caminho">A sutil arte da <b>persuasão</b></a>
+<nav id="nav"><a href="#caminho">Caminho</a><a href="#treinar">Treinar</a><a href="#bastidores">Bastidores<span class="cnt" id="cnt"></span></a><a href="#fontes">Fontes</a><a href="#perfil">Perfil</a></nav></div></header>
+<main id="view"><p>Carregando o curso…</p></main>
+<footer>Material de estudo com ideias atribuídas a seus autores. Nada aqui substitui terapia, mediação ou aconselhamento profissional. Seu perfil e suas anotações ficam só neste aparelho.</footer>
+<script>
+const AREAS={trab:["Trabalho e vendas","clientes, propostas, colegas"],lid:["Liderança e equipe","delegar, dar retorno, alinhar"],neg:["Negociação e clientes","acordos, objeções, conflitos de interesse"],fam:["Família e relação a dois","casa, filhos, parceria"],soc:["Amizades e vida social","conhecer gente, convidar, manter laços"]};
+const FORCAS={escutar:["Escutar","as pessoas se abrem comigo"],explicar:["Explicar com clareza","organizo ideias para os outros"],dados:["Argumentar com dados","gosto de prova e de número"],historias:["Contar histórias","prendo a atenção narrando"],humor:["Deixar o clima leve","faço rir, desarmo tensão"],calma:["Manter a calma","não me altero fácil"]};
+const DIFS={pedir:["Pedir o que eu quero","fico sem jeito de pedir"],objecao:["Lidar com objeções","travo quando ouço não"],conflito:["Conversas difíceis","evito ou me exalto"],primeira:["Primeira impressão","demoro a criar conexão"],grupo:["Falar para grupos","perco a força diante de muitos"],ouvido:["Ser levado a sério","sinto que não me ouvem"]};
+const SABE={carnegie:"Carnegie",cialdini:"Cialdini",pnl:"PNL",hipnose:"Hipnose"};
+const FORCA_LICAO={escutar:"espelho",explicar:"retorica",dados:"moldura",historias:"historia",humor:"afinidade",calma:"rotular"};
+const DIF_LICOES={pedir:["porque","livre","cnv","consistencia"],objecao:["espelho","calibradas","acompanhar","rotular"],conflito:["rotular","cnv","profunda","pico"],primeira:["interesse","nome","afinidade","pico"],grupo:["retorica","historia","prova","rotas"],ouvido:["motivacional","acompanhar","rotas","retorica"]};
+const SABE_LICOES={carnegie:["interesse","nome"],cialdini:["reciprocidade","consistencia","prova","afinidade","escassez"],pnl:["pnl","acompanhar"],hipnose:["escolha","hipnose"]};
+const PONTE={escutar:"Você já escuta bem, e quase tudo aqui começa pela escuta: use o que ouvir como matéria-prima desta lição.",explicar:"Você já explica com clareza. Aplique esta lição primeiro numa explicação que daria de qualquer forma e compare a reação.",dados:"Você gosta de prova. Trate esta lição como experimento: uma conversa com ela, outra sem, e anote a diferença.",historias:"Você já conta boas histórias. Ponha esta lição dentro de uma história curta, onde ela fica mais natural.",humor:"Você já deixa o clima leve. Use isso para baixar a guarda antes de aplicar esta lição.",calma:"Você já mantém a calma. Esta lição rende mais em quem não se apressa: dê a ela o tempo que você já sabe dar."};
+const EV={forte:"Evidência forte",boa:"Evidência boa",mista:"Evidência mista",fraca:"Evidência fraca",teoria:"Teoria e filosofia"};
+const TRILHAS=["Ser alguém com quem dá vontade de conversar","Os princípios de Cialdini","Argumentar e enquadrar","PNL e hipnose: o que serve e o que a pesquisa mostrou","Ir além: mudar ideias sem ferir ninguém","Ética e defesa"];
+const L=[
+{id:"interesse",tr:0,t:"Interesse genuíno vem antes do pedido",g:"Por que a pessoa mais interessante da sala costuma ser a que mais pergunta?",
+i:["Dale Carnegie abre a segunda parte de seu livro com uma ideia simples: você conquista mais pessoas em dois meses interessando-se por elas do que em dois anos tentando fazer com que se interessem por você. O ponto não é a frase de efeito, e sim a ordem: atenção à outra pessoa primeiro, pedido depois.","Karen Huang e colegas (2017), em estudos com conversas pela internet e encontros rápidos, mostraram que quem faz mais perguntas é mais apreciado, e que o efeito vem sobretudo das perguntas de continuação, as que retomam a resposta anterior.","Adam Grant, em Dar e receber (2013), acrescenta um cuidado: pessoas que se interessam e ajudam aparecem tanto no topo quanto na base das medidas de sucesso. As do topo também cuidam dos próprios interesses. Interesse genuíno não é se anular."],
+f:"Carnegie, Como fazer amigos e influenciar pessoas (1936), Parte 2, princípio 1; Huang e colegas, Journal of Personality and Social Psychology (2017); Grant, Dar e receber (2013).",
+ev:["boa","Perguntar mais, em especial perguntas de continuação, aumentou a simpatia em estudos controlados (Huang e colegas, 2017)."],
+ex:{trab:"Antes de apresentar a proposta, pergunte ao cliente o que mudou no negócio dele desde a última conversa, e faça uma segunda pergunta sobre a resposta.",lid:"Na próxima conversa individual, deixe os primeiros cinco minutos só para perguntas sobre o que a pessoa está tentando resolver.",neg:"Antes de falar de valores, pergunte o que um bom acordo resolveria para o outro lado.",fam:"Troque o “como foi seu dia?” por uma pergunta sobre algo que a pessoa contou ontem.",soc:"Num encontro com alguém novo, conte quantas perguntas você fez antes de falar de si."},
+p:"Em três conversas, faça uma segunda pergunta sobre a resposta da primeira, porque é ela que mostra que você ouviu.",
+e:"Interesse fingido para extrair algo é percebido cedo ou tarde. Pergunte só o que quer de fato saber.",
+d:"Quando alguém só pergunta sobre você na hora de vender, observe se o interesse continua depois do não.",u:"forca"},
+{id:"nome",tr:0,t:"Nome e apreciação sincera",g:"Qual é a palavra que nenhum barulho consegue abafar?",
+i:["Carnegie trata o nome como o som mais importante para cada pessoa (Parte 2, princípio 3) e pede apreciação honesta e sincera (Parte 1, princípio 2), separando-a da bajulação: a apreciação nasce de algo verdadeiro e específico; a bajulação é genérica e serve a quem fala.","A psicologia da atenção dá base ao primeiro ponto. Neville Moray (1959) mostrou que o próprio nome atravessa um canal de áudio que a pessoa estava instruída a ignorar, coisa que outras palavras quase nunca conseguiam.","O segundo ponto pede precisão. Elogio útil aponta um comportamento e o efeito dele: “o jeito como você resumiu o problema fez a reunião andar” vale mais que “você é ótimo”."],
+f:"Carnegie (1936), Parte 1, princípio 2, e Parte 2, princípio 3; Moray, Quarterly Journal of Experimental Psychology (1959).",
+ev:["boa","A atenção ao próprio nome é bem documentada desde Moray (1959). O efeito do elogio específico tem apoio na prática e menos estudos diretos."],
+ex:{trab:"Abra o e-mail de retomada com o nome do cliente e um ponto específico que ele disse na última conversa.",lid:"Ao reconhecer um trabalho, diga o nome da pessoa, o que ela fez e o efeito que teve no time.",neg:"Confirme no início como a pessoa prefere ser chamada e use isso, sem exagero.",fam:"Elogie um gesto concreto do dia, com o efeito que ele teve em você.",soc:"Ao ser apresentado a alguém, repita o nome uma vez em voz alta e use-o na despedida."},
+p:"Faça um elogio com três partes: o nome, o que a pessoa fez e o efeito que teve, porque é a especificidade que separa apreciação de bajulação.",
+e:"Repetir o nome a cada frase soa como roteiro de vendas e produz o efeito contrário. Uma ou duas vezes bastam.",
+d:"Elogio genérico seguido de pedido é o sinal clássico da bajulação com interesse.",u:"nome"},
+{id:"espelho",tr:0,t:"Espelhar as últimas palavras",g:"O que acontece quando você repete, como pergunta, as últimas palavras de alguém?",
+i:["Chris Voss, ex-negociador do FBI, chama de espelhamento repetir, em tom de curiosidade, de uma a três das últimas palavras que a pessoa disse. “Ficou complicado com o fornecedor.” “Complicado com o fornecedor?” Em geral a pessoa continua e explica mais, sem que você precise fazer uma pergunta que soe como cobrança.","A ideia conversa com a pesquisa sobre mimetismo. Tanya Chartrand e John Bargh (1999) encontraram mais simpatia entre pessoas cujos gestos eram imitados discretamente. A revisão de Chartrand e Jessica Lakin (2013) confirma o efeito em laboratório e mostra que ele depende do contexto e some quando a imitação é percebida.","Na PNL, Bandler e Grinder chamaram algo parecido de rapport por espelhamento de postura e linguagem. A versão verbal de Voss é a mais fácil de usar e a menos invasiva."],
+f:"Voss, Negocie como se sua vida dependesse disso (2016), cap. “Seja um espelho”; Chartrand e Bargh, Journal of Personality and Social Psychology (1999); Chartrand e Lakin, Annual Review of Psychology (2013).",
+ev:["mista","O mimetismo aumentou a simpatia em estudos de laboratório; a técnica verbal de Voss tem pouca pesquisa direta."],demo:"espelho",
+ex:{trab:"Quando o cliente disser “o preço não cabe agora”, responda “não cabe agora?” e espere.",lid:"Quando alguém disser “o prazo está apertado”, espelhe “apertado?” antes de propor solução.",neg:"Diante de uma exigência, espelhe a parte central dela e deixe o silêncio trabalhar.",fam:"Quando ouvir “estou cansado de tudo isso”, espelhe “de tudo isso?” em vez de dar conselho.",soc:"Numa conversa que esfria, espelhe a última frase da pessoa e veja ela continuar."},
+p:"Espelhe três vezes e conte quantas vezes a pessoa explicou mais, porque é esse número que mostra se a técnica funciona no seu jeito de falar.",
+e:"Espelhar não é imitar sotaque ou gestos de forma visível; isso soa como deboche.",
+d:"Se alguém repete muito suas palavras e você se pega falando mais do que queria, pode pausar e perguntar o que a pessoa quer saber."},
+{id:"rotular",tr:0,t:"Dar nome ao que a pessoa sente",g:"Por que “parece que você está frustrado” acalma mais do que “calma”?",
+i:["Voss chama de rotular nomear a emoção que você percebe, começando por “parece que”, “soa como” ou “dá a impressão de”. Você não afirma o que o outro sente; oferece uma hipótese que ele pode corrigir.","Matthew Lieberman e colegas (2007) observaram em ressonância magnética que pôr em palavras a emoção diante de imagens perturbadoras reduzia a ativação da amígdala. O estudo é sobre nomear a própria emoção; a extensão para nomear a do outro, numa conversa, é uma inferência de Voss, não um achado direto.","A Comunicação Não Violenta de Marshall Rosenberg pede algo parecido: identificar sentimentos e necessidades antes de discutir soluções."],
+f:"Voss (2016), cap. “Não sinta a dor deles, rotule-a”; Lieberman e colegas, Psychological Science (2007); Rosenberg, Comunicação não violenta (2003).",
+ev:["mista","Nomear a própria emoção reduz a reatividade (Lieberman e colegas, 2007). O uso em negociação vem da prática de Voss."],
+ex:{trab:"Cliente irritado com atraso: “parece que esse atraso bagunçou seu planejamento”.",lid:"Pessoa calada na reunião: “dá a impressão de que você tem uma ressalva sobre isso”.",neg:"Antes de a outra parte atacar: “vai parecer que estou pedindo demais”. Voss chama isso de auditoria de acusações.",fam:"Na discussão: “parece que você se sentiu deixado de lado”, antes de se explicar.",soc:"Amigo reclamando: “soa como se você estivesse sobrecarregado”, em vez de “relaxa”."},
+p:"Numa conversa difícil, rotule uma emoção e fique em silêncio depois, porque o silêncio dá espaço para a pessoa confirmar ou corrigir.",
+e:"Rotular não é diagnosticar. “Você é ansioso” fecha a conversa; “parece que isso te preocupa” abre.",
+d:"Se alguém nomeia suas emoções o tempo todo para desviar do assunto que você trouxe, volte ao assunto."},
+{id:"reciprocidade",tr:1,t:"Reciprocidade",g:"Por que um refrigerante de graça fez as pessoas comprarem mais rifas?",
+i:["Robert Cialdini abre As armas da persuasão (1984) com a reciprocidade: tendemos a retribuir o que recebemos, mesmo quando não pedimos o presente.","O experimento que ele cita é de Dennis Regan (1971): participantes que ganharam um refrigerante de um colega compraram mais rifas desse colega do que os que não ganharam nada, e o efeito apareceu mesmo entre os que gostavam pouco dele.","Cialdini aponta três qualidades que fortalecem o presente: ser significativo, inesperado e personalizado. E sugere a defesa: aceitar o presente e, se ele for tática, reclassificá-lo como tática, o que desfaz a obrigação."],
+f:"Cialdini, As armas da persuasão (1984; edição ampliada 2021), capítulo sobre reciprocidade; Regan, Journal of Experimental Social Psychology (1971).",
+ev:["boa","Efeito replicado em muitos contextos, de gorjetas a doações, com tamanho variável."],
+ex:{trab:"Envie ao cliente, sem pedir nada, um material que resolva um problema pequeno dele.",lid:"Ajude alguém do time com algo que não é sua obrigação, antes de precisar de ajuda.",neg:"Faça a primeira concessão pequena e nomeie-a como concessão.",fam:"Assuma uma tarefa da outra pessoa sem anunciar troca.",soc:"Apresente duas pessoas que podem se ajudar, sem esperar nada."},
+p:"Dê algo útil a alguém sem pedir nada em troca, porque a reciprocidade só funciona quando o presente não vem com etiqueta.",
+e:"Presente com obrigação escondida é armadilha. Se espera algo, diga.",
+d:"Amostra grátis ou favor antes de um pedido grande: agradeça e decida o pedido pelo mérito.",u:"presente"},
+{id:"consistencia",tr:1,t:"Compromisso e consistência",g:"Por que quem aceitou um pedido pequeno aceitou depois uma placa enorme no jardim?",
+i:["Jonathan Freedman e Scott Fraser (1966) pediram a moradores que pusessem no jardim uma placa grande e feia sobre direção segura. Entre os que antes tinham aceitado um pedido pequeno sobre o mesmo tema, a aceitação foi muito maior do que entre os que receberam só o pedido grande. É a técnica do pé na porta.","Cialdini explica pela consistência: depois de agir, ajustamos a imagem de nós mesmos (“sou alguém que se importa com isso”) e passamos a agir de acordo. Compromissos ativos, escritos e públicos pesam mais.","Repare que este app pediu uma pergunta só antes das outras."],
+f:"Freedman e Fraser, Journal of Personality and Social Psychology (1966); Cialdini (1984), capítulo sobre compromisso e consistência; Burger, Personality and Social Psychology Review (1999).",
+ev:["boa","O efeito existe, mas é menor do que o experimento original sugere; a revisão de Burger (1999) o encontra pequeno e dependente do intervalo e da semelhança entre os pedidos."],
+ex:{trab:"Antes da proposta, peça ao cliente para confirmar por escrito o problema que quer resolver.",lid:"Peça a cada pessoa que escreva a meta da semana com as próprias palavras.",neg:"Feche pequenos acordos (“concordamos que o prazo é o ponto central?”) antes do ponto difícil.",fam:"Combinem juntos uma regra pequena e cumprida antes de discutir a grande.",soc:"Para juntar o grupo, peça primeiro a escolha da data, depois o lugar."},
+p:"Antes de um pedido importante, consiga um sim pequeno e verdadeiro ligado a ele, porque a pessoa passa a ver o pedido maior como continuação do que já disse.",
+e:"Escalar pedidos até alguém se sentir preso ao que nunca aceitaria é manipulação. Cada sim deve ser livre.",
+d:"Cialdini sugere perguntar: sabendo o que sei agora, eu aceitaria isso de novo? Se não, você não deve consistência a um erro.",u:"passo"},
+{id:"prova",tr:1,t:"Prova social e autoridade",g:"Por que “a maioria dos hóspedes reutilizou a toalha” funcionou melhor que “proteja o planeta”?",
+i:["Quando não sabemos o que fazer, olhamos o que outros como nós fazem. Noah Goldstein, Cialdini e Vladas Griskevicius (2008) testaram cartões num hotel: a mensagem com a norma social aumentou a reutilização de toalhas em relação ao apelo ambiental, e mais ainda quando citava hóspedes do mesmo quarto.","A autoridade é atalho parecido: confiamos em quem demonstra saber. Cialdini lembra que símbolos de autoridade (títulos, roupas) podem ser só símbolos e propõe duas perguntas: essa pessoa é especialista neste assunto? Ela ganha algo com minha decisão?","Este app não tem depoimentos nem números de usuários, porque não poderia comprová-los. A autoridade que ele usa é a das fontes, citadas em cada lição."],
+f:"Goldstein, Cialdini e Griskevicius, Journal of Consumer Research (2008); Cialdini (1984), capítulos sobre prova social e autoridade.",
+ev:["boa","Normas sociais descritivas têm efeitos replicados, pequenos e sensíveis ao contexto."],
+ex:{trab:"Mostre o caso de um cliente parecido com o atual, com dados reais e autorizados.",lid:"Conte que outra equipe já adotou o processo e o que aconteceu lá.",neg:"Apresente a prática usual em acordos parecidos, com a fonte.",fam:"Em vez de “você nunca”, conte como um casal que vocês admiram resolveu o mesmo problema.",soc:"Para convencer o grupo, diga quem já confirmou presença."},
+p:"Troque um argumento abstrato pelo exemplo de alguém parecido com quem você quer convencer, porque semelhança pesa mais que quantidade.",
+e:"Depoimento inventado, número inflado e título que você não tem são fraude, não persuasão.",
+d:"Pergunte: quem são essas outras pessoas? São como eu? E essa autoridade entende disso?",u:"autoridade"},
+{id:"afinidade",tr:1,t:"Afinidade e unidade",g:"Por que aceitamos mais pedidos de quem é “um dos nossos”?",
+i:["Cialdini lista a afinidade entre os princípios clássicos: dizemos sim com mais facilidade a quem gostamos, e gostamos de quem se parece conosco, nos elogia e coopera conosco.","Em Pré-suasão (2016) e na edição ampliada de 2021, ele acrescentou a unidade: não é só “ele é parecido comigo”, é “ele é dos meus”. Família, lugar de origem e experiências vividas juntos criam um nós que pesa mais que a simpatia.","O caminho honesto para a unidade é procurar o que vocês têm de fato em comum e fazer algo juntos, em vez de fabricar semelhanças."],
+f:"Cialdini (1984; edição ampliada 2021), capítulos sobre afinidade e unidade; Cialdini, Pré-suasão (2016).",
+ev:["boa","Semelhança e simpatia aumentam a aceitação em muitos estudos; a unidade como princípio separado é proposta recente, com menos pesquisa própria."],
+ex:{trab:"Descubra o que você e o cliente têm em comum além do negócio e mencione uma vez, se for verdade.",lid:"Use “nós” para o problema e “eu” para a responsabilidade.",neg:"Proponha resolver juntos um ponto pequeno antes do principal: o nós nasce do que se faz junto.",fam:"Retome uma lembrança boa que viveram juntos antes do assunto difícil.",soc:"Convide para algo feito junto (cozinhar, caminhar) em vez de só conversar."},
+p:"Encontre um ponto em comum verdadeiro com alguém que você quer convencer e diga isso antes do pedido, porque o nós muda o lugar de onde a pessoa ouve.",
+e:"Fingir origem, gosto ou crença em comum é mentira. A unidade só vale se existir.",
+d:"Quando um desconhecido descobre afinidades demais e rápido demais, desconfie da coincidência."},
+{id:"escassez",tr:1,t:"Escassez, contraste e a porta na cara",g:"Por que o mesmo biscoito parece melhor num pote quase vazio?",
+i:["Stephen Worchel e colegas (1975) serviram biscoitos idênticos em potes com dez ou com dois. Os do pote com dois foram avaliados como mais desejáveis. Cialdini explica: o que é raro parece valioso, e perder pesa mais que ganhar.","O contraste age junto. Cialdini e colegas (1975) pediram a estudantes que fossem voluntários por dois anos num programa para jovens; quase todos recusaram. O pedido seguinte, acompanhar os jovens ao zoológico por uma tarde, teve aceitação bem maior do que entre os que ouviram só esse pedido. É a técnica da porta na cara.","As duas ferramentas só são honestas quando o limite é real e o primeiro pedido é legítimo."],
+f:"Worchel, Lee e Adewole, Journal of Personality and Social Psychology (1975); Cialdini e colegas, Journal of Personality and Social Psychology (1975); Cialdini (1984), capítulo sobre escassez.",
+ev:["boa","Efeitos replicados, com tamanho variável e menor quando a pessoa percebe a manobra."],
+ex:{trab:"Se a agenda de fato fecha na sexta, diga isso com a data. Se não fecha, não diga.",lid:"Ao pedir esforço extra, mostre o plano completo e depois a parte mínima de que precisa.",neg:"Comece por um pedido legítimo e alto, com clareza sobre a concessão que fará.",fam:"Diga o que se perde se a decisão ficar para depois, se for verdade.",soc:"Avise que há poucas vagas no passeio só se houver."},
+p:"Ao fazer uma oferta, diga o que a pessoa perde se não aceitar, desde que seja verdade, porque perdas pesam mais que ganhos do mesmo tamanho.",
+e:"Contagem regressiva falsa e “últimas unidades” inventadas são o truque mais comum do comércio digital. Este app não usa nenhum.",
+d:"Diante da pressa, pergunte: se não houvesse limite, eu quereria isso? Se a resposta é não, o limite não importa.",u:"recusas"},
+{id:"retorica",tr:2,t:"Ethos, pathos e logos",g:"O que Aristóteles sabia sobre convencer que muita apresentação esquece?",
+i:["Na Retórica (livro I, cap. 2, 1356a), Aristóteles distingue três provas produzidas pelo discurso: as que estão no caráter de quem fala (ethos), as que dispõem o ouvinte de certo modo (pathos) e as que estão no próprio argumento, quando demonstra ou parece demonstrar (logos).","Para ele, o caráter talvez seja a prova mais forte, mas precisa aparecer no discurso, não só na reputação anterior. E o pathos não é manipulação: é levar em conta o estado de quem ouve, porque julgamos de forma diferente quando estamos tristes ou alegres, amistosos ou hostis.","Uma mensagem equilibrada responde a três perguntas: por que devem confiar em mim aqui, o que esta pessoa sente sobre isso, e qual é o argumento, com a prova."],
+f:"Aristóteles, Retórica, livro I, cap. 2 (1356a).",
+ev:["teoria","Teoria clássica da argumentação. Não é achado experimental, mas organiza o que os estudos modernos testam."],
+ex:{trab:"Abra a proposta com uma linha de ethos (o que você já resolveu de parecido), uma de pathos (o que preocupa o cliente) e só então o logos.",lid:"Ao anunciar uma mudança difícil, diga o que sente sobre ela antes dos números.",neg:"Prepare-se em três colunas: meu argumento, minha prova, o que o outro sente sobre isso.",fam:"Antes do argumento, mostre que entende o que está em jogo para a outra pessoa.",soc:"Para convencer o grupo de um destino, comece pelo que vai ser bom para cada um."},
+p:"Antes de uma conversa importante, escreva uma frase para cada prova, porque a que ficar em branco mostra onde sua mensagem está fraca.",
+e:"Aristóteles diz que a retórica serve a fins justos ou injustos; a técnica não absolve o uso.",
+d:"Se uma mensagem tem muito pathos e nenhum logos, peça a prova."},
+{id:"porque",tr:2,t:"O poder do porque",g:"Uma justificativa sem conteúdo pode funcionar? Às vezes, sim.",
+i:["Ellen Langer, Arthur Blank e Benzion Chanowitz (1978) pediram para passar à frente na fila de uma copiadora. “Posso usar, porque estou com pressa?” teve alta aceitação; “posso usar, porque preciso tirar cópias?”, que não dá motivo nenhum, teve quase a mesma; sem “porque”, bem menos.","O detalhe esquecido: quando o pedido era maior (vinte páginas), a razão vazia deixou de funcionar e só a razão real ajudou. Pedidos pequenos rodam no automático; pedidos que importam acordam a atenção.","A lição prática é dar sempre a razão verdadeira, curta, no mesmo fôlego do pedido."],
+f:"Langer, Blank e Chanowitz, Journal of Personality and Social Psychology (1978).",
+ev:["mista","Estudo clássico com amostra pequena. O valor de razões reais é bem aceito; o da razão vazia vale só para pedidos pequenos."],demo:"porque",
+ex:{trab:"“Consegue me responder até quinta, porque a diretoria decide na sexta?”",lid:"Toda tarefa delegada vai com uma frase de porquê.",neg:"Junte a cada exigência a razão que você pode comprovar.",fam:"“Pode buscar as crianças hoje, porque minha reunião vai atrasar?”",soc:"“Vamos mais cedo, porque depois das oito fica lotado.”"},
+p:"Ponha um “porque” com a razão verdadeira em todos os pedidos que fizer, porque pedido explicado soa como cooperação e não como ordem.",
+e:"Razão falsa é mentira com conjunção.",
+d:"Quando um pedido grande vem com razão vaga, peça a razão concreta.",u:"porque"},
+{id:"moldura",tr:2,t:"Enquadramento",g:"200 de 600 salvos ou 400 de 600 mortos: é a mesma notícia?",
+i:["Amos Tversky e Daniel Kahneman (1981) apresentaram um problema sobre uma doença que mataria 600 pessoas. Quando os programas eram descritos em vidas salvas, a maioria preferiu o seguro; descritos em mortes, com os mesmos números, a maioria preferiu o arriscado.","Kahneman, em Rápido e devagar (2011), liga isso à aversão à perda: perdas pesam mais que ganhos do mesmo tamanho, e a forma de apresentar decide qual dos dois a pessoa enxerga.","Enquadrar com honestidade é escolher a moldura que corresponde ao que importa para quem ouve, sem esconder a outra. Na dúvida, mostre as duas."],
+f:"Tversky e Kahneman, Science (1981); Kahneman, Rápido e devagar (2011).",
+ev:["forte","Efeito de enquadramento replicado muitas vezes, inclusive em grandes projetos de replicação."],demo:"moldura",
+ex:{trab:"“Você economiza R$ 400 por mês” ou “está perdendo R$ 400 por mês”: escolha conforme o cliente já se sinta no prejuízo ou não.",lid:"Apresente a meta como o que o time já conquistou e o que falta, nessa ordem.",neg:"Mostre o acordo como o que a outra parte evita perder num processo longo.",fam:"“Se a gente acertar isso, ganha os domingos de volta” funciona melhor que “você sempre estraga o domingo”.",soc:"“Ainda dá tempo de pegar o pôr do sol” em vez de “vamos perder o pôr do sol”."},
+p:"Escreva a mesma mensagem em duas molduras, ganho e perda, e escolha a que é verdadeira e importa para quem lê, porque a moldura decide o que a pessoa enxerga primeiro.",
+e:"Escolher a moldura é legítimo; esconder o dado que mudaria a decisão não é.",
+d:"Quando uma oferta só fala em ganho ou só em perda, reescreva-a na moldura contrária antes de decidir.",u:"moldura"},
+{id:"rotas",tr:2,t:"As duas rotas da persuasão",g:"Por que o mesmo argumento convence alguém atento e não convence alguém com pressa?",
+i:["Richard Petty e John Cacioppo (1986) propuseram o Modelo da Probabilidade de Elaboração. Quando a pessoa tem motivação e condição de pensar, segue a rota central: pesa os argumentos, e argumentos fortes convencem de forma duradoura. Quando não tem, segue a rota periférica: atalhos como quem fala, quantos concordam, quão longa é a lista.","Mudanças pela rota central duram mais e resistem melhor a contra-argumentos. As da periférica são rápidas e frágeis.","A pergunta prática é: esta pessoa vai pensar sobre isso agora? Se vai, capriche no argumento. Se não, simplifique e marque outra hora para a conversa que importa."],
+f:"Petty e Cacioppo, Advances in Experimental Social Psychology, v. 19 (1986).",
+ev:["boa","Modelo muito testado; há críticas teóricas, mas a distinção entre pensar com cuidado e usar atalhos é amplamente aceita."],
+ex:{trab:"Para quem decide com calma, mande o comparativo detalhado; para quem está entre reuniões, uma linha e o convite para conversar.",lid:"Em decisão importante do time, dê tempo para pensarem, porque adesão pensada dura.",neg:"Mande os argumentos por escrito antes da reunião, para a rota central ter tempo.",fam:"Não tente resolver o assunto sério com a pessoa cansada; combinem uma hora.",soc:"Convite rápido no grupo; argumentos só para quem quiser saber mais."},
+p:"Antes de convencer alguém, pergunte a si mesmo se a pessoa tem tempo e vontade de pensar agora, porque isso decide se o argumento ou a forma vai pesar mais.",
+e:"Apostar na rota periférica em decisões graves de outra pessoa (saúde, dinheiro) é aproveitar-se da desatenção dela.",
+d:"Quando perceber que está decidindo por atalho algo que importa, adie para quando puder pensar."},
+{id:"pico",tr:2,t:"O pico e o final",g:"Por que lembramos de uma conversa pelo melhor momento e pelo último minuto?",
+i:["Kahneman e colegas (1993) pediram a participantes que mantivessem a mão em água gelada por 60 segundos e, em outra rodada, por 60 segundos seguidos de mais 30 em água um pouco menos fria. Na hora de escolher qual repetir, a maioria preferiu a mais longa, com mais dor no total e um final melhor.","É a regra do pico e do final: a memória de uma experiência é dominada pelo momento mais intenso e pelo fim, e pouco pela duração.","Para conversas, isso sugere cuidar do encerramento: terminar num acordo, num reconhecimento ou num próximo passo claro."],
+f:"Kahneman, Fredrickson, Schreiber e Redelmeier, Psychological Science (1993).",
+ev:["boa","Efeito replicado em dor, consumo e experiências do dia a dia, com tamanho variável."],
+ex:{trab:"Termine a reunião com o cliente resumindo o que ele ganhou nela.",lid:"Feche a avaliação difícil com o ponto forte da pessoa e o apoio concreto que você dará.",neg:"Reserve uma concessão pequena para o fim.",fam:"Depois da discussão, termine com um gesto de carinho, não com a última palavra.",soc:"Encerre o encontro no auge, antes de a conversa cansar."},
+p:"Planeje a última frase de uma conversa importante, porque é dela que a pessoa vai lembrar.",
+e:"Um final simpático não apaga uma conversa injusta; não use o fim para encobrir o meio.",
+d:"Ao avaliar uma negociação, olhe o conjunto, não só como ela terminou.",u:"pico"},
+{id:"pnl",tr:3,t:"O que a PNL promete e o que a pesquisa encontrou",g:"Os olhos revelam se alguém mente? Pesquisadores testaram.",
+i:["A Programação Neurolinguística nasceu nos anos 1970 com Richard Bandler e John Grinder, que estudaram terapeutas como Virginia Satir, Fritz Perls e Milton Erickson (A estrutura da magia, 1975). Duas ideias ficaram famosas: cada pessoa teria um sistema preferido (visual, auditivo ou cinestésico), revelado nas palavras e nos movimentos dos olhos, e falar no sistema dela aumentaria o rapport.","A pesquisa não confirmou. Christopher Sharpley (1987) revisou os estudos sobre o sistema preferido e encontrou pouco apoio. Richard Wiseman e colegas (2012) testaram se a direção do olhar indica mentira e não encontraram relação. Tomasz Witkowski (2010) revisou décadas de pesquisa e concluiu que a maioria dos estudos não apoia as teses centrais.","O que resta de útil é o que a PNL tomou de terapeutas habilidosos: observar com atenção, acompanhar a linguagem do outro, perguntar o que está por trás de frases vagas. Essas partes aparecem, com base melhor, nas outras lições."],
+f:"Bandler e Grinder, A estrutura da magia (1975); Sharpley, Journal of Counseling Psychology (1987); Witkowski, Polish Psychological Bulletin (2010); Wiseman e colegas, PLoS ONE (2012).",
+ev:["fraca","As teses próprias da PNL (sistemas preferidos, pistas oculares) não se sustentaram nos testes."],
+ex:{trab:"Em vez de classificar o cliente como “visual”, anote as palavras que ele usa e responda com elas.",lid:"Troque a leitura dos olhos por perguntas: “o que você precisa para isso dar certo?”.",neg:"Não leia mentira no olhar; peça documentos.",fam:"Repita as palavras que a pessoa usou, não as que você usaria.",soc:"Esqueça os truques de olhar; repare no que a pessoa repete."},
+p:"Anote três palavras que a outra pessoa repetiu numa conversa e use uma delas na resposta, porque acompanhar a linguagem do outro é a parte da PNL que resiste.",
+e:"Vender leitura de mente ou detector de mentira com base em PNL é prometer o que a ciência não entrega.",
+d:"Desconfie de cursos que prometem controlar decisões alheias com padrões de linguagem."},
+{id:"acompanhar",tr:3,t:"Acompanhar e conduzir",g:"Por que ninguém aceita ser levado por quem ainda não chegou onde ele está?",
+i:["Bandler e Grinder, no estudo sobre Milton Erickson (Patterns of the Hypnotic Techniques of Milton H. Erickson, 1975), descrevem o padrão de acompanhar e conduzir: primeiro dizer coisas que a pessoa reconhece como verdadeiras sobre a experiência dela, depois propor o passo seguinte.","Fora do consultório, é o que a escuta reflexiva faz na Entrevista Motivacional de William Miller e Stephen Rollnick: devolver o que a pessoa disse antes de oferecer algo novo. A diferença é que a Entrevista Motivacional foi testada em centenas de estudos.","Repare que este app começou perguntando o que você já faz bem."],
+f:"Bandler e Grinder, Patterns of the Hypnotic Techniques of Milton H. Erickson, v. 1 (1975); Miller e Rollnick, Entrevista motivacional (3. ed., 2013).",
+ev:["mista","O padrão vem da observação de Erickson, sem testes próprios; a escuta reflexiva, que é a versão testada, tem boa evidência."],
+ex:{trab:"“Você já testou dois fornecedores, teve atraso nos dois e está cansado de promessa de prazo. Faz sentido olhar outro modelo?”",lid:"Descreva a situação como o time a vê antes de apresentar sua solução.",neg:"Resuma a posição do outro lado de um jeito que ele assinaria, e só então responda.",fam:"“Você chega cansado e quer silêncio, eu chego querendo conversar. E se a gente tentasse…”",soc:"Concorde com o que é verdade na objeção do amigo antes de insistir no convite."},
+p:"Antes de propor algo, diga três coisas verdadeiras sobre a situação da outra pessoa que ela confirmaria, porque quem se sente compreendido aceita ser conduzido.",
+e:"Acompanhar com frases genéricas que servem para qualquer um, como fazem horóscopos e golpes, é outra coisa: é leitura fria.",
+d:"Quando alguém acerta muitas coisas sobre você de uma vez e logo pede algo, pergunte como ele sabe.",u:"forca"},
+{id:"escolha",tr:3,t:"Pressuposições e a escolha entre dois sins",g:"“Você prefere conversar hoje ou amanhã?” Onde ficou a opção de não conversar?",
+i:["Milton Erickson ficou conhecido pelo duplo vínculo terapêutico: oferecer alternativas que levam ao mesmo resultado desejado (“você quer entrar em transe agora ou daqui a pouco?”). Erickson e Ernest Rossi descreveram as variedades desse recurso em 1975.","A pressuposição age de modo parecido: “quando você começar a praticar” supõe que você vai praticar. A linguagem leva o foco para o como e o tira do se.","Com ética, o recurso organiza escolhas reais e deixa a saída à vista. Sem ética, esconde o não. Este app perguntou se você preferia começar pela escuta ou pela pergunta, e deixou ao lado o caminho completo."],
+f:"Erickson e Rossi, American Journal of Clinical Hypnosis (1975); Bandler e Grinder (1975).",
+ev:["fraca","Recurso descrito em relatos clínicos de Erickson; não há estudos controlados do duplo vínculo em conversas comuns."],
+ex:{trab:"“Prefere que eu mande a proposta hoje ou que a gente revise juntos amanhã?”, e aceite um “nenhum dos dois”.",lid:"“Qual das duas tarefas você pega primeiro?”, quando as duas precisam mesmo ser feitas.",neg:"Ofereça duas propostas aceitáveis para você; a outra parte escolhe.",fam:"“Prefere conversar sobre isso no jantar ou depois?”, se a conversa já foi combinada.",soc:"“Sábado ou domingo?” para quem já disse que quer ir."},
+p:"Ofereça duas opções reais em vez de uma pergunta de sim ou não, e diga a saída em voz alta, porque escolha com saída gera adesão e escolha sem saída gera ressentimento.",
+e:"Esconder a opção de recusar em decisões de outra pessoa é coerção disfarçada.",
+d:"Quando só lhe oferecerem A ou B, lembre que existe nenhum dos dois.",u:"escolha"},
+{id:"hipnose",tr:3,t:"Hipnose: o que ela é de fato",g:"Dá para hipnotizar alguém numa conversa sem que ele perceba?",
+i:["A Divisão 30 da Associação Americana de Psicologia (Elkins e colegas, 2015) define hipnose como um estado de consciência com atenção concentrada e menor percepção do entorno, marcado por maior capacidade de responder à sugestão. Essa capacidade varia muito entre pessoas, como mostram as escalas de Stanford criadas por André Weitzenhoffer e Ernest Hilgard.","Na clínica, a evidência é boa para alguns usos. Guy Montgomery e colegas (2000) encontraram efeito analgésico relevante em meta-análise; Irving Kirsch e colegas (1995) viram que somar hipnose à terapia cognitivo-comportamental melhorava os resultados.","Já a hipnose conversacional vendida para fazer alguém comprar ou se apaixonar sem perceber não tem estudos que a sustentem. O que existe é a sugestão comum: expectativas e imagens moldam como vivemos uma experiência, o que todo bom contador de histórias sabe."],
+f:"Elkins e colegas, American Journal of Clinical Hypnosis (2015); Montgomery, DuHamel e Redd, International Journal of Clinical and Experimental Hypnosis (2000); Kirsch, Montgomery e Sapirstein, Journal of Consulting and Clinical Psychology (1995).",
+ev:["boa","Hipnose clínica tem evidência para dor e como complemento de terapia; controle oculto de decisões alheias não tem nenhuma."],
+ex:{trab:"Apresente o produto descrevendo como será usá-lo, em vez de listar funções: é sugestão por imagem, às claras.",lid:"Descreva o time daqui a seis meses como se já estivessem lá e peça que completem o quadro.",neg:"Faça a outra parte imaginar o dia seguinte ao acordo.",fam:"Para acalmar uma criança, fale devagar e descreva o que ela vai sentir ao respirar fundo.",soc:"Ao contar uma viagem, fale do que se vê e se ouve: é isso que faz os outros quererem ir."},
+p:"Ao explicar algo importante, descreva a experiência que a pessoa vai ter (o que vai ver, ouvir, sentir), porque imagens vivas sugerem mais do que listas.",
+e:"Induzir transe sem consentimento, ou usar a sugestão para explorar quem está vulnerável, é abuso.",
+d:"Quem promete ensinar a controlar a mente de outra pessoa está vendendo uma fantasia."},
+{id:"historia",tr:3,t:"Histórias e metáforas",g:"Por que uma boa história muda opiniões que dez argumentos não mudaram?",
+i:["Erickson ensinava por histórias e metáforas, deixando que o ouvinte tirasse a lição. Melanie Green e Timothy Brock (2000) estudaram o mecanismo: quanto mais a pessoa é transportada para dentro de uma narrativa, mais suas crenças se aproximam das da história, e menos ela contra-argumenta.","A narrativa não substitui a prova. Ela abre a porta para que a prova seja ouvida.","Uma boa história de persuasão tem uma pessoa concreta, um problema que o ouvinte reconhece e uma virada que ilustra o seu ponto sem precisar explicá-lo no fim."],
+f:"Green e Brock, Journal of Personality and Social Psychology (2000); Rosen (org.), Minha voz irá contigo: os contos didáticos de Milton H. Erickson (1982).",
+ev:["boa","O transporte narrativo tem efeito replicado sobre crenças e atitudes."],
+ex:{trab:"Conte o caso de um cliente, com nome trocado, em vez de listar vantagens.",lid:"Para mudar uma regra, conte o dia em que a regra antiga falhou.",neg:"Conte como terminou um processo parecido que não fez acordo.",fam:"Fale de uma lembrança sua em vez de dar sermão.",soc:"Para convencer alguém a ir, conte a melhor parte da última vez."},
+p:"Troque um argumento por uma história de um minuto com uma pessoa, um problema e uma virada, porque histórias baixam a guarda de quem ouve.",
+e:"História inventada apresentada como real é mentira. Diga quando é ilustração.",
+d:"Quando uma história te comover, pergunte qual é o argumento e se ele para em pé sem a emoção."},
+{id:"livre",tr:4,t:"Mas você é livre",g:"Lembrar alguém de que pode dizer não aumenta a chance do sim?",
+i:["Nicolas Guéguen e Alexandre Pascual (2000) pediram a desconhecidos dinheiro para uma passagem de ônibus. Quando acrescentavam “mas você é livre para aceitar ou recusar”, mais pessoas ajudavam, e davam mais.","Christopher Carpenter (2013) reuniu 42 estudos sobre a técnica e encontrou efeito consistente, mais forte quando o pedido é feito pessoalmente e logo em seguida à frase.","A explicação mais aceita é a reatância, descrita por Jack Brehm (1966): quando sentimos a liberdade ameaçada, resistimos para recuperá-la. Devolver a liberdade desarma a resistência."],
+f:"Guéguen e Pascual, Current Research in Social Psychology (2000); Carpenter, Communication Studies (2013); Brehm, A Theory of Psychological Reactance (1966).",
+ev:["boa","Meta-análise de 42 estudos com efeito consistente (Carpenter, 2013)."],demo:"livre",
+ex:{trab:"“Se fizer sentido para você, fechamos; se não, tudo bem também.”",lid:"“A decisão é sua, e eu gostaria que você assumisse esse projeto.”",neg:"“Vocês podem recusar, claro; esta é a proposta.”",fam:"“Você não precisa concordar, só queria que soubesse como me sinto.”",soc:"“Sem pressão nenhuma: vamos?”"},
+p:"Termine um pedido lembrando que a pessoa é livre para recusar, e diga isso de verdade, porque liberdade devolvida desarma resistência.",
+e:"A frase só é ética se a recusa for aceita sem punição.",
+d:"Repare se o “você é livre” vem seguido de insistência; se vier, a liberdade era só fórmula.",u:"livre"},
+{id:"motivacional",tr:4,t:"Fazer a pessoa ouvir as próprias razões",g:"Por que acreditamos mais nos motivos que nós mesmos dizemos?",
+i:["William Miller e Stephen Rollnick criaram a Entrevista Motivacional para ajudar pessoas divididas a mudar, como quem quer e não quer parar de beber. O princípio central: em vez de argumentar a favor da mudança, o que costuma gerar defesa, o profissional faz perguntas que levam a pessoa a dizer os próprios motivos para mudar.","As ferramentas básicas são perguntas abertas, reconhecimentos, reflexões e resumos. Uma pergunta típica: “de 0 a 10, quanto isso é importante para você?”, seguida de “por que não um número menor?”.","Brad Lundahl e colegas (2010) analisaram 119 estudos e encontraram efeitos pequenos, significativos e duradouros em vários comportamentos."],
+f:"Miller e Rollnick, Entrevista motivacional (3. ed., 2013); Lundahl e colegas, Research on Social Work Practice (2010).",
+ev:["forte","Centenas de ensaios clínicos e meta-análises com efeitos consistentes, ainda que modestos."],
+ex:{trab:"“De 0 a 10, quanto resolver isso importa este ano? Por que não um 3?”",lid:"Em vez de cobrar a mudança, pergunte o que a pessoa ganharia com ela.",neg:"Pergunte o que a outra parte perderia se o caso se arrastasse por mais dois anos.",fam:"“O que te faria querer mudar isso?” em vez de “você precisa mudar”.",soc:"Para o amigo que adia o médico: “o que te preocupa em não ir?”"},
+p:"Use a pergunta da escala com alguém em dúvida e depois pergunte por que não um número menor, porque a pessoa vai defender os próprios motivos.",
+e:"Miller e Rollnick avisam que o método deve servir ao interesse da pessoa, não ao seu. Usá-lo para levar alguém a agir contra si mesmo trai o método.",
+d:"Se alguém faz você dizer seus motivos para comprar, diga também seus motivos para não comprar."},
+{id:"profunda",tr:4,t:"A conversa profunda",g:"Uma conversa de dez minutos pode reduzir um preconceito por meses?",
+i:["David Broockman e Joshua Kalla (2016) testaram, em experimento de campo publicado na Science, conversas de porta em porta sobre direitos de pessoas trans. Os voluntários não discutiam: pediam ao morador que contasse uma vez em que foi julgado por ser diferente, ouviam sem julgar e contavam uma história própria.","O efeito sobre o preconceito ainda aparecia três meses depois e resistiu a propaganda contrária. Kalla e Broockman (2020) repetiram o método com outros temas, como imigração, com resultados semelhantes.","O núcleo do método é trocar argumento por troca de histórias e escuta sem julgamento. É o contrário da briga de rede social."],
+f:"Broockman e Kalla, Science (2016); Kalla e Broockman, American Political Science Review (2020).",
+ev:["forte","Experimentos de campo controlados e repetidos, com efeitos medidos meses depois."],
+ex:{trab:"Diante de um cliente resistente a uma mudança, pergunte sobre uma vez em que uma mudança deu certo para ele.",lid:"Antes de defender uma regra nova, ouça a história de quem será afetado por ela.",neg:"Pergunte à outra parte sobre a experiência dela com processos longos.",fam:"Em vez de discutir a opinião do parente, pergunte de onde ela vem na vida dele.",soc:"Num assunto polêmico, conte uma experiência sua e peça uma da outra pessoa."},
+p:"Numa discordância, peça uma história em vez de um argumento e ouça até o fim sem corrigir, porque é no relato que a pessoa encontra espaço para mudar.",
+e:"Usar contra a pessoa a vulnerabilidade que ela compartilhou destrói a confiança e o método.",
+d:"Quando alguém te ouve com atenção total, você pode retribuir ouvindo, sem precisar concordar."},
+{id:"calibradas",tr:4,t:"Perguntas calibradas e o valor do não",g:"Por que “como eu poderia fazer isso?” convence mais do que “faça isso”?",
+i:["Voss chama de perguntas calibradas as que começam com “como” ou “o que” e não se respondem com sim ou não: “como eu poderia aceitar esse prazo?”, “o que faria isso funcionar para você?”. Elas convidam o outro a resolver o seu problema e dão a ele sensação de controle.","Ele recomenda evitar o “por quê”, que soa como acusação, e valoriza o não: perguntas como “seria absurdo propor que…?” deixam a pessoa dizer não e se sentir segura, o que abre a conversa.","Carnegie diz algo próximo na Parte 4: fazer perguntas em vez de dar ordens."],
+f:"Voss (2016), caps. “Cuidado com o sim, domine o não” e “Crie a ilusão de controle”; Carnegie (1936), Parte 4.",
+ev:["fraca","Vem da prática de negociação de Voss, com relatos de casos e poucos estudos controlados."],demo:"calibrada",
+ex:{trab:"“O que precisaria acontecer para você fechar ainda este mês?”",lid:"“Como você acha que dá para entregar isso até sexta?”",neg:"“Como vocês esperam que a gente aceite esse valor?”",fam:"“O que a gente pode fazer para a manhã não virar correria?”",soc:"“O que faria você topar vir no sábado?”"},
+p:"Troque um “por que você…?” por um “o que te levou a…?”, porque a mesma curiosidade deixa de soar como acusação.",
+e:"Voss fala em ilusão de controle; com ética, o controle é real: aceite as respostas que vierem.",
+d:"Se alguém só devolve perguntas e nunca se compromete, peça uma proposta concreta."},
+{id:"cnv",tr:4,t:"O pedido claro",g:"Por que tantos pedidos viram briga?",
+i:["Marshall Rosenberg propõe em Comunicação não violenta quatro componentes: observação sem julgamento (“você chegou às 21h três vezes esta semana”), sentimento (“fico preocupado”), necessidade (“preciso de previsibilidade”) e pedido concreto e possível (“você me avisa até as 18h quando for atrasar?”).","Para Rosenberg, o pedido se distingue da exigência pela reação ao não: se a recusa traz punição ou culpa, era exigência.","A estrutura reúne lições anteriores: rotular, dar o porquê e deixar a pessoa livre."],
+f:"Rosenberg, Comunicação não violenta (2003).",
+ev:["mista","Muito usada em mediação e educação; os estudos existentes costumam ser pequenos e sem grupo de controle rigoroso."],demo:"cnv",
+ex:{trab:"“O relatório chegou sem os números de março; fico inseguro de apresentar assim; preciso dos dados completos; consegue mandar até amanhã às 10h?”",lid:"Use os quatro passos na conversa de retorno e termine no pedido.",neg:"Formule a exigência como pedido concreto, com prazo.",fam:"Troque “você nunca ajuda” por observação, sentimento, necessidade e pedido.",soc:"“Marcamos três vezes e cancelamos; fico chateado; quero te ver; podemos fixar a primeira sexta do mês?”"},
+p:"Faça um pedido com os quatro passos e aceite um não sem cobrança, porque é a reação ao não que prova que era pedido.",
+e:"A forma não violenta usada para disfarçar uma exigência vira só cortesia de fachada.",
+d:"Quando alguém fala em pedido mas pune a recusa, nomeie isso com calma."},
+{id:"defesa",tr:5,t:"Quando usam em você",g:"Saber que alguém usa uma técnica em você muda o efeito dela?",
+i:["Marian Friestad e Peter Wright (1994) propuseram o Modelo do Conhecimento de Persuasão: ao longo da vida aprendemos a reconhecer tentativas de influência, e quando percebemos uma, passamos a avaliá-la, muitas vezes com desconfiança.","Cialdini fecha cada capítulo de As armas da persuasão com uma parte sobre como dizer não. A regra é a mesma: as técnicas funcionam porque atalhos mentais costumam nos servir bem. A defesa não é desconfiar de tudo, é notar quando o atalho está sendo explorado e voltar à pergunta central: isso é bom para mim, pelos próprios méritos?","Este app mostra, nos bastidores, as técnicas que usou com você. Visitar essa página é praticar a defesa."],
+f:"Friestad e Wright, Journal of Consumer Research (1994); Cialdini (1984), partes sobre como dizer não.",
+ev:["boa","Modelo amplamente aceito em pesquisa de consumo; reconhecer a tática tende a reduzir seu efeito."],
+ex:{trab:"Ao receber uma proposta com prazo apertado, pergunte se o prazo existe sem a venda.",lid:"Quando alguém só traz elogios antes de um pedido, avalie o pedido sozinho.",neg:"Depois de cada rodada, anote as técnicas que a outra parte usou.",fam:"Numa discussão, perceba quando o tom virou chantagem emocional e diga isso.",soc:"Diante da pressão do grupo, lembre que você pode decidir depois."},
+p:"Ao receber uma oferta ou um pedido, tente nomear o princípio que está sendo usado, porque nomear a técnica devolve a decisão a você.",
+e:"Usar o que aprendeu aqui para acusar todo mundo de manipulação também envenena relações; nem toda gentileza é tática.",
+d:"Abra os bastidores deste app e veja quantas técnicas você notou sozinho.",u:"bastidores"},
+{id:"entendimento",tr:5,t:"Influenciar ou entender-se",g:"Qual a diferença entre convencer alguém e chegar a um acordo com ele?",
+i:["Jürgen Habermas, na Teoria do agir comunicativo (1981), distingue a ação estratégica, que busca um efeito no outro por qualquer meio eficaz, da ação comunicativa, que busca entendimento por razões que o outro pode aceitar ou recusar. Na primeira, o outro é meio; na segunda, participante.","Kant formulou a exigência moral por trás disso na Fundamentação da metafísica dos costumes (1785): tratar a humanidade, na própria pessoa e na do outro, sempre também como fim e nunca apenas como meio (Ak 4:429).","Um teste prático une os dois: você usaria esta técnica se a outra pessoa soubesse exatamente o que você está fazendo? Se sim, é provavelmente persuasão. Se depende do segredo, é manipulação."],
+f:"Habermas, Teoria do agir comunicativo, v. 1 (1981); Kant, Fundamentação da metafísica dos costumes (1785), Ak 4:429.",
+ev:["teoria","Filosofia moral e social. Não é achado experimental, é o critério para usar tudo o que veio antes."],
+ex:{trab:"Diga ao cliente qual é o seu interesse na venda; transparência também é argumento.",lid:"Explique ao time por que você quer a decisão, não só o que quer.",neg:"Separe o que é tática do que é razão, e ofereça razões.",fam:"Pergunte do que a pessoa precisa antes de defender o que você quer.",soc:"Aceite perder a discussão quando o argumento do outro for melhor."},
+p:"Antes de usar qualquer técnica deste curso, faça o teste da transparência, porque persuasão que sobrevive à luz é a única que dura.",
+e:"Esta é a lição de ética: as outras dependem dela.",
+d:"Quando sentir que algo só funciona se você não souber, você está diante de manipulação."}
+];
+const USOS=[
+{id:"presente",onde:"Abertura",tec:"Reciprocidade",l:"reciprocidade",t:"Antes de qualquer pergunta, você recebeu uma técnica pronta para usar. Quem recebe primeiro tende a retribuir, aqui com atenção."},
+{id:"passo",onde:"Primeira pergunta",tec:"Pé na porta",l:"consistencia",t:"“Topa uma pergunta só?” Um sim pequeno abriu caminho para as perguntas seguintes."},
+{id:"livre",onde:"Primeira pergunta",tec:"Mas você é livre",l:"livre",t:"Cada pergunta veio com a saída à vista: você podia pular. Liberdade devolvida reduz resistência."},
+{id:"nome",onde:"Todas as telas",tec:"O nome",l:"nome",t:"O app passou a usar o seu nome nas telas, com moderação."},
+{id:"forca",onde:"Perfil",tec:"Acompanhar e conduzir",l:"acompanhar",t:"Antes de falar das suas dificuldades, o app perguntou o que você já faz bem e montou o caminho a partir disso."},
+{id:"escolha",onde:"Fim do perfil",tec:"Escolha entre dois sins",l:"escolha",t:"“Pela escuta ou pela pergunta?” As duas levam ao curso, e a terceira saída, ver o caminho inteiro, estava visível."},
+{id:"fluencia",onde:"Todo o app",tec:"Fluência",l:"rotas",t:"Letra grande, contraste alto e frases curtas. Rolf Reber e Norbert Schwarz (1999) mostraram que frases mais fáceis de ler são julgadas mais verdadeiras; por isso a regra aqui é dizer só o que tem fonte."},
+{id:"destaque",onde:"Todo o app",tec:"Efeito de isolamento",l:"rotas",t:"Cada tela tem um único botão vermelho. Hedwig von Restorff (1933) descreveu que o item diferente de uma série é o mais lembrado."},
+{id:"progresso",onde:"Seu caminho",tec:"Consistência",l:"consistencia",t:"A barra de progresso transforma cada lição concluída num pequeno compromisso com a próxima."},
+{id:"moldura",onde:"Seu caminho",tec:"Enquadramento",l:"moldura",t:"O progresso aparece como o que você já percorreu, não como o que falta."},
+{id:"curiosidade",onde:"Cada lição",tec:"Lacuna de curiosidade",l:"historia",t:"Toda lição abre com uma pergunta, não com a resposta. George Loewenstein (1994) descreve a curiosidade como o desconforto de uma lacuna entre o que sabemos e o que queremos saber."},
+{id:"autoridade",onde:"Cada lição",tec:"Autoridade",l:"prova",t:"Cada lição mostra de onde vem a ideia e qual é a força da evidência, inclusive quando ela é fraca."},
+{id:"porque",onde:"Cada prática",tec:"O poder do porque",l:"porque",t:"Toda prática do dia vem com a razão, depois de um “porque”."},
+{id:"promessa",onde:"Prática do dia",tec:"Compromisso ativo",l:"consistencia",t:"O botão “Vou fazer hoje” pede um gesto seu. Compromissos ativos pesam mais que intenções."},
+{id:"pico",onde:"Fim de cada lição",tec:"Pico e final",l:"pico",t:"Cada lição termina num momento forte, porque é do final que a memória mais guarda."}
+];
+const RECUSAS=["Escassez falsa: nada aqui some, fecha ou expira para apressar você.","Prova social inventada: não há depoimentos, notas ou contadores de usuários.","Culpa para sair: nenhum botão diz “não, prefiro continuar fracassando”.","Sequência com punição: perder um dia não apaga nada.","Notificações e lembretes que você não pediu."];
+const FONTES=[
+["Aristóteles. Retórica. Livro I, cap. 2 (1356a)."],
+["Bandler, R.; Grinder, J. The Structure of Magic. Palo Alto: Science and Behavior Books, 1975."],
+["Bandler, R.; Grinder, J. Patterns of the Hypnotic Techniques of Milton H. Erickson, M.D. v. 1. Cupertino: Meta Publications, 1975."],
+["Brehm, J. W. A Theory of Psychological Reactance. New York: Academic Press, 1966."],
+["Broockman, D.; Kalla, J. Durably reducing transphobia: a field experiment on door-to-door canvassing. Science, v. 352, 2016.","https://doi.org/10.1126/science.aad9713"],
+["Burger, J. M. The foot-in-the-door compliance procedure: a multiple-process analysis and review. Personality and Social Psychology Review, v. 3, 1999."],
+["Carnegie, D. Como fazer amigos e influenciar pessoas. Original de 1936."],
+["Carpenter, C. J. A meta-analysis of the effectiveness of the “but you are free” compliance-gaining technique. Communication Studies, v. 64, 2013."],
+["Chartrand, T. L.; Bargh, J. A. The chameleon effect. Journal of Personality and Social Psychology, v. 76, 1999.","https://doi.org/10.1037/0022-3514.76.6.893"],
+["Chartrand, T. L.; Lakin, J. L. The antecedents and consequences of human behavioral mimicry. Annual Review of Psychology, v. 64, 2013."],
+["Cialdini, R. B. As armas da persuasão. Original de 1984; edição ampliada (Influence, New and Expanded) de 2021."],
+["Cialdini, R. B. Pré-suasão. Original de 2016."],
+["Cialdini, R. B. et al. Reciprocal concessions procedure for inducing compliance: the door-in-the-face technique. Journal of Personality and Social Psychology, v. 31, 1975."],
+["Elkins, G. R. et al. Advancing research and practice: the revised APA Division 30 definition of hypnosis. American Journal of Clinical Hypnosis, v. 57, 2015."],
+["Erickson, M. H.; Rossi, E. L. Varieties of double bind. American Journal of Clinical Hypnosis, v. 17, 1975."],
+["Freedman, J. L.; Fraser, S. C. Compliance without pressure: the foot-in-the-door technique. Journal of Personality and Social Psychology, v. 4, 1966.","https://doi.org/10.1037/h0023552"],
+["Friestad, M.; Wright, P. The persuasion knowledge model. Journal of Consumer Research, v. 21, 1994."],
+["Goldstein, N. J.; Cialdini, R. B.; Griskevicius, V. A room with a viewpoint: using social norms to motivate environmental conservation in hotels. Journal of Consumer Research, v. 35, 2008."],
+["Grant, A. Dar e receber. Original de 2013."],
+["Green, M. C.; Brock, T. C. The role of transportation in the persuasiveness of public narratives. Journal of Personality and Social Psychology, v. 79, 2000.","https://doi.org/10.1037/0022-3514.79.5.701"],
+["Guéguen, N.; Pascual, A. Evocation of freedom and compliance: the “but you are free of…” technique. Current Research in Social Psychology, v. 5, 2000."],
+["Habermas, J. Teoria do agir comunicativo. v. 1. Original de 1981."],
+["Huang, K. et al. It doesn’t hurt to ask: question-asking increases liking. Journal of Personality and Social Psychology, v. 113, 2017."],
+["Kahneman, D. Rápido e devagar. Original de 2011."],
+["Kahneman, D. et al. When more pain is preferred to less: adding a better end. Psychological Science, v. 4, 1993."],
+["Kalla, J.; Broockman, D. Reducing exclusionary attitudes through interpersonal conversation: evidence from three field experiments. American Political Science Review, v. 114, 2020."],
+["Kant, I. Fundamentação da metafísica dos costumes. Original de 1785. Ak 4:429."],
+["Kirsch, I.; Montgomery, G.; Sapirstein, G. Hypnosis as an adjunct to cognitive-behavioral psychotherapy: a meta-analysis. Journal of Consulting and Clinical Psychology, v. 63, 1995."],
+["Langer, E.; Blank, A.; Chanowitz, B. The mindlessness of ostensibly thoughtful action. Journal of Personality and Social Psychology, v. 36, 1978.","https://doi.org/10.1037/0022-3514.36.6.635"],
+["Lieberman, M. D. et al. Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, v. 18, 2007."],
+["Loewenstein, G. The psychology of curiosity: a review and reinterpretation. Psychological Bulletin, v. 116, 1994."],
+["Lundahl, B. et al. A meta-analysis of motivational interviewing: twenty-five years of empirical studies. Research on Social Work Practice, v. 20, 2010."],
+["Miller, W. R.; Rollnick, S. Entrevista motivacional. 3. ed. Original de 2013."],
+["Montgomery, G. H.; DuHamel, K. N.; Redd, W. H. A meta-analysis of hypnotically induced analgesia. International Journal of Clinical and Experimental Hypnosis, v. 48, 2000."],
+["Moray, N. Attention in dichotic listening: affective cues and the influence of instructions. Quarterly Journal of Experimental Psychology, v. 11, 1959."],
+["Petty, R. E.; Cacioppo, J. T. The elaboration likelihood model of persuasion. Advances in Experimental Social Psychology, v. 19, 1986."],
+["Reber, R.; Schwarz, N. Effects of perceptual fluency on judgments of truth. Consciousness and Cognition, v. 8, 1999."],
+["Regan, D. T. Effects of a favor and liking on compliance. Journal of Experimental Social Psychology, v. 7, 1971."],
+["Rosen, S. (org.). Minha voz irá contigo: os contos didáticos de Milton H. Erickson. Original de 1982."],
+["Rosenberg, M. B. Comunicação não violenta. Original de 1999 (2. ed. 2003)."],
+["Sharpley, C. F. Research findings on neurolinguistic programming: nonsupportive data or an untestable theory? Journal of Counseling Psychology, v. 34, 1987."],
+["Tversky, A.; Kahneman, D. The framing of decisions and the psychology of choice. Science, v. 211, 1981.","https://doi.org/10.1126/science.7455683"],
+["Von Restorff, H. Über die Wirkung von Bereichsbildungen im Spurenfeld. Psychologische Forschung, v. 18, 1933."],
+["Voss, C.; Raz, T. Negocie como se sua vida dependesse disso. Original de 2016."],
+["Wiseman, R. et al. The eyes don’t have it: lie detection and neuro-linguistic programming. PLoS ONE, v. 7, 2012.","https://doi.org/10.1371/journal.pone.0040259"],
+["Witkowski, T. Thirty-five years of research on neuro-linguistic programming. Polish Psychological Bulletin, v. 41, 2010."],
+["Worchel, S.; Lee, J.; Adewole, A. Effects of supply and demand on ratings of object value. Journal of Personality and Social Psychology, v. 32, 1975."]
+];
+{
+const CODE="constelacao",KEY="persuasao_v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+S.usos=S.usos||{};S.feitas=S.feitas||{};S.diario=S.diario||{};S.promessas=S.promessas||{};S.sabe=S.sabe||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const view=$("view");
+const LB=Object.fromEntries(L.map(l=>[l.id,l]));
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function mark(id){if(!S.usos[id]){S.usos[id]=hoje();save()}cnt()}
+function cnt(){const n=Object.keys(S.usos).filter(k=>USOS.some(u=>u.id===k)).length;$("cnt").textContent=n?n:"";$("cnt").hidden=!n}
+const nm=()=>S.nome?esc(S.nome):"";
+const perfilOk=()=>!!(S.area||S.pulou);
+function caminho(){
+  const ord=[];const add=id=>{if(id&&LB[id]&&!ord.includes(id))ord.push(id)};
+  add(S.inicio);add(FORCA_LICAO[S.forca]);(DIF_LICOES[S.dif]||[]).forEach(add);
+  const sabidas=new Set(S.sabe.flatMap(k=>SABE_LICOES[k]||[]));
+  L.forEach(l=>{if(!sabidas.has(l.id)&&l.id!=="defesa"&&l.id!=="entendimento")add(l.id)});
+  L.forEach(l=>{if(sabidas.has(l.id))add(l.id)});add("defesa");add("entendimento");
+  return ord;
+}
+const proxima=()=>caminho().find(id=>!S.feitas[id])||null;
+const feitas=()=>Object.keys(S.feitas).filter(k=>LB[k]).length;
+const ART=`<svg viewBox="0 0 400 270" role="img" aria-label="Dois perfis frente a frente ligados por um fio que sai da boca de um e chega ao ouvido do outro">
+<path fill="var(--red)" d="M58 262C60 222 52 204 50 182C28 170 26 124 44 94C66 54 120 44 150 70C164 82 168 100 166 112L180 134L168 139C171 148 169 156 164 160C169 168 166 180 154 182C146 184 136 187 132 196C128 214 128 240 132 262Z"/>
+<g transform="translate(400 0) scale(-1 1)"><path fill="var(--teal)" d="M58 262C60 222 52 204 50 182C28 170 26 124 44 94C66 54 120 44 150 70C164 82 168 100 166 112L180 134L168 139C171 148 169 156 164 160C169 168 166 180 154 182C146 184 136 187 132 196C128 214 128 240 132 262Z"/>
+<ellipse cx="96" cy="128" rx="9" ry="14" fill="var(--bg)" opacity=".85"/></g>
+<path class="thread" d="M172 150C205 220 222 40 262 92C280 116 288 124 304 128"/>
+<g fill="var(--ink)"><rect x="150" y="14" width="100" height="44" rx="14"/><path d="M178 56L170 72L194 56Z"/></g>
+<g fill="var(--bg)"><circle cx="180" cy="36" r="5"/><circle cx="200" cy="36" r="5"/><circle cx="220" cy="36" r="5"/></g>
+</svg>`;
+function nav(){const h=(location.hash||"#caminho").slice(1);for(const a of document.querySelectorAll("nav a")){const t=a.getAttribute("href").slice(1);if(t===h||(t==="caminho"&&h.startsWith("l-")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}}
+function steps(n){return `<div class="steps" aria-label="Passo ${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`}
+
+function vBoas(){
+  mark("presente");
+  view.innerHTML=`<div class="hero"><div><h1>A sutil arte da persuasão</h1>
+<p class="muted">Um curso prático de influência que parte do que você já faz bem, mostra de onde vem cada ideia e quanto a pesquisa a sustenta.</p>
+<div class="gift"><strong>Antes de qualquer pergunta, um presente.</strong><p style="margin:.4em 0 0">Na próxima conversa, quando alguém disser algo importante, repita as duas ou três últimas palavras da frase, em tom de pergunta, e espere. A pessoa costuma explicar mais, e você não precisou perguntar nada. Chris Voss chama isso de espelhar.</p></div>
+<div class="row"><a class="btn go" href="#passo-1">Quero aprender mais</a><a class="link" href="#fontes">Ver as fontes primeiro</a></div></div>
+<div class="art">${ART}</div></div>`;
+}
+function vPasso(n){
+  if(n===1){mark("passo");mark("livre");
+    view.innerHTML=`<div class="wrap">${steps(1)}<h2>Topa uma pergunta só?</h2><p>Qual nome você quer que eu use nas telas?</p>
+<input class="field" id="nm" autocomplete="given-name" maxlength="30" value="${esc(S.nome||"")}" aria-label="Seu nome">
+<div class="row" style="margin-top:16px"><button class="btn go" id="ok">Continuar</button><button class="link" id="pula">Pular</button></div>
+<p class="muted small" style="margin-top:14px">Você é livre para pular esta e todas as outras perguntas. O que você responder fica só neste aparelho.</p></div>`;
+    const go=()=>{S.nome=$("nm").value.trim().slice(0,30);save();location.hash="passo-2"};
+    $("ok").onclick=go;$("nm").onkeydown=e=>{if(e.key==="Enter")go()};$("pula").onclick=()=>{S.nome="";save();location.hash="passo-2"};$("nm").focus();return}
+  const cfg={2:["area",AREAS,`${S.nome?nm()+", em":"Em"} que parte da vida você mais quer ser ouvido?`,"Os exemplos de cada lição vão sair daí.","passo-3"],
+    3:["forca",FORCAS,"O que você já faz bem numa conversa?","O caminho começa por aí.","passo-4"],
+    4:["dif",DIFS,"E o que mais custa para você?","As lições que tratam disso sobem no seu caminho.","passo-5"]}[n];
+  if(cfg){if(n===2&&S.nome)mark("nome");if(n===3)mark("forca");
+    const[k,obj,q,sub,next]=cfg;
+    view.innerHTML=`<div class="wrap">${steps(n)}<h2>${q}</h2><p class="muted">${sub}</p>
+<div class="opts">${Object.entries(obj).map(([v,[t,d]])=>`<button class="opt" data-v="${v}" aria-pressed="${S[k]===v}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+<button class="link" id="pula">Pular</button></div>`;
+    view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S[k]=b.dataset.v;save();location.hash=next});
+    $("pula").onclick=()=>{location.hash=next};return}
+  if(n===5){mark("escolha");
+    view.innerHTML=`<div class="wrap">${steps(5)}<h2>Duas últimas escolhas</h2>
+<h3>Como você prefere ler?</h3><div class="tabs" id="rit"><button data-v="direto" aria-pressed="${S.ritmo!=="fundo"}">Direto ao ponto</button><button data-v="fundo" aria-pressed="${S.ritmo==="fundo"}">Com profundidade</button></div>
+<h3 style="margin-top:18px">Já leu ou estudou algum destes?</h3><div>${Object.entries(SABE).map(([k,t])=>`<label class="chk"><input type="checkbox" value="${k}" ${S.sabe.includes(k)?"checked":""}> ${t}</label>`).join("")}</div>
+<p class="muted small">O que você já conhece vai para o fim do caminho, com a teoria resumida e a prática na frente.</p>
+<h2 style="margin-top:26px">Por onde prefere começar: pela escuta ou pela pergunta?</h2>
+<div class="row"><button class="btn go" data-i="espelho">Pela escuta</button><button class="btn" data-i="calibradas">Pela pergunta</button><a class="link" href="#caminho" id="todo">Ver o caminho inteiro primeiro</a></div></div>`;
+    $("rit").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ritmo=b.dataset.v;save();$("rit").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    view.querySelectorAll(".chk input").forEach(c=>c.onchange=()=>{S.sabe=[...view.querySelectorAll(".chk input:checked")].map(x=>x.value);save()});
+    const fim=()=>{S.ritmo=S.ritmo||"direto";S.pulou=1;save()};
+    view.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{fim();S.inicio=b.dataset.i;save();location.hash="l-"+b.dataset.i});
+    $("todo").onclick=()=>{fim()};
+  }
+}
+function vCaminho(){
+  if(!perfilOk()){location.replace("#boas-vindas");return}
+  mark("fluencia");mark("destaque");
+  const ord=caminho(),n=feitas(),pct=Math.round(n/L.length*100),px=proxima();
+  if(n)mark("moldura");mark("progresso");
+  const prat=praticaDoDia();
+  view.innerHTML=`<p class="muted" style="margin:0">${S.nome?"Olá, "+nm()+".":"Olá."}</p><h1>Seu caminho</h1>
+<p>${n?`Você já percorreu <b>${pct}%</b>, ${n} de ${L.length} lições.`:`Ele começa ${S.inicio==="calibradas"?"pela pergunta":S.inicio==="espelho"?"pela escuta":"pelo que você já faz bem"} e chega à ética no fim.`}</p>
+<div class="prog" aria-hidden="true"><i style="width:${Math.max(pct,2)}%"></i></div>
+<div class="grid2" style="margin:22px 0">
+${px?`<div class="card hot"><p class="muted" style="margin:0 0 4px">Próxima lição</p><h2>${esc(LB[px].g)}</h2><p>${esc(LB[px].t)}</p><a class="btn" href="#l-${px}">Abrir a lição</a></div>`:`<div class="card hot"><h2>Você percorreu o caminho inteiro.</h2><p>Volte às práticas que mais funcionaram para você, ou treine uma conversa.</p><a class="btn" href="#treinar">Treinar uma conversa</a></div>`}
+<div class="card"><p class="muted" style="margin:0 0 4px">Prática de hoje</p><h3>${esc(prat.p)}</h3><p class="small muted">De “${esc(prat.t)}”.</p><a href="#l-${prat.id}">Rever a lição e anotar como foi</a></div></div>
+<h2>Na ordem feita para você</h2>
+<ul class="path">${ord.map((id,i)=>{const l=LB[id];const cls=S.feitas[id]?"done":id===px?"next":"";const sab=S.sabe.some(k=>(SABE_LICOES[k]||[]).includes(id));
+return `<li class="${cls}"><a href="#l-${id}"><span class="dot">${S.feitas[id]?"✓":i+1}</span><span><b>${esc(l.t)}</b><small>${esc(TRILHAS[l.tr])}${sab?" · você já conhece a base":""}</small></span></a></li>`}).join("")}</ul>
+<div class="row" style="margin-top:22px"><a class="btn" href="#treinar">Treinar uma conversa</a><a class="btn" href="#bastidores">Ver os bastidores</a></div>`;
+}
+function praticaDoDia(){
+  const fe=Object.keys(S.feitas).filter(k=>LB[k]);
+  let id;if(fe.length){const d=new Date();const k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const ult=fe.sort((a,b)=>(S.feitas[b]||"").localeCompare(S.feitas[a]||""))[0];id=S.feitas[ult]===hoje()?ult:fe[k%fe.length]}
+  else id=proxima()||L[0].id;
+  return LB[id];
+}
+function demoHTML(k){
+  if(k==="espelho")return `<div class="demo"><h3>Experimente</h3><p>Escreva algo que alguém disse a você. O app devolve o espelho e um rótulo possível.</p><input class="field" id="dm" placeholder="Ex.: Não sei se dá para entregar até sexta" style="max-width:none"><div class="row" style="margin-top:10px"><button class="btn go" id="dmb">Espelhar</button></div><div class="out" id="dmo" hidden></div></div>`;
+  if(k==="porque")return `<div class="demo"><h3>Experimente</h3><p>Qual destes pedidos teve menos aceitação no estudo de Langer, num pedido pequeno?</p><div class="opts">${["Posso usar a copiadora?","Posso usar, porque estou com pressa?","Posso usar, porque preciso tirar cópias?"].map((t,i)=>`<button class="opt" data-i="${i}"><b>${t}</b></button>`).join("")}</div><div class="out" id="dmo" hidden></div></div>`;
+  if(k==="moldura")return `<div class="demo"><h3>Experimente</h3><p>Uma doença ameaça 600 pessoas. Qual programa você escolhe?</p><div class="opts"><button class="opt" data-i="0"><b>Programa A</b><span>200 pessoas serão salvas.</span></button><button class="opt" data-i="1"><b>Programa B</b><span>1/3 de chance de salvar as 600 e 2/3 de não salvar ninguém.</span></button></div><div class="out" id="dmo" hidden></div></div>`;
+  if(k==="livre")return `<div class="demo"><h3>Experimente</h3><p>Escreva um pedido e veja como ele fica devolvendo a liberdade.</p><input class="field" id="dm" placeholder="Ex.: Você me ajuda com a mudança no sábado?" style="max-width:none"><div class="row" style="margin-top:10px"><button class="btn go" id="dmb">Devolver a liberdade</button></div><div class="out" id="dmo" hidden></div></div>`;
+  if(k==="calibrada")return `<div class="demo"><h3>Experimente</h3><p>Escreva uma pergunta que começa com “por que” e veja versões calibradas.</p><input class="field" id="dm" placeholder="Ex.: Por que você atrasou o relatório?" style="max-width:none"><div class="row" style="margin-top:10px"><button class="btn go" id="dmb">Calibrar</button></div><div class="out" id="dmo" hidden></div></div>`;
+  if(k==="cnv")return `<div class="demo"><h3>Experimente</h3><p>Monte um pedido em quatro partes.</p>${[["o","O que aconteceu, sem julgar","você chegou às 21h três vezes esta semana"],["s","O que você sente","preocupado"],["n","Do que você precisa","previsibilidade"],["p","O pedido concreto","me avisar até as 18h quando for atrasar"]].map(([id,l,ph])=>`<label class="small muted" for="c${id}">${l}</label><input class="field" id="c${id}" placeholder="${ph}" style="max-width:none;margin:4px 0 10px">`).join("")}<button class="btn go" id="dmb">Montar o pedido</button><div class="out" id="dmo" hidden></div></div>`;
+  return "";
+}
+function demoBind(k){
+  const out=$("dmo");const show=t=>{out.hidden=false;out.textContent=t};
+  if(k==="espelho")$("dmb").onclick=()=>{const t=$("dm").value.trim().replace(/[.!?…]+$/,"");if(!t)return;const w=t.split(/\s+/);const m=w.slice(-Math.min(3,w.length)).join(" ");show(`Espelho: “${m.charAt(0).toUpperCase()+m.slice(1)}?”\nDepois, silêncio.\n\nRótulo possível: “Parece que isso está pesando para você.”\nSe errar o rótulo, tudo bem: a pessoa corrige e explica mais.`)};
+  if(k==="livre")$("dmb").onclick=()=>{const t=$("dm").value.trim().replace(/[?.!]+$/,"");if(!t)return;show(`${t}? Mas fique à vontade para dizer não, de verdade.\n\nA frase só funciona se o não for aceito sem cobrança depois.`)};
+  if(k==="calibrada")$("dmb").onclick=()=>{let t=$("dm").value.trim().replace(/[?.!]+$/,"");if(!t)return;const r=t.replace(/^por\s*qu[eê]\s*/i,"");show(`Em vez de “${t}?”, experimente:\n\n“O que te levou a ${r.replace(/^(você|vc)\s+/i,"")}?”\n“Como a gente pode evitar que isso se repita?”\n“O que estava acontecendo naquele momento?”\n\nAjuste os verbos ao seu caso: o que importa é trocar o tom de acusação pelo de curiosidade.`)};
+  if(k==="cnv")$("dmb").onclick=()=>{const v=id=>$("c"+id).value.trim()||$("c"+id).placeholder;show(`Quando ${v("o")}, eu fico ${v("s")}, porque preciso de ${v("n")}. Você topa ${v("p")}?\n\nSe a resposta for não, pergunte o que funcionaria para a outra pessoa.`)};
+  if(k==="porque")view.querySelectorAll(".demo .opt").forEach(b=>b.onclick=()=>{view.querySelectorAll(".demo .opt").forEach(x=>x.setAttribute("aria-pressed",x===b));show(b.dataset.i==="0"?"Isso mesmo. Sem nenhum porquê, a aceitação foi a menor das três. Com razão real ou até vazia, foi bem maior. Mas lembre: no pedido grande, só a razão real ajudou.":"Não. Este teve aceitação alta. O de menor aceitação foi o pedido sem nenhum porquê. Com o pedido grande, só a razão real ajudou.")});
+  if(k==="moldura")view.querySelectorAll(".demo .opt").forEach(b=>b.onclick=()=>{view.querySelectorAll(".demo .opt").forEach(x=>x.setAttribute("aria-pressed",x===b));show(`Você escolheu ${b.dataset.i==="0"?"A, como 72% dos participantes":"B, como 28% dos participantes"} de Tversky e Kahneman com esta versão.\n\nAgora a outra moldura, com os mesmos números: “com o programa C, 400 pessoas morrerão”; “com o D, 1/3 de chance de ninguém morrer e 2/3 de todos morrerem”. Nessa versão, 78% escolheram o arriscado.`)});
+}
+function vLicao(id){
+  const l=LB[id];if(!l){location.replace("#caminho");return}
+  mark("curiosidade");mark("autoridade");mark("porque");
+  const area=S.area||"trab";const fundo=S.ritmo==="fundo";const sab=S.sabe.some(k=>(SABE_LICOES[k]||[]).includes(id));
+  const ord=caminho(),i=ord.indexOf(id),nx=ord.slice(i+1).find(x=>!S.feitas[x])||ord[i+1];
+  const uso=USOS.find(u=>u.id===l.u);
+  const idea=(sab||!fundo)?`<p>${esc(l.i[0])}</p><details><summary>${sab?"Você já conhece a base. Ler o resto mesmo assim":"Ler a lição completa"}</summary>${l.i.slice(1).map(p=>`<p>${esc(p)}</p>`).join("")}</details>`:l.i.map(p=>`<p>${esc(p)}</p>`).join("");
+  const ponte=S.forca?PONTE[S.forca]:"";
+  view.innerHTML=`<article class="lesson wrap">
+<p class="trilha">${esc(TRILHAS[l.tr])}</p><p class="hook">${esc(l.g)}</p><h2 style="font-size:22px;color:var(--soft)">${esc(l.t)}</h2>
+<span class="tag ev-${l.ev[0]}">${EV[l.ev[0]]}</span>
+<section>${idea}</section>
+<section class="foryou"><h3>${S.nome?"Para você, "+nm():"Para você"}</h3><p>${esc(l.ex[area])}</p>${ponte?`<p style="margin:0">${esc(ponte)}</p>`:""}<details style="margin-top:6px"><summary>Exemplos para outras áreas</summary>${Object.entries(l.ex).filter(([k])=>k!==area).map(([k,t])=>`<p><b>${AREAS[k][0]}:</b> ${esc(t)}</p>`).join("")}</details></section>
+${l.demo?`<section>${demoHTML(l.demo)}</section>`:""}
+<section class="practice"><h3>Prática de 24 horas</h3><p>${esc(l.p)}</p>
+<div class="row"><button class="btn ${S.promessas[id]?"":"go"}" id="prom">${S.promessas[id]?"Combinado para "+(S.promessas[id]===hoje()?"hoje":"o dia "+S.promessas[id].split("-").reverse().slice(0,2).join("/")):"Vou fazer hoje"}</button></div>
+<label class="small muted" for="dia" style="display:block;margin-top:12px">Como foi? Anote para você.</label><textarea class="field" id="dia" placeholder="O que você tentou, como a pessoa reagiu, o que mudaria.">${esc(S.diario[id]||"")}</textarea></section>
+<section class="split"><div><h3>Quando usam em você</h3><p style="margin:0">${esc(l.d)}</p></div><div><h3>Limite ético</h3><p style="margin:0">${esc(l.e)}</p></div></section>
+<section><h3>A evidência</h3><p>${esc(l.ev[1])}</p><p class="src"><b>Fontes:</b> ${esc(l.f)}</p></section>
+${uso?`<section class="backstage"><b>Nos bastidores deste app:</b> ${esc(uso.t)}</section>`:l.u==="recusas"?`<section class="backstage"><b>Nos bastidores deste app:</b> nenhuma escassez aqui é falsa. Veja a lista do que o app se recusou a usar nos <a href="#bastidores">bastidores</a>.</section>`:""}
+<section class="row"><button class="btn go" id="fim">${S.feitas[id]?"Concluída. Rever o final":"Concluir a lição"}</button>${nx&&nx!==id?`<a class="btn" href="#l-${nx}">Pular para a próxima</a>`:""}</section>
+</article>`;
+  if(l.demo)demoBind(l.demo);
+  $("dia").oninput=e=>{S.diario[id]=e.target.value.slice(0,2000);save()};
+  $("prom").onclick=e=>{S.promessas[id]=hoje();save();mark("promessa");e.target.textContent="Combinado para hoje";e.target.classList.remove("go")};
+  $("fim").onclick=()=>{if(!S.feitas[id])S.feitas[id]=hoje();save();mark("pico");pico(id,nx)};
+  window.scrollTo(0,0);
+}
+function pico(id,nx){
+  const n=feitas(),l=LB[id];
+  const o=document.createElement("div");o.className="overlay";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Lição concluída");
+  o.innerHTML=`<div class="peak"><svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${Array.from({length:12},(_,i)=>`<rect x="57" y="6" width="6" height="${i%2?18:28}" rx="3" fill="#fff" transform="rotate(${i*30} 60 60)"/>`).join("")}<circle cx="60" cy="60" r="22" fill="#fff"/><path d="M49 60l8 8 15-16" stroke="var(--red)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2>${S.nome?nm()+", mais":"Mais"} uma no caminho</h2><p>${n===L.length?"Você concluiu as 26 lições.":`Já são ${n} de ${L.length}.`} A frase que vale guardar desta: ${esc(l.p.split(", porque")[0])}.</p>
+<div>${nx&&!S.feitas[nx]?`<a class="btn" href="#l-${nx}" id="pnx">Próxima: ${esc(LB[nx].t)}</a>`:""}<a class="btn ghost" href="#caminho" id="pcm">Voltar ao caminho</a></div></div>`;
+  document.body.appendChild(o);const close=()=>o.remove();
+  o.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));o.onclick=e=>{if(e.target===o)close()};
+  o.addEventListener("keydown",e=>{if(e.key==="Escape")close()});(o.querySelector("#pnx")||o.querySelector("#pcm")).focus();
+}
+let tr={modo:"ensaio",sit:"",msgs:[],busy:false};
+async function oraculo(prompt){
+  const body=JSON.stringify({code:CODE,prompt});
+  let r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body});
+  if(!r.ok&&r.status>=500){await new Promise(z=>setTimeout(z,1500));r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body})}
+  if(!r.ok)throw new Error("http_"+r.status);const j=await r.json();return (j.text||"").replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/\s*[\u2014\u2013]\s*/g,", ").trim();
+}
+function perfilTxt(){return `Perfil de quem treina: nome ${S.nome||"não informado"}; área ${S.area?AREAS[S.area][0]:"não informada"}; já faz bem: ${S.forca?FORCAS[S.forca][0]:"não informado"}; dificuldade: ${S.dif?DIFS[S.dif][0]:"não informada"}.`}
+const BASE=`Você é o tutor do curso "A sutil arte da persuasão". Escreva em português do Brasil, frases curtas, sem travessões, sem markdown. Lições do curso: ${L.map(l=>l.t).join("; ")}. Regra ética do curso: persuasão aceitável é a que passaria no teste da transparência (funcionaria se a outra pessoa soubesse o que está sendo feito). Recuse ajudar a enganar, pressionar, explorar vulnerabilidade, obter consentimento sexual ou levar alguém a agir contra os próprios interesses; nesses casos diga por que em uma frase e proponha uma alternativa honesta.`;
+function vTreinar(){
+  view.innerHTML=`<div class="wrap"><h1>Treinar</h1><p>Ensaie uma conversa real ou peça ajuda para reescrever uma mensagem, usando as lições do curso${S.area?" e o seu perfil":""}.</p>
+<div class="tabs" id="tm"><button data-m="ensaio" aria-pressed="${tr.modo==="ensaio"}">Ensaiar uma conversa</button><button data-m="revisar" aria-pressed="${tr.modo==="revisar"}">Revisar uma mensagem</button></div>
+<div id="tbody"></div><p class="muted small" style="margin-top:18px">O texto que você escreve aqui vai para o servidor deste app e para o modelo de linguagem que responde (Gemini, do Google). Evite nomes completos e dados sensíveis de outras pessoas.</p></div>`;
+  $("tm").querySelectorAll("button").forEach(b=>b.onclick=()=>{tr.modo=b.dataset.m;vTreinar()});
+  tr.modo==="ensaio"?ensaio():revisar();
+}
+function ensaio(){
+  const b=$("tbody");
+  if(!tr.sit){b.innerHTML=`<label for="sit"><b>Descreva a situação</b>: quem é a outra pessoa, o que você quer e o que costuma travar.</label>
+<textarea class="field" id="sit" placeholder="Ex.: Meu sócio resiste a contratar alguém. Quero que ele aceite testar uma contratação por três meses. Ele costuma dizer que não há dinheiro."></textarea>
+<div class="row" style="margin-top:10px"><button class="btn go" id="ini">Começar o ensaio</button></div>`;
+    $("ini").onclick=()=>{const v=$("sit").value.trim();if(v.length<15){$("sit").focus();return}tr.sit=v.slice(0,1500);tr.msgs=[];ensaio()};return}
+  b.innerHTML=`<div class="card" style="margin:12px 0"><p class="small muted" style="margin:0">Situação</p><p style="margin:0">${esc(tr.sit)}</p></div>
+<div class="chat" id="chat" aria-live="polite">${tr.msgs.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join("")||`<p class="muted">Você começa. Escreva a primeira fala como diria de verdade.</p>`}</div>
+<textarea class="field" id="fala" placeholder="Sua fala"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn go" id="env">Enviar</button><button class="btn" id="aval" ${tr.msgs.some(m=>m.r==="me")?"":"disabled"}>Avaliar minha conversa</button><button class="link" id="nova">Nova situação</button></div><p id="st" class="muted small" aria-live="polite"></p>`;
+  $("nova").onclick=()=>{tr.sit="";tr.msgs=[];ensaio()};
+  $("env").onclick=async()=>{const t=$("fala").value.trim();if(!t||tr.busy)return;tr.msgs.push({r:"me",t:t.slice(0,800)});tr.busy=true;ensaio();$("st").textContent="A outra pessoa está pensando…";
+    const conv=tr.msgs.filter(m=>m.r!=="ev").map(m=>(m.r==="me"?"Quem treina: ":"Outra pessoa: ")+m.t).join("\n");
+    try{const r=await oraculo(`${BASE}\n${perfilTxt()}\n\nNesta tarefa você interpreta a OUTRA PESSOA da situação abaixo, de forma realista: objeções plausíveis, sem ceder fácil, mas reagindo bem quando quem treina usa boas técnicas. Responda só com a próxima fala da outra pessoa, em até 3 frases, sem comentários.\n\nSituação: ${tr.sit}\n\nConversa até agora:\n${conv}\n\nPróxima fala da outra pessoa:`);
+      tr.msgs.push({r:"ot",t:r.replace(/^Outra pessoa:\s*/i,"")||"…"})}catch(e){tr.msgs.push({r:"ev",t:"O ensaio não respondeu agora. Tente de novo em instantes."})}
+    tr.busy=false;ensaio();$("fala").focus()};
+  $("aval").onclick=async()=>{if(tr.busy)return;tr.busy=true;$("st").textContent="Avaliando…";const conv=tr.msgs.filter(m=>m.r!=="ev").map(m=>(m.r==="me"?"Quem treina: ":"Outra pessoa: ")+m.t).join("\n");
+    try{const r=await oraculo(`${BASE}\n${perfilTxt()}\n\nAvalie o ensaio abaixo, falando direto com quem treina. Em até 170 palavras: 1) quais lições do curso apareceram, pelos títulos; 2) o que funcionou; 3) duas melhorias, cada uma com a frase exata que poderia ter usado; 4) uma linha de checagem ética. Use o perfil para dar exemplos do jeito de quem treina.\n\nSituação: ${tr.sit}\n\n${conv}`);tr.msgs.push({r:"ev",t:r})}catch(e){tr.msgs.push({r:"ev",t:"A avaliação não respondeu agora. Tente de novo em instantes."})}
+    tr.busy=false;ensaio()};
+}
+function revisar(){
+  const b=$("tbody");
+  b.innerHTML=`<label for="obj"><b>O que você quer com a mensagem</b></label><input class="field" id="obj" style="max-width:none" placeholder="Ex.: que o cliente aceite remarcar a reunião sem se irritar">
+<label for="msg" style="display:block;margin-top:12px"><b>A mensagem</b></label><textarea class="field" id="msg" placeholder="Cole aqui o rascunho"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn go" id="rev">Revisar</button></div><div class="out" id="rout" hidden style="background:var(--panel);border-radius:12px;padding:14px;margin-top:12px;white-space:pre-wrap"></div>`;
+  $("rev").onclick=async()=>{const m=$("msg").value.trim(),o=$("obj").value.trim();if(!m)return;const out=$("rout");out.hidden=false;out.textContent="Revisando…";$("rev").disabled=true;
+    try{out.textContent=await oraculo(`${BASE}\n${perfilTxt()}\n\nReescreva a mensagem abaixo para alcançar o objetivo, aplicando as lições do curso que couberem e mantendo o tom de quem escreveu. Primeiro a mensagem reescrita. Depois, numa linha em branco, até 3 linhas dizendo quais lições usou e por quê.\n\nObjetivo: ${o.slice(0,300)||"não informado"}\nMensagem: ${m.slice(0,2000)}`)}catch(e){out.textContent="A revisão não respondeu agora. Tente de novo em instantes."}
+    $("rev").disabled=false};
+}
+function vBastidores(){
+  const usados=USOS.filter(u=>S.usos[u.id]),nao=USOS.filter(u=>!S.usos[u.id]);
+  if(S.chute==null){view.innerHTML=`<div class="wrap"><h1>Bastidores</h1><p>Este app foi desenhado com as técnicas que ensina. Antes de ver a lista, um teste de defesa:</p>
+<h2>Quantas técnicas você acha que o app usou com você até agora?</h2><input class="field" id="ch" type="number" min="0" max="30" inputmode="numeric" style="max-width:140px"><div class="row" style="margin-top:12px"><button class="btn go" id="ver">Ver os bastidores</button></div></div>`;
+    const go=()=>{S.chute=Math.max(0,parseInt($("ch").value,10)||0);save();vBastidores()};$("ver").onclick=go;$("ch").onkeydown=e=>{if(e.key==="Enter")go()};return}
+  view.innerHTML=`<div class="wrap"><h1>Bastidores</h1><div class="grid2" style="margin:12px 0 22px"><div class="card"><p class="muted" style="margin:0">Seu palpite</p><p class="big">${S.chute}</p></div><div class="card"><p class="muted" style="margin:0">Técnicas usadas até agora</p><p class="big">${usados.length}</p></div></div>
+<p>${S.chute>=usados.length?"Você percebeu tudo, ou mais. A defesa está afiada.":"Algumas passaram sem ser notadas. É justamente por isso que elas funcionam, e é por isso que esta página existe."}</p>
+<ul class="used">${usados.map(u=>`<li><b>${esc(u.tec)}</b> · ${esc(u.onde)}<br>${esc(u.t)} <a href="#l-${u.l}">Ver a lição</a></li>`).join("")}</ul>
+${nao.length?`<h2>Ainda vão aparecer</h2><p class="muted">${nao.map(u=>esc(u.tec)).join(", ")}.</p>`:""}
+<h2>O que este app se recusou a usar</h2><ul>${RECUSAS.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+<p class="muted">O critério é o da última lição: uma técnica vale se continuaria funcionando com você sabendo dela. Todas as desta lista estão aqui, à vista.</p>
+<button class="link" id="rch">Refazer o palpite</button></div>`;
+  $("rch").onclick=()=>{S.chute=null;save();vBastidores()};
+}
+function vFontes(){view.innerHTML=`<div class="wrap"><h1>Fontes</h1><p>Toda ideia deste curso é atribuída a quem a formulou. O texto das lições é próprio; os livros citados estão protegidos por direitos autorais e não são reproduzidos aqui.</p>
+<ol class="refs">${FONTES.map(([t,u])=>`<li>${esc(t)}${u?` <a href="${esc(u)}" rel="noopener" target="_blank">${esc(u.replace("https://",""))}</a>`:""}</li>`).join("")}</ol></div>`}
+function vPerfil(){
+  const sel=(k,o)=>`<select class="field" id="p${k}"><option value="">Não informado</option>${Object.entries(o).map(([v,[t]])=>`<option value="${v}" ${S[k]===v?"selected":""}>${t}</option>`).join("")}</select>`;
+  view.innerHTML=`<div class="wrap"><h1>Seu perfil</h1><p class="muted">Muda os exemplos e a ordem do caminho. Fica só neste aparelho.</p>
+<label for="pnome"><b>Nome</b></label><input class="field" id="pnome" maxlength="30" value="${esc(S.nome||"")}">
+<p style="margin:14px 0 4px"><label for="parea"><b>Área</b></label></p>${sel("area",AREAS)}
+<p style="margin:14px 0 4px"><label for="pforca"><b>O que já faz bem</b></label></p>${sel("forca",FORCAS)}
+<p style="margin:14px 0 4px"><label for="pdif"><b>O que mais custa</b></label></p>${sel("dif",DIFS)}
+<p style="margin:14px 0 4px"><label for="pritmo"><b>Leitura</b></label></p><select class="field" id="pritmo"><option value="direto">Direto ao ponto</option><option value="fundo" ${S.ritmo==="fundo"?"selected":""}>Com profundidade</option></select>
+<p style="margin:14px 0 4px"><b>Já conhece</b></p>${Object.entries(SABE).map(([k,t])=>`<label class="chk"><input type="checkbox" value="${k}" ${S.sabe.includes(k)?"checked":""}> ${t}</label>`).join("")}
+<div class="row" style="margin-top:18px"><button class="btn go" id="psv">Salvar</button><span id="pok" class="muted" aria-live="polite"></span></div>
+<h2 style="margin-top:36px">Recomeçar</h2><p class="muted">Apaga perfil, lições concluídas e anotações deste aparelho.</p><button class="btn" id="zera">Apagar tudo</button><p id="zc" hidden>Tem certeza? <button class="link" id="zsim">Sim, apagar</button> <button class="link" id="znao">Não</button></p></div>`;
+  $("psv").onclick=()=>{S.nome=$("pnome").value.trim().slice(0,30);["area","forca","dif","ritmo"].forEach(k=>S[k]=$("p"+k).value||undefined);S.sabe=[...view.querySelectorAll(".chk input:checked")].map(x=>x.value);S.pulou=1;save();$("pok").textContent="Salvo."};
+  $("zera").onclick=()=>{$("zc").hidden=false};$("znao").onclick=()=>{$("zc").hidden=true};
+  $("zsim").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S={usos:{},feitas:{},diario:{},promessas:{},sabe:[]};cnt();location.hash="boas-vindas"};
+}
+function render(){
+  const h=(location.hash||"").slice(1);nav();cnt();
+  if(!h){location.replace(perfilOk()?"#caminho":"#boas-vindas");return}
+  if(h==="boas-vindas")vBoas();
+  else if(/^passo-[1-5]$/.test(h))vPasso(+h.slice(6));
+  else if(h==="caminho")vCaminho();
+  else if(h.startsWith("l-"))vLicao(h.slice(2));
+  else if(h==="treinar")vTreinar();
+  else if(h==="bastidores")vBastidores();
+  else if(h==="fontes")vFontes();
+  else if(h==="perfil")vPerfil();
+  else location.replace("#caminho");
+  if(!h.startsWith("l-"))window.scrollTo(0,0);
+  document.querySelector(".overlay")?.remove();
+}
+addEventListener("hashchange",render);render();
+}
+</script>
+</body></html>

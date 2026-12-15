@@ -114,6 +114,17 @@
       ],
       "destination": "/filosofia-em-cenas",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sutil-arte-da-persuasao.vercel.app"
+        }
+      ],
+      "destination": "/persuasao/",
+      "permanent": false
     }
   ],
   "headers": [
