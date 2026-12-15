@@ -61,13 +61,15 @@ var APPS=[
  {id:"budismo",i:25,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."},
  {id:"historia",i:26,f:"historia.html",nome:"História da Filosofia",sig:"Λ",desc:"De Tales a Habermas em cenas animadas",
-  sobre:"53 cenas curtas e animadas em sete eras, no percurso do livro de Bertrand Russell: a ideia, um trecho do filósofo com a passagem, uma pergunta, a linha do tempo e o tutor."}
+  sobre:"53 cenas curtas e animadas em sete eras, no percurso do livro de Bertrand Russell: a ideia, um trecho do filósofo com a passagem, uma pergunta, a linha do tempo e o tutor."},
+ {id:"cronicas",i:27,f:"cronicas.html",nome:"Crônicas da Terra",sig:"⊕",desc:"A história dos humanos segundo Sitchin",
+  sobre:"30 cenas animadas em nove eras: o texto antigo, a leitura de Zecharia Sitchin e o que dizem os especialistas, com uma pergunta, a linha do tempo e o tutor."}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
  {i:14,nome:"Livros",href:"https://linktr.ee/thiagocrodrigues.livros"}
 ];
-var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[540,606],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640],[172,1085]];
+var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[540,606],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640],[172,1085],[908,1085]];
 
 /* Temas da semana. Cada estação aponta para uma tela de um app; a pergunta vai para as anotações.
    O texto é convite do app, não doutrina: o conteúdo e as fontes estão dentro de cada app. */
@@ -175,6 +177,8 @@ function progresso(id){
    return {f:PORTAIS.filter(function(q){return rr[q.id];}).length,t:PORTAIS.length,r:"perguntas respondidas"};}
   if(id==="historia"&&typeof CENAS!=="undefined"){var hv=(J("historia_filo_v1",{})||{}).vistas||{};
    return {f:CENAS.filter(function(c){return hv[c.id];}).length,t:CENAS.length,r:"cenas vistas"};}
+  if(id==="cronicas"&&typeof CRONICAS!=="undefined"){var cv=(J("cronicas_terra_v1",{})||{}).vistas||{};
+   return {f:CRONICAS.filter(function(c){return cv[c.id];}).length,t:CRONICAS.length,r:"cenas vistas"};}
   if(id==="caminho"){var db=J("caminho_espiritual_v1",{})||{},f=0;
    for(var tk in db){var fe=db[tk]&&db[tk].feitas;if(fe)for(var ek in fe)if(fe[ek])f++;}
    return {f:f,t:29,r:"estações das trilhas"};} /* as cinco trilhas somam 29 estações */

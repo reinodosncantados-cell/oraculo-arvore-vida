@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crônicas da Terra</title>
+<meta name="description" content="A história dos humanos segundo Zecharia Sitchin, em 30 cenas animadas: o texto antigo, a leitura dele e o que dizem os especialistas.">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--perg:#ece0c8;--perg-f:#c3b490;--painel:rgba(10,8,28,.76);--violeta:#b9a4f0;--verde:#8fd49a;--era:#d9b45a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--perg);overflow-x:hidden;font-size:18px}
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1000px 600px at 50% -10%,#2a1f4a 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#1a2a3a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1a3d 0%,transparent 55%),
+     linear-gradient(180deg,#0a0818,#0d1020)}
+  .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;min-height:100vh;padding:18px 16px 70px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
+  .topbar a{color:var(--ouro-claro);text-decoration:none;opacity:.85}
+  .crista{font-size:30px;color:var(--ouro-claro);text-align:center;text-shadow:0 0 16px rgba(217,180,90,.8);font-family:'Cinzel',serif}
+  h1{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(24px,6.6vw,38px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.15;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px #000}
+  .sub{font-style:italic;text-align:center;font-size:17px;margin:6px 0 18px}
+  .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .painel+.painel{margin-top:14px}
+  .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:23px;color:var(--ouro-claro);letter-spacing:1px;margin-bottom:6px;line-height:1.25}
+  h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);letter-spacing:1px;margin:14px 0 6px}
+  p{line-height:1.55}p+p{margin-top:9px}
+  .nota{font-size:15px;color:var(--perg-f);font-style:italic;margin-top:10px}
+  .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.2px;padding:11px 16px;border-radius:999px;border:1px solid rgba(217,180,90,.55);background:rgba(20,14,48,.85);color:var(--ouro-claro);cursor:pointer;line-height:1.3}
+  .btn.ouro{background:linear-gradient(180deg,#f0d58a,#c99a3c);color:#1a1230;border-color:#f0d58a;box-shadow:0 0 18px rgba(217,180,90,.4)}
+  .btn:disabled{opacity:.35;cursor:default}
+  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .voltar{background:none;border:0;color:var(--ouro-claro);font:inherit;font-size:15px;cursor:pointer;margin-bottom:8px}
+  .barra{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#c99a3c,#f0d58a)}
+  .prog{font-size:14px;color:var(--perg-f)}
+  .era{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid rgba(217,180,90,.28);background:rgba(16,12,40,.72);color:var(--perg);cursor:pointer;font:inherit;border-left:4px solid var(--c)}
+  .era+.era{margin-top:9px}
+  .era b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:17px;color:var(--ouro-claro);display:block}
+  .era small{display:block;color:var(--perg-f);font-size:15px}
+  .cenas{display:grid;gap:7px;margin-top:10px}
+  .cn{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(217,180,90,.22);background:rgba(16,12,40,.7);color:var(--perg);font:inherit;cursor:pointer}
+  .cn .d{flex:0 0 12px;height:12px;border-radius:50%;border:1.5px solid var(--c);background:transparent}
+  .cn.vista .d{background:var(--c)}
+  .cn b{font-family:'Cinzel',serif;font-weight:400;font-size:15px;color:var(--ouro-claro);display:block}
+  .cn small{color:var(--perg-f);font-size:15px}
+  /* cena */
+  .tag{display:inline-block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--era);color:var(--era);margin-bottom:8px}
+  .quem{font-size:16px;color:var(--perg-f);margin-top:-2px}
+  .palco{position:relative;margin:12px -6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(217,180,90,.3);background:radial-gradient(120% 120% at 50% 0%,#1c1640 0%,#0a0820 70%)}
+  .palco svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .legenda{min-height:52px;padding:10px 14px 12px;font-size:18px;line-height:1.4;font-style:italic;color:#f6ecd6;border-top:1px solid rgba(217,180,90,.18);background:rgba(7,6,22,.5);transition:opacity .4s}
+  .ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ctrl .btn{padding:8px 13px;font-size:12px}
+  blockquote.trecho{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--ouro);background:rgba(240,213,138,.06);border-radius:0 10px 10px 0;font-size:19px;line-height:1.45;font-style:italic;color:#f6ecd6}
+  blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--perg-f);margin-top:8px;line-height:1.4}
+  .ops{display:grid;gap:8px;margin-top:12px}
+  .op{text-align:left;padding:13px;border-radius:12px;border:1px solid rgba(217,180,90,.35);background:rgba(20,14,48,.8);color:var(--perg);font:inherit;font-size:18px;line-height:1.4;cursor:pointer}
+  .op.certa{border-color:var(--verde);background:rgba(143,212,154,.12)}
+  .op.errada{border-color:#f09a8a;opacity:.7}
+  .op:disabled{cursor:default}
+  .ligacao{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid rgba(217,180,90,.25);background:rgba(16,12,40,.7);color:var(--perg);font:inherit;cursor:pointer}
+  .ligacao b{font-family:'Cinzel',serif;font-weight:400;color:var(--ouro-claro)}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .nav .btn{flex:1}
+  /* linha do tempo */
+  .tl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:6px -18px 0;padding:0 18px 8px;scrollbar-width:thin;scrollbar-color:rgba(217,180,90,.5) transparent}
+  .tl-scroll::-webkit-scrollbar{height:6px}.tl-scroll::-webkit-scrollbar-thumb{background:rgba(217,180,90,.5);border-radius:3px}.tl-scroll::-webkit-scrollbar-track{background:transparent}
+  .tl-scroll svg{display:block}
+  .tl-dot{cursor:pointer}
+  .tl-dot circle{transition:r .2s}
+  .tl-dot:hover circle,.tl-dot.foco circle{r:9}
+  .marco-info{min-height:48px;margin-top:8px;font-size:16px;color:var(--perg-f)}
+  .marco-info b{color:var(--ouro-claro);font-family:'Cinzel',serif;font-weight:400}
+  /* tutor */
+  .tutor textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid rgba(217,180,90,.35);background:rgba(7,6,22,.7);color:var(--perg);font:inherit;font-size:17px;padding:10px;resize:vertical}
+  .resp{margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(185,164,240,.35);line-height:1.5}
+  .sugs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .sugs button{font:inherit;font-size:15px;padding:5px 11px;border-radius:999px;border:1px solid rgba(217,180,90,.3);background:rgba(16,12,40,.7);color:var(--perg-f);cursor:pointer}
+  footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
+  footer a{color:var(--perg-f)}
+  @media (min-width:900px){.wrap{max-width:820px}.palco{margin:12px auto 0;max-width:620px}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="cosmos"></div>
+<div class="wrap">
+  <div class="topbar"><a href="hub.html">← Árvore da Vida</a><span></span></div>
+  <main id="app"></main>
+  <footer>Texto e animações originais. A narrativa segue as Crônicas da Terra de Zecharia Sitchin (1976 a 2010), contada com palavras próprias e sem trechos dos livros dele; cada cena diz de qual livro vem e o que dizem os especialistas.</footer>
+</div>
+<script src="cronicas/dados.js?v=1"></script>
+<script src="cronicas/anim.js?v=1"></script>
+<script>
+"use strict";
+const CODE="constelacao",CHAVE="cronicas_terra_v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ERA={};ERAS.forEach(e=>ERA[e.id]=e);
+const CENAS=CRONICAS;
+const IDX={};CENAS.forEach((c,i)=>IDX[c.id]=i);
+function carrega(){try{const o=JSON.parse(localStorage.getItem(CHAVE));if(o&&o.vistas)return o;}catch(e){}return {vistas:{},certas:{},ult:null};}
+function grava(){try{localStorage.setItem(CHAVE,JSON.stringify(P));}catch(e){}}
+let P=carrega();
+const S={tela:"inicio",era:null,c:null};
+const CURTO={sumeria:"Suméria",tabuas:"As tábuas",panteao:"Os deuses",selo:"VA 243",enuma:"Tiamat",nibiru:"Nibiru",chegada:"Eridu",ouro:"O ouro",cidades:"As cidades",reis:"Os reis",motim:"O motim",adamu:"Adamu",eden:"Éden",nefilim:"Nefilim",diluvio:"Enlil",barco:"O barco",gelo:"O gelo",tres:"As dádivas",gilgamesh:"Gilgamesh",sinai:"Sinai",piramides:"Gizé",guerras:"Ninurta",babel:"Babel",vento:"Ur",americas:"Américas",tempo:"O zodíaco",codigo:"O código",fim:"O retorno",enki:"Enki",gigantes:"Puabi"};
+function curto(c){return CURTO[c.id]||c.titulo;}
+function anoTxt(a){if(a<=-1e9)return "há c. "+Math.round(-a/1e9)+" bilhões de anos";if(a<=-1e6)return "há milhões de anos";if(a<=-20000)return "há c. "+Math.round(-a/1000)+" mil anos";
+  return a<0?(-a).toLocaleString("pt-BR")+" a.C.":String(a);}
+function nVistas(f){return CENAS.filter(c=>P.vistas[c.id]&&(!f||f(c))).length;}
+
+function render(){
+  PALCO.para();parar();
+  const t=S.tela;
+  if(t==="cena"&&S.c&&IDX[S.c]!=null)cena(S.c);
+  else if(t==="era"&&S.era&&ERA[S.era])era(S.era);
+  else if(t==="linha")linha();
+  else if(t==="sobre")sobre();
+  else inicio();
+  VOLTAR.marca();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function ir(o){Object.assign(S,o);render();}
+
+function inicio(){
+  S.tela="inicio";
+  const n=nVistas(),prox=CENAS.find(c=>!P.vistas[c.id]),cont=P.ult&&IDX[P.ult]!=null?P.ult:(prox?prox.id:CENAS[0].id);
+  $("app").innerHTML=`
+  <div class="crista">⊕</div>
+  <h1>Crônicas da Terra</h1>
+  <div class="sub">a história dos humanos segundo Zecharia Sitchin, em ${CENAS.length} cenas</div>
+  <div class="painel">
+    <p>Sitchin leu as tábuas sumérias, acádias e a Bíblia ao pé da letra e contou uma história: um planeta que volta a cada 3.600 anos, visitantes que vieram buscar ouro, a criação do homem, o Dilúvio e as guerras dos deuses.</p>
+    <p>Cada cena mostra o texto antigo em que ele se apoia, a leitura dele e o que dizem os assiriólogos, os hebraístas, os arqueólogos e os astrônomos. Algumas animações você pode tocar.</p>
+    <div class="barra"><i style="width:${Math.round(n/CENAS.length*100)}%"></i></div>
+    <div class="prog">${n} de ${CENAS.length} cenas vistas</div>
+    <div class="botoes">
+      <button class="btn ouro" id="bCont">${n?"Continuar":"Começar"}: ${esc(curto(CENAS[IDX[cont]]))}</button>
+      <button class="btn" id="bLinha">Linha do tempo</button>
+      <button class="btn" id="bSobre">Sitchin e os críticos</button>
+    </div>
+  </div>
+  <div class="painel"><div class="rotulo">As nove eras</div>
+    ${ERAS.map(e=>{const tot=CENAS.filter(c=>c.era===e.id).length,v=nVistas(c=>c.era===e.id);
+      return `<button class="era" style="--c:${e.cor}" data-e="${e.id}"><b>${esc(e.nome)}</b><small>${esc(e.quando)} · ${v} de ${tot} cenas</small></button>`;}).join("")}
+  </div>`;
+  $("bCont").onclick=()=>ir({tela:"cena",c:cont});
+  $("bLinha").onclick=()=>ir({tela:"linha"});
+  $("bSobre").onclick=()=>ir({tela:"sobre"});
+  document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>ir({tela:"era",era:b.dataset.e}));
+}
+
+function era(id){
+  const e=ERA[id],cs=CENAS.filter(c=>c.era===id);
+  $("app").innerHTML=`<button class="voltar" id="vv">← início</button>
+  <div class="painel" style="border-left:4px solid ${e.cor}">
+    <div class="rotulo">${esc(e.quando)}</div><h2>${esc(e.nome)}</h2><p>${esc(e.intro)}</p>
+    <p class="nota">Nos livros de Sitchin: ${esc(e.livro)}</p>
+    <div class="cenas">${cs.map(c=>`<button class="cn${P.vistas[c.id]?" vista":""}" style="--c:${e.cor}" data-c="${c.id}"><span class="d"></span><span><b>${esc(c.titulo)}</b><small>${esc(c.quando)}</small></span></button>`).join("")}</div>
+  </div>`;
+  $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"inicio"}));
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>ir({tela:"cena",c:b.dataset.c}));
+}
+
+let capT=null;
+function parar(){clearInterval(capT);capT=null;try{speechSynthesis.cancel();}catch(e){}}
+function legendas(c){const el=$("leg");let i=0;el.textContent=c.cap[0]||"";clearInterval(capT);
+  capT=setInterval(()=>{i=(i+1)%c.cap.length;el.style.opacity=0;setTimeout(()=>{if($("leg")){el.textContent=c.cap[i];el.style.opacity=1;}},380);},4200);}
+let vozes=[];function carregaVozes(){try{vozes=speechSynthesis.getVoices()||[];}catch(e){vozes=[];}}
+if("speechSynthesis" in window){carregaVozes();speechSynthesis.onvoiceschanged=carregaVozes;}
+function semConferir(s){return String(s).replace(/\s*\[conferir[^\]]*\]/g,"");}
+function ouvir(c,btn){
+  if(!("speechSynthesis" in window)){btn.disabled=true;return;}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();btn.textContent="▶ ouvir";return;}
+  const txt=[c.titulo+".","O texto antigo: "+c.fonte,"A leitura de Sitchin: "+c.ideia.join(" "),"O que dizem os especialistas: "+c.critica.join(" ")].map(semConferir).join(" ");
+  const u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";u.rate=.97;
+  const v=vozes.find(v=>/pt[-_]BR/i.test(v.lang))||vozes.find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;
+  u.onend=()=>{if(btn.isConnected)btn.textContent="▶ ouvir";};
+  btn.textContent="■ parar";speechSynthesis.speak(u);
+}
+
+function cena(id){
+  const i=IDX[id],c=CENAS[i],e=ERA[c.era],ant=CENAS[i-1],prox=CENAS[i+1];
+  S.tela="cena";S.c=id;P.vistas[id]=1;P.ult=id;grava();
+  document.documentElement.style.setProperty("--era",e.cor);
+  $("app").innerHTML=`<button class="voltar" id="vv">← ${esc(e.nome)}</button>
+  <div class="painel">
+    <span class="tag">${i+1} de ${CENAS.length} · ${esc(e.nome)}</span>
+    <h2>${esc(c.titulo)}</h2>
+    <div class="quem">${esc(c.quando)} · ${esc(c.onde)}</div>
+    <div class="palco"><svg id="palco" viewBox="0 0 360 220" role="img" aria-label="${esc(c.titulo)}"></svg><div class="legenda" id="leg"></div></div>
+    <div class="ctrl"><button class="btn" id="bRep">↻ repetir</button><button class="btn" id="bOuvir">▶ ouvir</button></div>
+  </div>
+  <div class="painel"><div class="rotulo">O texto antigo</div><p>${esc(c.fonte)}</p>
+    <blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote></div>
+  <div class="painel"><div class="rotulo">A leitura de Sitchin</div>${c.ideia.map(p=>`<p>${esc(p)}</p>`).join("")}
+    <p class="nota">Em ${esc(c.livro)}.</p></div>
+  <div class="painel"><div class="rotulo">O que dizem os especialistas</div>${c.critica.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+  <div class="painel"><div class="rotulo">Para pensar</div><p>${esc(c.pensar.q)}</p>
+    <div class="ops" id="ops">${c.pensar.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <p class="nota" id="exp" style="display:none"></p>
+  </div>
+  ${c.liga&&c.liga.length?`<div class="painel"><div class="rotulo">Conversa com</div>${c.liga.filter(l=>IDX[l]!=null).map(l=>{const o=CENAS[IDX[l]];return `<button class="ligacao" data-c="${o.id}"><b>${esc(o.titulo)}</b> · ${esc(ERA[o.era].nome)}</button>`;}).join("")}</div>`:""}
+  <div class="painel tutor"><div class="rotulo">Pergunte ao tutor</div>
+    <div class="sugs"><button>Explique como para um iniciante</button><button>O que diz a crítica mais forte?</button><button>Onde leio o texto antigo?</button></div>
+    <textarea id="tq" placeholder="Sua pergunta sobre ${esc(curto(c))}…"></textarea>
+    <div class="botoes"><button class="btn ouro" id="tEnv">Perguntar</button></div>
+    <div id="tr"></div>
+  </div>
+  <div class="nav"><button class="btn" id="bAnt" ${ant?"":"disabled"}>← ${ant?esc(curto(ant)):""}</button><button class="btn ouro" id="bProx" ${prox?"":"disabled"}>${prox?esc(curto(prox)):"fim"} →</button></div>`;
+  $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"era",era:c.era}));
+  PALCO.monta($("palco"),id);legendas(c);
+  $("bRep").onclick=()=>{PALCO.monta($("palco"),id);legendas(c);};
+  $("bOuvir").onclick=function(){ouvir(c,this);};
+  const mostraResp=k=>{document.querySelectorAll("#ops .op").forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===c.pensar.c)b.classList.add("certa");else if(kk===k)b.classList.add("errada");});
+    const x=$("exp");x.style.display="block";x.textContent=(k===c.pensar.c?"Isso. ":"")+c.pensar.exp;};
+  document.querySelectorAll("#ops .op").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;P.certas[id]=k===c.pensar.c?1:0;P.resp=P.resp||{};P.resp[id]=k;grava();mostraResp(k);try{if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(k===c.pensar.c?25:10);}catch(e){}});
+  if(P.resp&&P.resp[id]!=null)mostraResp(P.resp[id]);
+  document.querySelectorAll(".ligacao").forEach(b=>b.onclick=()=>ir({tela:"cena",c:b.dataset.c}));
+  if(ant)$("bAnt").onclick=()=>ir({tela:"cena",c:ant.id});
+  if(prox)$("bProx").onclick=()=>ir({tela:"cena",c:prox.id});
+  document.querySelectorAll(".sugs button").forEach(b=>b.onclick=()=>{$("tq").value=b.textContent;pergunta(c);});
+  $("tEnv").onclick=()=>pergunta(c);
+  arrastar(ant,prox);
+}
+function arrastar(ant,prox){
+  const alvo=$("app");let x0=null,y0=null;
+  alvo.ontouchstart=e=>{if(e.target.closest(".palco,textarea,.tl-scroll")){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;};
+  alvo.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>80&&Math.abs(dy)<45){if(dx<0&&prox)ir({tela:"cena",c:prox.id});else if(dx>0&&ant)ir({tela:"cena",c:ant.id});}};
+}
+
+async function pergunta(c){
+  const q=$("tq").value.trim();if(!q)return;const out=$("tr"),btn=$("tEnv");btn.disabled=true;
+  out.innerHTML=`<div class="resp"><i>pensando…</i></div>`;
+  const prompt=`Você é um tutor sobre a obra de Zecharia Sitchin (as Crônicas da Terra) e sobre os textos antigos que ele lia, em português do Brasil, para um leitor adulto com formação em Filosofia e Direito. Responda de forma clara e rigorosa, em até 180 palavras, sem travessão. Separe sempre o que é leitura de Sitchin do que dizem os textos antigos e do que dizem os especialistas (assiriólogos, hebraístas, arqueólogos, astrônomos). Atribua cada afirmação a um livro, uma tábua, um versículo ou um autor identificável; se não tiver certeza da referência, escreva [conferir]. Não cite trechos literais dos livros de Sitchin e não invente citações. Não cite Lenio Streck.
+Cena: "${c.titulo}" (${c.quando}).
+Texto antigo: ${c.fonte}
+Trecho mostrado: "${c.trecho.t}" (${c.trecho.ref}).
+Leitura de Sitchin: ${c.ideia.join(" ")} (${c.livro})
+Crítica: ${c.critica.join(" ")}
+Pergunta do leitor: ${q}`;
+  try{
+    let r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});
+    if(!r.ok&&r.status>=500){await new Promise(z=>setTimeout(z,1500));r=await fetch("/api/oraculo",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:CODE,prompt})});}
+    if(!r.ok)throw new Error("http_"+r.status);
+    const j=await r.json();const t=(j.text||"").trim()||"Sem resposta.";
+    if($("tr"))out.innerHTML=`<div class="resp">${esc(t).replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/\*([^*\n]+)\*/g,"<i>$1</i>").replace(/\n+/g,"<br><br>")}</div>`;
+  }catch(e){if($("tr"))out.innerHTML=`<div class="resp">O tutor não respondeu agora. Tente de novo em instantes.</div>`;}
+  if(btn.isConnected)btn.disabled=false;
+}
+
+/* linha do tempo: cada cena tem seu lugar na ordem do relato; os marcos da arqueologia e da ciência se encaixam pelo ano */
+function linha(){
+  const PX=44,M0=30,H=250,gap=18;let x=M0;const xs=[];let eAnt=null;
+  CENAS.forEach((c,i)=>{if(eAnt&&c.era!==eAnt)x+=gap;xs.push(x);x+=PX;eAnt=c.era;});
+  const W=x+M0;
+  const anc=CENAS.map((c,i)=>[c.ano,xs[i]]).sort((p,q)=>p[0]-q[0]);for(let i=1;i<anc.length;i++)anc[i][1]=Math.max(anc[i][1],anc[i-1][1]);
+  function xDoAno(a){if(a<=anc[0][0])return anc[0][1]-10;for(let i=0;i<anc.length-1;i++){const [a0,x0]=anc[i],[a1,x1]=anc[i+1];if(a>=a0&&a<=a1)return a1===a0?x0:x0+(x1-x0)*(a-a0)/(a1-a0);}return anc[anc.length-1][1]+10;}
+  let faixas="",pts="",ms="",anos="";
+  ERAS.forEach(e=>{const cs=CENAS.map((c,i)=>[c,i]).filter(([c])=>c.era===e.id);if(!cs.length)return;const x0=xs[cs[0][1]]-14,x1=xs[cs[cs.length-1][1]]+14;
+    faixas+=`<rect x="${x0}" y="30" width="${x1-x0}" height="150" rx="10" fill="${e.cor}" opacity=".08"/><rect x="${x0}" y="30" width="${x1-x0}" height="3" fill="${e.cor}" opacity=".7"/><text x="${x0+6}" y="22" fill="${e.cor}" font-family="Cinzel,serif" font-size="11" letter-spacing="1">${esc(e.nome)}</text>`;});
+  CENAS.forEach((c,i)=>{const e=ERA[c.era],y=i%2?92:132,v=P.vistas[c.id];
+    pts+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="196" stroke="${e.cor}" stroke-opacity=".25"/><g class="tl-dot" data-c="${c.id}" role="button" tabindex="0" aria-label="${esc(c.titulo)}"><circle cx="${xs[i]}" cy="${y}" r="7" fill="${v?e.cor:"#0d0a24"}" stroke="${e.cor}" stroke-width="2"/><rect x="${xs[i]-21}" y="${y-30}" width="42" height="56" fill="transparent"/></g>
+      <text x="${xs[i]}" y="${y-13}" fill="#ece0c8" font-size="11" text-anchor="middle" font-family="EB Garamond,serif">${esc(curto(c))}</text>`;
+    if(i%2===0)anos+=`<text x="${xs[i]}" y="${i%4?226:214}" fill="#c3b490" font-size="9.5" text-anchor="middle">${esc(anoTxt(c.ano))}</text>`;});
+  MARCOS_H.forEach((m,k)=>{const mx=xDoAno(m.a);ms+=`<g class="tl-m" data-m="${k}" style="cursor:pointer" role="button" tabindex="0" aria-label="${esc(anoTxt(m.a))}"><path d="M${mx} 196 l-5 9 l10 0z" fill="#b9a4f0" opacity=".8"/><rect x="${mx-10}" y="190" width="20" height="20" fill="transparent"/></g>`;});
+  $("app").innerHTML=`<button class="voltar" id="vv">← início</button>
+  <div class="painel"><div class="rotulo">Linha do tempo</div><h2>Na cronologia de Sitchin</h2>
+    <p class="nota" style="margin-top:0">Deslize para o lado. Os círculos são as cenas, na ordem e nas datas que Sitchin propõe (cheios, as já vistas). Os triângulos violeta são marcos da arqueologia e da ciência, para comparar.</p>
+    <div class="tl-scroll" id="tls"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      ${faixas}<line x1="${M0-20}" y1="196" x2="${W-10}" y2="196" stroke="#d9b45a" stroke-opacity=".5"/>${pts}${ms}${anos}</svg></div>
+    <div class="marco-info" id="mi">Toque num círculo para abrir a cena, ou num triângulo para ver o marco.</div>
+  </div>`;
+  $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"inicio"}));
+  document.querySelectorAll(".tl-dot").forEach(g=>g.onclick=()=>ir({tela:"cena",c:g.dataset.c}));
+  document.querySelectorAll(".tl-m").forEach(g=>g.onclick=()=>{const m=MARCOS_H[+g.dataset.m];$("mi").innerHTML=`<b>${esc(anoTxt(m.a))}</b> · ${esc(m.t)}`;});
+  const alvo=P.ult&&IDX[P.ult]!=null?xs[IDX[P.ult]]:0;setTimeout(()=>{const s=$("tls");if(s)s.scrollLeft=Math.max(0,alvo-s.clientWidth/2);},30);
+}
+
+function sobre(){
+  $("app").innerHTML=`<button class="voltar" id="vv">← início</button>
+  <div class="painel"><div class="rotulo">O autor</div><h2>Zecharia Sitchin (1920 a 2010)</h2>
+    <p>Nasceu em Baku, no Azerbaijão, em 11 de julho de 1920, numa família judia, e cresceu na Palestina sob mandato britânico. Estudou economia na Universidade de Londres, foi jornalista e editor em Israel e, a partir de 1952, executivo de uma empresa de navegação em Nova York. Aprendeu sozinho a ler o cuneiforme. Morreu em Nova York, em 9 de outubro de 2010.</p>
+    <h3>As Crônicas da Terra</h3>
+    <p>Os sete volumes: The 12th Planet (1976), The Stairway to Heaven (1980), The Wars of Gods and Men (1985), The Lost Realms (1990), When Time Began (1993), The Cosmic Code (1998) e The End of Days (2007). Entre os livros de apoio: Genesis Revisited (1990), Divine Encounters (1995), The Lost Book of Enki (2001), Journeys to the Mythical Past (2007) e There Were Giants Upon the Earth (2010). Vários saíram em português pela editora Madras [conferir títulos e anos das edições brasileiras].</p>
+    <h3>Como a academia recebeu a obra</h3>
+    <p>Os especialistas rejeitam a tese. O assunto de cada crítica está nas cenas; o resumo é este. Michael S. Heiser contesta as traduções palavra por palavra (nefilim, Anunnaki, shem, Nibiru) e o selo VA 243. Ronald H. Fritze, em Invented Knowledge (2009), aponta sentidos “tendenciosos e frequentemente forçados” e citações fora de contexto. Roger W. Wescott, em 1979, julgou amadora a linguística de Sitchin; Peter James e William Irwin Thompson criticaram a leitura literal dos mitos. Os astrônomos afastam Nibiru: órbita instável e nenhum sinal nos levantamentos do céu. Steven Salzberg refutou o argumento genético dos 223 genes.</p>
+    <p>Ao mesmo tempo, Sitchin teve muitos leitores fiéis, como notou o New York Times, e influência ampla na cultura: o filme Stargate (1994) e as discussões sobre “antigos astronautas” lhe devem muito, segundo os críticos citados na página dele na Wikipédia em inglês [conferir as fontes primárias antes de citar].</p>
+    <h3>Como este app usa os livros</h3>
+    <p>Como roteiro. A narrativa é contada com palavras próprias, sem trechos dos livros de Sitchin, que têm direitos autorais. Os trechos mostrados em cada cena são paráfrases dos textos antigos (sumérios, acádios e bíblicos), com a tábua, a linha ou o versículo; onde a linha não pôde ser conferida, aparece [conferir].</p>
+    <h3>Para ler as fontes</h3>
+    <p>ETCSL, The Electronic Text Corpus of Sumerian Literature (Universidade de Oxford), para os textos sumérios; W. G. Lambert e A. R. Millard, Atra-hasis (1969); Andrew George, The Babylonian Gilgamesh Epic (2003); Stephanie Dalley, Myths from Mesopotamia (1989); e, do lado crítico, o site de Michael S. Heiser, sitchiniswrong.com.</p>
+  </div>`;
+  $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"inicio"}));
+}
+
+/* Voltar do celular: cada tela entra no histórico; da tela inicial, voltar sai do app. */
+const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const pilha=[];
+ addEventListener('popstate',function(e){var s=e.state&&e.state.__tela;if(s==null||!fn)return;d=e.state.__d||0;
+  if(ignora){ignora=false;ult=JSON.stringify(fn.chave());pilha[d]=ult;return;}
+  pop=true;try{fn.restaura(s);}finally{pop=false;}ult=JSON.stringify(fn.chave());pilha[d]=JSON.stringify(s);});
+ return{liga:function(chave,restaura){fn={chave:chave,restaura:restaura};},
+  marca:function(){if(pop||!fn)return;var s=fn.chave(),k=JSON.stringify(s);
+   if(ult===null){d=0;pilha[0]=k;try{history.replaceState({__tela:s,__d:0},'');}catch(e){}}
+   else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
+    else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
+  volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
+VOLTAR.liga(()=>({t:S.tela,e:S.tela==="era"?S.era:null,c:S.tela==="cena"?S.c:null}),st=>{
+  P=carrega();S.tela=st.t||"inicio";S.era=st.e||S.era;S.c=st.c||S.c;render();});
+render();
+</script>
+<script src="/arvore/fio.js"></script>
+</body>
+</html>

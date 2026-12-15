@@ -4,14 +4,14 @@
 "use strict";
 var KEY="arvore_boasvindas_v1";
 var TELAS=[
- {sig:"✦",t:"A árvore",x:"Cada fruto é um app: tarô, Umbanda, Budismo, ervas, mitos e outros, 27 ao todo. Passe o dedo pela árvore para acender os frutos e toque num deles para entrar."},
+ {sig:"✦",t:"A árvore",x:"Cada fruto é um app: tarô, Umbanda, Budismo, ervas, mitos e outros, 28 ao todo. Passe o dedo pela árvore para acender os frutos e toque num deles para entrar."},
  {sig:"⟡",t:"O seu caminho",x:"O que você abre fica violeta e entra no seu caminho. O botão ⟡, no canto de cada app, leva ao mapa, ao tema da semana e a um guia que conhece todos os frutos."},
  {sig:"❦",t:"A árvore cresce com você",x:"A cada dia de caminho as raízes se espalham pela terra, e os frutos que você conclui ganham folhas. Tudo fica guardado só neste aparelho."}
 ];
 /* versão clássica (hub2d): sem raízes nem toque de luz */
 var cs=document.currentScript;
 if(cs&&cs.hasAttribute("data-classica")){
- TELAS[0].x="Cada fruto é um app: tarô, Umbanda, Budismo, ervas, mitos e outros, 27 ao todo. Toque num fruto para entrar.";
+ TELAS[0].x="Cada fruto é um app: tarô, Umbanda, Budismo, ervas, mitos e outros, 28 ao todo. Toque num fruto para entrar.";
  TELAS[2].x="Cada dia de caminho fica guardado, e os frutos que você conclui aparecem no mapa do ⟡. Tudo fica só neste aparelho.";
 }
 var aberto=false;
