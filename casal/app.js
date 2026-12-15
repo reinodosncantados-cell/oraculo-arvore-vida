@@ -1,5 +1,5 @@
 // Diário de um Relacionamento: telas e lógica.
-import { criarStore } from "./store.js?v=1";
+import { criarStore } from "./store.js?v=2";
 
 const D = window.CASAL;
 const Q = new URLSearchParams(location.search);

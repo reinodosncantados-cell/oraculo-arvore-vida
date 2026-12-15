@@ -3,12 +3,12 @@
 // e simula as duas pessoas do casal, com as mesmas regras de privacidade.
 
 const FB_CONFIG = {
-  apiKey: "AIzaSyBTu0G90ulid3iJcu5LWHooEYp7DEicoVc",
-  authDomain: "ayahuasca-a9c8c.firebaseapp.com",
-  projectId: "ayahuasca-a9c8c",
-  storageBucket: "ayahuasca-a9c8c.firebasestorage.app",
-  messagingSenderId: "629281826261",
-  appId: "1:629281826261:web:395f6a9e4167da6398c95c"
+  apiKey: "AIzaSyDskCy2soMarErZ3oY7sOR1etfElxfvRNc",
+  authDomain: "diario-64878.firebaseapp.com",
+  projectId: "diario-64878",
+  storageBucket: "diario-64878.firebasestorage.app",
+  messagingSenderId: "196017360863",
+  appId: "1:196017360863:web:38ff88ac127a2a3fd9fe6a"
 };
 const V = "10.12.2";
 const U = "casal_usuarios", C = "casal_casais";
