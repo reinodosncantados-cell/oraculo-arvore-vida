@@ -130,6 +130,7 @@ input[type=range]{width:100%;accent-color:var(--terra)}
 .msg.ele{align-self:flex-start;background:var(--papel);border:1px solid var(--linha);border-bottom-left-radius:6px}
 .espera{opacity:.6;animation:pulsa 1.2s infinite}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:rgba(255,250,245,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linha);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+#nav[hidden]{display:none}
 #nav button{position:relative;flex:1;max-width:92px;border:0;background:none;font:600 .68rem "Nunito Sans";color:var(--suave);padding:4px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
 #nav button span{font-size:1.25rem;filter:grayscale(.6);opacity:.75;transition:.2s}
 #nav button.on{color:var(--terra2)}#nav button.on span{filter:none;opacity:1;transform:translateY(-2px)}
@@ -146,7 +147,7 @@ input[type=range]{width:100%;accent-color:var(--terra)}
 <div id="app"></div>
 <nav id="nav" hidden></nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/casal/dados.js?v=1"></script>
-<script type="module" src="/casal/app.js?v=1"></script>
+<script src="/casal/dados.js?v=2"></script>
+<script type="module" src="/casal/app.js?v=2"></script>
 </body>
 </html>

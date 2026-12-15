@@ -46,16 +46,19 @@ function vibra(ms = 12) { try { navigator.vibrate && navigator.vibrate(ms); } ca
 // ---------- histórico (voltar do celular) ----------
 let _pop = false;
 function ir(tela, sub = null, aux = null, substituir = false) {
-  S.tela = tela; S.sub = sub; S.aux = aux;
+  S.tela = tela; S.sub = sub; S.aux = aux; _topo = true;
   const st = { tela, sub, aux };
   try { (substituir ? history.replaceState : history.pushState).call(history, st, ""); } catch (e) {}
   render();
 }
 window.addEventListener("popstate", e => {
   const st = e.state;
-  if (!st || !user || !cid) { if (st) { S.tela = st.tela; S.sub = st.sub; S.aux = st.aux; render(); } return; }
-  S.tela = st.tela; S.sub = st.sub; S.aux = st.aux; render();
+  if (!st || !user || !cid) { if (st) { S.tela = st.tela; S.sub = st.sub; S.aux = st.aux; _topo = true; render(); } return; }
+  S.tela = st.tela; S.sub = st.sub; S.aux = st.aux; _topo = true; render();
 });
+// Volta ao topo só quando a tela muda, não quando o par atualiza algo.
+let _topo = true;
+function topo() { if (_topo) { _topo = false; window.scrollTo(0, 0); } }
 
 // ---------- linguagens ----------
 function minhasLing() { return (perfil && perfil.linguagens) || []; }
@@ -172,7 +175,7 @@ function telaEntrar() {
     <p class="lead">Um lugar para o casal cuidar do dia a dia: tarefas a dois, práticas que aproximam, presentes, uma escola sobre o outro e um diário que só você lê.</p>
     ${DEMO ? `<p>Escolha quem você é na barra de cima.</p>` : `<button class="bt grande" id="g">Entrar com Google</button>`}
     <p class="mini">Cada pessoa entra com a própria conta. Depois vocês se conectam por um código.</p>
-    <p class="mini"><a href="?demo=1">Ver uma demonstração sem login</a></p>
+    ${DEMO ? "" : `<p class="mini"><a href="?demo=1">Ver uma demonstração sem login</a></p>`}
   </div>`;
   const g = $("#g"); if (g) g.onclick = async () => { try { await store.entrar(); } catch (e) { aviso("Não consegui entrar. Tente de novo."); console.warn(e); } };
 }
@@ -281,7 +284,7 @@ function telaConectar() {
   app.innerHTML = `<div class="tela">
     <h1>Conectar o casal</h1>
     <p class="lead">Uma pessoa cria o casal e manda o código. A outra entra com ele.</p>
-    <div class="card"><h3>Sou o primeiro a entrar</h3><button class="bt" id="criar">Criar o nosso casal</button></div>
+    <div class="card"><h3>Sou quem entra primeiro</h3><button class="bt" id="criar">Criar o nosso casal</button></div>
     <div class="card"><h3>Recebi um código</h3><label class="campo">Código<input type="text" id="cod" maxlength="8" value="${esc(conv)}" autocapitalize="characters"></label><button class="bt" id="entrar">Entrar no casal</button></div>
     <p class="mini"><a href="#" id="sair">Sair desta conta</a></p>
   </div>`;
@@ -771,6 +774,9 @@ function telaPerfil() {
 
 // ---------- render ----------
 function render() {
+  desenhar(); topo();
+}
+function desenhar() {
   const t = S.tela;
   document.body.dataset.tela = t;
   if (t === "carregando") { nav.hidden = true; app.innerHTML = `<div class="tela entrada"><div class="logo pulsa">${svgCoracoes()}</div></div>`; return; }
@@ -784,7 +790,6 @@ function render() {
   montarNav();
   const T = { hoje: telaHoje, adois: telaAdois, presente: telaPresente, diario: telaDiario, escola: telaEscola, apimentar: telaApimentar, guia: telaGuia, perfil: telaPerfil }[t] || telaHoje;
   T();
-  window.scrollTo(0, 0);
 }
 function svgCoracoes() {
   return `<svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><path d="M44 82C20 64 8 50 8 34a18 18 0 0 1 36-4 18 18 0 0 1 36 4c0 16-12 30-36 48z" fill="var(--rosa)" opacity=".85"/><path d="M76 90C52 72 40 58 40 42a18 18 0 0 1 36-4 18 18 0 0 1 36 4c0 16-12 30-36 48z" fill="var(--terra)" opacity=".9"/></svg>`;
