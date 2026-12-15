@@ -20,7 +20,7 @@ window.miniMapa=function(el,id,lista){precisaMundo(err=>{if(err||!el.isConnected
   if(L.caixa){[x0,y0,x1,y1]=[X(L.caixa[0]),Y(L.caixa[3]),X(L.caixa[2]),Y(L.caixa[1])];}
   else if(pts.length){x0=Math.min(...pts.map(p=>p[0]));x1=Math.max(...pts.map(p=>p[0]));y0=Math.min(...pts.map(p=>p[1]));y1=Math.max(...pts.map(p=>p[1]));}
   else return;
-  const sap=/^sap_/.test(id),min=sap?40:9;let w=Math.max(x1-x0,min)*1.5,h=Math.max(y1-y0,min*.5)*1.5;
+  const sap=/^sap_/.test(id),min=sap?40:S.tr==="cro"?16:9;let w=Math.max(x1-x0,min)*1.5,h=Math.max(y1-y0,min*.5)*1.5;
   const a=2.2;if(w/h<a)w=h*a;else h=w/a;const cx=(x0+x1)/2,cy=(y0+y1)/2,vb=[cx-w/2,cy-h/2,w,h],k=w/360;
   const viz=[lista[i-1],lista[i+1]].filter(Boolean).map(c=>({c,p:lugaresDe(c.id).pts[0]})).filter(o=>o.p);
   el.innerHTML=`<svg viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:auto;aspect-ratio:2.2" role="img" aria-label="Mapa: ${pts.map(p=>p[2]).join(", ")}">
@@ -41,7 +41,7 @@ function alvo(i){const c=CENAS[i],L=lugaresDe(c.id),W=innerWidth,H=innerHeight,a
   if(L.caixa){x0=X(L.caixa[0]);x1=X(L.caixa[2]);y0=Y(L.caixa[3]);y1=Y(L.caixa[1]);}
   else if(L.pts.length){x0=Math.min(...L.pts.map(p=>X(p[1])));x1=Math.max(...L.pts.map(p=>X(p[1])));y0=Math.min(...L.pts.map(p=>Y(p[2])));y1=Math.max(...L.pts.map(p=>Y(p[2])));}
   else{x0=-10;x1=40;y0=-55;y1=-25;}
-  const sap=S.tr==="sap",min=sap?34:6.5;let rw=Math.max(x1-x0,min)*1.4,rh=Math.max(y1-y0,min*.55)*1.45;
+  const sap=S.tr==="sap",min=sap?34:S.tr==="cro"?12:6.5;let rw=Math.max(x1-x0,min)*1.4,rh=Math.max(y1-y0,min*.55)*1.45;
   const largo=a>1.15,frH=largo?.62:.5,frW=largo?.62:.88;V.fy=largo?.42:.31;
   const w=Math.max(rw/frW,rh/frH*a);return {x:largo?(x0+x1)/2+w*.12:(x0+x1)/2,y:(y0+y1)/2,w:Math.min(w,420)};}
 function voa(i,ime){const t=alvo(i);if(ime){V.cam={...t};V.fr=V.to=null;return;}

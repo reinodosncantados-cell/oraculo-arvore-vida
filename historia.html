@@ -87,6 +87,7 @@
   footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
   footer a{color:var(--perg-f)}
   .solo .arte{display:none}
+  html.tr-cro.solo .arte{display:block}
   .solo .cosmos{background:radial-gradient(1000px 600px at 50% -10%,#2b2346 0%,transparent 60%),radial-gradient(900px 560px at 10% 110%,#16283a 0%,transparent 55%),linear-gradient(180deg,#0b0a1c,#0e1224)}
   .marca{font-family:Cinzel,serif;color:var(--ouro-claro);letter-spacing:2px;font-size:14px}
   /* viagem pelo mapa */
@@ -157,13 +158,13 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
   <footer>Texto e animações originais. O percurso segue a <i>History of Western Philosophy</i> de Bertrand Russell (1945), que não é reproduzida aqui.<br>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><a href="filosofia.html">Φ Filosofia e Espiritualidade</a></footer>
 </div>
 <script>if(window.SOLO){document.querySelector(".topbar").innerHTML='<a href="#" class="marca" id="marca">Λ História em Cenas</a><span></span>';
- document.querySelector("footer").innerHTML='Texto e animações originais. As trilhas seguem, como roteiro, a <i>History of Western Philosophy</i> de Bertrand Russell (1945) e <i>Sapiens</i> de Yuval Noah Harari (2011), que não são reproduzidos aqui.<br>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>';}</script>
+ document.querySelector("footer").innerHTML='Texto e animações originais. As trilhas seguem, como roteiro, a <i>History of Western Philosophy</i> de Bertrand Russell (1945), <i>Sapiens</i> de Yuval Noah Harari (2011) e as <i>Crônicas da Terra</i> de Zecharia Sitchin (1976 a 2007), que não são reproduzidos aqui.<br>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>';}</script>
 <script src="/historia/cenas.js?v=2"></script>
 <script src="/historia/anim.js?v=2"></script>
-<script src="/historia/lugares.js?v=1"></script>
+<script src="/historia/lugares.js?v=2"></script>
 <script src="/historia/profundo.js?v=1"></script>
-<script src="/historia/viagem.js?v=7"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=2"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script>');</script>
+<script src="/historia/viagem.js?v=8"></script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=2"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -183,6 +184,23 @@ if(window.SAP_CENAS)TRILHAS.sap={E:SAP_ERAS,C:SAP_CENAS,M:SAP_MARCOS,sig:"✺",n
    livro:"Harari",bSobre:"Sobre o livro de Harari",fala:"Na leitura de Harari: ",linha:"De 2,5 milhões de anos atrás a hoje",ano:anoSap,alem:"",
    tutor:"um tutor de história e pré-história, em português do Brasil, para um leitor adulto e curioso",
    refs:"Distinga o que é tese de Harari em Sapiens (com o capítulo) do que é consenso ou controvérsia entre historiadores e arqueólogos, e atribua cada afirmação a uma obra ou estudo identificável"};
+function anoCro(a){if(a<=-1e9)return "há c. "+Math.round(-a/1e9)+" bilhões de anos";if(a<=-1e6)return "há milhões de anos";if(a<=-20000)return "há c. "+Math.round(-a/1000)+" mil anos";
+  return a<0?(-a).toLocaleString("pt-BR")+" a.C.":String(a);}
+if(window.CRO_CENAS)TRILHAS.cro={E:CRO_ERAS,C:CRO_CENAS,M:CRO_MARCOS,sig:"⊕",nome:"Crônicas da Terra",sub:"a história dos humanos segundo Zecharia Sitchin",cro:1,
+   intro:"Cada cena dura um minuto: uma animação, o texto antigo que Sitchin lia, a leitura dele, o que dizem os especialistas e uma pergunta para pensar. Algumas animações você pode tocar.",
+   livro:"Sitchin",bSobre:"Sobre Sitchin e as Crônicas",fala:"O texto antigo diz: ",linha:"Da formação do sistema solar ao futuro, segundo Sitchin",ano:anoCro,alem:"",
+   tutor:"um tutor sobre a obra de Zecharia Sitchin (as Crônicas da Terra) e sobre os textos antigos que ele lia, em português do Brasil, para um leitor adulto com formação em Filosofia e Direito",
+   refs:"Separe sempre o que é leitura de Sitchin do que dizem os textos antigos e do que dizem os especialistas (assiriólogos, hebraístas, arqueólogos, astrônomos). Atribua cada afirmação a um livro, uma tábua, um versículo ou um autor identificável. Não cite trechos literais dos livros de Sitchin"};
+/* fundo pintado das Crônicas: um geral e um por era (cronicas-art/fundo.jpg, e1.jpg a e9.jpg); sem a da era, fica o geral */
+const ARTE_CRO={ok:{},atual:null};
+function arteCro(){const el=document.querySelector(".arte");if(!el)return;
+  if(S.tr!=="cro"){document.documentElement.classList.remove("tr-cro");ARTE_CRO.atual=null;el.style.backgroundImage="";return;}
+  document.documentElement.classList.add("tr-cro");
+  const eid=S.tela==="era"?S.era:S.tela==="cena"&&S.c&&IDX[S.c]!=null?CENAS[IDX[S.c]].era:null,nome=eid&&ARTE_CRO.ok[eid]!==false?eid:"fundo";
+  if(ARTE_CRO.atual===nome)return;ARTE_CRO.atual=nome;
+  const usa=n=>{if(ARTE_CRO.atual===n)el.style.backgroundImage="url('/cronicas-art/"+n+".jpg?v=2')";};
+  if(ARTE_CRO.ok[nome]===true||nome==="fundo"){usa(nome);return;}
+  const im=new Image();im.onload=()=>{ARTE_CRO.ok[nome]=true;usa(nome);};im.onerror=()=>{ARTE_CRO.ok[nome]=false;if(ARTE_CRO.atual===nome){ARTE_CRO.atual="fundo";usa("fundo");}};im.src="/cronicas-art/"+nome+".jpg?v=2";}
 let T=TRILHAS.filo,ERA={},IDX={};
 function usa(tr){T=TRILHAS[tr]||TRILHAS.filo;S.tr=TRILHAS[tr]?tr:"filo";ERAS=T.E;CENAS=T.C;MARCOS_H=T.M;ERA={};ERAS.forEach(e=>ERA[e.id]=e);IDX={};CENAS.forEach((c,i)=>IDX[c.id]=i);}
 function carrega(){try{const o=JSON.parse(localStorage.getItem(CHAVE));if(o&&o.vistas)return o;}catch(e){}return {vistas:{},certas:{},ult:null};}
@@ -206,6 +224,7 @@ function render(){
   else if(t==="sobre")sobre();
   else if(t==="portal"&&window.SOLO)portal();
   else inicio();
+  try{arteCro();}catch(e){}
   VOLTAR.marca();
   try{window.scrollTo(0,0);}catch(e){}
 }
@@ -213,7 +232,7 @@ function ir(o){Object.assign(S,o);render();}
 
 function portal(){
   S.tela="portal";
-  $("app").innerHTML=`<div class="crista">Λ</div><h1>História em Cenas</h1><div class="sub">duas trilhas, cenas de um minuto</div>
+  $("app").innerHTML=`<div class="crista">Λ</div><h1>História em Cenas</h1><div class="sub">${Object.keys(TRILHAS).length===3?"três":"duas"} trilhas, cenas de um minuto</div>
   ${Object.keys(TRILHAS).map(k=>{const t=TRILHAS[k],v=t.C.filter(c=>P.vistas[c.id]).length;
     return `<button class="era trilha" style="--c:${t.E[0].cor}" data-t="${k}"><b>${t.sig} ${esc(t.nome)}</b><small>${esc(t.sub)} · ${t.C.length} cenas · ${v} vistas</small></button>`;}).join("")}
   <p class="nota" style="text-align:center;margin-top:14px">Texto e animações originais. Os livros servem só de roteiro, e cada cena diz o capítulo correspondente.</p>`;
@@ -237,7 +256,7 @@ function inicio(){
       <button class="btn" id="bSobre">${esc(T.bSobre)}</button>
     </div>
   </div>
-  <div class="painel"><div class="rotulo">${S.tr==="sap"?"As quatro partes do livro":"As sete eras"}</div>
+  <div class="painel"><div class="rotulo">${S.tr==="sap"?"As quatro partes do livro":S.tr==="cro"?"As nove eras":"As sete eras"}</div>
     ${ERAS.map(e=>{const tot=CENAS.filter(c=>c.era===e.id).length,v=nVistas(c=>c.era===e.id);
       return `<button class="era" style="--c:${e.cor}" data-e="${e.id}"><b>${esc(e.nome)}</b><small>${esc(e.quando)} · ${v} de ${tot} cenas</small></button>`;}).join("")}
   </div>`;
@@ -255,7 +274,7 @@ function era(id){
   <div class="painel" style="border-left:4px solid ${e.cor}">
     <div class="rotulo">${esc(e.quando)}</div><h2>${esc(e.nome)}</h2><p>${esc(e.intro)}</p>
     <p class="nota">No livro de ${T.livro}: ${esc(e.russell)}</p>
-    <div class="cenas">${cs.map(c=>`<button class="cn${P.vistas[c.id]?" vista":""}" style="--c:${e.cor}" data-c="${c.id}"><span class="d"></span><span><b>${esc(c.titulo)}</b><small>${esc(c.quem)} · ${esc(c.quando)}</small></span></button>`).join("")}</div>
+    <div class="cenas">${cs.map(c=>`<button class="cn${P.vistas[c.id]?" vista":""}" style="--c:${e.cor}" data-c="${c.id}"><span class="d"></span><span><b>${esc(c.titulo)}</b><small>${T.cro?"":esc(c.quem)+" · "}${esc(c.quando)}</small></span></button>`).join("")}</div>
   </div>`;
   $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"inicio"}));
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>ir({tela:"cena",c:b.dataset.c}));
@@ -288,18 +307,20 @@ function cena(id){
     <span class="tag">${i+1} de ${CENAS.length} · ${esc(e.nome)}</span>
     ${c.img?`<img class="retrato" src="/filo-art/${c.img}.jpg" alt="">`:""}
     <h2>${esc(c.titulo)}</h2>
-    <div class="quem">${esc(c.quem)} · ${esc(c.quando)} · ${esc(c.onde)}</div>
+    <div class="quem">${T.cro?"":esc(c.quem)+" · "}${esc(c.quando)} · ${esc(c.onde)}</div>
     <div class="palco" style="clear:both"><svg id="palco" viewBox="0 0 360 220" role="img" aria-label="${esc(c.titulo)}"></svg><div class="legenda" id="leg"></div></div>
     <div class="ctrl"><button class="btn" id="bRep">↻ repetir</button><button class="btn" id="bOuvir">▶ ouvir</button></div>
   </div>
-  <div class="painel"><div class="rotulo">O mundo ao redor</div><p>${esc(c.mundo)}</p>
+  <div class="painel"><div class="rotulo">${T.cro?"O texto antigo":"O mundo ao redor"}</div><p>${esc(c.mundo)}</p>
+    ${T.cro?`<blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote>`:""}
     <div class="mini" id="mini"></div>
     <div class="botoes"><button class="btn" id="bVg">Ver na viagem pelo mapa</button></div></div>
-  <div class="painel"><div class="rotulo">A ideia</div>${c.ideia.map(p=>`<p>${esc(p)}</p>`).join("")}
-    <blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote>
+  <div class="painel"><div class="rotulo">${T.cro?"A leitura de Sitchin":"A ideia"}</div>${c.ideia.map(p=>`<p>${esc(p)}</p>`).join("")}
+    ${T.cro?"":`<blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote>`}
     ${c.olhar?`<h3>Outro olhar</h3><p>${esc(c.olhar)}</p>`:""}
-    <p class="nota">${c.russell?`No livro de ${T.livro}: ${esc(c.russell)}.`:esc(T.alem)}</p>
+    <p class="nota">${T.cro?`Em ${esc(c.livro)}.`:c.russell?`No livro de ${T.livro}: ${esc(c.russell)}.`:esc(T.alem)}</p>
   </div>
+  ${T.cro&&c.critica?`<div class="painel"><div class="rotulo">O que dizem os especialistas</div>${c.critica.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:""}
   ${pr&&pr.arg?`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`:""}
   ${pr&&pr.obj?`<div class="painel"><div class="rotulo">Debate</div><div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}</div>`:""}
   ${pr&&pr.ler&&pr.ler.length?`<div class="painel"><div class="rotulo">Para ir além</div><ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
@@ -307,9 +328,9 @@ function cena(id){
     <div class="ops" id="ops">${c.pensar.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join("")}</div>
     <p class="nota" id="exp" style="display:none"></p>
   </div>
-  ${c.liga&&c.liga.length?`<div class="painel"><div class="rotulo">Conversa com</div>${c.liga.filter(l=>IDX[l]!=null).map(l=>{const o=CENAS[IDX[l]];return `<button class="ligacao" data-c="${o.id}"><b>${esc(o.titulo)}</b> · ${esc(o.quem)}</button>`;}).join("")}</div>`:""}
+  ${c.liga&&c.liga.length?`<div class="painel"><div class="rotulo">${T.cro?"Cenas ligadas":"Conversa com"}</div>${c.liga.filter(l=>IDX[l]!=null).map(l=>{const o=CENAS[IDX[l]];return `<button class="ligacao" data-c="${o.id}"><b>${esc(o.titulo)}</b>${T.cro?"":" · "+esc(o.quem)}</button>`;}).join("")}</div>`:""}
   <div class="painel tutor"><div class="rotulo">Pergunte ao tutor</div>
-    <div class="sugs"><button>Explique como para um iniciante</button><button>Qual a objeção mais forte?</button><button>O que isso tem a ver com hoje?</button></div>
+    <div class="sugs">${T.cro?"<button>Explique como para um iniciante</button><button>O que diz a crítica mais forte?</button><button>Onde leio o texto antigo?</button>":"<button>Explique como para um iniciante</button><button>Qual a objeção mais forte?</button><button>O que isso tem a ver com hoje?</button>"}</div>
     <textarea id="tq" placeholder="Sua pergunta sobre ${esc(curto(c))}…"></textarea>
     <div class="botoes"><button class="btn ouro" id="tEnv">Perguntar</button></div>
     <div id="tr"></div>
@@ -346,7 +367,9 @@ async function pergunta(c){
   out.innerHTML=`<div class="resp"><i>pensando…</i></div>`;
   const prompt=`Você é ${T.tutor}. Responda de forma clara e rigorosa, em até 180 palavras, sem travessão. ${T.refs}; se não tiver certeza da referência, escreva [conferir]. Não cite Lenio Streck. Não invente citações literais.
 Cena: "${c.titulo}", ${c.quem} (${c.quando}).
-Resumo da cena: ${c.ideia.join(" ")}
+${c.fonte?`Texto antigo: ${c.fonte}
+`:""}Resumo da cena: ${c.ideia.join(" ")}${c.critica?`
+O que dizem os especialistas, segundo o app: ${c.critica.join(" ")}`:""}
 Trecho mostrado: "${c.trecho.t}" (${c.trecho.ref}).${(window.PROF||{})[c.id]&&PROF[c.id].arg?`
 Argumento resumido no app: ${PROF[c.id].arg.join(" ")}`:""}
 Pergunta do leitor: ${q}`;
@@ -390,6 +413,7 @@ function linha(){
 
 function sobre(){
   if(S.tr==="sap")return sobreSap();
+  if(S.tr==="cro")return sobreCro();
   $("app").innerHTML=`<button class="voltar" id="vv">← início</button>
   <div class="painel"><div class="rotulo">O livro</div><h2>A History of Western Philosophy</h2>
     <p>Bertrand Russell escreveu o livro a partir de aulas dadas nos Estados Unidos durante a Segunda Guerra, na Barnes Foundation. Saiu em 1945 pela Simon &amp; Schuster, em Nova York, e em 1946 pela Allen &amp; Unwin, em Londres. O título completo diz o programa: a filosofia “and its connection with political and social circumstances from the earliest times to the present day”.</p>
@@ -413,6 +437,23 @@ function sobreSap(){
     <p class="nota">As resenhas de Strawson e Hallpike estão citadas de forma resumida [conferir as fontes antes de citar]. Os títulos dos capítulos aparecem no original inglês; os da edição brasileira podem variar [conferir na edição da L&amp;PM].</p>
     <h3>Como este app usa o livro</h3>
     <p>Só como roteiro: uma cena por capítulo, na ordem do livro, com o capítulo indicado. As teses de Harari aparecem em paráfrase do app, nunca como citação literal, e as objeções vêm atribuídas a quem as fez.</p>
+  </div>`;
+  $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"inicio"}));
+}
+
+function sobreCro(){
+  $("app").innerHTML=`<button class="voltar" id="vv">← início</button>
+  <div class="painel"><div class="rotulo">O autor</div><h2>Zecharia Sitchin (1920 a 2010)</h2>
+    <p>Nasceu em Baku, no Azerbaijão, em 11 de julho de 1920, numa família judia, e cresceu na Palestina sob mandato britânico. Estudou economia na Universidade de Londres, foi jornalista e editor em Israel e, a partir de 1952, executivo de uma empresa de navegação em Nova York. Aprendeu sozinho a ler o cuneiforme. Morreu em Nova York, em 9 de outubro de 2010.</p>
+    <h3>As Crônicas da Terra</h3>
+    <p>Os sete volumes: The 12th Planet (1976), The Stairway to Heaven (1980), The Wars of Gods and Men (1985), The Lost Realms (1990), When Time Began (1993), The Cosmic Code (1998) e The End of Days (2007). Entre os livros de apoio: Genesis Revisited (1990), Divine Encounters (1995), The Lost Book of Enki (2001), Journeys to the Mythical Past (2007) e There Were Giants Upon the Earth (2010). Vários saíram em português pela editora Madras [conferir títulos e anos das edições brasileiras].</p>
+    <h3>Como a academia recebeu a obra</h3>
+    <p>Os especialistas rejeitam a tese. O assunto de cada crítica está nas cenas; o resumo é este. Michael S. Heiser contesta as traduções palavra por palavra (nefilim, Anunnaki, shem, Nibiru) e o selo VA 243. Ronald H. Fritze, em Invented Knowledge (2009), aponta sentidos “tendenciosos e frequentemente forçados” e citações fora de contexto. Roger W. Wescott, em 1979, julgou amadora a linguística de Sitchin; Peter James e William Irwin Thompson criticaram a leitura literal dos mitos. Os astrônomos afastam Nibiru: órbita instável e nenhum sinal nos levantamentos do céu. Steven Salzberg refutou o argumento genético dos 223 genes.</p>
+    <p>Ao mesmo tempo, Sitchin teve muitos leitores fiéis, como notou o New York Times, e influência ampla na cultura: o filme Stargate (1994) e as discussões sobre “antigos astronautas” lhe devem muito, segundo os críticos citados na página dele na Wikipédia em inglês [conferir as fontes primárias antes de citar].</p>
+    <h3>Como este app usa os livros</h3>
+    <p>Como roteiro. A narrativa é contada com palavras próprias, sem trechos dos livros de Sitchin, que têm direitos autorais. Os trechos mostrados em cada cena são paráfrases dos textos antigos (sumérios, acádios e bíblicos), com a tábua, a linha ou o versículo; onde a linha não pôde ser conferida, aparece [conferir].</p>
+    <h3>Para ler as fontes</h3>
+    <p>ETCSL, The Electronic Text Corpus of Sumerian Literature (Universidade de Oxford), para os textos sumérios; W. G. Lambert e A. R. Millard, Atra-hasis (1969); Andrew George, The Babylonian Gilgamesh Epic (2003); Stephanie Dalley, Myths from Mesopotamia (1989); e, do lado crítico, o site de Michael S. Heiser, sitchiniswrong.com.</p>
   </div>`;
   $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"inicio"}));
 }
