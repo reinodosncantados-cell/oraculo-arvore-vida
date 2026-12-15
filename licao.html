@@ -630,7 +630,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
     <div class="dock" id="sceneDock" aria-label="Escolher o cenário"></div>
     <div class="who2" id="who2"><span>Hoje quem está junto:</span><button data-w="pai">Pai</button><button data-w="mae">Mãe</button></div>
     <button id="bAgain" hidden></button>
-    <p class="cred"><span class="ded" hidden>com amor, para minha Luiza</span>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></p>
+    <p class="cred"><span class="ded" hidden>Com amor, para minha Luiza.</span>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></p>
   </div>
 </section>
 
@@ -794,7 +794,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
     <p class="small" id="gMsg"></p>
     <button class="btn" id="gX">Voltar ao desenho original deste amigo</button>
   </details></div>
-  <p class="cred"><span class="ded" hidden>com amor, para minha Luiza</span>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></p>
+  <p class="cred"><span class="ded" hidden>Com amor, para minha Luiza.</span>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></p>
 </section>
 
 </div>
@@ -1881,7 +1881,7 @@ function confetti(){const c=$('#conf');c.innerHTML='';if(matchMedia('(prefers-re
 
 /* ---------- tela inicial ---------- */
 function canNew(){return S.last!==today()||S.unlock===today()}
-function dedic(){if(location.hash==='#luiza'&&!S.dedic){S.dedic=true;save()}const on=!!(CL||S.dedic);document.querySelectorAll('.cred .ded').forEach(x=>x.hidden=!on)}
+function dedic(){if(location.hash==='#luiza'&&!S.dedic){S.dedic=true;save()}const on=true;document.querySelectorAll('.cred .ded').forEach(x=>x.hidden=!on)}
 function renderHome(){dedic();renderWorld();
  const nm=S.nome?S.nome.trim():'';const n=S.cur;$('#wTitle').textContent=nm?'Mundo '+(/a$/i.test(nm)?'da ':'de ')+nm:'Meu mundo';const p=plan(Math.floor((n-1)/5));
  if(canNew()){
