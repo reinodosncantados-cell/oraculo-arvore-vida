@@ -602,6 +602,19 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 @media(prefers-reduced-motion:reduce){.wp svg,.wp .tail,.wp .arm,.wp .swg,.puff,.flagw,.wsky .bird,.wsky .bfly,.ftree svg{animation:none!important}}
 #predio{overflow-x:hidden}
 .glass{aspect-ratio:1.3}
+/* currículo ampliado */
+.vf{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:44px}.vf b{font-size:20px}
+.cash{gap:10px}.coin{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#e8b923 60%,#b8890f);border:3px solid #8a6508;font-weight:800;font-size:16px;color:#5a3d00}
+.note{display:inline-grid;place-items:center;width:96px;height:52px;border-radius:8px;border:3px solid #13324a;font-weight:800;font-size:20px;color:#13324a;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35)}
+.chart{display:flex;gap:18px;align-items:flex-end;background:#fff;border-radius:20px;padding:12px 18px;box-shadow:0 4px 0 rgba(19,50,74,.12);border-bottom:4px solid #13324a}
+.chart .col{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;font-size:26px}.chart .col b{font-size:30px;border-top:3px solid #13324a;padding-top:4px;margin-bottom:2px;opacity:.85}
+.tenf{display:grid;grid-template-columns:repeat(5,52px);gap:5px;background:#13324a;padding:6px;border-radius:12px}.tenf span{height:52px;background:#fff;border-radius:7px;display:grid;place-items:center;font-size:30px}
+.mirror{display:grid;grid-template-columns:repeat(4,58px);gap:5px;position:relative;padding:6px;background:#fff;border-radius:14px;box-shadow:0 4px 0 rgba(19,50,74,.12)}
+.mirror::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:4px dashed #8e6cff;transform:translateX(-50%)}
+.mirror .mc{height:58px;border-radius:8px;background:#eef3f6;border:2px solid #c9d8e2}.mirror .mc.on{background:#8e6cff;border-color:#5b3fd0}.mirror .mc.l{cursor:default}
+.lados{gap:26px}.lados>span{display:flex;flex-direction:column;align-items:center;font-size:54px}.lados small{font-size:13px;font-weight:800;color:#5b7486}
+.room.lock{opacity:.55;filter:grayscale(.6);cursor:default}.room small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.room.rev{background:#fff4d6;outline:3px dashed #e8a72a}
 
 </style>
 </head>
@@ -757,7 +770,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
     </details>
   </div>
   <div class="box"><h3>Lições feitas</h3><div class="hist" id="pHist"></div></div>
-  <div class="box"><details><summary>Plano do ano (40 semanas, pela BNCC do 1º ano)</summary><div class="plano" id="pPlano"></div></details></div>
+  <div class="box"><details><summary>Plano do ano (40 semanas e 4 níveis, pela BNCC do 1º ano)</summary><div class="plano" id="pPlano"></div></details></div>
   <div class="box"><h3>Ajustes</h3>
     <label>Nome da criança (aparece na tela e no jogo de montar o nome)<input id="fNome" maxlength="12" autocomplete="off"></label>
     <label>Quem usa este celular<select id="fEu"><option value="pai">Pai</option><option value="mae">Mãe</option></select></label>
@@ -1847,7 +1860,7 @@ function drawDots(){const d=$('#dots');d.innerHTML='';LS.acts.forEach((a,i)=>{co
 function startLesson(n,isReplay){hush();replay=isReplay;LS=buildLesson(n,isReplay?(S.replays+1):0);R=rng(Date.now()&0xffffff);ai=0;res=[];LS.acts.forEach(a=>{a.i=0;a.first=0});show('play');drawDots();runRound(true)}
 function runRound(intro){
  const A=LS.acts[ai];
- if(A.i>=A.rounds.length){res.push({a:A.area,k:A.name,t:A.rounds.length,f:A.first});ai++;drawDots();say(pick(PRAISE));if(ai>=LS.acts.length)return setTimeout(finish,1200);return setTimeout(()=>runRound(true),1500)}
+ if(A.i>=A.rounds.length){res.push({a:A.area,k:A.name,t:A.rounds.length,f:A.first,rk:A.rk});ai++;drawDots();say(pick(PRAISE));if(ai>=LS.acts.length)return setTimeout(finish,1200);return setTimeout(()=>runRound(true),1500)}
  if(intro&&!A._b&&A.i===0){A._b=1;stage.innerHTML='';$('#pBubble').textContent='';banner(A.area,()=>{if(cur==='play'&&LS&&LS.acts[ai]===A)runRound(true)});return}
  stage.innerHTML='';stage.scrollTop=0;const r=A.rounds[A.i];
  const api={stage,misses:0,busy:false,hint:null,noGiveUp:false,_intro:intro?A.intro:'',
@@ -1977,13 +1990,13 @@ function renderPai(){
  const nP=ds.filter(x=>x[1].w==='pai').length,nM=ds.filter(x=>x[1].w==='mae').length;
  $('#pFigs').innerHTML=[[ds.length,'lições feitas'],[strk,'dias seguidos'],[ds.reduce((s,x)=>s+(x[1].stars||0),0),'estrelas'],[st.words,'palavras lidas'],[nP,'com o pai'],[nM,'com a mãe']].map(f=>'<div class="fig"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
  const p=plan(Math.floor((S.cur-1)/5));
- $('#pSemana').innerHTML='<p style="margin:0">Semana '+(p.w+1)+' de 40, próxima lição: '+S.cur+'.</p><p style="margin:4px 0 0">'+esc(planText(p))+'.</p><p class="small">Cada lição tem quatro brincadeiras: Português, Matemática, Mundo (ciências, história e geografia) e Artes, mais um desafio para fazer longe da tela.</p>';
+ $('#pSemana').innerHTML='<p style="margin:0">Semana '+(p.w+1)+' de 40, próxima lição: '+S.cur+'.</p><p style="margin:4px 0 0">'+esc(planText(p))+'.</p><p class="small">Cada lição tem de sete a nove brincadeiras: duas de Português, duas de Matemática, duas de Mundo (ciências, história e geografia), Artes ou movimento e, quando houver, uma revisão do que foi difícil. A dificuldade sobe a cada bimestre, e as salas do Prédio do Saber abrem conforme as semanas avançam.</p>';
  const AR=[['Português','alfabetização: letras, sons, sílabas, rimas, traçado'],['Matemática','contagem, números, juntar e tirar, formas, sequências, localização'],['Mundo','corpo, saúde, rotina, tempo, seres vivos, lugares, materiais'],['Artes','cores, pintura, música e memória']];
  $('#pAreas').innerHTML=AR.map(a=>{const t=tot[a[0]]||0,f=fir[a[0]]||0,pc=t?Math.round(100*f/t):0;return'<div class="bar"><span>'+a[0]+'</span><div><i style="width:'+pc+'%"></i></div><b>'+(t?pc+'%':'–')+'</b></div><p class="small" style="margin:-4px 0 6px">'+a[1]+'</p>'}).join('');
  const rw=Object.entries(S.read).sort((a,b)=>(b[1].s+b[1].h)-(a[1].s+a[1].h));
  $('#pLeitura').innerHTML='<p style="margin:0">'+st.words+' leituras de palavras, '+(st.words-st.helped)+' sozinha e '+st.helped+' com ajuda. Histórias terminadas: '+st.storiesDone+' de '+STORIES.length+'.</p>'+(rw.length?'<p class="small">Palavras já lidas: '+rw.map(([w,v])=>esc(w)+(v.s?'':' (com ajuda)')).join(', ')+'.</p>':'<p class="small">Ainda nenhuma palavra lida em Ler juntos.</p>');
  $('#pHist').innerHTML=ds.length?ds.slice(0,60).map(([n,v])=>{const t=v.res.reduce((s,x)=>s+x.t,0),f=v.res.reduce((s,x)=>s+x.f,0);return'<div><span>Lição '+n+' · '+brDate(v.d)+(v.w?' · com '+(v.w==='mae'?'a mãe':'o pai'):'')+'<br><span class="small">'+v.res.map(x=>esc(x.k)).join(', ')+'</span></span><b>'+f+'/'+t+'</b></div>'}).join(''):'<p class="small">Nenhuma lição feita ainda.</p>';
- let pl='';for(let w=0;w<40;w++){const q=plan(w);pl+='<div'+(w===p.w?' class="now"':'')+'>Semana '+(w+1)+' (lições '+(w*5+1)+' a '+(w*5+5)+'): '+esc(planText(q))+'</div>'}$('#pPlano').innerHTML=pl;
+ let pl='';for(let w=0;w<40;w++){const q=plan(w);pl+='<div'+(w===p.w?' class="now"':'')+'>Semana '+(w+1)+' (lições '+(w*5+1)+' a '+(w*5+5)+'): '+esc(planText(q))+(newThisWeek(w).length?' · novidade: '+esc(newThisWeek(w).join(', ')):'')+'</div>'}$('#pPlano').innerHTML=pl;
  const ft=$('#fTut');ft.innerHTML=TUT.map(t=>'<option value="'+t.id+'">'+esc(Cap(quem(t)))+', '+t.a+' '+esc(t.bicho)+'</option>').join('');ft.value=tut().id;
  const gt=$('#gTut');gt.innerHTML=ft.innerHTML;gt.value=tut().id;renderGem();
  cloudUI();$('#fEu').value=S.eu||'pai';$('#fNome').value=S.nome;$('#fVoz').value=S.voz;$('#fRate').value=String(S.rate);$('#fSfx').checked=S.sfx;$('#fAll').checked=S.allStories;
@@ -2184,11 +2197,12 @@ function renderPredio(){const P=pracP();const nw=canNew();const B=$('#predBody')
   return}
  const F=FLOORS[PROOM];const pr=S.prat||{};$('#predTit').textContent='Sala de '+F.a;
  B.innerHTML='<div class="sala" style="--wall:'+F.wall+'"><div class="shead"><div class="sboard">'+F.e+' '+esc(F.n||F.a)+'</div><div class="shost">'+hostArt(PROOM)+'</div></div><div class="rooms">'+
-  F.r.map((r,ri_)=>{if(r[3]&&!r[3](P))return '';const k=F.a+':'+r[1];return '<button class="room'+(pr[k]?' done':'')+'" data-fl="'+PROOM+'" data-r="'+ri_+'"><span class="e">'+r[0]+'</span>'+esc(r[1])+'</button>'}).join('')+'</div><div class="sfloor"></div></div>'}
+  (typeof revRoom==='function'&&revRoom(F).length?'<button class="room rev" data-fl="'+PROOM+'" data-rev="1"><span class="e">🔁</span>Treinar o que foi difícil</button>':'')+F.r.map((r,ri_)=>{if(r[3]&&!r[3](P)){if(r[4]==null)return '';return '<button class="room lock" disabled><span class="e">🔒</span>'+esc(r[1])+'<small>chega na semana '+(r[4]+1)+'</small></button>'}const k=F.a+':'+r[1];return '<button class="room'+(pr[k]?' done':'')+'" data-fl="'+PROOM+'" data-r="'+ri_+'"><span class="e">'+r[0]+'</span>'+esc(r[1])+'</button>'}).join('')+'</div><div class="sfloor"></div></div>'}
 function lateGo(f,ms){if(location.hash==='#teste'||matchMedia('(prefers-reduced-motion: reduce)').matches)return f();setTimeout(f,ms)}
 $('#predBody').addEventListener('click',e=>{const w=e.target.closest('.pwin'),dr=e.target.closest('.pdoor'),b=e.target.closest('button.room');
  if(w){ac();whoosh();w.classList.add('zoom');lateGo(()=>{PROOM=+w.dataset.fl;renderPredio();$('#predio').scrollTop=0;const F=FLOORS[PROOM];say('Sala de '+F.a.toLowerCase()+'! Escolha uma brincadeira.')},380);return}
  if(dr){ac();pop();dr.classList.add('open');lateGo(()=>{if(canNew())needWho(()=>startLesson(S.cur,false));else startLesson(Math.max(1,S.cur-1),true)},420);return}
+ if(b&&b.dataset.rev){ac();pop();const F=FLOORS[+b.dataset.fl];const ks=revRoom(F);if(!ks.length)return;startPrac(()=>{const a=regAct(ks[0],pracP());if(a){a.name='Revisão: '+a.name;a.intro='Vamos treinar de novo o que foi difícil!'}return a},'rev:'+ks[0],'Revisão');return}
  if(!b)return;ac();pop();const F=FLOORS[+b.dataset.fl],r=F.r[+b.dataset.r];if(!r)return;
  if(!r[2]){openDobList();return}
  startPrac(()=>r[2](pracP()),F.a+':'+r[1],r[1])});
@@ -2323,6 +2337,238 @@ try{if(!(history.state&&history.state.lic==='g')){history.replaceState({lic:'bas
 addEventListener('popstate',e=>{if(e.state&&e.state.lic==='g')return;
  if(backStep()){try{history.pushState({lic:'g'},'')}catch(err){}}else{try{history.back()}catch(err){}}});
 
+/* ---------- currículo ampliado: níveis, novas brincadeiras, revisão ---------- */
+/* nível pelo bimestre: 1 (semanas 1-10), 2 (11-20), 3 (21-30), 4 (31-40) */
+function NIV(P){return Math.min(4,1+Math.floor(P.w/10))}
+function nR(P,b){return (b||3)+(NIV(P)>=3?1:0)+(NIV(P)>=4?1:0)}
+const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const VF2=['<span class="vf">✅<b>Verdade</b></span>','<span class="vf">❌<b>Não é</b></span>'];
+const LG2=['<span class="vf">👍<b>Legal</b></span>','<span class="vf">👎<b>Não é legal</b></span>'];
+const NUMW2=NUMW.concat(['onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte']);
+const AMIGOS=['Lia','Téo','Nina','Davi','Malu','Caio','Bel','Rafa'];
+
+/* ===== Português ===== */
+function pMaiMin(P){const pool=P.learned.length>=3?P.learned:ORDER.slice(0,5);const rounds=[];
+ for(let k=0;k<nR(P);k++){const L=k===0?letterOf(P):pick(pool);const up=NIV(P)>=2&&R()<.5;const opts=shuf([L,...sample(ABC.filter(x=>x!==L),2)]);rounds.push({L,up,opts})}
+ return{area:'Português',name:'Maiúscula e minúscula',intro:'Toda letra tem dois jeitos de escrever!',rounds,render(r,api){
+  const show=r.up?r.L.toLowerCase():r.L;api.ask('Qual é a mesma letra?','Esta é a letra '+LN[r.L]+'. Toque na mesma letra, escrita do outro jeito.');
+  api.stage.appendChild(el('div','show','<span class="word" style="font-size:90px">'+show+'</span>'));
+  choose(api,r.opts.map(x=>r.up?x:x.toLowerCase()),r.opts.indexOf(r.L),'lt');}}}
+function pAlfabeto(P){const rounds=[];for(let k=0;k<nR(P);k++){const ant=NIV(P)>=3&&R()<.5;const i=ant?ri(1,25):ri(0,24);const a=ABC[ant?i-1:i+1];const opts=shuf([a,...sample(ABC.filter(x=>x!==a&&x!==ABC[i]),2)]);rounds.push({c:ABC[i],a,ant,opts})}
+ return{area:'Português',name:'Ordem do alfabeto',intro:'Vamos cantar o alfabeto!',rounds,render(r,api){
+  api.ask('Que letra vem '+(r.ant?'antes':'depois')+' do '+r.c+'?','No alfabeto, que letra vem '+(r.ant?'antes':'depois')+' da letra '+LN[r.c]+'?');
+  api.stage.appendChild(el('div','show',r.ant?'<span class="word" style="color:#ff5d5d">?</span><span class="word">&nbsp;'+r.c+'</span>':'<span class="word">'+r.c+'&nbsp;</span><span class="word" style="color:#ff5d5d">?</span>'));
+  choose(api,r.opts,r.opts.indexOf(r.a),'lt');}}}
+function wordsAt(P,maxSyl){const ok=WORDS.filter(w=>w.syl.length<=maxSyl&&w.w.length<=3+NIV(P)*2);const pref=ok.filter(w=>P.learned.includes(w.i));return pref.length>=6?pref:ok}
+function pLerPalavra(P){const pool=wordsAt(P,1+NIV(P));const rounds=sample(pool,nR(P)).map(w=>({w,opts:shuf([w,...sample(WORDS.filter(x=>x!==w&&x.e!==w.e),2)])}));
+ return{area:'Português',name:'Ler a palavra',intro:'Agora é você quem lê!',rounds,render(r,api){
+  const low=NIV(P)>=3;api.ask('Leia e toque na figura','Leia a palavra com calma e toque na figura certa.');
+  api.stage.appendChild(el('div','show','<span class="word">'+(low?r.w.w.toLowerCase():r.w.w)+'</span>'));
+  choose(api,r.opts.map(o=>E(o.e)),r.opts.indexOf(r.w));const h=api.hint;api.hint=()=>{say(r.w.syl.map(s=>s.toLowerCase()).join(', '));h()};}}}
+function pDitado(P){const pool=wordsAt(P,NIV(P)>=3?3:2).filter(w=>/^[A-Z]+$/.test(noac(w.w))&&w.w.length<=(NIV(P)>=3?6:4));const rounds=sample(pool,nR(P,2)).map(w=>({w,ex:sample(ABC.filter(c=>!noac(w.w).includes(c)),NIV(P)>=3?3:2)}));
+ return{area:'Português',name:'Escrever a palavra',intro:'Hora do ditado!',rounds,render(r,api){
+  api.ask('Escreva: '+r.w.s,'Escreva a palavra '+r.w.s+'. Toque nas letras na ordem certa.');
+  api.stage.appendChild(el('div','big-e e',r.w.e));
+  const items=noac(r.w.w).split('').map(c=>({k:c,h:c,say:'letra '+LN[c]}));orderer(api,items,r.ex.map(c=>({k:'#'+c,h:c,say:'letra '+LN[c]})),'chip');}}}
+const FRASES=[['O GATO BEBE LEITE','🐱🥛'],['A BOLA É AZUL','🔵⚽'],['O SOL ESTÁ QUENTE','☀️🔥'],['A VACA COME CAPIM','🐄🌾'],['O PATO NADA NO LAGO','🦆🌊'],['EU GOSTO DE BOLO','🎂😋'],['O CACHORRO LATE','🐶🔊'],['A LUA BRILHA','🌙✨'],['O PEIXE VIVE NA ÁGUA','🐟💧'],['A MENINA LÊ UM LIVRO','👧📖'],['O MENINO PULA CORDA','👦🪢'],['A ABELHA FAZ MEL','🐝🍯'],['O BEBÊ DORME','👶😴'],['A FLOR É AMARELA','🌼💛'],['O SAPO PULA','🐸⬆️'],['A CHUVA MOLHA A RUA','🌧️🛣️'],['O MACACO COME BANANA','🐒🍌'],['A TARTARUGA É LENTA','🐢🐌'],['O AVIÃO VOA ALTO','✈️☁️'],['EU LAVO AS MÃOS','🧼✋'],['O PÁSSARO CANTA','🐦🎵'],['A PIPA VOA NO CÉU','🪁☁️'],['O RATO COME QUEIJO','🐭🧀'],['A BALEIA É GRANDE','🐋📏']];
+function pFrase(P){const pool=FRASES.filter(f=>f[0].split(' ').length<=2+NIV(P));const rounds=sample(pool.length>=3?pool:FRASES,nR(P,2)).map(f=>({f}));
+ return{area:'Português',name:'Montar a frase',intro:'Vamos montar frases!',rounds,render(r,api){const ws=r.f[0].split(' ');
+  api.ask('Monte a frase','Monte a frase: '+r.f[0].toLowerCase()+'. Toque nas palavras na ordem certa.');
+  api.stage.appendChild(el('div','show',E(r.f[1])));orderer(api,ws.map((w,i)=>({k:w,h:w,say:w.toLowerCase()})),[],'chip');}}}
+function pLerFrase(P){const rounds=sample(FRASES,nR(P)).map(f=>({f,opts:shuf([f,...sample(FRASES.filter(x=>x!==f),2)])}));
+ return{area:'Português',name:'Ler a frase',intro:'Vamos ler frases inteiras!',rounds,render(r,api){
+  api.ask('Leia e ache a figura','Leia a frase e toque na figura que combina com ela.');
+  api.stage.appendChild(el('div','show','<span class="word" style="font-size:32px">'+(NIV(P)>=4?r.f[0].charAt(0)+r.f[0].slice(1).toLowerCase()+'.':r.f[0])+'</span>'));
+  choose(api,r.opts.map(o=>E(o[1])),r.opts.indexOf(r.f));const h=api.hint;api.hint=()=>{say(r.f[0].toLowerCase());h()};}}}
+function pSilabaIgual(P){const pool=WORDS.filter(w=>w.syl.length>=2);const rounds=[];
+ for(let k=0;k<nR(P);k++){let a,b,t=0;do{a=pick(pool);b=pick(pool.filter(x=>x!==a&&x.syl[0]===a.syl[0]&&x.e!==a.e));t++}while(!b&&t<40);if(!b)continue;const others=sample(pool.filter(x=>x.syl[0]!==a.syl[0]),2);rounds.push({a,b,opts:shuf([b,...others])})}
+ return{area:'Português',name:'Começa igual',intro:'Palavras que começam com o mesmo pedacinho!',rounds,render(r,api){
+  api.ask('Qual começa como '+r.a.w+'?','Qual palavra começa com o mesmo pedacinho de '+r.a.s+'? '+namesList(r.opts)+'?');
+  api.stage.appendChild(el('div','show',E(r.a.e)+'<span class="word" style="font-size:30px">'+r.a.w+'</span>'));
+  choose(api,r.opts.map(o=>E(o.e)+'<span class="w">'+o.w+'</span>'),r.opts.indexOf(r.b));}}}
+function pVogais(P){const V='AEIOU'.split('');const it=shuf([...sample(V,3).map(c=>[c,0]),...sample(ABC.filter(c=>!V.includes(c)),NIV(P)>=2?4:3).map(c=>[c,1])]);
+ return{area:'Português',name:'Vogais e consoantes',intro:'As vogais são A, E, I, O, U!',rounds:[{it}],render(r,api){
+  api.ask('Separe as vogais','Separe as vogais das outras letras. As vogais são a, é, i, ó, u.');classify(api,[['Vogais','🅰️'],['Consoantes','🔠']],r.it);}}}
+function pContarLetras(P){const pool=wordsAt(P,3);const rounds=sample(pool,nR(P)).map(w=>{const n=noac(w.w).length;const set=new Set([n]);while(set.size<3)set.add(Math.max(1,n+ri(-2,2)));return{w,n,opts:shuf([...set])}});
+ return{area:'Português',name:'Quantas letras',intro:'Vamos contar letras!',rounds,render(r,api){
+  api.ask('Quantas letras tem '+r.w.w+'?','Quantas letras tem a palavra '+r.w.s+'?');
+  api.stage.appendChild(el('div','show',E(r.w.e)+'<span class="word">'+r.w.w+'</span>'));choose(api,r.opts.map(String),r.opts.indexOf(r.n),'num');}}}
+
+/* ===== Matemática ===== */
+function pile(n,e){let h='<span style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:150px">';for(let i=0;i<n;i++)h+=E(e);return h+'</span>'}
+function mNumQtd(P){const rounds=[];for(let k=0;k<nR(P);k++){const n=ri(1,Math.min(10,P.cap));const set=new Set([n]);while(set.size<3)set.add(Math.max(1,Math.min(10,n+ri(-3,3))));rounds.push({n,it:pick(ITENS),opts:shuf([...set])})}
+ return{area:'Matemática',name:'Número e quantidade',intro:'Cada número tem a sua quantidade!',rounds,render(r,api){
+  api.ask('Ache o grupo com '+r.n,'Toque no grupo que tem '+NUMW2[r.n]+' '+r.it[1]+'.');
+  api.stage.appendChild(el('div','show','<span class="word" style="font-size:80px">'+r.n+'</span>'));
+  const o=choose(api,r.opts.map(n=>pile(n,r.it[0])),r.opts.indexOf(r.n),'grp');o.style.gridTemplateColumns='repeat(3,1fr)';o.querySelectorAll('.e').forEach(e=>e.style.fontSize='24px');}}}
+function mExtenso(P){const mx=NIV(P)>=3?20:10;const rounds=[];for(let k=0;k<nR(P);k++){const n=ri(0,mx);const set=new Set([n]);while(set.size<3)set.add(Math.max(0,Math.min(mx,n+ri(-3,3))));rounds.push({n,opts:shuf([...set])})}
+ return{area:'Matemática',name:'Números escritos',intro:'Números também se escrevem com letras!',rounds,render(r,api){
+  api.ask('Que número é este?','Leia o nome do número e toque nele.');
+  api.stage.appendChild(el('div','show','<span class="word" style="font-size:40px">'+NUMW2[r.n].toUpperCase()+'</span>'));
+  choose(api,r.opts.map(String),r.opts.indexOf(r.n),'num');const h=api.hint;api.hint=()=>{say(NUMW2[r.n]);h()};}}}
+function mProblema(P){const mx=NIV(P)>=3?15:(NIV(P)>=2?10:6);const rounds=[];
+ for(let k=0;k<nR(P,2);k++){const it=pick(ITENS),nm=pick(AMIGOS);const sub=P.w>=16&&R()<.5;let a,b,res;if(sub){a=ri(3,mx);b=ri(1,a-1);res=a-b}else{a=ri(1,mx-1);b=ri(1,Math.max(1,mx-a));res=a+b}
+  const tx=sub?nm+' tinha '+a+' '+it[1]+' e deu '+b+' para um amigo. Com quantos '+nm+' ficou?':nm+' tinha '+a+' '+it[1]+' e ganhou mais '+b+'. Com quantos ficou?';
+  const set=new Set([res]);while(set.size<3)set.add(Math.max(0,res+ri(-3,3)));rounds.push({a,b,res,sub,it,tx,opts:shuf([...set])})}
+ return{area:'Matemática',name:'Probleminhas',intro:'Escute a historinha!',rounds,render(r,api){
+  api.ask(r.tx,r.tx);const sh=el('div','show');for(let i=0;i<r.a;i++){const s=el('span','e',r.it[0]);if(r.sub&&i>=r.a-r.b)s.style.opacity='.25';sh.appendChild(s)}if(!r.sub){sh.appendChild(el('b','','&nbsp;+&nbsp;'));for(let i=0;i<r.b;i++)sh.appendChild(el('span','e',r.it[0]))}sh.style.fontSize=(r.a+r.b>12?'26px':'34px');api.stage.appendChild(sh);
+  choose(api,r.opts.map(String),r.opts.indexOf(r.res),'num');}}}
+const MONEY=[[1,'moeda'],[2,'nota'],[5,'nota'],[10,'nota']];const MCOL={1:'#e8b923',2:'#6fa8dc',5:'#b48ad8',10:'#e8874a'};
+function cash(v){return v===1?'<span class="coin">R$1</span>':'<span class="note" style="background:'+MCOL[v]+'">R$ '+v+'</span>'}
+function mDinheiro(P){const rounds=[];for(let k=0;k<nR(P);k++){const ps=[];const m=NIV(P)>=4?4:3;let tot=0;for(let i=0;i<ri(2,m);i++){const v=pick(NIV(P)>=4?[1,2,5,10]:[1,1,2,5]);ps.push(v);tot+=v}const set=new Set([tot]);while(set.size<3)set.add(Math.max(1,tot+ri(-3,3)));rounds.push({ps:ps.sort((a,b)=>b-a),tot,opts:shuf([...set])})}
+ return{area:'Matemática',name:'Dinheirinho',intro:'Vamos brincar de mercadinho!',rounds,render(r,api){
+  api.ask('Quantos reais tem aqui?','Quantos reais tem aqui ao todo? A moedinha vale um real, e cada nota vale o número que está escrito nela.');
+  api.stage.appendChild(el('div','show cash',r.ps.map(cash).join('')));choose(api,r.opts.map(n=>'R$ '+n),r.opts.indexOf(r.tot),'num');}}}
+const MEDQ=[['mais alto','alto',1],['mais baixo','alto',0],['mais comprido','comp',1],['mais curto','comp',0]];
+function mMedidas(P){const rounds=[];for(let k=0;k<nR(P);k++){const q=pick(MEDQ);const hs=sample([2,3,4,5,6,7],3);rounds.push({q,hs,ans:q[2]?hs.indexOf(Math.max(...hs)):hs.indexOf(Math.min(...hs)),c:sample(COLS,3)})}
+ return{area:'Matemática',name:'Maior e menor',intro:'Vamos comparar tamanhos!',rounds,render(r,api){
+  api.ask('Qual é o '+r.q[0]+'?','Toque no que é o '+r.q[0]+'.');
+  const svg=(h,c)=>r.q[1]==='alto'?'<svg viewBox="0 0 60 140" width="60" height="140">'+Array.from({length:h},(_,i)=>'<rect x="8" y="'+(124-i*16)+'" width="44" height="14" rx="3" fill="'+c+'" stroke="#13324a" stroke-width="2"/>').join('')+'</svg>':'<svg viewBox="0 0 160 30" width="160" height="30"><rect x="2" y="7" width="'+(h*20)+'" height="16" rx="5" fill="'+c+'" stroke="#13324a" stroke-width="2"/><polygon points="'+(h*20+2)+',7 '+(h*20+16)+',15 '+(h*20+2)+',23" fill="#f3c9a0" stroke="#13324a" stroke-width="2"/></svg>';
+  const o=choose(api,r.hs.map((h,i)=>svg(h,r.c[i])),r.ans,'grp');if(r.q[1]==='alto')o.style.gridTemplateColumns='repeat(3,1fr)';else o.style.gridTemplateColumns='1fr';}}}
+const DIASEM=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESESC=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function mCalendario(P){const rounds=[];for(let k=0;k<nR(P);k++){const meses=NIV(P)>=4&&R()<.4;const L=meses?MESESC:DIASEM;const i=ri(0,L.length-1);const t=pick(meses?['depois']:['depois','antes','amanha','ontem']);
+  const a=L[(i+(t==='depois'||t==='amanha'?1:-1)+L.length)%L.length];const opts=shuf([a,...sample(L.filter(x=>x!==a&&x!==L[i]),2)]);
+  const q=t==='amanha'?'Hoje é '+L[i]+'. Amanhã vai ser...':t==='ontem'?'Hoje é '+L[i]+'. Ontem foi...':'Que '+(meses?'mês':'dia')+' vem '+t+' de '+L[i]+'?';rounds.push({q,a,opts})}
+ return{area:'Matemática',name:'Calendário',intro:'Vamos olhar o calendário!',rounds,render(r,api){api.ask(r.q,r.q);const o=choose(api,r.opts.map(x=>'<span class="w" style="font-size:22px">'+x+'</span>'),r.opts.indexOf(r.a));o.style.gridTemplateColumns='1fr';}}}
+const GRF=[['🍎','maçãs'],['🍌','bananas'],['🍇','uvas'],['🐶','cachorros'],['🐱','gatos'],['🐰','coelhos'],['⚽','bolas'],['🚗','carrinhos'],['🧸','ursinhos']];
+function mGrafico(P){const rounds=[];for(let k=0;k<nR(P,2);k++){const it=sample(GRF,3);let ns;do{ns=it.map(()=>ri(1,NIV(P)>=4?8:6))}while(new Set(ns).size<3);const t=pick(['mais','menos','quantos']);const j=ri(0,2);rounds.push({it,ns,t,j})}
+ return{area:'Matemática',name:'Gráfico',intro:'Vamos ler um gráfico!',rounds,render(r,api){
+  const g=el('div','chart');r.it.forEach((x,i)=>{const c=el('div','col');for(let k=0;k<r.ns[i];k++)c.appendChild(el('span','e',x[0]));c.appendChild(el('b','',x[0]));g.appendChild(c)});api.stage.appendChild(g);
+  if(r.t==='quantos'){const n=r.ns[r.j];const set=new Set([n]);while(set.size<3)set.add(Math.max(1,n+ri(-2,2)));const opts=shuf([...set]);api.ask('Quantos '+r.it[r.j][1]+'?','No gráfico, quantos '+r.it[r.j][1]+' tem?');choose(api,opts.map(String),opts.indexOf(n),'num')}
+  else{const v=r.t==='mais'?Math.max(...r.ns):Math.min(...r.ns);api.ask('O que tem '+r.t.toUpperCase()+'?','Olhe o gráfico. O que tem '+r.t+'?');choose(api,r.it.map(x=>E(x[0])),r.ns.indexOf(v))}}}}
+function mPular(P){const rounds=[];for(let k=0;k<nR(P);k++){const st=pick(NIV(P)>=4?[2,5,10]:[2,10]);const s0=st===2?ri(0,5)*2:st*ri(0,3);const seq=[0,1,2,3].map(i=>s0+i*st);const a=s0+4*st;const set=new Set([a]);while(set.size<3)set.add(a+pick([-st,st,1,-1,2*st]));rounds.push({seq,a,st,opts:shuf([...set])})}
+ return{area:'Matemática',name:'Contar pulando',intro:'Vamos contar pulando números!',rounds,render(r,api){
+  api.ask('Qual vem depois?','Estamos contando de '+r.st+' em '+r.st+'. '+r.seq.join(', ')+'. Qual vem depois?');
+  api.stage.appendChild(el('div','show','<span class="word" style="font-size:34px">'+r.seq.join(' · ')+' · <span style="color:#ff5d5d">?</span></span>'));choose(api,r.opts.map(String),r.opts.indexOf(r.a),'num');}}}
+function mFaltaDez(P){const rounds=[];for(let k=0;k<nR(P);k++){const n=ri(1,9),a=10-n;const set=new Set([a]);while(set.size<3)set.add(Math.max(0,Math.min(10,a+ri(-2,2))));rounds.push({n,a,it:pick(ITENS),opts:shuf([...set])})}
+ return{area:'Matemática',name:'Quanto falta para 10',intro:'Vamos completar a caixa de dez!',rounds,render(r,api){
+  api.ask('Quanto falta para 10?','A caixa tem lugar para dez. Já tem '+r.n+'. Quantos faltam para encher?');
+  const g=el('div','tenf');for(let i=0;i<10;i++)g.appendChild(el('span',i<r.n?'e':'',i<r.n?r.it[0]:''));api.stage.appendChild(g);choose(api,r.opts.map(String),r.opts.indexOf(r.a),'num');}}}
+function mReta(P){const mx=NIV(P)>=4?20:10;const rounds=[];for(let k=0;k<nR(P);k++){const n=ri(1,mx-1);const set=new Set([n]);while(set.size<3)set.add(Math.max(0,Math.min(mx,n+ri(-2,2))));rounds.push({n,mx,opts:shuf([...set])})}
+ return{area:'Matemática',name:'Reta numérica',intro:'Os números moram numa linha!',rounds,render(r,api){
+  api.ask('Que número está no ?','Na linha dos números, que número está no lugar da estrelinha?');
+  const W=320,x=i=>10+i*(W-20)/r.mx;let s='<svg viewBox="0 0 '+W+' 70" width="100%" style="max-width:520px"><line x1="6" y1="30" x2="'+(W-6)+'" y2="30" stroke="#13324a" stroke-width="3"/>';
+  for(let i=0;i<=r.mx;i++){s+='<line x1="'+x(i)+'" y1="22" x2="'+x(i)+'" y2="38" stroke="#13324a" stroke-width="2"/>';if(i!==r.n&&(r.mx<=10||i%5===0||i===r.mx))s+='<text x="'+x(i)+'" y="58" font-size="14" text-anchor="middle" fill="#13324a" font-weight="700">'+i+'</text>'}
+  s+='<text x="'+x(r.n)+'" y="18" font-size="20" text-anchor="middle">⭐</text></svg>';api.stage.appendChild(el('div','show',s));choose(api,r.opts.map(String),r.opts.indexOf(r.n),'num');}}}
+const SOL=[['esfera','⚽',['🎲','🥫','📦']],['cubo','🎲',['⚽','🥫','🍦']],['cilindro','🥫',['⚽','🎲','🍦']],['cone','🍦',['📦','⚽','🎲']],['bloco retangular','📦',['⚽','🍦','🥫']]];
+function mSolidos(P){const rounds=sample(SOL,nR(P)).map(s=>({s,opts:shuf([s[1],...s[2]])}));
+ return{area:'Matemática',name:'Formas no espaço',intro:'As coisas em volta têm formas!',rounds,render(r,api){
+  api.ask('Qual tem forma de '+r.s[0]+'?','Qual destas coisas tem a forma de '+r.s[0]+'?');choose(api,r.opts.map(E),r.opts.indexOf(r.s[1]));}}}
+
+/* ===== Mundo: ciências, história e geografia ===== */
+const VF=[
+ ['Os olhos servem para ver.',1,0],['A gente ouve com o nariz.',0,0],['O coração fica dentro do peito.',1,0],['A gente sente o gosto com a língua.',1,0],
+ ['Lavar as mãos tira a sujeira que deixa a gente doente.',1,1],['Doce todo dia faz bem para os dentes.',0,1],['Dormir bem ajuda a crescer.',1,1],['Beber água faz bem.',1,1],
+ ['Toda família é igual.',0,2],['Os bebês crescem e viram adultos.',1,2],
+ ['O sol aparece de noite.',0,3],['A coruja fica acordada de noite.',1,3],['De manhã o céu fica claro.',1,3],
+ ['A pedra é um ser vivo.',0,4],['As plantas são seres vivos.',1,4],['Os seres vivos nascem, crescem e se reproduzem.',1,4],['O carrinho de brinquedo come.',0,4],
+ ['O peixe respira debaixo da água.',1,5],['A galinha bota ovos.',1,5],['O cachorro voa.',0,5],['A vaca dá leite.',1,5],
+ ['A planta precisa de luz para viver.',1,6],['A semente vira uma plantinha.',1,6],['A planta precisa de chocolate.',0,6],
+ ['Na escola a gente aprende e faz amigos.',1,7],['A cama fica na cozinha.',0,7],
+ ['O barco anda na água.',1,8],['O avião anda nos trilhos.',0,8],['Atravessar a rua é na faixa, com um adulto.',1,8],
+ ['O vidro pode ser reciclado.',1,9],['Jogar lixo no rio é bom.',0,9],['Separar o lixo ajuda o planeta.',1,9]];
+function wVF(P){const ti=P.w%THEMES.length;const pool=VF.filter(v=>v[2]<=ti||v[2]===ti);const near=VF.filter(v=>v[2]===ti);const rounds=shuf([...sample(near,2),...sample(pool.filter(v=>!near.includes(v)),nR(P)-2)]).map(v=>({v}));
+ return{area:'Mundo',name:'Verdade ou não',intro:'É verdade ou não é?',rounds,render(r,api){api.ask(r.v[0],r.v[0]+' É verdade ou não é?');choose(api,VF2,r.v[1]?0:1);}}}
+const CONV=[['Dividir o brinquedo com o colega.',1],['Esperar a vez para falar.',1],['Empurrar quem está na fila.',0],['Dizer por favor e obrigado.',1],['Rir quando alguém cai.',0],['Ajudar a guardar os brinquedos.',1],['Jogar papel no chão.',0],['Pedir desculpas quando erra.',1],['Pegar a coisa do colega sem pedir.',0],['Cumprimentar as pessoas.',1],['Gritar dentro da sala.',0],['Cuidar dos livros da escola.',1]];
+function wConvivencia(P){const rounds=sample(CONV,nR(P)).map(v=>({v}));
+ return{area:'Mundo',name:'Boa convivência',intro:'Vamos pensar em como tratar os outros!',rounds,render(r,api){api.ask(r.v[0],r.v[0]+' Isso é legal ou não é legal?');choose(api,LG2,r.v[1]?0:1);}}}
+const PROF=[['Quem apaga o fogo?','🧑‍🚒'],['Quem cuida da nossa saúde?','🧑‍⚕️'],['Quem ensina na escola?','🧑‍🏫'],['Quem faz a comida no restaurante?','🧑‍🍳'],['Quem planta e colhe os alimentos?','🧑‍🌾'],['Quem pilota o avião?','🧑‍✈️'],['Quem constrói a casa?','👷'],['Quem viaja para o espaço?','🧑‍🚀'],['Quem conserta o carro?','🧑‍🔧'],['Quem pinta quadros?','🧑‍🎨']];
+function wProfissoes(P){const rounds=sample(PROF,nR(P)).map(q=>({q,opts:shuf([q[1],...sample(PROF.filter(x=>x!==q).map(x=>x[1]),2)])}));
+ return{area:'Mundo',name:'Profissões',intro:'Quem trabalha com o quê?',rounds,render(r,api){api.ask(r.q[0],r.q[0]);choose(api,r.opts.map(E),r.opts.indexOf(r.q[1]));}}}
+function wAntigo(P){const it=shuf([...sample([['📻',0],['☎️',0],['🕯️',0],['✉️',0],['📼',0],['🐎',0],['🪔',0],['📠',0]],3),...sample([['📱',1],['💻',1],['💡',1],['🚗',1],['🎧',1],['📺',1],['🚇',1]],3)]);
+ return{area:'Mundo',name:'Antes e agora',intro:'Como era antigamente?',rounds:[{it}],render(r,api){api.ask('Era de antigamente ou é de agora?','As coisas mudam com o tempo. Separe o que era usado antigamente e o que a gente usa agora.');classify(api,[['Antigamente','⏳'],['Agora','✨']],r.it);}}}
+const LADOS=['🐱','🐶','🐰','🌳','🏠','🚗','⚽','🧸','🌻'];
+function wLados(P){const rounds=[];for(let k=0;k<nR(P);k++){const row=sample(LADOS,3);const d=R()<.5;rounds.push({row,d,a:d?row[2]:row[0]})}
+ return{area:'Mundo',name:'Direita e esquerda',intro:'Levante a mão direita! Agora a esquerda!',rounds,render(r,api){
+  api.ask('O que está à '+(r.d?'DIREITA':'ESQUERDA')+' do '+r.row[1]+'?','Olhe a fila. O que está do lado '+(r.d?'direito':'esquerdo')+' do meio? A mão que você usa para escrever ajuda a lembrar.');
+  api.stage.appendChild(el('div','show lados','<span><small>esquerda</small>'+E(r.row[0])+'</span><span>'+E(r.row[1])+'</span><span><small>direita</small>'+E(r.row[2])+'</span>'));
+  choose(api,r.row.map(E),r.row.indexOf(r.a));}}}
+const CLIMA=[['Está chovendo. O que a gente leva?','☂️',['🕶️','🩴','🪁']],['Está muito frio. O que a gente veste?','🧥',['🩳','👙','🩴']],['O sol está forte. O que a gente passa na pele?','🧴',['🧥','☂️','🧤']],['Está ventando. Bom dia para soltar...','🪁',['☂️','🧤','🛷']],['Caiu neve. Com o que a gente brinca?','⛄',['🏖️','🪁','🩴']],['Depois da chuva com sol aparece o...','🌈',['🌙','⭐','⛄']],['O que cai das nuvens?','🌧️',['🍎','⭐','🪨']]];
+function wClima(P){const rounds=sample(CLIMA,nR(P)).map(q=>({q,opts:shuf([q[1],...q[2]])}));
+ return{area:'Mundo',name:'Tempo e clima',intro:'Como está o tempo hoje?',rounds,render(r,api){api.ask(r.q[0],r.q[0]);choose(api,r.opts.map(E),r.opts.indexOf(r.q[1]));}}}
+function wMateriais(P){const it=shuf([...sample([['🪑',0],['🪵',0],['🪆',0],['✏️',0]],2),...sample([['🧴',1],['🪣',1],['🥤',1],['🧸',1]],2),...sample([['🔑',2],['🥄',2],['🔔',2],['✂️',2]],2)]);
+ return{area:'Mundo',name:'Do que é feito',intro:'As coisas são feitas de materiais!',rounds:[{it}],render(r,api){api.ask('Do que é feito?','Separe as coisas: de madeira, de plástico ou de metal.');classify(api,[['Madeira','🪵'],['Plástico','🧴'],['Metal','🔩']],r.it);}}}
+
+/* ===== Artes e movimento ===== */
+function aGrave(P){const rounds=[];for(let k=0;k<nR(P);k++)rounds.push({g:R()<.5});
+ return{area:'Artes',name:'Grave ou agudo',intro:'Vamos ouvir sons grossos e finos!',rounds,render(r,api){
+  const play=()=>tone(r.g?pick([130,165,196]):pick([880,988,1175]),.9,'triangle',.25,.1,true);
+  api.ask('O som é grave ou agudo?','Escute. O som é grave, grosso como o do elefante, ou agudo, fininho como o do passarinho?');setTimeout(play,location.hash==='#teste'?0:1600);
+  const b=el('button','btn','🔊 Ouvir de novo');b.onclick=play;api.stage.appendChild(b);api.hint=play;
+  choose(api,[E('🐘')+'<span class="w">grave</span>',E('🐦')+'<span class="w">agudo</span>'],r.g?0:1);}}}
+const CNOMES=[['vermelho','#ff3b3b'],['azul','#2f7dff'],['amarelo','#ffd23f'],['verde','#2fbf71'],['laranja','#ff9f1c'],['roxo','#8e6cff'],['rosa','#ff9ac4'],['marrom','#8a5a3b'],['preto','#222'],['branco','#ffffff']];
+function aCores(P){const rounds=sample(CNOMES,nR(P)).map(c=>({c,opts:shuf([c,...sample(CNOMES.filter(x=>x!==c),3)])}));
+ return{area:'Artes',name:'Nome das cores',intro:'Vamos falar das cores!',rounds,render(r,api){
+  const rd=NIV(P)>=2;api.ask(rd?'Toque no '+r.c[0].toUpperCase():'Toque na cor '+r.c[0],'Toque na cor '+r.c[0]+'.');
+  choose(api,r.opts.map(o=>'<span class="blob" style="background:'+o[1]+'"></span>'),r.opts.indexOf(r.c));}}}
+function aEspelho(P){const n=4,rounds=[];for(let k=0;k<nR(P,2);k++){const L=[];for(let y=0;y<n;y++)for(let x=0;x<2;x++)if(R()<.45)L.push(y*n+x);if(!L.length)L.push(0);rounds.push({L})}
+ return{area:'Artes',name:'Espelho',intro:'Vamos desenhar com espelho!',rounds,render(r,api){
+  api.noGiveUp=true;api.ask('Pinte igual do outro lado','Do lado direito, pinte os quadradinhos como no espelho do lado esquerdo.');
+  const want=new Set(r.L.map(i=>{const y=Math.floor(i/4),x=i%4;return y*4+(3-x)}));const g=el('div','mirror');const got=new Set();
+  for(let i=0;i<16;i++){const c=el('button','mc'+(i%4<2?' l':'')+(r.L.includes(i)?' on':''));if(i%4>=2)c.onclick=()=>{if(api.busy)return;pop();c.classList.toggle('on');c.classList.contains('on')?got.add(i):got.delete(i)};g.appendChild(c)}
+  const bt=el('div','btns'),ok=el('button','btn go','Pronto');ok.onclick=()=>{if(api.busy)return;const same=got.size===want.size&&[...want].every(i=>got.has(i));same?api.ok(1100):api.miss()};bt.appendChild(ok);
+  api.hint=()=>want.forEach(i=>g.children[i].classList.add('glow'));api.stage.append(g,bt);}}}
+const MOV=[['Pule 5 vezes com os pés juntos!',5],['Faça 3 polichinelos!',3],['Equilibre num pé só e conte até 5!',5],['Toque nos pés e depois estique os braços para o céu, 4 vezes!',4],['Ande como um caranguejo até a porta!',0],['Pule como um sapo 4 vezes!',4],['Gire devagar 2 vezes!',2],['Marche no lugar contando até 10!',10]];
+function aMovimento(P){const rounds=sample(MOV,nR(P,2)).map(m=>({m}));
+ return{area:'Artes',name:'Corpo em movimento',intro:'Hora de mexer o corpo!',rounds,render(r,api){
+  api.noGiveUp=true;api.ask(r.m[0],r.m[0]+' Quando terminar, toque em fiz.');api.stage.appendChild(el('div','big-e e','🤸'));
+  if(r.m[1]){const cn=el('div','count');api.stage.appendChild(cn);let i=0;const tk=()=>{if(cur!=='play'||api.busy||i>=r.m[1])return;i++;cn.innerHTML='<span>'+i+'</span>';say(String(i));setTimeout(tk,1300)};setTimeout(tk,location.hash==='#teste'?0:3200)}
+  const bt=el('div','btns'),ok=el('button','btn go','Fiz!');ok.onclick=()=>api.ok(900,true);bt.appendChild(ok);api.stage.appendChild(bt);}}}
+
+/* ===== registro: o que existe, de que área, a partir de que semana ===== */
+const REG=[
+ ['pLetra','Português','🔤','Letra do começo',0,P=>actLetraInicial(P)],['pSom','Português','🔊','Achar a letra',0,P=>actLetraSom(P)],['pTracar','Português','✍️','Traçar letras',0,P=>{const L=letterOf(P);return actTracar([L,pick(P.learned.filter(x=>x!==L).concat(L))],false)}],
+ ['pPalmas','Português','👏','Palmas nas sílabas',0,P=>actPalmas(P)],['pMemo','Português','🃏','Memória das letras',1,P=>actMemoriaLetras(P)],['pRima','Português','🎵','Rimas',3,()=>actRima()],
+ ['pMaiMin','Português','🅰️','Maiúscula e minúscula',4,pMaiMin],['pVogais','Português','🔠','Vogais e consoantes',5,pVogais],['pMontar','Português','🧩','Montar palavras',5,P=>actMontar(P)],
+ ['pLer','Português','👀','Ler a palavra',6,pLerPalavra],['pContaL','Português','🔢','Quantas letras',7,pContarLetras],['pAbc','Português','🔡','Ordem do alfabeto',8,pAlfabeto],
+ ['pComp','Português','📝','Completar a palavra',10,P=>actCompletar(P)],['pSilIg','Português','🪢','Começa igual',11,pSilabaIgual],['pDitado','Português','✏️','Escrever a palavra',14,pDitado],
+ ['pFrase','Português','🧱','Montar a frase',20,pFrase],['pLerF','Português','📖','Ler a frase',24,pLerFrase],
+ ['mContar','Matemática','🔢','Contar',0,P=>actContar(P)],['mQtd','Matemática','🎯','Número e quantidade',1,mNumQtd],['mTracar','Matemática','✏️','Traçar números',0,P=>actTracar([String(ri(0,9)),String(ri(0,Math.min(9,P.cap)))],true)],
+ ['mComp','Matemática','⚖️','Mais e menos',0,P=>actComparar(P)],['mPadrao','Matemática','🔁','Sequências',0,()=>actPadrao()],['mFormas','Matemática','🔺','Formas',1,()=>actFormas()],
+ ['mMed','Matemática','📏','Maior e menor',3,mMedidas],['mPos','Matemática','📍','Onde está',2,()=>actPosicao()],['mOrdem','Matemática','📶','Do menor ao maior',4,P=>actOrdenarNum(P)],
+ ['mViz','Matemática','⏭️','Vizinhos dos números',5,P=>actDepois(P)],['mSomar','Matemática','➕','Juntar',6,P=>actSomar(P,false)],['mProb','Matemática','💭','Probleminhas',9,mProblema],
+ ['mExt','Matemática','🔤','Números escritos',12,mExtenso],['mCal','Matemática','📅','Calendário',15,mCalendario],['mTirar','Matemática','➖','Tirar',18,P=>actSomar(P,true)],
+ ['mDez10','Matemática','🔟','Quanto falta para 10',20,mFaltaDez],['mDin','Matemática','💰','Dinheirinho',22,mDinheiro],['mDez','Matemática','🧮','Dezenas',25,P=>actDezenas(P)],
+ ['mReta','Matemática','📐','Reta numérica',26,mReta],['mGraf','Matemática','📊','Gráfico',28,mGrafico],['mPular','Matemática','🦘','Contar pulando',30,mPular],['mSol','Matemática','🎲','Formas no espaço',33,mSolidos],
+ ['wTema','Mundo','🌎','Tema da semana',0,P=>kindAct(pick(P.th[1]),P.th[0])],['wVF','Mundo','✅','Verdade ou não',0,wVF],['wCorpo','Mundo','🧍','Partes do corpo',0,()=>actCorpo()],
+ ['wConv','Mundo','🤝','Boa convivência',2,wConvivencia],['wProf','Mundo','🧑‍🚒','Profissões',6,wProfissoes],['wAnt','Mundo','⏳','Antes e agora',10,wAntigo],
+ ['wLados','Mundo','↔️','Direita e esquerda',12,wLados],['wClima','Mundo','🌦️','Tempo e clima',16,wClima],['wMat','Mundo','🪵','Do que é feito',28,wMateriais],
+ ['aPintar','Artes','🖍️','Pintar',0,P=>actColorir(ri(0,60))],['aCores','Artes','🌈','Nome das cores',0,aCores],['aMov','Artes','🤸','Corpo em movimento',0,aMovimento],
+ ['aRitmo','Artes','🥁','Música',1,P=>actRitmo(P.w)],['aMist','Artes','🎨','Misturar cores',2,()=>actMistura()],['aMemo','Artes','🐾','Memória dos bichos',3,()=>actMemoriaBichos()],
+ ['aGrave','Artes','🎼','Grave ou agudo',4,aGrave],['aEsp','Artes','🪞','Espelho',18,aEspelho]
+];
+const REGK={};REG.forEach(x=>REGK[x[0]]=x);
+function regAct(k,P){const x=REGK[k];const a=x[5](P);a.rk=k;if(!a.rounds||!a.rounds.length)return null;return a}
+function regAvail(area,P){return REG.filter(x=>x[1]===area&&x[4]<=P.w)}
+function newThisWeek(w){return REG.filter(x=>x[4]===w&&w>0).map(x=>x[3])}
+
+/* revisão: o que errou volta depois */
+function revKeys(area){const r=S.rev||{};return Object.keys(r).filter(k=>REGK[k]&&r[k]>0&&(!area||REGK[k][1]===area)).sort((a,b)=>r[b]-r[a])}
+function updRev(){if(!LS||!res)return;S.rev=S.rev||{};res.forEach(x=>{if(!x.rk)return;const ratio=x.t?x.f/x.t:1;if(ratio<.67)S.rev[x.rk]=Math.min(3,(S.rev[x.rk]||0)+1);else if(ratio>=.99&&S.rev[x.rk]){S.rev[x.rk]--;if(!S.rev[x.rk])delete S.rev[x.rk]}})}
+{const _fin=finish;finish=function(){updRev();return _fin()}}
+
+/* a lição do dia agora tem 7 ou 8 brincadeiras, com uma novidade da semana e revisão */
+{const _bl=buildLesson;buildLesson=function(n,extra){
+ const L=_bl(n,extra);const P=L.P;const used=new Set();
+ const tag=(a,k)=>{if(a){a.rk=a.rk||k;used.add(a.rk)}return a};
+ const keyOf={Português:['pLetra','pTracar','pPalmas','pRima','pMemo'],Matemática:['mContar','mTracar','mSomar','mPadrao','mFormas'],Mundo:['wTema'],Artes:['aPintar','aRitmo','aMist','aMemo','aPintar']};
+ L.acts.forEach(a=>{const ks=keyOf[a.area];tag(a,ks?(ks[L.dw]||ks[0]):'')});
+ const second=area=>{const av=regAvail(area,P).filter(x=>!used.has(x[0]));if(!av.length)return null;
+  const fresh=av.filter(x=>x[4]>=P.w-3);const pool=fresh.length&&R()<.6?fresh:av;const x=pool[(n*3+L.dw)%pool.length];return tag(regAct(x[0],P),x[0])};
+ const port2=second('Português'),mat2=second('Matemática'),mun2=second('Mundo');
+ const arte=L.acts[3];const extraArte=L.dw%2===0?second('Artes'):null;
+ const acts=[L.acts[0],port2,L.acts[1],mat2,L.acts[2],mun2,arte,extraArte].filter(Boolean);
+ const rk=revKeys().filter(k=>!used.has(k)&&REGK[k][4]<=P.w);
+ if(rk.length){const a=regAct(rk[(n+(extra||0))%rk.length],P);if(a){a.name='Revisão: '+a.name;a.intro='Vamos treinar de novo o que foi difícil!';acts.push(a)}}
+ L.acts=acts;return L}}
+
+/* salas do prédio: tudo que já chegou, o resto aparece com cadeado */
+FLOORS.forEach(F=>{const all=REG.filter(x=>x[1]===F.a);const keep=F.r.filter(r=>r[2]===null);
+ F.r=all.map(x=>[x[2],x[3],P=>regAct(x[0],P),P=>x[4]<=P.w,x[4]]).concat(keep);
+ if(F.a==='Mundo')F.n='Mundo: ciências, história e geografia'});
+function revRoom(F){return revKeys(F.a)}
+
 /* ---------- início ---------- */
 function start(d){
  const l=load();S=Object.assign({},DEF,l||{},d&&d.v?d:{});
@@ -2331,7 +2577,7 @@ function start(d){
  applyTutor();renderHome();renderWho();
  if(!S.tutor)renderPick(false);
  fbStart();
- if(location.hash==='#teste')window.__t={get S(){return S},TUT,renderPick,applyTutor,buildLesson,startLesson,plan,WORDS,STORIES,openStory,renderPai,renderBooks,renderAlbum,show,openPredio,renderPredio,get PROOM(){return PROOM},startPrac,FLOORS,DOB,openDobList,renderWorld,walkTo,gastosHTML,gNum,backStep,SCN,renderFam,get ftab(){return ftab},set ftab(v){ftab=v},get LS(){return LS},get ai(){return ai}};
+ if(location.hash==='#teste')window.__t={get S(){return S},TUT,renderPick,applyTutor,buildLesson,startLesson,plan,WORDS,STORIES,openStory,renderPai,renderBooks,renderAlbum,show,openPredio,renderPredio,get PROOM(){return PROOM},startPrac,FLOORS,DOB,openDobList,renderWorld,walkTo,gastosHTML,gNum,backStep,SCN,REG,regAct,revKeys,NIV,get S(){return S},renderFam,get ftab(){return ftab},set ftab(v){ftab=v},get LS(){return LS},get ai(){return ai}};
 }
 try{CL?.hot?.snapshot?.(()=>S)}catch(e){}
 if(CL?.hot?.ready)CL.hot.ready(start);else start(CL?.hot?.data??{});
