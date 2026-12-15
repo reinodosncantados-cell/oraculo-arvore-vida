@@ -35,8 +35,8 @@
     <ellipse cx="-4" cy="-2" rx="5" ry="4" fill="${c}"/><ellipse cx="4" cy="-2" rx="5" ry="4" fill="${c}"/><ellipse cx="-3" cy="3" rx="3" ry="2.5" fill="${c}" opacity=".8"/><ellipse cx="3" cy="3" rx="3" ry="2.5" fill="${c}" opacity=".8"/></g>
     <rect x="-.7" y="-4" width="1.4" height="9" rx=".7" fill="#3a2b2b"/></g></g>`).join("");
   // Fileira de capim que balança na frente da cena.
-  const capim = (y, cor1, cor2) => `<g class="p3">${Array.from({ length: 22 }, (_, i) => {
-    const x = 6 + i * 18 + (i % 3) * 4, h = 10 + (i * 7) % 9;
+  const capim = (y, cor1, cor2, x0 = 6, passo = 18) => `<g class="p3">${Array.from({ length: 22 }, (_, i) => {
+    const x = x0 + i * passo + (i % 3) * 4, h = 10 + (i * 7) % 9;
     return `<path class="a-grama" style="animation-delay:${((i * .23) % 2).toFixed(2)}s" d="M${x} ${y}q${i % 2 ? 3 : -3} ${-h / 2} ${i % 2 ? 1 : -1} ${-h}q${i % 2 ? 2 : -2} ${h / 2} 3 ${h}z" fill="${i % 3 ? cor1 : cor2}"/>`;
   }).join("")}</g>`;
   // Vagalumes que vagueiam e acendem.
@@ -53,7 +53,7 @@
       <g class="a-pulsa">${cor("", 146, 70, 1.1)}</g>${cor("", 182, 94, .9, "#e8a99a")}${cor("", 124, 100, .8, "#e8a99a")}<g class="a-pulsa" style="animation-delay:.6s">${cor("", 196, 64, .8)}</g></g>
       ${[0, 1, 2, 3, 4].map(i => `<g class="a-cai" style="animation-delay:${i * 1.3}s">${cor("", 112 + i * 24, 122, .7, i % 2 ? "#c0614a" : "#e8a99a")}</g>`).join("")}
       ${borboletas([[90, 150, "#e8a99a", 0], [320, 120, "#f2c46d", 2.4]])}
-      ${par(246, 166, .95)}${coracoesSobem(3, 232, 40, 128)}${capim(208, "#c9b39f", "#b79c86")}</svg>`,
+      ${par(246, 166, .95)}${coracoesSobem(3, 232, 40, 128)}${capim(212, "#c9b39f", "#b79c86", 52, 13.5)}</svg>`,
 
     hoje: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
       <rect width="400" height="160" fill="url(#g-ceu)"/>
@@ -116,7 +116,7 @@
       <path class="a-pagina" d="M200 54l100 12v70l-100-12z" fill="#fffaf5" stroke="#ead9cc" stroke-width="2"/>
       <g class="a-caneta"><path d="M268 112l34-40 6 5-34 40-8 3z" fill="#7a4a3e"/></g>
       <g transform="translate(70 92)"><path class="a-cadeado" d="M-8 0v-7a8 8 0 0 1 16 0v7" stroke="#7f9a7a" stroke-width="4" fill="none"/><rect x="-14" y="0" width="28" height="22" rx="4" fill="#7f9a7a"/><circle cy="10" r="3" fill="#fffaf5"/></g>
-      ${borboletas([[40, 50, "#e8a99a", 1]])}</svg>`,
+      ${borboletas([[36, 128, "#e8a99a", 1]])}</svg>`,
 
     escola: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
       <rect width="400" height="160" fill="url(#g-ceu)"/>
@@ -126,10 +126,10 @@
       <g transform="translate(220 92)"><g class="a-livro"><rect width="110" height="16" rx="3" fill="#7f9a7a"/><path d="M12 4h70" stroke="#fffaf5" stroke-width="2"/></g>
       <g class="a-livro" style="animation-delay:.15s"><rect x="6" y="-16" width="100" height="16" rx="3" fill="#c0614a"/><path d="M18-12h60" stroke="#fffaf5" stroke-width="2"/></g>
       <g class="a-livro" style="animation-delay:.3s"><rect x="-2" y="-32" width="104" height="16" rx="3" fill="#e8a99a"/><path d="M10-28h70" stroke="#fffaf5" stroke-width="2"/></g></g>
-      <g transform="translate(236 36)"><g class="a-fala"><rect x="-22" y="-14" width="44" height="24" rx="10" fill="#fffaf5" stroke="#e8a99a"/><path d="M-6 10l-4 8 10-8z" fill="#fffaf5" stroke="#e8a99a"/>
+      <g transform="translate(206 46)"><g class="a-fala"><rect x="-22" y="-14" width="44" height="24" rx="10" fill="#fffaf5" stroke="#e8a99a"/><path d="M-6 10l-4 8 10-8z" fill="#fffaf5" stroke="#e8a99a"/>
       <circle class="a-pisca" cx="-9" cy="-2" r="2.4" fill="#c0614a"/><circle class="a-pisca" style="animation-delay:.3s" cx="0" cy="-2" r="2.4" fill="#c0614a"/><circle class="a-pisca" style="animation-delay:.6s" cx="9" cy="-2" r="2.4" fill="#c0614a"/></g></g>
-      <g transform="translate(316 50)"><g class="a-fala" style="animation-delay:3s"><rect x="-20" y="-14" width="40" height="24" rx="10" fill="#fffaf5" stroke="#7f9a7a"/><path d="M6 10l4 8-10-8z" fill="#fffaf5" stroke="#7f9a7a"/>${cor("", 0, -4, .55)}</g></g>
-      <g class="a-flutua" style="animation-delay:.6s">${cor("", 60, 70, .9)}</g>
+      <g transform="translate(306 42)"><g class="a-fala" style="animation-delay:3s"><rect x="-20" y="-14" width="40" height="24" rx="10" fill="#fffaf5" stroke="#7f9a7a"/><path d="M6 10l4 8-10-8z" fill="#fffaf5" stroke="#7f9a7a"/>${cor("", 0, -4, .55)}</g></g>
+      <g class="a-flutua" style="animation-delay:.6s">${cor("", 364, 100, .9)}</g>
       <path d="M0 140h400v20H0z" fill="#e8bfa8"/>${capim(160, "#c9917a", "#b97f68")}</svg>`,
 
     apimentar: `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>
@@ -157,7 +157,7 @@
       <g transform="translate(286 62)"><g class="a-regador"><rect width="30" height="22" rx="4" fill="#7f9a7a"/><path d="M0 6l-26-10" stroke="#7f9a7a" stroke-width="5" stroke-linecap="round"/><path d="M30 4q12 8 0 16" stroke="#5f7a5a" stroke-width="3" fill="none"/></g></g>
       ${[0, 1, 2].map(i => `<circle class="a-gota" style="animation-delay:${(1.5 + i * .25).toFixed(2)}s" cx="${258 + i * 5}" cy="56" r="2" fill="#9cc3d5"/>`).join("")}
       ${vagalumes([[150, 50, 0], [250, 40, 1.5], [120, 100, 3], [300, 110, 2.2]])}
-      ${borboletas([[90, 60, "#e8a99a", .5]])}
+      ${borboletas([[106, 112, "#e8a99a", .5]])}
       <path d="M0 150h400v10H0z" fill="#c9d6c2"/></svg>`
   };
 
