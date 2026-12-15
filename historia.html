@@ -86,8 +86,19 @@
   .sugs button{font:inherit;font-size:15px;padding:5px 11px;border-radius:999px;border:1px solid rgba(217,180,90,.3);background:rgba(16,12,40,.7);color:var(--perg-f);cursor:pointer}
   footer{text-align:center;font-size:13px;color:var(--perg-f);margin-top:26px;opacity:.8}
   footer a{color:var(--perg-f)}
+  .solo .arte{display:none}
+  .solo .cosmos{background:radial-gradient(1000px 600px at 50% -10%,#2b2346 0%,transparent 60%),radial-gradient(900px 560px at 10% 110%,#16283a 0%,transparent 55%),linear-gradient(180deg,#0b0a1c,#0e1224)}
+  .marca{font-family:Cinzel,serif;color:var(--ouro-claro);letter-spacing:2px;font-size:14px}
   @media (min-width:900px){.wrap{max-width:820px}.palco{margin:12px auto 0;max-width:620px}}
 </style>
+<script>
+/* Filosofia em Cenas: a mesma página vira um app próprio, fora da Árvore da Vida, no endereço /filosofia-em-cenas ou no domínio filosofia-em-cenas.vercel.app */
+window.SOLO=/^\/filosofia-em-cenas\/?$/.test(location.pathname)||/^filosofia-em-cenas\./.test(location.hostname)||/[?&]solo\b/.test(location.search);
+if(window.SOLO){document.documentElement.classList.add("solo");document.title="Filosofia em Cenas";
+ var l=document.createElement("link");l.rel="manifest";l.href="/historia/manifest.json";document.head.appendChild(l);
+ var ic=document.createElement("link");ic.rel="icon";ic.href="/historia/icone-192.png";document.head.appendChild(ic);
+ var ai=document.createElement("link");ai.rel="apple-touch-icon";ai.href="/historia/icone-192.png";document.head.appendChild(ai);}
+</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -97,6 +108,8 @@
   <main id="app"></main>
   <footer>Texto e animações originais. O percurso segue a <i>History of Western Philosophy</i> de Bertrand Russell (1945), que não é reproduzida aqui.<br><a href="filosofia.html">Φ Filosofia e Espiritualidade</a></footer>
 </div>
+<script>if(window.SOLO){document.querySelector(".topbar").innerHTML='<span class="marca">Λ Filosofia em Cenas</span><span></span>';
+ document.querySelector("footer").innerHTML='Texto e animações originais. O percurso segue a <i>History of Western Philosophy</i> de Bertrand Russell (1945), que não é reproduzida aqui.<br>Elaborado por Thiago Cabral Rodrigues';}</script>
 <script src="historia/cenas.js?v=2"></script>
 <script src="historia/anim.js?v=2"></script>
 <script>
@@ -316,6 +329,7 @@ VOLTAR.liga(()=>({t:S.tela,e:S.tela==="era"?S.era:null,c:S.tela==="cena"?S.c:nul
   P=carrega();S.tela=st.t||"inicio";S.era=st.e||S.era;S.c=st.c||S.c;render();});
 render();
 </script>
-<script src="/arvore/fio.js"></script>
+<script>if(!window.SOLO)document.write('<script src="/arvore/fio.js"><\/script>');
+else if("serviceWorker" in navigator&&/^filosofia-em-cenas\./.test(location.hostname)){addEventListener("load",function(){navigator.serviceWorker.register("/historia/sw.js",{scope:"/"}).catch(function(){});});}</script>
 </body>
 </html>

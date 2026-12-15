@@ -103,6 +103,17 @@
       ],
       "destination": "/animais.html",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "filosofia-em-cenas.vercel.app"
+        }
+      ],
+      "destination": "/filosofia-em-cenas",
+      "permanent": false
     }
   ],
   "headers": [
@@ -114,6 +125,29 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/historia/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/filosofia-em-cenas",
+      "destination": "/historia.html"
+    },
+    {
+      "source": "/filosofia-em-cenas/",
+      "destination": "/historia.html"
     }
   ]
 }
