@@ -57,8 +57,8 @@ sap_fraude:function(A){
  var bP=A.e("rect",{x:50,width:40,fill:A.c.vio}),bC=A.e("rect",{x:160,width:40,fill:A.c.verde}),bT=A.e("rect",{x:270,width:40,fill:A.c.verm});
  A.t(70,178,"pessoas",{fill:A.c.vio,fs:11});A.t(180,178,"comida por pessoa",{fill:A.c.verde,fs:11});A.t(290,178,"horas de trabalho",{fill:A.c.verm,fs:11});
  var trigos=[];for(var i=0;i<14;i++)trigos.push(A.t(20+i*24,198,"ψ",{fill:A.c.ouro,fs:14,opacity:0}));
- var bt=A.btn(180,16,"plantar mais um século",function(){anos=Math.min(12,anos+1);A.som(196+anos*12,.5);A.vib();},170);
- var vP=0,vC=0,vT=0;A.loop(function(t,dt){var a=anos+(t>3&&anos===0?Math.min(4,(t-3)*.8):0);
+ var aAt=0;var bt=A.btn(180,16,"plantar mais um século",function(){anos=Math.min(12,Math.max(anos,Math.floor(aAt))+1);A.som(196+anos*12,.5);A.vib();},170);
+ var vP=20,vC=90,vT=40;A.loop(function(t,dt){var a=anos+(t>3&&anos===0?Math.min(4,(t-3)*.8):0);aAt=a;
   var P=20+a*9,C=90-a*4.2,T=40+a*6;vP+=(P-vP)*dt*3;vC+=(C-vC)*dt*3;vT+=(T-vT)*dt*3;
   A.set(bP,{y:165-vP,height:vP});A.set(bC,{y:165-vC,height:vC});A.set(bT,{y:165-vT,height:vT});
   pop.textContent="";com.textContent="";trab.textContent="";
