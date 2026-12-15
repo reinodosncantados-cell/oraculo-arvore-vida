@@ -43,11 +43,11 @@ return {monta:monta,para:para,W:W,H:H};
 var CENA_ANIM={
 /* ---------- Era 1 ---------- */
 tales:function(A){
- var mar=A.e("path",{fill:"rgba(143,196,240,.35)",stroke:A.c.azul,"stroke-width":1.5});
+ var mar=A.e("path",{fill:"rgba(143,196,240,.35)"}),borda=A.e("path",{fill:"none",stroke:A.c.azul,"stroke-width":1.5});
  var gota=A.e("circle",{r:5,fill:A.c.azul});
  var an=[];for(var i=0;i<3;i++)an.push(A.e("ellipse",{cx:180,cy:150,rx:1,ry:1,fill:"none",stroke:A.c.azul,"stroke-width":1.2,opacity:0}));
  var nomes=["nuvem","rio","planta","peixe","ar úmido","semente"],tx=nomes.map(function(n,i){return A.t(60+i*48,150,n,{fill:A.c.perg,fs:12,opacity:0});});
- A.loop(function(t){var d="M0 150 ";for(var x=0;x<=360;x+=12)d+="L"+x+" "+(150+3*Math.sin(x/20+t*2));d+=" L360 220 L0 220Z";mar.setAttribute("d",d);
+ A.loop(function(t){var d="M0 150 ";for(var x=0;x<=360;x+=12)d+="L"+x+" "+(150+3*Math.sin(x/20+t*2));borda.setAttribute("d",d);d+=" L360 220 L0 220Z";mar.setAttribute("d",d);
   var k=A.ciclo(t,7);var yg=k<.2?A.lerp(20,148,A.ease(k/.2)):-20;A.set(gota,{cx:180,cy:yg});
   an.forEach(function(e,i){var q=(k-.2-i*.06)/.4;if(q>0&&q<1){A.set(e,{rx:10+q*140,ry:3+q*14,opacity:1-q});}else A.set(e,{opacity:0});});
   tx.forEach(function(e,i){var q=(k-.35-i*.06)/.35;var y=150-Math.max(0,Math.min(1,q))*90+(i%2)*14;A.set(e,{y:y,opacity:q>0?Math.min(1,q*2)*(k<.92?1:(1-k)/.08):0});});});
@@ -94,14 +94,14 @@ parmenides:function(A){
 zenao:function(A){
  A.e("line",{x1:20,y1:140,x2:340,y2:140,stroke:"rgba(236,224,200,.3)"});
  var aq=A.pessoa(30,138,A.c.ouro),tar=A.e("g",{});A.e("ellipse",{cx:0,cy:-6,rx:11,ry:7,fill:A.c.verde},tar);A.e("circle",{cx:12,cy:-6,r:3,fill:A.c.verde},tar);
- var st={a:30,b:190,passo:0,soma:0,anim:null},info=A.t(180,40,"Aquiles sai do 0; a tartaruga, do meio da pista.",{fill:A.c.perg,fs:12}),serie=A.t(180,62,"",{fill:A.c.ouro,fs:12});
+ var st={a:30,b:180,passo:0,soma:0,anim:null},info=A.t(180,40,"Aquiles sai do 0; a tartaruga, do meio da pista.",{fill:A.c.perg,fs:12}),serie=A.t(180,62,"",{fill:A.c.ouro,fs:12});
  var marca=A.e("g",{});
  function passo(){if(st.anim)return;st.passo++;var alvo=st.b,novoB=st.b+(st.b-st.a)/2;st.anim={a0:st.a,a1:alvo,b0:st.b,b1:novoB,t:0};A.vib();
   A.e("line",{x1:alvo,y1:146,x2:alvo,y2:152,stroke:A.c.vio},marca);
   st.soma=0;for(var i=0;i<st.passo;i++)st.soma+=Math.pow(.5,i);var termos=[];for(i=0;i<Math.min(st.passo,5);i++)termos.push(i?("1/"+Math.pow(2,i)):"1");
-  serie.textContent=termos.join(" + ")+(st.passo>5?" + …":"")+" = "+st.soma.toFixed(st.passo>6?4:3)+"  (nunca passa de 2)";
+  serie.textContent=termos.join(" + ")+(st.passo>5?" + …":"")+" = "+st.soma.toFixed(st.passo>6?4:3).replace(".",",")+"  (nunca passa de 2)";
   info.textContent="Passo "+st.passo+": ele chega aonde ela estava; ela andou mais um pouco.";}
- A.btn(120,190,"passo",passo);A.btn(240,190,"recomeçar",function(){st.a=30;st.b=190;st.passo=0;st.anim=null;while(marca.firstChild)marca.removeChild(marca.firstChild);serie.textContent="";info.textContent="Aquiles sai do 0; a tartaruga, do meio da pista.";});
+ A.btn(120,190,"passo",passo);A.btn(240,190,"recomeçar",function(){st.a=30;st.b=180;st.passo=0;st.anim=null;while(marca.firstChild)marca.removeChild(marca.firstChild);serie.textContent="";info.textContent="Aquiles sai do 0; a tartaruga, do meio da pista.";});
  A.loop(function(t,dt){if(st.anim){st.anim.t+=dt*1.6;var k=A.ease(st.anim.t);st.a=A.lerp(st.anim.a0,st.anim.a1,k);st.b=A.lerp(st.anim.b0,st.anim.b1,k);if(st.anim.t>=1)st.anim=null;}
   if(st.b>340){st.b=340;}A.set(aq,{transform:"translate("+st.a+",138)"});A.set(tar,{transform:"translate("+st.b+",140)"});});
 },

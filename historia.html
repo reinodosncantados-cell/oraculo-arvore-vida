@@ -71,7 +71,8 @@
   .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
   .nav .btn{flex:1}
   /* linha do tempo */
-  .tl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:6px -18px 0;padding:0 18px 8px;scrollbar-width:thin}
+  .tl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:6px -18px 0;padding:0 18px 8px;scrollbar-width:thin;scrollbar-color:rgba(217,180,90,.5) transparent}
+  .tl-scroll::-webkit-scrollbar{height:6px}.tl-scroll::-webkit-scrollbar-thumb{background:rgba(217,180,90,.5);border-radius:3px}.tl-scroll::-webkit-scrollbar-track{background:transparent}
   .tl-scroll svg{display:block}
   .tl-dot{cursor:pointer}
   .tl-dot circle{transition:r .2s}
@@ -96,8 +97,8 @@
   <main id="app"></main>
   <footer>Texto e animações originais. O percurso segue a <i>History of Western Philosophy</i> de Bertrand Russell (1945), que não é reproduzida aqui.<br><a href="filosofia.html">Φ Filosofia e Espiritualidade</a></footer>
 </div>
-<script src="historia/cenas.js"></script>
-<script src="historia/anim.js"></script>
+<script src="historia/cenas.js?v=2"></script>
+<script src="historia/anim.js?v=2"></script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -269,10 +270,10 @@ function linha(){
   ERAS.forEach(e=>{const cs=CENAS.map((c,i)=>[c,i]).filter(([c])=>c.era===e.id);if(!cs.length)return;const x0=xs[cs[0][1]]-14,x1=xs[cs[cs.length-1][1]]+14;
     faixas+=`<rect x="${x0}" y="30" width="${x1-x0}" height="150" rx="10" fill="${e.cor}" opacity=".08"/><rect x="${x0}" y="30" width="${x1-x0}" height="3" fill="${e.cor}" opacity=".7"/><text x="${x0+6}" y="22" fill="${e.cor}" font-family="Cinzel,serif" font-size="11" letter-spacing="1">${esc(e.nome)}</text>`;});
   CENAS.forEach((c,i)=>{const e=ERA[c.era],y=i%2?92:132,v=P.vistas[c.id];
-    pts+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="196" stroke="${e.cor}" stroke-opacity=".25"/><g class="tl-dot" data-c="${c.id}"><circle cx="${xs[i]}" cy="${y}" r="7" fill="${v?e.cor:"#0d0a24"}" stroke="${e.cor}" stroke-width="2"/><rect x="${xs[i]-19}" y="${y-30}" width="38" height="56" fill="transparent"/></g>
+    pts+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="196" stroke="${e.cor}" stroke-opacity=".25"/><g class="tl-dot" data-c="${c.id}" role="button" tabindex="0" aria-label="${esc(c.titulo)}, ${esc(curto(c))}"><circle cx="${xs[i]}" cy="${y}" r="7" fill="${v?e.cor:"#0d0a24"}" stroke="${e.cor}" stroke-width="2"/><rect x="${xs[i]-19}" y="${y-30}" width="38" height="56" fill="transparent"/></g>
       <text x="${xs[i]}" y="${y-13}" fill="#ece0c8" font-size="11" text-anchor="middle" font-family="EB Garamond,serif">${esc(curto(c))}</text>`;
     if(i%3===0)anos+=`<text x="${xs[i]}" y="214" fill="#c3b490" font-size="10" text-anchor="middle">${anoTxt(c.ano)}</text>`;});
-  MARCOS_H.forEach((m,k)=>{const mx=xDoAno(m.a);ms+=`<g class="tl-m" data-m="${k}" style="cursor:pointer"><path d="M${mx} 196 l-5 9 l10 0z" fill="#b9a4f0" opacity=".8"/><rect x="${mx-10}" y="190" width="20" height="20" fill="transparent"/></g>`;});
+  MARCOS_H.forEach((m,k)=>{const mx=xDoAno(m.a);ms+=`<g class="tl-m" data-m="${k}" style="cursor:pointer" role="button" tabindex="0" aria-label="${anoTxt(m.a)}"><path d="M${mx} 196 l-5 9 l10 0z" fill="#b9a4f0" opacity=".8"/><rect x="${mx-10}" y="190" width="20" height="20" fill="transparent"/></g>`;});
   $("app").innerHTML=`<button class="voltar" id="vv">← início</button>
   <div class="painel"><div class="rotulo">Linha do tempo</div><h2>Do século VI a.C. ao XX</h2>
     <p class="nota" style="margin-top:0">Deslize para o lado. Os círculos são as cenas (cheios, as já vistas); os triângulos violeta, acontecimentos da história.</p>
