@@ -147,6 +147,17 @@
       ],
       "destination": "/diario-do-casal",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "licao-do-dia.vercel.app"
+        }
+      ],
+      "destination": "/licao.html",
+      "permanent": false
     }
   ],
   "headers": [

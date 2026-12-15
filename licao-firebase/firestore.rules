@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function membro(fid) {
+      return request.auth != null &&
+        request.auth.uid in get(/databases/$(database)/documents/familias/$(fid)).data.membros;
+    }
+    match /familias/{fid} {
+      allow get: if request.auth != null && request.auth.uid in resource.data.membros;
+      allow create: if request.auth != null
+        && request.resource.data.membros == [request.auth.uid]
+        && request.resource.data.keys().hasOnly(['membros', 'criada', 'aceites']);
+      // membro sai ou registra aceite; quem tem o código entra só a si mesmo, até 4 pessoas
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'aceites'])
+        && request.resource.data.membros.size() <= 4
+        && (request.auth.uid in resource.data.membros
+            || request.resource.data.membros.toSet() == resource.data.membros.toSet().union([request.auth.uid].toSet()));
+      allow delete: if false;
+      match /d/{doc} {
+        allow read, write: if membro(fid);
+      }
+    }
+  }
+}
