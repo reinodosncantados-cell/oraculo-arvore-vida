@@ -125,6 +125,17 @@
       ],
       "destination": "/persuasao/",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "diario-do-casal.vercel.app"
+        }
+      ],
+      "destination": "/diario-do-casal",
+      "permanent": false
     }
   ],
   "headers": [
@@ -149,6 +160,15 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/casal.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -159,6 +179,10 @@
     {
       "source": "/filosofia-em-cenas/",
       "destination": "/historia.html"
+    },
+    {
+      "source": "/diario-do-casal",
+      "destination": "/casal.html"
     }
   ]
 }
