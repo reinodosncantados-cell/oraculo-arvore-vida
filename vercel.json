@@ -169,6 +169,17 @@
       ],
       "destination": "/atlas-dos-mundos",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "atlasdosmundos.vercel.app"
+        }
+      ],
+      "destination": "/atlas-dos-mundos",
+      "permanent": false
     }
   ],
   "headers": [
