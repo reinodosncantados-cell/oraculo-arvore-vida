@@ -74,6 +74,12 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 .texto{display:block;font-size:16px;line-height:1.35;color:var(--pergaminho-fosco)}
 .seta{position:absolute;right:14px;top:14px;color:var(--ouro);opacity:.7;font-size:14px}
 
+/* uma porta a mais dentro de um mundo (Mesa dentro da Constelação) */
+.mundo a.porta{display:flex;gap:10px;align-items:center;margin:8px 0 0 30px;padding:10px 40px 10px 16px;border-radius:12px;font-size:15.5px;color:var(--pergaminho-fosco)}
+.mundo a.porta::before{display:none}
+.mundo a.porta .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
+.mundo a.porta b{font-family:'Cinzel',serif;font-weight:600;color:var(--pergaminho);font-size:15px}
+.mundo a.porta .seta{top:50%;transform:translateY(-50%)}
 .mundo.mae a{border-color:rgba(233,199,123,.6);background:linear-gradient(135deg,rgba(40,26,8,.62),rgba(12,14,36,.62))}
 
 /* abaixo dos mundos: os livros do autor */
@@ -162,7 +168,8 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
       <span class="selo">✶</span>
       <span><span class="num">Mundo VII</span><span class="nome">Constelação Familiar</span>
       <span class="texto">Constelação guiada: você conta a questão, monta a imagem do campo da família e recebe a leitura do que ela mostra.</span></span>
-      <span class="seta">↗</span></a></li>
+      <span class="seta">↗</span></a>
+      <a class="porta" href="/mesa.html"><span class="sig">◈</span><span><b>Mesa do Constelador</b> · para quem conduz o campo</span><span class="seta">↗</span></a></li>
     <li class="mundo"><a href="/ayahuasca.html">
       <span class="selo">🜂</span>
       <span><span class="num">Mundo VIII</span><span class="nome">Círculo da Floresta</span>
@@ -224,7 +231,7 @@ var portal=document.getElementById("portal");
 document.getElementById("mundos").addEventListener("click",function(e){
   var a=e.target.closest("a");if(!a||calmo||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
   e.preventDefault();
-  var r=a.querySelector(".selo").getBoundingClientRect();
+  var r=(a.querySelector(".selo")||a.querySelector(".sig")||a).getBoundingClientRect();
   portal.style.left=(r.left+r.width/2)+"px";portal.style.top=(r.top+r.height/2)+"px";
   portal.classList.remove("abre");void portal.offsetWidth;portal.classList.add("abre");
   setTimeout(function(){location.href=a.href;},620);
