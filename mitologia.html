@@ -192,7 +192,7 @@
 </div>
 <script src="estudo/mitos-dados.js?v=2"></script>
 <script>
-const VERSAO='2026.12.16-a';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.16-b';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -400,6 +400,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const app=document.getElementById('app');const S={tela:'curso'};const ARTE='';const CODE='constelacao';
 const FUND=(window.ESTUDO&&window.ESTUDO.baseTutor)||'';
 function setBg(){}
+function separaFonte(t){const m=t.match(/\n?\s*Fonte:\s*(.+)\s*$/i);if(m)return{corpo:t.slice(0,m.index).trim(),fonte:m[1].trim()};return{corpo:t.trim(),fonte:null};}
 function cab(sub){return `<div class="rotulo es-cab">${esc(sub||'')}</div>`;}
 function render(){if(!window.ESTUDO_TELAS||!ESTUDO_TELAS[S.tela])return;NAV.tela='estudo';mostra('estudo');VOLTAR.marca();ESTUDO_TELAS[S.tela]();scrollTo(0,0);}
 /* ───────── Progresso no aparelho ───────── */
