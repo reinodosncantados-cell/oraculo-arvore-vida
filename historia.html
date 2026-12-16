@@ -27,6 +27,13 @@
   .sub{font-style:italic;text-align:center;font-size:17px;margin:6px 0 18px}
   .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   .painel+.painel{margin-top:14px}
+  .aprof{text-align:center;margin:14px 0}
+  .aprof .btn{width:100%;font-size:14px;padding:13px 16px}
+  #fundo>.painel+.painel{margin-top:14px}
+  #fundo+.painel,#fundo+.painel.tutor{margin-top:14px}
+  .quizlinha{text-align:center;margin:16px 0 0}
+  .lnk{background:none;border:0;font:inherit;font-size:15px;color:var(--perg-f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}
+  .quiz{margin-top:10px}
   .rotulo{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
   h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:23px;color:var(--ouro-claro);letter-spacing:1px;margin-bottom:6px;line-height:1.25}
   h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:16px;color:var(--ouro-claro);letter-spacing:1px;margin:14px 0 6px}
@@ -162,9 +169,9 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <script src="/historia/cenas.js?v=3"></script>
 <script src="/historia/anim.js?v=2"></script>
 <script src="/historia/lugares.js?v=2"></script>
-<script src="/historia/profundo.js?v=1"></script>
+<script src="/historia/profundo.js?v=1"></script><script src="/historia/aprofundar.js?v=1"></script>
 <script src="/historia/viagem.js?v=9"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script>');</script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=1"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -174,20 +181,20 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 function anoFilo(a){return a<0?(-a)+" a.C.":String(a);}
 function anoSap(a){if(a<=-12000){const n=-a;return "há "+(n>=1e6?String(n/1e6).replace(".",",")+" milhões de anos":(n/1000)+" mil anos");}return anoFilo(a);}
 const TRILHAS={filo:{E:ERAS,C:CENAS,M:MARCOS_H,sig:"Λ",nome:"História da Filosofia",sub:"de Tales a Habermas",
-   intro:"Cada cena dura um minuto: uma animação, a ideia em poucas linhas, um trecho do próprio filósofo com a referência, e uma pergunta para pensar. Algumas animações você pode tocar.",
+   intro:"Cada cena dura um minuto: uma animação, a ideia em poucas linhas, um trecho do próprio filósofo com a referência, e, se quiser, um quiz. Toque em “Aprofundar o tema” para ler mais. Algumas animações você pode tocar.",
    livro:"Russell",bSobre:"Sobre o livro de Russell",fala:"Nas palavras dele: ",linha:"Do século VI a.C. ao XX",ano:anoFilo,
    alem:"Este pensador não está no livro de Russell, que vai até a filosofia analítica dos anos 1940; a cena completa o percurso.",
    tutor:"um tutor de história da filosofia, em português do Brasil, para um leitor adulto formado em Filosofia",
    refs:"Atribua cada afirmação a uma obra ou passagem identificável (autor, obra, livro ou parágrafo)"}};
 if(window.SAP_CENAS)TRILHAS.sap={E:SAP_ERAS,C:SAP_CENAS,M:SAP_MARCOS,sig:"✺",nome:"História do Sapiens",sub:"de animal insignificante a senhor do planeta",
-   intro:"Cada cena dura um minuto: uma animação, a tese de Harari em poucas linhas, com o capítulo, o que outros estudiosos dizem dela, e uma pergunta para pensar. Algumas animações você pode tocar.",
+   intro:"Cada cena dura um minuto: uma animação, a tese de Harari em poucas linhas, com o capítulo, o que outros estudiosos dizem dela, e, se quiser, um quiz. Toque em “Aprofundar o tema” para ler mais. Algumas animações você pode tocar.",
    livro:"Harari",bSobre:"Sobre o livro de Harari",fala:"Na leitura de Harari: ",linha:"De 2,5 milhões de anos atrás a hoje",ano:anoSap,alem:"",
    tutor:"um tutor de história e pré-história, em português do Brasil, para um leitor adulto e curioso",
    refs:"Distinga o que é tese de Harari em Sapiens (com o capítulo) do que é consenso ou controvérsia entre historiadores e arqueólogos, e atribua cada afirmação a uma obra ou estudo identificável"};
 function anoCro(a){if(a<=-1e9)return "há c. "+Math.round(-a/1e9)+" bilhões de anos";if(a<=-1e6)return "há milhões de anos";if(a<=-20000)return "há c. "+Math.round(-a/1000)+" mil anos";
   return a<0?(-a).toLocaleString("pt-BR")+" a.C.":String(a);}
 if(window.CRO_CENAS)TRILHAS.cro={E:CRO_ERAS,C:CRO_CENAS,M:CRO_MARCOS,sig:"⊕",nome:"Crônicas da Terra",sub:"a história dos humanos segundo Zecharia Sitchin",cro:1,
-   intro:"Cada cena dura um minuto: uma animação, o texto antigo que Sitchin lia, a leitura dele, o que dizem os especialistas e uma pergunta para pensar. Algumas animações você pode tocar.",
+   intro:"Cada cena dura um minuto: uma animação, o texto antigo que Sitchin lia, a leitura dele, o que dizem os especialistas e, se quiser, um quiz. Algumas animações você pode tocar.",
    livro:"Sitchin",bSobre:"Sobre Sitchin e as Crônicas",fala:"O texto antigo diz: ",linha:"Da formação do sistema solar ao futuro, segundo Sitchin",ano:anoCro,alem:"",
    tutor:"um tutor sobre a obra de Zecharia Sitchin (as Crônicas da Terra) e sobre os textos antigos que ele lia, em português do Brasil, para um leitor adulto com formação em Filosofia e Direito",
    refs:"Separe sempre o que é leitura de Sitchin do que dizem os textos antigos e do que dizem os especialistas (assiriólogos, hebraístas, arqueólogos, astrônomos). Atribua cada afirmação a um livro, uma tábua, um versículo ou um autor identificável. Não cite trechos literais dos livros de Sitchin"};
@@ -297,6 +304,19 @@ function ouvir(c,btn){
   btn.textContent="■ parar";speechSynthesis.speak(u);
 }
 
+/* aprofundar: o texto a mais (APROF), o argumento, o debate e as leituras ficam fechados até a pessoa pedir */
+function fundoHTML(c,pr){
+  const ap=(window.APROF||{})[c.id];
+  if(T.cro)return c.critica?`<div class="painel"><div class="rotulo">O que dizem os especialistas</div>${c.critica.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:"";
+  let h="";
+  if(ap)h+=ap.map(([t,ps])=>`<div class="painel"><div class="rotulo">${esc(t)}</div>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("");
+  if(pr&&pr.arg)h+=`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`;
+  if(pr&&pr.obj)h+=`<div class="painel"><div class="rotulo">Debate</div><div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}</div>`;
+  if(pr&&pr.ler&&pr.ler.length)h+=`<div class="painel"><div class="rotulo">Para ir além</div><ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  if(!h)return "";
+  const ab=!!P.fundo;
+  return `<div class="aprof"><button class="btn" id="bFundo">${ab?"Recolher o aprofundamento ▴":"Aprofundar o tema ▾"}</button></div><div id="fundo" ${ab?"":"hidden"}>${h}</div>`;
+}
 function cena(id){
   const i=IDX[id],c=CENAS[i],e=ERA[c.era],ant=CENAS[i-1],prox=CENAS[i+1];
   S.tela="cena";S.c=id;P.vistas[id]=1;if(S.tr==="filo")P.ult=id;P.ultT=P.ultT||{};P.ultT[S.tr]=id;grava();
@@ -321,19 +341,18 @@ function cena(id){
     <p class="nota">${T.cro?`Em ${esc(c.livro)}.`:c.russell?`No livro de ${T.livro}: ${esc(c.russell)}.`:esc(T.alem)}</p>
   </div>
   ${T.cro&&c.critica?`<div class="painel"><div class="rotulo">O que dizem os especialistas</div>${c.critica.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:""}
-  ${pr&&pr.arg?`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`:""}
-  ${pr&&pr.obj?`<div class="painel"><div class="rotulo">Debate</div><div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}</div>`:""}
-  ${pr&&pr.ler&&pr.ler.length?`<div class="painel"><div class="rotulo">Para ir além</div><ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
-  <div class="painel"><div class="rotulo">Para pensar</div><p>${esc(c.pensar.q)}</p>
-    <div class="ops" id="ops">${c.pensar.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join("")}</div>
-    <p class="nota" id="exp" style="display:none"></p>
-  </div>
+  ${fundoHTML(c,pr)}
   ${c.liga&&c.liga.length?`<div class="painel"><div class="rotulo">${T.cro?"Cenas ligadas":"Conversa com"}</div>${c.liga.filter(l=>IDX[l]!=null).map(l=>{const o=CENAS[IDX[l]];return `<button class="ligacao" data-c="${o.id}"><b>${esc(o.titulo)}</b>${T.cro?"":" · "+esc(o.quem)}</button>`;}).join("")}</div>`:""}
   <div class="painel tutor"><div class="rotulo">Pergunte ao tutor</div>
     <div class="sugs">${T.cro?"<button>Explique como para um iniciante</button><button>O que diz a crítica mais forte?</button><button>Onde leio o texto antigo?</button>":"<button>Explique como para um iniciante</button><button>Qual a objeção mais forte?</button><button>O que isso tem a ver com hoje?</button>"}</div>
     <textarea id="tq" placeholder="Sua pergunta sobre ${esc(curto(c))}…"></textarea>
     <div class="botoes"><button class="btn ouro" id="tEnv">Perguntar</button></div>
     <div id="tr"></div>
+  </div>
+  <div class="quizlinha"><button class="lnk" id="bQuiz">${P.resp&&P.resp[id]!=null?"ver o quiz desta cena":"fazer o quiz desta cena (opcional)"}</button></div>
+  <div class="painel quiz" id="quiz" hidden><div class="rotulo">Quiz opcional</div><p>${esc(c.pensar.q)}</p>
+    <div class="ops" id="ops">${c.pensar.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <p class="nota" id="exp" style="display:none"></p>
   </div>
   <div class="nav"><button class="btn" id="bAnt" ${ant?"":"disabled"}>← ${ant?esc(curto(ant)):""}</button><button class="btn ouro" id="bProx" ${prox?"":"disabled"}>${prox?esc(curto(prox)):"fim"} →</button></div>`;
   $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"era",era:c.era}));
@@ -346,6 +365,8 @@ function cena(id){
     const x=$("exp");x.style.display="block";x.textContent=(k===c.pensar.c?"Isso. ":"")+c.pensar.exp;};
   document.querySelectorAll("#ops .op").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;P.certas[id]=k===c.pensar.c?1:0;P.resp=P.resp||{};P.resp[id]=k;grava();mostraResp(k);try{if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(k===c.pensar.c?25:10);}catch(e){}});
   if(P.resp&&P.resp[id]!=null)mostraResp(P.resp[id]);
+  $("bQuiz").onclick=()=>{const q=$("quiz");q.hidden=!q.hidden;$("bQuiz").textContent=q.hidden?(P.resp&&P.resp[id]!=null?"ver o quiz desta cena":"fazer o quiz desta cena (opcional)"):"fechar o quiz";if(!q.hidden)q.scrollIntoView({behavior:"smooth",block:"nearest"});};
+  const bF=$("bFundo");if(bF)bF.onclick=()=>{const f=$("fundo");f.hidden=!f.hidden;P.fundo=!f.hidden;grava();bF.textContent=f.hidden?"Aprofundar o tema ▾":"Recolher o aprofundamento ▴";if(!f.hidden)f.scrollIntoView({behavior:"smooth",block:"start"});};
   document.querySelectorAll(".ligacao").forEach(b=>b.onclick=()=>ir({tela:"cena",c:b.dataset.c}));
   if(ant)$("bAnt").onclick=()=>ir({tela:"cena",c:ant.id});
   if(prox)$("bProx").onclick=()=>ir({tela:"cena",c:prox.id});
