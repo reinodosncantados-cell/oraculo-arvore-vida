@@ -685,6 +685,11 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .flic .e{font-size:26px}.flic small{font-size:13px;color:#f3d9a8;font-weight:700}
 .flic.glow{animation:dglow 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.wart .fh,.sgb,.tpose .p1{animation:none!important}.wart .pl1,.wart .pl2,.wart .pl3{transition:none}}
+/* ---------- botão fixo de som ---------- */
+#bSom{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:44px;height:44px;border-radius:50%;border:2px solid rgba(0,0,0,.12);background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#bSom.off{background:#ffe1dc;border-color:#e0624c}
+#bSom:active{transform:scale(.92)}
+@media print{#bSom{display:none}}
 
 </style>
 </head>
@@ -2673,6 +2678,16 @@ function predioArtHTML(P,nw){const pr=S.prat||{};
   '<p class="pnote">Toque na porta para a lição do dia ou numa janela para entrar numa sala.</p>'}
 /* se as imagens não carregarem (sem internet ou bloqueadas), volta aos desenhos */
 if(ARTOK){const t=new Image();t.onerror=()=>{ARTOK=false;try{applyTutor();renderHome();if(cur==='predio')renderPredio()}catch(e){}};t.src=aU('tuca-1')}
+
+/* ---------- botão fixo de som (lembra a escolha neste aparelho) ---------- */
+let MUDO=false;try{MUDO=localStorage.getItem('licao-mudo')==='1'}catch(e){}
+{const _say=say,_tone=tone;
+ say=function(text,op){if(MUDO){sayN++;if(text)talk(true,Math.min(6000,600+String(text).length*40),op||{});return}return _say(text,op)};
+ tone=function(){if(MUDO)return;return _tone.apply(this,arguments)};}
+function somUI(){let b=document.getElementById('bSom');if(!b){b=document.createElement('button');b.id='bSom';b.type='button';document.body.appendChild(b);
+ b.addEventListener('click',e=>{e.stopPropagation();MUDO=!MUDO;try{localStorage.setItem('licao-mudo',MUDO?'1':'0')}catch(x){}if(MUDO)hush();somUI();if(!MUDO)tone(660,.12,'sine',.15)})}
+ b.textContent=MUDO?'🔇':'🔊';b.setAttribute('aria-label',MUDO?'Ligar o som':'Desligar o som');b.title=MUDO?'Ligar o som':'Desligar o som';b.setAttribute('aria-pressed',MUDO?'true':'false');b.classList.toggle('off',MUDO)}
+if(document.body)somUI();else document.addEventListener('DOMContentLoaded',somUI);
 
 /* ---------- início ---------- */
 function start(d){
