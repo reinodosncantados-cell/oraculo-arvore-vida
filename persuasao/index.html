@@ -120,6 +120,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px
 .peak{animation:pop .35s ease-out}
 @media(prefers-reduced-motion:reduce){.thread,.peak{animation:none}.prog i{transition:none}}
 footer{max-width:1080px;margin:auto;padding:0 16px 40px;color:var(--soft);font-size:14px}
+.quiz{margin:8px 0 18px;padding:8px 12px;border:1px solid var(--line,#ddd);border-radius:10px;font-size:.92em}.quiz summary{cursor:pointer;color:var(--muted,#666)}
 </style>
 </head>
 <body>
@@ -127,8 +128,7 @@ footer{max-width:1080px;margin:auto;padding:0 16px 40px;color:var(--soft);font-s
 <nav id="nav"><a href="#caminho">Caminho</a><a href="#treinar">Treinar</a><a href="#bastidores">Bastidores<span class="cnt" id="cnt"></span></a><a href="#fontes">Fontes</a><a href="#perfil">Perfil</a></nav></div></header>
 <main id="view"><p>Carregando o curso…</p></main>
 <footer>Material de estudo com ideias atribuídas a seus autores. Nada aqui substitui terapia, mediação ou aconselhamento profissional. Seu perfil e suas anotações ficam só neste aparelho.<br><span class="credito">Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></span></footer>
-<script>
-const AREAS={trab:["Trabalho e vendas","clientes, propostas, colegas"],lid:["Liderança e equipe","delegar, dar retorno, alinhar"],neg:["Negociação e clientes","acordos, objeções, conflitos de interesse"],fam:["Família e relação a dois","casa, filhos, parceria"],soc:["Amizades e vida social","conhecer gente, convidar, manter laços"]};
+<script>const AREAS={trab:["Trabalho e vendas","clientes, propostas, colegas"],lid:["Liderança e equipe","delegar, dar retorno, alinhar"],neg:["Negociação e clientes","acordos, objeções, conflitos de interesse"],fam:["Família e relação a dois","casa, filhos, parceria"],soc:["Amizades e vida social","conhecer gente, convidar, manter laços"]};
 const FORCAS={escutar:["Escutar","as pessoas se abrem comigo"],explicar:["Explicar com clareza","organizo ideias para os outros"],dados:["Argumentar com dados","gosto de prova e de número"],historias:["Contar histórias","prendo a atenção narrando"],humor:["Deixar o clima leve","faço rir, desarmo tensão"],calma:["Manter a calma","não me altero fácil"]};
 const DIFS={pedir:["Pedir o que eu quero","fico sem jeito de pedir"],objecao:["Lidar com objeções","travo quando ouço não"],conflito:["Conversas difíceis","evito ou me exalto"],primeira:["Primeira impressão","demoro a criar conexão"],grupo:["Falar para grupos","perco a força diante de muitos"],ouvido:["Ter peso na conversa","sinto que não me ouvem"]};
 const SABE={carnegie:"Carnegie",cialdini:"Cialdini",pnl:"PNL",hipnose:"Hipnose"};
@@ -617,17 +617,16 @@ function revisar(){
 }
 function vBastidores(){
   const usados=USOS.filter(u=>S.usos[u.id]),nao=USOS.filter(u=>!S.usos[u.id]);
-  if(S.chute==null){view.innerHTML=`<div class="wrap"><h1>Bastidores</h1><p>Este app foi desenhado com as técnicas que ensina. Antes de ver a lista, um teste de defesa:</p>
-<h2>Quantas técnicas você acha que o app usou com você até agora?</h2><input class="field" id="ch" type="number" min="0" max="30" inputmode="numeric" style="max-width:140px"><div class="row" style="margin-top:12px"><button class="btn go" id="ver">Ver os bastidores</button></div></div>`;
-    const go=()=>{S.chute=Math.max(0,parseInt($("ch").value,10)||0);save();vBastidores()};$("ver").onclick=go;$("ch").onkeydown=e=>{if(e.key==="Enter")go()};return}
-  view.innerHTML=`<div class="wrap"><h1>Bastidores</h1><div class="grid2" style="margin:12px 0 22px"><div class="card"><p class="muted" style="margin:0">Seu palpite</p><p class="big">${S.chute}</p></div><div class="card"><p class="muted" style="margin:0">Técnicas usadas até agora</p><p class="big">${usados.length}</p></div></div>
-<p>${S.chute>=usados.length?"Você percebeu tudo, ou mais. A defesa está afiada.":"Algumas passaram sem ser notadas. É justamente por isso que elas funcionam, e é por isso que esta página existe."}</p>
+  const teste=S.chute==null?`<details class="quiz"><summary>Fazer um teste rápido (opcional)</summary><p class="small muted" style="margin:.5em 0">Antes de olhar a lista, quantas técnicas você acha que o app usou com você até agora?</p><div class="row"><input class="field" id="ch" type="number" min="0" max="30" inputmode="numeric" style="max-width:110px"><button class="btn" id="ver">Conferir</button></div></details>`
+  :`<p class="small muted">Seu palpite: ${S.chute}. Técnicas usadas até agora: ${usados.length}. ${S.chute>=usados.length?"Você percebeu tudo, ou mais.":"Algumas passaram sem ser notadas, e é por isso que esta página existe."} <button class="link" id="rch">Refazer</button></p>`;
+  view.innerHTML=`<div class="wrap"><h1>Bastidores</h1><p>Este app foi desenhado com as técnicas que ensina. Até agora ele usou <b>${usados.length}</b> com você, e todas estão listadas aqui.</p>
+${teste}
 <ul class="used">${usados.map(u=>`<li><b>${esc(u.tec)}</b> · ${esc(u.onde)}<br>${esc(u.t)} <a href="#l-${u.l}">Ver a lição</a></li>`).join("")}</ul>
 ${nao.length?`<h2>Ainda vão aparecer</h2><p class="muted">${nao.map(u=>esc(u.tec)).join(", ")}.</p>`:""}
 <h2>O que este app se recusou a usar</h2><ul>${RECUSAS.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-<p class="muted">O critério é o da última lição: uma técnica vale se continuaria funcionando com você sabendo dela. Todas as desta lista estão aqui, à vista.</p>
-<button class="link" id="rch">Refazer o palpite</button></div>`;
-  $("rch").onclick=()=>{S.chute=null;save();vBastidores()};
+<p class="muted">O critério é o da última lição: uma técnica vale se continuaria funcionando com você sabendo dela. Todas as desta lista estão aqui, à vista.</p></div>`;
+  if(S.chute==null){const go=()=>{if($("ch").value==="")return;S.chute=Math.max(0,parseInt($("ch").value,10)||0);save();vBastidores()};$("ver").onclick=go;$("ch").onkeydown=e=>{if(e.key==="Enter")go()}}
+  else $("rch").onclick=()=>{S.chute=null;save();vBastidores()};
 }
 function vFontes(){view.innerHTML=`<div class="wrap"><h1>Fontes</h1><p>Toda ideia deste curso é atribuída a quem a formulou. O texto das lições é próprio; os livros citados estão protegidos por direitos autorais e não são reproduzidos aqui.</p>
 <ol class="refs">${FONTES.map(([t,u])=>`<li>${esc(t)}${u?` <a href="${esc(u)}" rel="noopener" target="_blank">${esc(u.replace("https://",""))}</a>`:""}</li>`).join("")}</ol></div>`}
@@ -663,5 +662,4 @@ function render(){
 }
 addEventListener("hashchange",render);render();
 }
-</script><script src="/arvore/areia.js" defer></script>
-</body></html>
+</script></body></html>
