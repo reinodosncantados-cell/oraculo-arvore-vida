@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="ff2deaefdd";
+const VERSAO="03775d072b";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -67,7 +67,8 @@ const LISTA=[
 "/ervas.html",
 "/tapecaria.html",
 "/umbanda.html",
-"/estudo/umbanda-dados.js?v=2",
+"/estudo/umbanda-dados.js?v=3",
+"/estudo/pemba.js?v=1",
 "/espiritismo.html",
 "/estudo/espiritismo-dados.js?v=1",
 "/animais.html",

@@ -65,8 +65,9 @@
   <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
-<script src="estudo/umbanda-dados.js?v=2"></script>
+<script src="estudo/umbanda-dados.js?v=3"></script>
 <script src="estudo/estudo.js?v=7"></script>
+<script src="estudo/pemba.js?v=1"></script>
 <script>
 const CODE="constelacao";
 const ARTE="tapecaria-art/umbanda.jpg";
@@ -271,6 +272,7 @@ function renderHome(){
    ["estrutura","◈","Estrutura e desenvolvimento","Os cargos do terreiro e o caminho do médium."],
    ["praticas","☽","Práticas de terreiro","Gira, defumação, firmeza, oferendas e passe."],
    ["pontos","✹","Pontos, banhos e simpatias","Pontos riscados, banhos de ervas e simpatias, para o bem."],
+   ["pemba","✎","Curso de pemba","Como se risca um ponto e o que os sinais querem dizer, com mesa para treinar o traço."],
    ["glossario","❖","Glossário","Os termos próprios da Umbanda, explicados."],
    ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
    ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
@@ -283,7 +285,7 @@ function renderHome(){
    <div class="menu" style="margin-top:14px">${M.map(m=>`<div class="mcard" data-t="${m[0]}"><div class="mt" data-sig="${m[1]}">${m[2]}</div><div class="md">${m[3]}</div></div>`).join("")}</div>
    <p class="nota-rodape">Material de estudo e divulgação, com respeito à Umbanda e à diversidade dos terreiros. Os trabalhos de fato se fazem num terreiro, com um pai ou mãe de santo.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
-  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;S.pAula=null;S.pMesa=null;S.pLista=null;render();});
   const ql=document.createElement("p");ql.style.cssText="text-align:center;margin:14px 0 0;font-size:.85rem;opacity:.75";ql.innerHTML='<a href="#" style="color:inherit">fazer um quiz (opcional)</a>';document.querySelector(".menu").after(ql);ql.querySelector("a").onclick=e=>{e.preventDefault();S.tela="quiz";S.quizTema=null;render();};
   const qb=document.getElementById("qbusca");
   qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
