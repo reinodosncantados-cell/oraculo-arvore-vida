@@ -76,6 +76,17 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 
 .mundo.mae a{border-color:rgba(233,199,123,.6);background:linear-gradient(135deg,rgba(40,26,8,.62),rgba(12,14,36,.62))}
 
+/* abaixo dos mundos: os livros do autor */
+.livros{margin:26px auto 4px;text-align:center}
+.livros .fio{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--ouro);font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+.livros .fio::before,.livros .fio::after{content:"";height:1px;width:48px;background:linear-gradient(90deg,transparent,rgba(233,199,123,.7),transparent)}
+.livros a{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:11px 22px;border-radius:999px;text-decoration:none;
+  font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--pergaminho);background:var(--vidro);border:1px solid var(--linha);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s,transform .25s}
+.livros a:hover,.livros a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 22px rgba(233,199,123,.22)}
+.livros a:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:3px}
+.livros .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
+
 /* passagem: luz dourada ao abrir um mundo */
 #portal{position:fixed;z-index:50;left:0;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(circle,#fffbe9 0%,#ffe3a3 35%,rgba(233,199,123,.6) 60%,rgba(233,199,123,0) 75%);transform:translate(-50%,-50%) scale(0)}
@@ -143,6 +154,11 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
       <span class="texto">Uma lição por dia para crianças do primeiro ano, com histórias, cozinha e um amigo que acompanha.</span></span>
       <span class="seta">↗</span></a></li>
   </ol>
+
+  <nav class="livros" aria-label="Livros do autor">
+    <div class="fio">Livros do autor</div>
+    <a href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener"><span class="sig">❂</span> Thiago C Rodrigues no Linktree <span aria-hidden="true">↗</span></a>
+  </nav>
 
   <footer>
     <p class="sobre">Ao fundo, a arte de capa do livro Diário de um médium.</p>

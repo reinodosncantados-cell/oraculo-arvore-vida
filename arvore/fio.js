@@ -38,32 +38,31 @@ var APPS=[
   sobre:"Um arcano por dia, o mesmo para todos no mesmo dia, com mensagem, caminho na Árvore e prática; em 22 dias passa pelos 22 caminhos."},
  {id:"caminho",i:13,f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
   sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
- {id:"instrumentos",i:15,f:"instrumentos.html",nome:"Instrumentos do Poder",sig:"♪",desc:"Tambores, chocalhos e aulas de djembe",
+ {id:"instrumentos",i:14,f:"instrumentos.html",nome:"Instrumentos do Poder",sig:"♪",desc:"Tambores, chocalhos e aulas de djembe",
   sobre:"Nove instrumentos (tambor, maraca, atabaque, tigela e outros), 47 lições, ritmos com fonte, metrônomo e prática com microfone."},
- {id:"mitologia",i:16,f:"mitologia.html",nome:"Mitos e Linhas",sig:"⚚",desc:"Os arquétipos em sete mitologias e a jornada do herói",
+ {id:"mitologia",i:15,f:"mitologia.html",nome:"Mitos e Linhas",sig:"⚚",desc:"Os arquétipos em sete mitologias e a jornada do herói",
   sobre:"Oito arquétipos em sete mitologias cruzados com linhas espirituais, a jornada do herói em sete etapas, os panteões e um jogo."},
- {id:"xamanismo",i:17,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
+ {id:"xamanismo",i:16,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
   sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor."},
- {id:"contato",i:18,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
+ {id:"contato",i:17,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
   sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor."},
- {id:"geometria",i:19,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
+ {id:"geometria",i:18,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
   sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor."},
- {id:"ocultismo",i:20,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
+ {id:"ocultismo",i:19,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
   sobre:"Hermetismo, Teosofia de Blavatsky, Golden Dawn e Crowley; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor."},
- {id:"anjos",i:21,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
+ {id:"anjos",i:20,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
   sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor."},
- {id:"fraternidade",i:22,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
+ {id:"fraternidade",i:21,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
   sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor."},
- {id:"gita",i:23,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
+ {id:"gita",i:22,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
   sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor."},
- {id:"budismo",i:24,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
+ {id:"budismo",i:23,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
- {i:14,nome:"Livros",href:"https://linktr.ee/thiagocrodrigues.livros"}
 ];
-var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[770,777],[540,812],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
+var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[540,812],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
 
 /* Temas da semana. Cada estação aponta para uma tela de um app; a pergunta vai para as anotações.
    O texto é convite do app, não doutrina: o conteúdo e as fontes estão dentro de cada app. */
