@@ -643,7 +643,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .wart .wmeio{position:absolute;left:50%;bottom:47%;width:max(100%,calc(var(--u,5px) * 118));max-width:max(100%,calc(var(--u,5px) * 150));line-height:0}
 .wart .wfre{position:absolute;left:0;right:0;bottom:-1%;height:62%;z-index:80}
 .wart .fh{position:absolute;bottom:0;width:58%;height:100%;background-repeat:no-repeat;background-size:calc(var(--u,5px) * 95) auto;transform-origin:50% 100%;animation:breeze 6s ease-in-out infinite}
-.wart .fh.l{left:-8%;background-position:left bottom}.wart .fh.r{right:-8%;background-position:right bottom;animation-delay:-2.5s}
+.wart .fh.l{left:-8%;background-position:left bottom;-webkit-mask-image:linear-gradient(to right,#000 62%,transparent 92%);mask-image:linear-gradient(to right,#000 62%,transparent 92%)}.wart .fh.r{right:-8%;background-position:right bottom;animation-delay:-2.5s;-webkit-mask-image:linear-gradient(to left,#000 62%,transparent 92%);mask-image:linear-gradient(to left,#000 62%,transparent 92%)}
 .wart .wmeio img{width:100%;height:auto;display:block}
 @keyframes breeze{0%,100%{transform:skewX(0)}30%{transform:skewX(.7deg)}70%{transform:skewX(-.5deg)}}
 .wart .pl1,.wart .pl2,.wart .pl3{transition:transform var(--pt,0ms) linear}
