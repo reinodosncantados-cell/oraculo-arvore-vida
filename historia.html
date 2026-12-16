@@ -171,7 +171,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <script src="/historia/lugares.js?v=2"></script>
 <script src="/historia/profundo.js?v=1"></script><script src="/historia/aprofundar.js?v=1"></script>
 <script src="/historia/viagem.js?v=9"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=1"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script>');</script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -307,7 +307,7 @@ function ouvir(c,btn){
 /* aprofundar: o texto a mais (APROF), o argumento, o debate e as leituras ficam fechados até a pessoa pedir */
 function fundoHTML(c,pr){
   const ap=(window.APROF||{})[c.id];
-  if(T.cro)return c.critica?`<div class="painel"><div class="rotulo">O que dizem os especialistas</div>${c.critica.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:"";
+  if(T.cro)return "";
   let h="";
   if(ap)h+=ap.map(([t,ps])=>`<div class="painel"><div class="rotulo">${esc(t)}</div>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("");
   if(pr&&pr.arg)h+=`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`;
