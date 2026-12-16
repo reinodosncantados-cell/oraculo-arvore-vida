@@ -12,55 +12,54 @@ var KEY="arvore_perfil_v1";
 var APPS=[
  {id:"jardim",i:0,f:"jardim.html",nome:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",
   sobre:"Jardim de 24 plantas: a pessoa escolhe a dor e a planta; tem o conto O jardim da Mestra Nada, ligado ao sexto raio."},
- {id:"oraculo",i:5,f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
+ {id:"oraculo",i:2,f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
   sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso."},
- {id:"circulo",i:1,f:"ayahuasca.html",nome:"Círculo da Floresta",sig:"🜂",desc:"Ayahuasca, rito e integração",
-  sobre:"Comunidade de quem trabalha com ayahuasca: agenda de trabalhos, experiências e relatos, rede de apoio e publicação. Pede entrada com a conta Google."},
- {id:"constelacao",i:2,f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",desc:"O campo sistêmico da família",
-  sobre:"Constelação guiada: a pessoa conta a questão, monta a imagem do campo e o facilitador lê o que a imagem mostra. Pede o código de acesso."},
- {id:"mesa",i:3,f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",desc:"A mesa de trabalho do constelador",
-  sobre:"Mesa de trabalho para quem conduz constelações: escolhe o sistema e monta o campo com os representantes. Pede o código de acesso."},
- {id:"ervas",i:4,f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
+ {id:"ervas",i:1,f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
   sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas."},
- {id:"tapecaria",i:6,f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
+ {id:"tapecaria",i:3,f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
   sobre:"Uma só pergunta atravessa seis linhas do sagrado (Kardecismo, Umbanda, Xamanismo, Crística, Kabbalah e Contato estelar) até a travessia cumprida."},
- {id:"umbanda",i:7,f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
+ {id:"umbanda",i:4,f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
   sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso, fontes, trilha, quiz e tutor."},
- {id:"espiritismo",i:8,f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
+ {id:"espiritismo",i:5,f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
   sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor."},
- {id:"animais",i:9,f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
+ {id:"animais",i:6,f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
   sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um e uma prática em que um animal se apresenta."},
- {id:"cartas",i:10,f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
+ {id:"cartas",i:7,f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
   sobre:"Tarô com 78 cartas ilustradas e baralho cigano completo de 36 cartas, com tiragens e diário de leituras."},
- {id:"sonhos",i:11,f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
+ {id:"sonhos",i:8,f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
   sobre:"Diário para registrar, buscar e filtrar sonhos e sinais."},
- {id:"mensagem",i:12,f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
+ {id:"mensagem",i:9,f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
   sobre:"Um arcano por dia, o mesmo para todos no mesmo dia, com mensagem, caminho na Árvore e prática; em 22 dias passa pelos 22 caminhos."},
- {id:"caminho",i:13,f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
+ {id:"caminho",i:10,f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
   sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
- {id:"instrumentos",i:14,f:"instrumentos.html",nome:"Instrumentos do Poder",sig:"♪",desc:"Tambores, chocalhos e aulas de djembe",
-  sobre:"Nove instrumentos (tambor, maraca, atabaque, tigela e outros), 47 lições, ritmos com fonte, metrônomo e prática com microfone."},
- {id:"xamanismo",i:15,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
+ {id:"xamanismo",i:11,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
   sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor."},
- {id:"contato",i:16,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
+ {id:"contato",i:12,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
   sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor."},
- {id:"geometria",i:17,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
+ {id:"geometria",i:13,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
   sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor."},
- {id:"ocultismo",i:18,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
+ {id:"ocultismo",i:14,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
   sobre:"Hermetismo, Teosofia de Blavatsky, Golden Dawn e Crowley; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor."},
- {id:"anjos",i:19,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
+ {id:"anjos",i:15,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
   sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor."},
- {id:"fraternidade",i:20,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
+ {id:"fraternidade",i:16,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
   sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor."},
- {id:"gita",i:21,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
+ {id:"gita",i:17,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
   sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor."},
- {id:"budismo",i:22,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
+ {id:"budismo",i:18,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
 ];
-var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[540,812],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
+/* Apps que saíram da árvore e são mundos do Atlas: barra própria, sem o fio. */
+var ATLAS="https://atlasdosmundos.vercel.app/";
+var MUNDOS=[
+ {id:"constelacao",f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",volta:[ATLAS,"← Atlas dos Mundos"],ir:["/mesa.html","◈ Mesa do Constelador"]},
+ {id:"mesa",f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",volta:["/constelacao.html","← Constelação Familiar"]},
+ {id:"circulo",f:"ayahuasca.html",nome:"Círculo da Floresta",sig:"🜂",volta:[ATLAS,"← Atlas dos Mundos"]}
+];
+var POS=[[540,1610],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
 
 /* Temas da semana. Cada estação aponta para uma tela de um app; a pergunta vai para as anotações.
    O texto é convite do app, não doutrina: o conteúdo e as fontes estão dentro de cada app. */
@@ -69,7 +68,7 @@ var TEMAS=[
   {app:"mensagem",t:"O arcano de hoje",faz:"Abra a Mensagem do Dia, toque a carta e leia a prática.",q:"O que o arcano de hoje pede que você proteja?"},
   {app:"fraternidade",ir:"chama",t:"A chama do dia",faz:"Faça a chama do dia: a cor do raio, a respiração guiada e a frase.",q:"Como o corpo ficou depois da respiração?"},
   {app:"anjos",ir:"arcanjos",t:"Um nome para a semana",faz:"Compare as onze listas de arcanjos e escolha um nome para acompanhar a semana.",q:"Que nome você escolheu, e em que listas ele aparece?"},
-  {app:"instrumentos",ir:"aulas",t:"O pulso que sustenta",faz:"Faça uma lição de tambor e sustente o pulso com o metrônomo.",q:"Quanto tempo você sustentou o pulso, e o que mudou?"},
+  {app:"animais",t:"Um animal guardião",faz:"No Animais do Poder, sorteie um animal e leia o que ele protege.",q:"Que proteção esse animal oferece a você?"},
   {app:"umbanda",ir:"pontos",t:"Banhos e pontos",faz:"Na Gira de Luz, leia os pontos, banhos e simpatias de proteção, com a fonte de cada um.",q:"Que banho ou ponto você levaria para esta semana?"}]},
  {id:"cura",sig:"❀",nome:"Cura",intro:"Uma semana para olhar uma dor com calma e dar a ela um lugar.",est:[
   {app:"jardim",t:"Plantar a dor",faz:"Plante uma dor no jardim e leia a planta que nasceu.",q:"Que planta nasceu, e o que ela diz da sua dor?"},
@@ -86,12 +85,12 @@ var TEMAS=[
  {id:"silencio",sig:"◯",nome:"Silêncio e atenção",intro:"Uma semana de gestos lentos: respirar, traçar, ouvir até o fim.",est:[
   {app:"budismo",ir:"roda",t:"A roda do caminho",faz:"Percorra os oito fatores da roda do caminho.",q:"Que fator está mais fraco na sua semana?"},
   {app:"geometria",ir:"criar",t:"Traçar a Flor da Vida",faz:"Construa a Flor da Vida com compasso e régua, um círculo de cada vez.",q:"O que o traço lento fez com a sua atenção?"},
-  {app:"instrumentos",ir:"aulas",t:"Ouvir até o fim",faz:"Faça uma lição de tigela: percutir, fazer cantar e ouvir até o som sumir.",q:"Por quanto tempo você conseguiu ouvir?"},
+  {app:"jardim",t:"Regar em silêncio",faz:"No Plante sua Dor, volte ao jardim e regue uma planta sem pressa.",q:"O que mudou na planta, e em você?"},
   {app:"ocultismo",ir:"cruz",t:"A Cruz Cabalística",faz:"Siga a Cruz Cabalística passo a passo, com as palavras.",q:"Que parte da prática ficou com você?"},
   {app:"sonhos",t:"O que veio no silêncio",faz:"Registre um sonho ou um sinal desta semana.",q:"O que apareceu quando você fez silêncio?"}]},
  {id:"ancestralidade",sig:"✺",nome:"Ancestralidade",intro:"Uma semana para olhar de onde você vem e quem veio antes.",est:[
   {app:"xamanismo",ir:"historia",t:"As origens",faz:"Leia as origens do xamanismo.",q:"Que origem você quer conhecer melhor?"},
-  {app:"constelacao",t:"O campo da família",faz:"Na Constelação Familiar, faça uma consulta sobre alguém que veio antes de você.",q:"Quem apareceu no campo, e o que pediu?"},
+  {app:"umbanda",t:"Os pretos-velhos",faz:"Na Gira de Luz, abra as entidades e leia sobre os pretos-velhos.",q:"Que sabedoria dos mais velhos você quer guardar?"},
   {app:"cartas",t:"O baralho cigano",faz:"Faça uma tiragem no baralho cigano e guarde no diário.",q:"Que carta falou da sua família?"},
   {app:"fraternidade",ir:"linhagem",t:"Uma linhagem",faz:"Siga a linhagem dos Mestres em catorze passos, com as críticas.",q:"O que você pensa de uma linhagem espiritual?"},
   {app:"sonhos",t:"Os que vieram antes",faz:"Registre um sonho ou uma lembrança de alguém da sua família.",q:"Quem apareceu, e o que trouxe?"}]},
@@ -236,8 +235,8 @@ function botao(){
 /* ---------- o mesmo cabeçalho em todos os frutos ----------
    Barra igual no topo (volta à árvore e o nome do app), título no mesmo tamanho e fonte,
    "voltar" igual e o texto corrido em 18px. */
-function padrao(id){
- var ap=null;for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)ap=APPS[i];if(!ap||!document.body)return;
+function padrao(id,mundo){
+ var ap=mundo||null;if(!ap)for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)ap=APPS[i];if(!ap||!document.body)return;
  if(!document.querySelector('link[href*="cinzel"],link[href*="Cinzel"]')){var lf=document.createElement("link");lf.rel="stylesheet";lf.href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css";document.head.appendChild(lf);}
  var st=document.createElement("style");st.id="arv-padrao";st.textContent=
  ".arv-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 24px 2px;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);"+
@@ -251,7 +250,10 @@ function padrao(id){
  document.head.appendChild(st);document.body.classList.add("arv-padrao");
  var nav=document.createElement("nav");nav.className="arv-barra";nav.setAttribute("aria-label","Árvore da Vida");
  var a=document.createElement("a");a.href=(location.host===HOST_APP?"/":BASE)+"hub.html";a.textContent="← Árvore da Vida";
- var nm=document.createElement("span");nm.textContent=ap.sig+" "+ap.nome;nav.appendChild(a);nav.appendChild(nm);
+ if(mundo){a.href=mundo.volta[0];a.textContent=mundo.volta[1];}
+ var nm=document.createElement("span");nm.textContent=ap.sig+" "+ap.nome;
+ if(mundo&&mundo.ir){nm=document.createElement("a");nm.href=mundo.ir[0];nm.textContent=mundo.ir[1];}
+ nav.appendChild(a);nav.appendChild(nm);
  document.body.insertBefore(nav,document.body.firstChild);
  function ajusta(raiz){
   var ls=(raiz||document).querySelectorAll("a");
@@ -275,8 +277,13 @@ var pagina=(document.currentScript&&document.currentScript.getAttribute("data-pa
 /* Nos endereços antigos (gira-de-luz, luz-da-razao e outros) o app abre como antes, sem o fio: o caminho mora só no endereço principal. */
 var hn=location.hostname,casa=(location.host===HOST_APP||hn==="localhost"||hn==="127.0.0.1");
 /* O link que a Mesa gera para o cliente abre a mesma página: na tela do cliente não há fio. */
-if(id==="mesa"&&(/[?&]s=/.test(location.search)||location.hash==="#cliente"))casa=false;
+if(/(^|\/)mesa\.html$/.test(location.pathname)&&(/[?&]s=/.test(location.search)||location.hash==="#cliente"))casa=false;
+var mundo=null;(function(){var p=location.pathname.replace(/^\/+/,"");for(var k=0;k<MUNDOS.length;k++)if(MUNDOS[k].f===p)mundo=MUNDOS[k];})();
 if(!casa){}
+else if(mundo&&!id){
+ var vai=function(){try{padrao(mundo.id,mundo);}catch(e){}};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vai);else vai();
+}
 else if(id&&!pagina){
  registraVisita(id);
  var m=/[#&]ir=([a-z0-9]+)/.exec(location.hash||"");
