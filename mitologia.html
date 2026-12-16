@@ -121,6 +121,26 @@
   .contagem{fill:#1a1230;font-size:10px;text-anchor:middle;font-family:'Cinzel',serif}
   .bolha{fill:#f0d58a}
   .pratica{border-color:rgba(185,164,240,.45)}
+  /* estudo: curso, fontes e conversa (motor compartilhado) */
+  :root{--pergaminho:var(--perg);--pergaminho-fosco:var(--perg-f);--ouro-fosco:#a8873c}
+  #t-estudo .topbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+  #t-estudo .voltar{font-size:14px;letter-spacing:1px;color:var(--ouro-claro);cursor:pointer;opacity:.85;background:none;border:0}
+  .es-cab{text-align:center;margin:6px 0 10px}
+  #t-estudo .bloco-texto{max-width:560px;margin:0 auto}
+  #t-estudo .bloco-texto h2{font-weight:400;font-size:19px;color:var(--ouro-claro);margin:20px 0 8px}
+  #t-estudo .bloco-texto p{font-size:17px;line-height:1.62;margin-bottom:10px}
+  #t-estudo .item{background:var(--painel);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:15px 16px;margin:10px auto;max-width:560px}
+  #t-estudo .item h3{font-weight:400;font-size:18px;color:var(--ouro-claro);margin-bottom:4px}
+  #t-estudo .item p{font-size:16px;line-height:1.55}
+  #t-estudo .centrado{text-align:center;margin-top:16px}
+  #t-estudo .rev-fonte{margin-top:12px;font-size:14px;font-style:italic;color:var(--ouro);border-top:1px solid rgba(217,180,90,.2);padding-top:9px}
+  #t-estudo .exemplos{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  #t-estudo .ex{font-size:14px;color:var(--perg);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:6px 11px;cursor:pointer;background:rgba(8,6,22,.4)}
+  #t-estudo .carregando{text-align:center;color:var(--perg-f);font-style:italic;padding:16px}
+  #t-estudo .pulsa{animation:pulsaE 1.4s ease-in-out infinite}@keyframes pulsaE{0%,100%{opacity:.4}50%{opacity:1}}
+  #t-estudo .nota-rodape{margin-top:22px;text-align:center;font-size:12.5px;font-style:italic;color:rgba(195,180,144,.6);line-height:1.5}
+  #t-estudo .marca-autor{display:none}
+  #t-estudo textarea,#t-estudo input[type=text]{font:inherit;font-size:16px;color:var(--perg);background:rgba(8,6,22,.6);border:1px solid rgba(217,180,90,.35);border-radius:8px;padding:10px;width:100%}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -134,7 +154,7 @@
 
   <section id="t-inicio">
     <div class="painel">
-      <p>Os povos deram nomes diferentes às mesmas forças. O guerreiro grego se chama Ares, o iorubá se chama Ogum. Aqui você encontra essas forças em sete mitologias e vê onde elas reaparecem nos orixás, no tarô e na Árvore da Vida.</p>
+      <p>Os povos deram nomes diferentes às mesmas forças. O guerreiro grego se chama Ares, o iorubá se chama Ogum. Aqui você encontra essas forças em sete mitologias e vê onde elas reaparecem nos orixás, no tarô e na Árvore da Vida. No estudo, o curso e as fontes trazem também os mitos da Babilônia, da Suméria, do Japão, dos maias e dos hebreus, cada um com a obra e a passagem.</p>
       <p>Cada força que você visita ou escolhe acende uma roda. Tudo fica guardado só neste aparelho.</p>
       <div class="barra"><i id="progBarra" style="width:0"></i></div><div class="prog" id="progTxt"></div>
     </div>
@@ -142,6 +162,11 @@
       <button class="porta" id="abreEspelho"><b>Espelho dos arquétipos</b><small>Escolha uma força e vire as cartas: quem a encarna em cada mitologia e em que orixá, arcano e sephira ela reaparece.</small></button>
       <button class="porta" id="abreJornada"><b>Jornada do herói</b><small>Sete etapas, cada uma com um mito de um povo diferente, uma escolha sua e uma prática de uma linha espiritual.</small></button>
       <div class="botoes"><button class="btn" id="abreJogo">Jogo do espelho</button><button class="btn" id="abrePanteoes">Os panteões</button></div>
+    </div>
+    <div class="painel"><div class="rotulo">Estudar os mitos</div>
+      <button class="porta" id="abreCurso"><b>Curso em módulos</b><small>Oito módulos, do que é um mito às três funções de Dumézil: criação, dilúvio, descida aos mortos, trapaceiro, árvore do mundo e fim do mundo, com exercícios.</small></button>
+      <button class="porta" id="abreFontes"><b>As mitologias lado a lado</b><small>O mesmo tema em grego, nórdico, egípcio, babilônico, hindu, japonês, maia, iorubá e celta, cada um com a obra e a passagem.</small></button>
+      <button class="porta" id="abreTutor"><b>Conversa com o tutor</b><small>Pergunte sobre um mito, um deus ou um orixá, ou traga algo que você está vivendo e veja que mito conversa com isso.</small></button>
     </div>
     <div class="painel"><div class="rotulo">Como ler as ligações</div>
       <p><span class="tipo hist">Fonte histórica</span> a ligação foi feita por um autor antigo ou por uma tradição escrita, e a obra e a passagem vêm indicadas.</p>
@@ -161,11 +186,13 @@
   <section id="t-retorno" class="oculto"></section>
   <section id="t-jogo" class="oculto"></section>
   <section id="t-panteoes" class="oculto"></section>
+  <section id="t-estudo" class="oculto"><div id="app"></div></section>
 
   <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
 </div>
+<script src="estudo/mitos-dados.js?v=1"></script>
 <script>
-const VERSAO='2026.12.14-b';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.16-a';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -369,6 +396,12 @@ const ETAPAS=[
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ponte com o motor de estudo (estudo/estudo.js): curso, fontes e conversa */
+const app=document.getElementById('app');const S={tela:'curso'};const ARTE='';const CODE='constelacao';
+const FUND=(window.ESTUDO&&window.ESTUDO.baseTutor)||'';
+function setBg(){}
+function cab(sub){return `<div class="rotulo es-cab">${esc(sub||'')}</div>`;}
+function render(){if(!window.ESTUDO_TELAS||!ESTUDO_TELAS[S.tela])return;NAV.tela='estudo';mostra('estudo');VOLTAR.marca();ESTUDO_TELAS[S.tela]();scrollTo(0,0);}
 /* ───────── Progresso no aparelho ───────── */
 const PK='mitos_v1';
 const carrega=()=>{try{const o=JSON.parse(localStorage.getItem(PK)||'{}');return{vis:o.vis||{},rev:o.rev||{},jor:o.jor||{},jogo:o.jogo||{a:0,t:0}}}catch(e){return{vis:{},rev:{},jor:{},jogo:{a:0,t:0}}}};
@@ -380,7 +413,7 @@ function acesos(){const c=contagem(),s=new Set();AIDS.forEach(a=>{if(P.vis[a]||c
 const etapasFeitas=()=>ETAPAS.filter(e=>P.jor[e.id]&&P.jor[e.id].op!=null).length;
 /* ───────── Telas ───────── */
 const NAV={tela:'inicio',a:null,e:null,m:null};
-const TELAS=['inicio','espelho','arq','jornada','etapa','retorno','jogo','panteoes'];
+const TELAS=['inicio','espelho','arq','jornada','etapa','retorno','jogo','panteoes','estudo'];
 function mostra(t){NAV.tela=t;TELAS.forEach(x=>$('t-'+x).classList.toggle('oculto',x!==t));scrollTo(0,0);}
 function trecho(x,cls){return `<blockquote class="trecho ${cls||''}">“${esc(x.txt)}”<cite>${esc(x.ref)}</cite></blockquote>`;}
 function imagem(id){return `<img class="retrato" src="mito-art/${id}.jpg" alt="" onerror="this.remove()">`;}
@@ -538,17 +571,22 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
    else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
     else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
   volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
-VOLTAR.liga(()=>({t:NAV.tela,a:NAV.a,e:NAV.e}),st=>{
+VOLTAR.liga(()=>({t:NAV.tela,a:NAV.a,e:NAV.e,es:NAV.tela==='estudo'?{tela:S.tela,modulo:S.modulo==null?null:S.modulo,fonteG:S.fonteG||null,fonteRef:S.fonteRef||null}:null}),st=>{
   P=carrega();
+  if(st.t==='estudo'){for(const k of ['modulo','fonteG','fonteRef'])S[k]=null;Object.assign(S,st.es||{tela:'curso'});render();return;}
   if(st.t==='espelho')espelho();else if(st.t==='arq'&&st.a)arquetipo(st.a);else if(st.t==='jornada')jornada();else if(st.t==='etapa'&&st.e)etapa(st.e);
   else if(st.t==='retorno')retorno();else if(st.t==='jogo')jogo();else if(st.t==='panteoes')panteoes(NAV.m);else inicio();});
 $('abreEspelho').onclick=()=>espelho();
 $('abreJornada').onclick=()=>jornada();
-$('abreJogo').onclick=jogo;$('abrePanteoes').onclick=()=>panteoes('gr');
+$('abreJogo').onclick=jogo;
+$('abreCurso').onclick=()=>{S.tela='curso';S.modulo=null;render();};
+$('abreFontes').onclick=()=>{S.tela='fontes';S.fonteG=null;S.fonteRef=null;render();};
+$('abreTutor').onclick=()=>{S.tela='tutor';render();};$('abrePanteoes').onclick=()=>panteoes('gr');
 $('eVolta').onclick=()=>VOLTAR.volta(inicio);
 $('sorteiaArq').onclick=()=>{const nv=AIDS.filter(a=>!P.vis[a]),l=nv.length?nv:AIDS;arquetipo(l[Math.floor(Math.random()*l.length)]);};
 inicio();VOLTAR.marca();
 </script>
+<script src="estudo/estudo.js?v=6"></script>
 <script src="/arvore/fio.js"></script>
 <script src="/arvore/areia.js" defer></script>
 </body>
