@@ -640,15 +640,16 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .wart .wgr{position:absolute;left:0;right:0;top:51%;bottom:0;background:var(--gr)}
 .wart .wpath{position:absolute;left:50%;top:6%;bottom:-10%;width:46%;transform:translateX(-50%);background:var(--path);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:.75;border-radius:40%}
 .world[data-cena=cidade] .wart .wpath{opacity:.55}
-.wart .wmeio{position:absolute;left:50%;bottom:47%;width:max(112%,580px);line-height:0}
-.wart .wfre{position:absolute;left:50%;bottom:-1%;width:max(118%,620px);line-height:0;z-index:80}
-.wart .wmeio img,.wart .wfre img{width:100%;height:auto;display:block}
-.wart .wfre img{transform-origin:50% 100%;animation:breeze 6s ease-in-out infinite}
+.wart .wmeio{position:absolute;left:50%;bottom:47%;width:max(100%,calc(var(--u,5px) * 118));max-width:max(100%,calc(var(--u,5px) * 150));line-height:0}
+.wart .wfre{position:absolute;left:0;right:0;bottom:-1%;height:62%;z-index:80}
+.wart .fh{position:absolute;bottom:0;width:58%;height:100%;background-repeat:no-repeat;background-size:calc(var(--u,5px) * 95) auto;transform-origin:50% 100%;animation:breeze 6s ease-in-out infinite}
+.wart .fh.l{left:-8%;background-position:left bottom}.wart .fh.r{right:-8%;background-position:right bottom;animation-delay:-2.5s}
+.wart .wmeio img{width:100%;height:auto;display:block}
 @keyframes breeze{0%,100%{transform:skewX(0)}30%{transform:skewX(.7deg)}70%{transform:skewX(-.5deg)}}
 .wart .pl1,.wart .pl2,.wart .pl3{transition:transform var(--pt,0ms) linear}
 .wart .pl1{transform:translateX(calc(var(--px,0px) * -.03))}
 .wart .pl2{transform:translateX(calc(-50% + var(--px,0px) * -.09))}
-.wart .pl3{transform:translateX(calc(-50% + var(--px,0px) * -.2))}
+.wart .pl3{translate:calc(var(--px,0px) * -.2) 0;transition:translate var(--pt,0ms) linear}
 .world.art .wb{z-index:90!important}
 .world.art .swap{z-index:96}
 .world.art .wsky .wcl{opacity:.55}
@@ -683,7 +684,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .flic{margin:14px auto 4px;display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px 18px;background:linear-gradient(#8a5a33,#5b3b23);border:4px solid #f4ead6;color:#ffe9a8;font-weight:800;font-size:18px;line-height:1.1;border-radius:14px}
 .flic .e{font-size:26px}.flic small{font-size:13px;color:#f3d9a8;font-weight:700}
 .flic.glow{animation:dglow 2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.wart .wfre img,.sgb,.tpose .p1{animation:none!important}.wart .pl1,.wart .pl2,.wart .pl3{transition:none}}
+@media(prefers-reduced-motion:reduce){.wart .fh,.sgb,.tpose .p1{animation:none!important}.wart .pl1,.wart .pl2,.wart .pl3{transition:none}}
 
 </style>
 </head>
@@ -2656,7 +2657,7 @@ face=function(id){if(IMG[id]||!ARTOK||!TPOSE[id])return face0(id);
 function artScene(){return ARTOK&&ASC[S.cena||'fazenda']}
 function artWorldHTML(c){const a=ASC[c];
  return '<div class="wart" style="--gr:'+a.gr+';--path:'+a.path+'"><div class="wfun pl1" style="background-image:url('+aU(c+'-fundo')+')"></div><div class="wgr"><i class="wpath"></i></div>'+
-  '<div class="wmeio pl2"><img alt="" src="'+aU(c+'-meio')+'"></div>'+(a.frente?'<div class="wfre pl3"><img alt="" src="'+aU(c+'-frente')+'"></div>':'')+'</div>'}
+  '<div class="wmeio pl2"><img alt="" src="'+aU(c+'-meio')+'"></div>'+(a.frente?'<div class="wfre"><div class="fh l pl3" style="background-image:url('+aU(c+'-frente')+')"></div><div class="fh r pl3" style="background-image:url('+aU(c+'-frente')+')"></div></div>':'')+'</div>'}
 const SGN={coz:'🥕',ler:'📚',alb:'🖼️',dob:'🦢'};
 function artPlace(k){if(k==='predio')return '<img class="pimg" alt="" draggable="false" src="'+aU('predio')+'">';
  return '<span class="sgn"><span class="sgb">'+(SGN[k]||'⭐')+'</span><span class="sgp"></span></span>'}
