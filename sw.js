@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="a803cee9eb";
+const VERSAO="ff2deaefdd";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -38,28 +38,28 @@ const LISTA=[
 "/estudo/mitos-livro-3.js?v=1",
 "/estudo/mitos-livro-4.js?v=1",
 "/estudo/mitos-livro-5.js?v=1",
-"/estudo/estudo.js?v=6",
+"/estudo/estudo.js?v=7",
 "/xamanismo.html",
 "/estudo/xamanismo-dados.js?v=1",
 "/contato.html",
-"/estudo/contato-dados.js?v=1",
+"/estudo/contato-dados.js?v=3",
 "/geometria.html",
-"/estudo/geometria-dados.js?v=1",
+"/estudo/geometria-dados.js?v=3",
 "/estudo/geometria-telas.js?v=1",
 "/ocultismo.html",
 "/estudo/ocultismo-dados.js?v=1",
 "/estudo/ocultismo-telas.js?v=4",
 "/anjos.html",
-"/estudo/anjos-dados.js?v=2",
+"/estudo/anjos-dados.js?v=3",
 "/estudo/anjos-telas.js?v=3",
 "/fraternidade.html",
-"/estudo/fraternidade-dados.js?v=1",
+"/estudo/fraternidade-dados.js?v=3",
 "/estudo/fraternidade-telas.js?v=2",
 "/gita.html",
-"/estudo/gita-dados.js?v=1",
+"/estudo/gita-dados.js?v=3",
 "/estudo/gita-telas.js?v=2",
 "/budismo.html",
-"/estudo/budismo-dados.js?v=1",
+"/estudo/budismo-dados.js?v=3",
 "/estudo/budismo-telas.js?v=2",
 "/constelacao.html",
 "/cartas-sistemicas.js",
@@ -68,7 +68,6 @@ const LISTA=[
 "/tapecaria.html",
 "/umbanda.html",
 "/estudo/umbanda-dados.js?v=2",
-"/estudo/estudo.js?v=5",
 "/espiritismo.html",
 "/estudo/espiritismo-dados.js?v=1",
 "/animais.html",

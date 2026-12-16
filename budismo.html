@@ -65,8 +65,8 @@
   <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
-<script src="estudo/budismo-dados.js?v=1"></script>
-<script src="estudo/estudo.js?v=6"></script><script src="estudo/budismo-telas.js?v=2"></script>
+<script src="estudo/budismo-dados.js?v=3"></script>
+<script src="estudo/estudo.js?v=7"></script><script src="estudo/budismo-telas.js?v=2"></script>
 <script>
 const CODE="constelacao";
 const ARTE="estudo-art/budismo.jpg";
@@ -227,7 +227,7 @@ const TRILHA=[
  {t:"Os mestres e fundadores",tela:"entidades",aba:"guias"},
  {t:"Os textos e o caminho do praticante",tela:"estrutura"},
  {t:"Desfaça os mitos",tela:"mitos"},
- {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+ {t:"Se quiser, faça o quiz (opcional)",tela:"quiz"}
 ];
 const QUIZ=[
  {q:"Onde foi o primeiro sermão do Buda?",ops:["No Parque dos Cervos de Isipatana","Em Bodh Gaya","Em Kurukshetra","Em Lhasa"],ok:0,ex:"Perto de Vārāṇasī (SN 56.11)."},
@@ -298,7 +298,6 @@ function renderHome(){
    ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
    ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
    ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
-   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
    ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
   ];
   const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
@@ -308,6 +307,7 @@ function renderHome(){
    <p class="nota-rodape">Material de estudo. O texto vem com a referência, em paráfrase do app; a interpretação, com o nome de quem lê; a prática, como estudo, sem substituir um professor.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const ql=document.createElement("p");ql.style.cssText="text-align:center;margin:14px 0 0;font-size:.85rem;opacity:.75";ql.innerHTML='<a href="#" style="color:inherit">fazer um quiz (opcional)</a>';document.querySelector(".menu").after(ql);ql.querySelector("a").onclick=e=>{e.preventDefault();S.tela="quiz";S.quizTema=null;render();};
   const qb=document.getElementById("qbusca");
   qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
 }

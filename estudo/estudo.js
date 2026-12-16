@@ -21,6 +21,7 @@ const css=`
 .es-alvo{box-shadow:0 0 0 2px var(--ouro),0 0 24px rgba(217,180,90,.35)}
 .es-barra{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;max-width:520px;margin:6px auto 4px}
 .es-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--ouro-fosco),var(--ouro))}
+.es-quiz{max-width:560px;margin:14px auto}.es-quiz summary{cursor:pointer;text-align:center;font-size:.85rem;opacity:.75;list-style:none}.es-quiz summary::-webkit-details-marker{display:none}.es-quiz[open] summary{margin-bottom:10px}
 .es-mod{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .es-mod .n{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(217,180,90,.5);color:var(--ouro);font-size:14px}
 .es-mod.feito .n{background:rgba(111,174,111,.25);border-color:#6fae6f;color:#bfe3bf}
@@ -106,8 +107,7 @@ function renderModulo(i){
    `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
     <div class="es-grupo"><h2>Para ler nas fontes</h2><p>Toque para abrir o verbete.</p></div>
     <div class="es-chips" id="esler">${m.ler.map(r=>`<span class="es-chip" data-r="${esc(r)}">${esc(achaFonte(r)?(achaFonte(r).tema+" · "+r):r)}</span>`).join("")}</div>
-    <div class="es-grupo"><h2>Exercícios</h2><p>Responda às três para concluir o módulo.</p></div>
-    <div id="esex">${exHTML}</div>
+    <details class="es-quiz"${Object.keys(R).length?" open":""}><summary>fazer o quiz do módulo (opcional)</summary><div id="esex">${exHTML}</div></details>
     <div class="es-grupo"><h2>Para refletir</h2><p>${esc(m.refl)}</p></div>
     <div style="max-width:560px;margin:8px auto"><textarea id="esrefl" placeholder="Escreva aqui, se quiser. Fica só neste aparelho.">${esc(P.refl[m.id]||"")}</textarea></div>
     <div class="centrado" id="esfim"></div>`+assina();
@@ -118,10 +118,9 @@ function renderModulo(i){
   const fim=document.getElementById("esfim");
   function pintaFim(){
     const resp=m.ex.filter((q,k)=>R[k]!=null).length,acertos=m.ex.filter((q,k)=>R[k]===q.ok).length,ok=!!P.feitos[m.id];
-    if(ok){fim.innerHTML=`<p class="es-nota" style="text-align:center">Módulo concluído.</p>${i+1<E.curso.length?`<button class="btn" id="esprox">PRÓXIMO MÓDULO</button>`:`<p class="es-nota" style="text-align:center">Você concluiu o curso.</p>`}`;}
-    else if(resp<m.ex.length){fim.innerHTML=`<p class="es-nota" style="text-align:center">${resp} de ${m.ex.length} respondidas.</p>`;}
-    else if(acertos<2){fim.innerHTML=`<p class="es-nota" style="text-align:center">${acertos} de ${m.ex.length} certas. Releia o texto e as fontes e tente de novo.</p><button class="btn" id="esrefaz">REFAZER</button>`;}
-    else{fim.innerHTML=`<p class="es-nota" style="text-align:center">${acertos} de ${m.ex.length} certas.</p><button class="btn" id="esconc">CONCLUIR MÓDULO</button>`;}
+    const nota=resp===m.ex.length?`<p class="es-nota" style="text-align:center">Quiz: ${acertos} de ${m.ex.length} certas.</p>`:"";
+    if(ok){fim.innerHTML=nota+`<p class="es-nota" style="text-align:center">Módulo concluído.</p>${i+1<E.curso.length?`<button class="btn" id="esprox">PRÓXIMO MÓDULO</button>`:`<p class="es-nota" style="text-align:center">Você concluiu o curso.</p>`}`;}
+    else{fim.innerHTML=nota+`<button class="btn" id="esconc">CONCLUIR MÓDULO</button>${resp===m.ex.length&&acertos<m.ex.length?`<div style="margin-top:6px"><span class="voltar" id="esrefaz">refazer o quiz</span></div>`:""}`;}
     const b1=document.getElementById("esconc");if(b1)b1.onclick=()=>{P.feitos[m.id]=Date.now();salva();pintaFim();};
     const b2=document.getElementById("esprox");if(b2)b2.onclick=()=>{S.modulo=i+1;render();};
     const b3=document.getElementById("esrefaz");if(b3)b3.onclick=()=>{P.resp[m.id]={};salva();render();};
@@ -205,7 +204,7 @@ function renderConversa(){
 
 window.ESTUDO_TELAS={fontes:renderFontes,curso:renderCurso,tutor:renderConversa};
 window.ESTUDO_MENU=[
- ["curso","❋","Curso em módulos",E.menuCurso||"Oito módulos em ordem, com exercícios e progresso guardado no aparelho."],
+ ["curso","❋","Curso em módulos",E.menuCurso||"Oito módulos em ordem, com progresso guardado no aparelho e quiz opcional."],
  ["fontes","❦","Estudo nas fontes",E.menuFontes||(E.app==="espiritismo"?"Kardec por obra, parte e pergunta, com o que é texto e o que é leitura.":"Bibliografia, tradição de terreiro e o que varia de casa para casa.")],
  ["tutor","❂","Conversa",E.menuTutor||(E.app==="espiritismo"?"Estude com o tutor ou peça uma orientação à luz da doutrina.":"Estude com o tutor ou converse sobre o que está vivendo.")]
 ];

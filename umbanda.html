@@ -66,7 +66,7 @@
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
 <script src="estudo/umbanda-dados.js?v=2"></script>
-<script src="estudo/estudo.js?v=5"></script>
+<script src="estudo/estudo.js?v=7"></script>
 <script>
 const CODE="constelacao";
 const ARTE="tapecaria-art/umbanda.jpg";
@@ -205,7 +205,7 @@ const TRILHA=[
  {t:"Pontos, banhos e simpatias",tela:"pontos"},
  {t:"Desfaça os mitos",tela:"mitos"},
  {t:"Aprenda os termos no glossário",tela:"glossario"},
- {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+ {t:"Se quiser, faça o quiz (opcional)",tela:"quiz"}
 ];
 const QUIZ=[
  {q:"Quem é o Deus supremo na Umbanda?",ops:["Oxalá","Olorum (Zambi)","Exu","Iemanjá"],ok:1,ex:"Olorum, também chamado Zambi, é o Deus supremo e inatingível; dele emanam os orixás."},
@@ -275,7 +275,6 @@ function renderHome(){
    ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
    ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
    ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
-   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
    ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
   ];
   const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
@@ -285,6 +284,7 @@ function renderHome(){
    <p class="nota-rodape">Material de estudo e divulgação, com respeito à Umbanda e à diversidade dos terreiros. Os trabalhos de fato se fazem num terreiro, com um pai ou mãe de santo.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const ql=document.createElement("p");ql.style.cssText="text-align:center;margin:14px 0 0;font-size:.85rem;opacity:.75";ql.innerHTML='<a href="#" style="color:inherit">fazer um quiz (opcional)</a>';document.querySelector(".menu").after(ql);ql.querySelector("a").onclick=e=>{e.preventDefault();S.tela="quiz";S.quizTema=null;render();};
   const qb=document.getElementById("qbusca");
   qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
 }

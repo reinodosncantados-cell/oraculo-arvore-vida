@@ -65,8 +65,8 @@
   <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
-<script src="estudo/geometria-dados.js?v=1"></script>
-<script src="estudo/estudo.js?v=6"></script><script src="estudo/geometria-telas.js?v=1"></script>
+<script src="estudo/geometria-dados.js?v=3"></script>
+<script src="estudo/estudo.js?v=7"></script><script src="estudo/geometria-telas.js?v=1"></script>
 <script>
 const CODE="constelacao";
 const ARTE="estudo-art/geometria.jpg";
@@ -211,7 +211,7 @@ const TRILHA=[
  {t:"Os números de 1 a 10",tela:"pontos"},
  {t:"Calcule os seus números",tela:"numero"},
  {t:"Desfaça os mitos",tela:"mitos"},
- {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+ {t:"Se quiser, faça o quiz (opcional)",tela:"quiz"}
 ];
 const QUIZ=[
  {q:"Quantos sólidos regulares existem?",ops:["Cinco","Sete","Doze","Infinitos"],ok:0,ex:"Euclides, Elementos XIII.18."},
@@ -282,7 +282,6 @@ function renderHome(){
    ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
    ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos com serenidade."],
    ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
-   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
    ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e desmistifica."]
   ];
   const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
@@ -292,6 +291,7 @@ function renderHome(){
    <p class="nota-rodape">Material de estudo. A matemática vem com o livro e a proposição; o simbolismo, com o seu autor; a numerologia é apresentada como tradição, não como ciência.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const ql=document.createElement("p");ql.style.cssText="text-align:center;margin:14px 0 0;font-size:.85rem;opacity:.75";ql.innerHTML='<a href="#" style="color:inherit">fazer um quiz (opcional)</a>';document.querySelector(".menu").after(ql);ql.querySelector("a").onclick=e=>{e.preventDefault();S.tela="quiz";S.quizTema=null;render();};
   const qb=document.getElementById("qbusca");
   qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
 }

@@ -67,7 +67,7 @@
   <div class="scrim"></div>
   <div class="wrap" id="app"></div>
 <script src="estudo/espiritismo-dados.js?v=1"></script>
-<script src="estudo/estudo.js?v=5"></script>
+<script src="estudo/estudo.js?v=7"></script>
 <script>
 const CODE="constelacao";
 const ARTE="entradas/espiritismo.jpg";
@@ -184,7 +184,7 @@ const TRILHA=[
  {t:"Figuras e obras",tela:"obras"},
  {t:"Desfaça os mitos",tela:"mitos"},
  {t:"Aprenda os termos no glossário",tela:"glossario"},
- {t:"Teste o que aprendeu no quiz",tela:"quiz"}
+ {t:"Se quiser, faça o quiz (opcional)",tela:"quiz"}
 ];
 const QUIZ=[
  {q:"Quem codificou o Espiritismo?",ops:["Chico Xavier","Allan Kardec","Bezerra de Menezes","André Luiz"],ok:1,ex:"Allan Kardec, nome de Hippolyte Léon Denizard Rivail, organizou a doutrina de 1857 a 1868."},
@@ -254,7 +254,6 @@ function renderHome(){
    ["az","☰","Índice A-Z","Todos os verbetes em ordem alfabética, num lugar só."],
    ["mitos","❧","Desmistificando","Mitos e mal-entendidos, esclarecidos."],
    ["trilha","➹","Trilha de estudo","Um percurso sugerido, do começo ao fim."],
-   ["quiz","❓","Quiz","Teste o que aprendeu, tema a tema."],
    ["tutor","❂","Pergunte","Tire dúvidas com um tutor que ensina e esclarece."]
   ];
   const M=window.ESTUDO_MENU?[M0[0],...window.ESTUDO_MENU,...M0.slice(1).filter(m=>m[0]!=="tutor")]:M0;
@@ -264,6 +263,7 @@ function renderHome(){
    <p class="nota-rodape">Material de estudo e divulgação do Espiritismo. Não substitui aconselhamento médico, psicológico, jurídico ou financeiro.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.querySelector(".menu").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(!c)return;S.tela=c.dataset.t;S.modulo=null;S.fonteRef=null;S.fonteG=null;render();});
+  const ql=document.createElement("p");ql.style.cssText="text-align:center;margin:14px 0 0;font-size:.85rem;opacity:.75";ql.innerHTML='<a href="#" style="color:inherit">fazer um quiz (opcional)</a>';document.querySelector(".menu").after(ql);ql.querySelector("a").onclick=e=>{e.preventDefault();S.tela="quiz";S.quizTema=null;render();};
   const qb=document.getElementById("qbusca");
   qb.addEventListener("keydown",e=>{if(e.key==="Enter"){const v=qb.value.trim();if(v){S.q=v;S.tela="busca";render();}}});
 }
