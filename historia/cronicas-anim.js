@@ -80,7 +80,7 @@ C.nibiru=function(A){
  var a=150,b=60,f=Math.sqrt(a*a-b*b);A.e("ellipse",{cx:cx-f,cy:cy,rx:a,ry:b,fill:"none",stroke:"rgba(240,154,138,.4)","stroke-dasharray":"4 4"});
  var p=A.e("circle",{r:6,fill:A.c.verm}),ano=texto(A,90,206,"",A.c.ouro,13),nm=texto(A,0,0,"Nibiru",A.c.verm,11);
  var M=0;A.loop(function(t,dt){var E=M;for(var i=0;i<6;i++)E=M+.93*Math.sin(E);var x=cx-f+a*Math.cos(E),y=cy+b*Math.sin(E);
-  A.set(p,{cx:x,cy:y});A.set(nm,{x:x,y:y-10});M+=dt*.9;if(M>6.283)M-=6.283;
+  A.set(p,{cx:x,cy:y});A.set(nm,{x:x,y:y-10});M+=Math.max(0,dt)*.9;if(M>6.283)M-=6.283;
   ano.textContent="ano terrestre "+Math.round(M/6.283*3600)+" de 3.600";});
  texto(A,250,90,"Sol",A.c.ouro,10);
 };
