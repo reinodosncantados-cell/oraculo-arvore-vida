@@ -155,7 +155,7 @@ function renderMesa(){
   <div class="pb-bar"><button id="pbVer">ver como se risca</button><button id="pbGuia" class="on">traço guia</button><button id="pbApaga">apagar</button><button id="pbConf">conferir</button></div>
   <p class="pb-nota" id="pbMsg">Trace por cima do guia com o dedo ou o mouse.</p>
   <div class="pb-bar"><button id="pAnt" aria-label="sinal anterior">anterior</button><span style="align-self:center;font-size:.85rem;opacity:.75">${pos+1} de ${lista.length}</span><button id="pbSeg">próximo</button></div></div>
-  <div class="pb-sig bloco-texto"><h3>${e(s.n)}${p.simb[s.id]?' <span class="pb-ok">✓</span>':''}</h3><p><b>Onde costuma aparecer:</b> ${e(s.onde)}.</p><p>${e(s.s)}</p><p class="pb-base">Base: ${e(s.b)}.</p></div>
+  <div class="pb-sig bloco-texto"><h3>${e(s.n)}${p.simb[s.id]?' <span class="pb-ok">✓</span>':''}</h3><p><b>Onde costuma aparecer:</b> ${e(s.onde)}.</p><p>${e(s.s)}</p><p class="pb-base">Base: ${e(String(s.b).replace(/\.$/,""))}.</p></div>
   ${S.pLista?`<p class="pb-nota"><a href="#" id="pbTodos" style="color:inherit">treinar todos os ${SIMB.length} sinais</a></p>`:""}
   <p class="nota-rodape">Treino de traço para estudo. Na gira, o ponto de trabalho é da entidade e de quem a casa autoriza.</p>
   <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
