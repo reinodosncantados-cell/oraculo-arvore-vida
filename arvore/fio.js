@@ -40,29 +40,27 @@ var APPS=[
   sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
  {id:"instrumentos",i:14,f:"instrumentos.html",nome:"Instrumentos do Poder",sig:"♪",desc:"Tambores, chocalhos e aulas de djembe",
   sobre:"Nove instrumentos (tambor, maraca, atabaque, tigela e outros), 47 lições, ritmos com fonte, metrônomo e prática com microfone."},
- {id:"mitologia",i:15,f:"mitologia.html",nome:"Mitos e Linhas",sig:"⚚",desc:"Os arquétipos em sete mitologias e a jornada do herói",
-  sobre:"Oito arquétipos em sete mitologias cruzados com linhas espirituais, a jornada do herói em sete etapas, os panteões e um jogo."},
- {id:"xamanismo",i:16,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
+ {id:"xamanismo",i:15,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
   sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor."},
- {id:"contato",i:17,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
+ {id:"contato",i:16,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
   sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor."},
- {id:"geometria",i:18,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
+ {id:"geometria",i:17,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
   sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor."},
- {id:"ocultismo",i:19,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
+ {id:"ocultismo",i:18,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
   sobre:"Hermetismo, Teosofia de Blavatsky, Golden Dawn e Crowley; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor."},
- {id:"anjos",i:20,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
+ {id:"anjos",i:19,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
   sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor."},
- {id:"fraternidade",i:21,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
+ {id:"fraternidade",i:20,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
   sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor."},
- {id:"gita",i:22,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
+ {id:"gita",i:21,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
   sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor."},
- {id:"budismo",i:23,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
+ {id:"budismo",i:22,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
 ];
-var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[540,812],[330,880],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
+var POS=[[540,1610],[266,1104],[417,1027],[663,1026],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[540,812],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
 
 /* Temas da semana. Cada estação aponta para uma tela de um app; a pergunta vai para as anotações.
    O texto é convite do app, não doutrina: o conteúdo e as fontes estão dentro de cada app. */
@@ -81,7 +79,7 @@ var TEMAS=[
   {app:"ervas",t:"Um banho de ervas",faz:"No Ervas e Cristais, monte um banho de ervas e leia para que serve cada erva.",q:"Que ervas você escolheu, e para quê?"}]},
  {id:"proposito",sig:"➹",nome:"Propósito",intro:"Uma semana para perguntar o que é seu de fazer.",est:[
   {app:"gita",ir:"carruagem",t:"A carruagem",faz:"Escolha um capítulo da carruagem e leia o resumo e o verso.",q:"Que verso falou do seu dever, e por quê?"},
-  {app:"mitologia",ir:"jornada",t:"A jornada do herói",faz:"Percorra as sete etapas da jornada do herói.",q:"Em que etapa da jornada você está agora?"},
+  {app:"tapecaria",t:"Uma pergunta à Tapeçaria",faz:"Faça à Tapeçaria Divina a pergunta sobre o que é seu de fazer.",q:"Que linha respondeu mais perto de você?"},
   {app:"mensagem",t:"A carta do dia",faz:"Na Mensagem do Dia, revele a carta e leia a pergunta para levar.",q:"Que parte da carta fala do seu propósito?"},
   {app:"caminho",t:"Uma trilha",faz:"Escolha uma trilha do Caminho Espiritual e faça a primeira estação.",q:"Que questão você escolheu como fio da trilha?"},
   {app:"espiritismo",ir:"leis",t:"As leis morais",faz:"Na Luz da Razão, leia as leis morais e escolha uma para a semana.",q:"Que lei pede mais de você agora?"}]},
@@ -93,14 +91,14 @@ var TEMAS=[
   {app:"sonhos",t:"O que veio no silêncio",faz:"Registre um sonho ou um sinal desta semana.",q:"O que apareceu quando você fez silêncio?"}]},
  {id:"ancestralidade",sig:"✺",nome:"Ancestralidade",intro:"Uma semana para olhar de onde você vem e quem veio antes.",est:[
   {app:"xamanismo",ir:"historia",t:"As origens",faz:"Leia as origens do xamanismo.",q:"Que origem você quer conhecer melhor?"},
-  {app:"mitologia",ir:"panteoes",t:"Os panteões",faz:"Abra os panteões e escolha um povo para conhecer.",q:"Que povo você escolheu, e o que ele guarda?"},
+  {app:"constelacao",t:"O campo da família",faz:"Na Constelação Familiar, faça uma consulta sobre alguém que veio antes de você.",q:"Quem apareceu no campo, e o que pediu?"},
   {app:"cartas",t:"O baralho cigano",faz:"Faça uma tiragem no baralho cigano e guarde no diário.",q:"Que carta falou da sua família?"},
   {app:"fraternidade",ir:"linhagem",t:"Uma linhagem",faz:"Siga a linhagem dos Mestres em catorze passos, com as críticas.",q:"O que você pensa de uma linhagem espiritual?"},
   {app:"sonhos",t:"Os que vieram antes",faz:"Registre um sonho ou uma lembrança de alguém da sua família.",q:"Quem apareceu, e o que trouxe?"}]},
  {id:"sombra",sig:"☆",nome:"Luz e sombra",intro:"Uma semana para olhar o que se esconde e o que se revela.",est:[
   {app:"anjos",ir:"lucifer",t:"A história de um nome",faz:"Leia a história do nome Lúcifer em onze passos.",q:"Que passo da história mais surpreendeu você?"},
   {app:"ocultismo",ir:"letras",t:"As correspondências",faz:"Explore as 22 correspondências e tire uma letra.",q:"Que letra saiu, e que arcano está com ela?"},
-  {app:"mitologia",t:"O espelho dos arquétipos",faz:"No Mitos e Linhas, olhe os arquétipos e encontre o que mais incomoda você.",q:"Que arquétipo incomoda, e por quê?"},
+  {app:"jardim",t:"Uma dor plantada",faz:"No Plante sua Dor, plante a dor que você costuma esconder.",q:"Que planta nasceu dessa dor?"},
   {app:"oraculo",t:"A pergunta à Árvore",faz:"Leve ao Oráculo uma pergunta sobre o que você evita olhar.",q:"Em que Sephirah a leitura tocou você?"},
   {app:"animais",t:"O animal que se apresenta",faz:"No Animais do Poder, faça a prática em que um animal se apresenta a você.",q:"Que animal veio, e o que ele mostra do que você evita?"}]},
  {id:"estrelas",sig:"✷",nome:"As estrelas",intro:"Uma semana olhando para cima: números, raios e o contato.",est:[
@@ -112,7 +110,7 @@ var TEMAS=[
  {id:"amor",sig:"♡",nome:"Amor e compaixão",intro:"Uma semana para treinar o olhar bondoso, começando por você.",est:[
   {app:"budismo",ir:"respirar",t:"A bondade amorosa",faz:"Na tela Respirar, siga até a bondade amorosa.",q:"Para quem foi mais difícil desejar o bem?"},
   {app:"gita",ir:"praticas",t:"As práticas da Gita",faz:"Leia as práticas e escolha uma para a semana.",q:"Que prática você escolheu?"},
-  {app:"mitologia",t:"O arquétipo do amor",faz:"No Mitos e Linhas, abra o arquétipo do amor nas sete mitologias.",q:"Que figura do amor está mais perto de você?"},
+  {app:"anjos",t:"Um anjo do amor",faz:"No Anjos e Arcanjos, procure o anjo ligado ao amor e leia sobre ele.",q:"Que gesto de amor esse anjo pede de você?"},
   {app:"jardim",t:"Cuidar do jardim",faz:"Volte ao seu jardim e cuide do que você plantou.",q:"O que mudou desde o plantio?"},
   {app:"tapecaria",t:"Uma pergunta, seis linhas",faz:"Na Tapeçaria Divina, leve uma pergunta sobre o amor pelas seis linhas do sagrado.",q:"Que linha respondeu melhor à sua pergunta?"}]}
 ];
