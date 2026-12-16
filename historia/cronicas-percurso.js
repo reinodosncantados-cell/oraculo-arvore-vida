@@ -74,7 +74,7 @@ function fTabua(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
 
 function fCeu(cx,t,a,id){const W=PC.W,H=PC.H,c=centro(),R=Math.min(W*(c.largo?.36:.44),H*.42);
   cx.globalAlpha=a;cx.fillStyle="#04050d";cx.fillRect(0,0,W,H);estrelas(cx,t,a);
-  const sy=.36,ox=c.x,oy=c.y-H*.04;
+  const sy=.36,ox=c.x,oy=c.largo?c.y-H*.04:H*.6;
   /* o Sol */
   const gs=cx.createRadialGradient(ox,oy,0,ox,oy,R*.22);gs.addColorStop(0,"rgba(255,240,190,1)");gs.addColorStop(.3,"rgba(255,200,90,.85)");gs.addColorStop(1,"rgba(255,160,60,0)");
   cx.globalAlpha=a;cx.fillStyle=gs;cx.beginPath();cx.arc(ox,oy,R*.22,0,6.283);cx.fill();
@@ -113,7 +113,7 @@ function fTerra(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
   const ga=cx.createRadialGradient(gx,gy,R*.96,gx,gy,R*1.09);ga.addColorStop(0,"rgba(120,180,255,.55)");ga.addColorStop(1,"rgba(120,180,255,0)");
   cx.fillStyle=ga;cx.beginPath();cx.arc(gx,gy,R*1.09,0,6.283);cx.fill();
   cx.save();cx.beginPath();cx.arc(gx,gy,R,0,6.283);cx.clip();cx.fillStyle="#0c2346";cx.fillRect(gx-R,gy-R,2*R,2*R);
-  const T=PC.ter,z=R/48*T.z,fx=gx,fy=gy-R*.78;
+  const T=PC.ter,z=R/48*T.z,fx=gx,fy=c.largo?gy-R*.78:H*.58;
   if(window.MUNDO){if(!PC.p2d)try{PC.p2d=new Path2D(MUNDO);}catch(e){PC.p2d=null;}
     if(PC.p2d){cx.save();cx.translate(fx,fy);cx.scale(z,z);cx.translate(-T.lon*.82,T.lat);cx.fillStyle="#3b4a3a";cx.fill(PC.p2d);
       cx.strokeStyle="rgba(217,180,90,.5)";cx.lineWidth=1/z;cx.stroke(PC.p2d);cx.restore();}}
@@ -135,19 +135,19 @@ function fTerra(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
 function fDna(cx,t,a,i){const W=PC.W,H=PC.H,c=centro();
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050817");g.addColorStop(1,"#0b0620");cx.globalAlpha=a;cx.fillStyle=g;cx.fillRect(0,0,W,H);estrelas(cx,t,a*.5);
   const A=Math.min(W*(c.largo?.16:.27),170),P=DNA_PASSO*2.2,rot=reduz?0:t*.00055,yc=H*(c.largo?.5:.58),x0=c.largo?W*.3:W*.5,dy=PC.hy;
-  const passo=DNA_PASSO/5,ini=Math.floor((dy-yc)/passo)-2,fim=Math.ceil((dy-yc+H)/passo)+2;
+  const passo=DNA_PASSO/10,ini=Math.floor((dy-yc)/passo)-2,fim=Math.ceil((dy-yc+H)/passo)+2;
   const ys=v=>yc+(v*passo-dy),ang=v=>v*passo/P*6.283+rot;
   /* hélices: segmentos de trás primeiro */
   const segs=[];for(let v=ini;v<fim;v++)for(let s=0;s<2;s++){const a0=ang(v)+s*Math.PI,a1=ang(v+1)+s*Math.PI;segs.push([Math.cos((a0+a1)/2),x0+A*Math.sin(a0),ys(v),x0+A*Math.sin(a1),ys(v+1),s]);}
   segs.sort((p,q)=>p[0]-q[0]);
   const bases=["#8fd49a","#e0a85a","#8fc4f0","#e88a8a"];
-  for(let v=ini;v<fim;v++){const an=ang(v),x1=x0+A*Math.sin(an),x2=x0-A*Math.sin(an),y=ys(v),k=v/5;
-    if(Number.isInteger(k)&&k>=0&&k<PC.nDna)continue;
-    cx.globalAlpha=a*.28*(.6+.4*Math.abs(Math.cos(an)));cx.strokeStyle=bases[((v%4)+4)%4];cx.lineWidth=2.4;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x2,y);cx.stroke();}
+  for(let v=ini;v<fim;v++){const an=ang(v),x1=x0+A*Math.sin(an),x2=x0-A*Math.sin(an),y=ys(v),k=v/10;
+    if(v%2||(Number.isInteger(k)&&k>=0&&k<PC.nDna))continue;
+    cx.globalAlpha=a*.28*(.6+.4*Math.abs(Math.cos(an)));cx.strokeStyle=bases[(((v/2)%4)+4)%4];cx.lineWidth=2.4;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x2,y);cx.stroke();}
   segs.forEach(s=>{const d=(s[0]+1)/2;cx.globalAlpha=a*(.25+.65*d);cx.strokeStyle=s[5]?"#b9a4f0":"#f0d58a";cx.lineWidth=2+d*3.2;cx.lineCap="round";cx.beginPath();cx.moveTo(s[1],s[2]);cx.lineTo(s[3],s[4]);cx.stroke();});
   /* os degraus das cenas */
   const atual=PC.dnaAtual;cx.font="15px 'EB Garamond',serif";
-  PC.dnaCenas.forEach((o,k)=>{const v=k*5;if(v<ini||v>fim)return;const an=ang(v),x1=x0+A*Math.sin(an),x2=x0-A*Math.sin(an),y=ys(v),cor=ERA[o.c.era].cor,
+  PC.dnaCenas.forEach((o,k)=>{const v=k*10;if(v<ini||v>fim)return;const an=ang(v),x1=x0+A*Math.sin(an),x2=x0-A*Math.sin(an),y=ys(v),cor=ERA[o.c.era].cor,
       vis=P_vistas(o.c.id),eh=k===atual,pul=eh?.5+.5*Math.sin(t*.005):0;
     cx.globalAlpha=a*(eh?1:vis?.85:.4);cx.strokeStyle=cor;cx.lineWidth=eh?5:3.2;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x2,y);cx.stroke();
     if(eh){cx.globalAlpha=a*(.25+.3*pul);cx.lineWidth=14;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x2,y);cx.stroke();}
@@ -243,7 +243,7 @@ function paraEm(i,ime){const c=CENAS[i],e=ERA[c.era],f=fase(c.id);PC.i=i;PC.beat
   PC.idAtual=c.id;video(f);
   if(f==="dna"){const k=dnaIdx(i);PC.dnaAtual=k;PC.hyAlvo=k*DNA_PASSO;if(ime)PC.hy=PC.hyAlvo;}
   if(f==="terra"){const L=(window.LUGARES||{})[c.id],pts=Array.isArray(L)?L:[];if(pts.length){const lo=pts.reduce((s,p)=>s+p[1],0)/pts.length,la=pts.reduce((s,p)=>s+p[2],0)/pts.length,
-      sp=Math.max(...pts.map(p=>Math.abs(p[1]-lo)),...pts.map(p=>Math.abs(p[2]-la)),2),b={lon:lo,lat:la,z:Math.max(.5,Math.min(3.2,9/sp))};
+      sp=Math.max(...pts.map(p=>Math.abs(p[1]-lo)),...pts.map(p=>Math.abs(p[2]-la)),2),b={lon:lo,lat:la,z:Math.max(.3,Math.min(3.2,9/sp))};
     if(ime)Object.assign(PC.ter,b);else PC.terA={a:{...PC.ter},b,t0:performance.now()};}}
   const ano=document.getElementById("vgAno"),loc=document.getElementById("vgLoc");ano.classList.add("troca");loc.style.opacity=0;
   setTimeout(()=>{if(!PC.on)return;ano.textContent=anoTxt(c.ano);ano.classList.remove("troca");loc.textContent=`${e.nome} · ${c.onde}`;loc.style.opacity=1;document.getElementById("pcAto").textContent=ATO[f];},380);
