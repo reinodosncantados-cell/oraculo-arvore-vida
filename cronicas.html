@@ -62,6 +62,7 @@
   blockquote.trecho{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--ouro);background:rgba(240,213,138,.06);border-radius:0 10px 10px 0;font-size:19px;line-height:1.45;font-style:italic;color:#f6ecd6}
   blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--perg-f);margin-top:8px;line-height:1.4}
   .ops{display:grid;gap:8px;margin-top:12px}
+  .quiz{margin:0 2px 16px;padding:8px 14px;border:1px solid rgba(217,180,90,.22);border-radius:12px;background:rgba(10,8,28,.45);font-size:16px}.quiz summary{cursor:pointer;color:var(--perg-f);font-family:'Cinzel',serif;font-size:12px;letter-spacing:.08em;padding:4px 0}.quiz[open] summary{margin-bottom:6px}.quiz .op{font-size:16px;padding:10px}
   .op{text-align:left;padding:13px;border-radius:12px;border:1px solid rgba(217,180,90,.35);background:rgba(20,14,48,.8);color:var(--perg);font:inherit;font-size:18px;line-height:1.4;cursor:pointer}
   .op.certa{border-color:var(--verde);background:rgba(143,212,154,.12)}
   .op.errada{border-color:#f09a8a;opacity:.7}
@@ -219,10 +220,10 @@ function cena(id){
   <div class="painel"><div class="rotulo">A leitura de Sitchin</div>${c.ideia.map(p=>`<p>${esc(p)}</p>`).join("")}
     <p class="nota">Em ${esc(c.livro)}.</p></div>
   <div class="painel"><div class="rotulo">O que dizem os especialistas</div>${c.critica.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-  <div class="painel"><div class="rotulo">Para pensar</div><p>${esc(c.pensar.q)}</p>
+  <details class="quiz"${P.resp&&P.resp[id]!=null?" open":""}><summary>Fazer o quiz desta cena (opcional)</summary><p>${esc(c.pensar.q)}</p>
     <div class="ops" id="ops">${c.pensar.ops.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join("")}</div>
     <p class="nota" id="exp" style="display:none"></p>
-  </div>
+  </details>
   ${c.liga&&c.liga.length?`<div class="painel"><div class="rotulo">Conversa com</div>${c.liga.filter(l=>IDX[l]!=null).map(l=>{const o=CENAS[IDX[l]];return `<button class="ligacao" data-c="${o.id}"><b>${esc(o.titulo)}</b> · ${esc(ERA[o.era].nome)}</button>`;}).join("")}</div>`:""}
   <div class="painel tutor"><div class="rotulo">Pergunte ao tutor</div>
     <div class="sugs"><button>Explique como para um iniciante</button><button>O que diz a crítica mais forte?</button><button>Onde leio o texto antigo?</button></div>

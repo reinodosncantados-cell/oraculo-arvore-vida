@@ -171,7 +171,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <script src="/historia/lugares.js?v=2"></script>
 <script src="/historia/profundo.js?v=1"></script><script src="/historia/aprofundar.js?v=1"></script>
 <script src="/historia/viagem.js?v=9"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script>');</script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=1"><\/script><script src="/historia/cronicas-profundo.js?v=1"><\/script><script src="/historia/cronicas-percurso.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -194,7 +194,7 @@ if(window.SAP_CENAS)TRILHAS.sap={E:SAP_ERAS,C:SAP_CENAS,M:SAP_MARCOS,sig:"✺",n
 function anoCro(a){if(a<=-1e9)return "há c. "+Math.round(-a/1e9)+" bilhões de anos";if(a<=-1e6)return "há milhões de anos";if(a<=-20000)return "há c. "+Math.round(-a/1000)+" mil anos";
   return a<0?(-a).toLocaleString("pt-BR")+" a.C.":String(a);}
 if(window.CRO_CENAS)TRILHAS.cro={E:CRO_ERAS,C:CRO_CENAS,M:CRO_MARCOS,sig:"⊕",nome:"Crônicas da Terra",sub:"a história dos humanos segundo Zecharia Sitchin",cro:1,
-   intro:"Cada cena dura um minuto: uma animação, o texto antigo que Sitchin lia, a leitura dele, o que dizem os especialistas e, se quiser, um quiz. Algumas animações você pode tocar.",
+   intro:"Cada cena dura um minuto: uma animação, o texto antigo que Sitchin lia, a leitura dele, o que dizem os especialistas e, se quiser, um quiz. Toque em “Aprofundar o tema” para ver o argumento de Sitchin passo a passo, a objeção mais forte e leituras. Algumas animações você pode tocar.",
    livro:"Sitchin",bSobre:"Sobre Sitchin e as Crônicas",fala:"O texto antigo diz: ",linha:"Da formação do sistema solar ao futuro, segundo Sitchin",ano:anoCro,alem:"",
    tutor:"um tutor sobre a obra de Zecharia Sitchin (as Crônicas da Terra) e sobre os textos antigos que ele lia, em português do Brasil, para um leitor adulto com formação em Filosofia e Direito",
    refs:"Separe sempre o que é leitura de Sitchin do que dizem os textos antigos e do que dizem os especialistas (assiriólogos, hebraístas, arqueólogos, astrônomos). Atribua cada afirmação a um livro, uma tábua, um versículo ou um autor identificável. Não cite trechos literais dos livros de Sitchin"};
@@ -222,9 +222,10 @@ function ultDe(){const u=(P.ultT||{})[S.tr]||(S.tr==="filo"?P.ult:null);return u
 function nVistas(f){return CENAS.filter(c=>P.vistas[c.id]&&(!f||f(c))).length;}
 
 function render(){
-  PALCO.para();parar();if(window.VGfecha)VGfecha();
+  PALCO.para();parar();if(window.VGfecha)VGfecha();if(window.PCfecha)PCfecha();
   const t=S.tela;
   if(t==="viagem"&&window.viagem)viagem();
+  else if(t==="percurso"&&window.percurso)percurso();
   else if(t==="cena"&&S.c&&IDX[S.c]!=null)cena(S.c);
   else if(t==="era"&&S.era&&ERA[S.era])era(S.era);
   else if(t==="linha")linha();
@@ -258,7 +259,7 @@ function inicio(){
     <div class="prog">${n} de ${CENAS.length} cenas vistas</div>
     <div class="botoes">
       <button class="btn ouro" id="bCont">${n?"Continuar":"Começar"}: ${esc(curto(CENAS[IDX[cont]]))}</button>
-      <button class="btn ouro" id="bViagem">Viagem pelo mapa</button>
+      <button class="btn ouro" id="bViagem">${T.cro&&window.percurso?"Do céu ao DNA":"Viagem pelo mapa"}</button>
       <button class="btn" id="bLinha">Linha do tempo</button>
       <button class="btn" id="bSobre">${esc(T.bSobre)}</button>
     </div>
@@ -270,7 +271,7 @@ function inicio(){
   if($("vv"))$("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"portal"}));
   $("bCont").onclick=()=>ir({tela:"cena",c:cont});
   $("bLinha").onclick=()=>ir({tela:"linha"});
-  $("bViagem").onclick=()=>ir({tela:"viagem",c:cont});
+  $("bViagem").onclick=()=>ir({tela:T.cro&&window.percurso?"percurso":"viagem",c:cont});
   $("bSobre").onclick=()=>ir({tela:"sobre"});
   document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>ir({tela:"era",era:b.dataset.e}));
 }
@@ -307,7 +308,6 @@ function ouvir(c,btn){
 /* aprofundar: o texto a mais (APROF), o argumento, o debate e as leituras ficam fechados até a pessoa pedir */
 function fundoHTML(c,pr){
   const ap=(window.APROF||{})[c.id];
-  if(T.cro)return "";
   let h="";
   if(ap)h+=ap.map(([t,ps])=>`<div class="painel"><div class="rotulo">${esc(t)}</div>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("");
   if(pr&&pr.arg)h+=`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`;
@@ -334,7 +334,7 @@ function cena(id){
   <div class="painel"><div class="rotulo">${T.cro?"O texto antigo":"O mundo ao redor"}</div><p>${esc(c.mundo)}</p>
     ${T.cro?`<blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote>`:""}
     <div class="mini" id="mini"></div>
-    <div class="botoes"><button class="btn" id="bVg">Ver na viagem pelo mapa</button></div></div>
+    <div class="botoes"><button class="btn" id="bVg">${T.cro&&window.percurso?"Ver no percurso do céu ao DNA":"Ver na viagem pelo mapa"}</button></div></div>
   <div class="painel"><div class="rotulo">${T.cro?"A leitura de Sitchin":"A ideia"}</div>${c.ideia.map(p=>`<p>${esc(p)}</p>`).join("")}
     ${T.cro?"":`<blockquote class="trecho">${esc(c.trecho.t)}<cite>${esc(c.trecho.ref)}</cite></blockquote>`}
     ${c.olhar?`<h3>Outro olhar</h3><p>${esc(c.olhar)}</p>`:""}
@@ -358,7 +358,7 @@ function cena(id){
   $("vv").onclick=()=>VOLTAR.volta(()=>ir({tela:"era",era:c.era}));
   PALCO.monta($("palco"),id);legendas(c);
   if(window.miniMapa)miniMapa($("mini"),id,CENAS);
-  $("bVg").onclick=()=>ir({tela:"viagem",c:id});
+  $("bVg").onclick=()=>ir({tela:T.cro&&window.percurso?"percurso":"viagem",c:id});
   $("bRep").onclick=()=>{PALCO.monta($("palco"),id);legendas(c);};
   $("bOuvir").onclick=function(){ouvir(c,this);};
   const mostraResp=k=>{document.querySelectorAll("#ops .op").forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===c.pensar.c)b.classList.add("certa");else if(kk===k)b.classList.add("errada");});
