@@ -650,6 +650,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .wart .pl2{transform:translateX(calc(-50% + var(--px,0px) * -.09))}
 .wart .pl3{transform:translateX(calc(-50% + var(--px,0px) * -.2))}
 .world.art .wb{z-index:90!important}
+.world.art .swap{z-index:96}
 .world.art .wsky .wcl{opacity:.55}
 .world.art .mound{display:none}
 .wb .pimg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 8px rgba(43,42,39,.28));transition:transform .25s}
@@ -662,9 +663,9 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 @keyframes signb{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .world.art .wb:not(#bPlay){width:clamp(62px,calc(var(--u,1%) * 15),96px)!important}
 /* fachada ilustrada do Prédio */
-.fac2{position:relative;width:min(100%,600px);margin:14px auto 0;line-height:0}
+.fac2{position:relative;width:min(100%,600px);margin:14px auto 0;line-height:0;container-type:inline-size}
 .fac2 .fimg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
-.fplq{position:absolute;left:38.4%;top:16.6%;width:23.6%;height:7%;display:grid;place-items:center;color:#4a3410;font:400 clamp(9px,2.6vw,17px)/1 "Limelight","Baloo 2",serif;letter-spacing:.03em;text-align:center}
+.fplq{position:absolute;left:38.4%;top:16.6%;width:23.6%;height:7%;display:grid;place-items:center;color:#4a3410;font:400 2.25cqw/1 "Limelight","Baloo 2",serif;letter-spacing:.02em;text-align:center;white-space:nowrap}
 .pw2{position:absolute;width:20.6%;height:16.4%;display:block}
 .pw2 .g2{position:absolute;left:7%;right:7%;top:10%;bottom:10%;overflow:hidden;background:color-mix(in srgb,var(--wall) 55%,transparent);transition:transform .38s ease-in,filter .38s}
 .pw2 .g2 .board{left:6%;top:12%;width:34%;height:46%;font-size:clamp(14px,4vw,26px)}
@@ -2406,6 +2407,7 @@ try{if(!(history.state&&history.state.lic==='g')){history.replaceState({lic:'bas
 addEventListener('popstate',e=>{if(e.state&&e.state.lic==='g')return;
  if(backStep()){try{history.pushState({lic:'g'},'')}catch(err){}}else{try{history.back()}catch(err){}}});
 
+const FEMW=new Set(['maçãs','estrelas','joaninhas','tartarugas','flores','conchas','borboletas','frutas','bolas','laranjas','bananas','uvas','pipas','abelhas','galinhas','ovelhas','vacas']);const qts=w=>FEMW.has(w)?'quantas':'quantos';const Qts=w=>FEMW.has(w)?'Quantas':'Quantos';
 /* ---------- currículo ampliado: níveis, novas brincadeiras, revisão ---------- */
 /* nível pelo bimestre: 1 (semanas 1-10), 2 (11-20), 3 (21-30), 4 (31-40) */
 function NIV(P){return Math.min(4,1+Math.floor(P.w/10))}
@@ -2477,7 +2479,7 @@ function mExtenso(P){const mx=NIV(P)>=3?20:10;const rounds=[];for(let k=0;k<nR(P
   choose(api,r.opts.map(String),r.opts.indexOf(r.n),'num');const h=api.hint;api.hint=()=>{say(NUMW2[r.n]);h()};}}}
 function mProblema(P){const mx=NIV(P)>=3?15:(NIV(P)>=2?10:6);const rounds=[];
  for(let k=0;k<nR(P,2);k++){const it=pick(ITENS),nm=pick(AMIGOS);const sub=P.w>=16&&R()<.5;let a,b,res;if(sub){a=ri(3,mx);b=ri(1,a-1);res=a-b}else{a=ri(1,mx-1);b=ri(1,Math.max(1,mx-a));res=a+b}
-  const tx=sub?nm+' tinha '+a+' '+it[1]+' e deu '+b+' para um amigo. Com quantos '+nm+' ficou?':nm+' tinha '+a+' '+it[1]+' e ganhou mais '+b+'. Com quantos ficou?';
+  const tx=sub?nm+' tinha '+a+' '+it[1]+' e deu '+b+' para um amigo. Com '+qts(it[1])+' '+it[1]+' ficou?':nm+' tinha '+a+' '+it[1]+' e ganhou mais '+b+'. Com '+qts(it[1])+' ficou?';
   const set=new Set([res]);while(set.size<3)set.add(Math.max(0,res+ri(-3,3)));rounds.push({a,b,res,sub,it,tx,opts:shuf([...set])})}
  return{area:'Matemática',name:'Probleminhas',intro:'Escute a historinha!',rounds,render(r,api){
   api.ask(r.tx,r.tx);const sh=el('div','show');for(let i=0;i<r.a;i++){const s=el('span','e',r.it[0]);if(r.sub&&i>=r.a-r.b)s.style.opacity='.25';sh.appendChild(s)}if(!r.sub){sh.appendChild(el('b','','&nbsp;+&nbsp;'));for(let i=0;i<r.b;i++)sh.appendChild(el('span','e',r.it[0]))}sh.style.fontSize=(r.a+r.b>12?'26px':'34px');api.stage.appendChild(sh);
@@ -2504,7 +2506,7 @@ const GRF=[['🍎','maçãs'],['🍌','bananas'],['🍇','uvas'],['🐶','cachor
 function mGrafico(P){const rounds=[];for(let k=0;k<nR(P,2);k++){const it=sample(GRF,3);let ns;do{ns=it.map(()=>ri(1,NIV(P)>=4?8:6))}while(new Set(ns).size<3);const t=pick(['mais','menos','quantos']);const j=ri(0,2);rounds.push({it,ns,t,j})}
  return{area:'Matemática',name:'Gráfico',intro:'Vamos ler um gráfico!',rounds,render(r,api){
   const g=el('div','chart');r.it.forEach((x,i)=>{const c=el('div','col');c.appendChild(el('b','',x[0]));for(let k=0;k<r.ns[i];k++)c.appendChild(el('span','e',x[0]));g.appendChild(c)});api.stage.appendChild(g);
-  if(r.t==='quantos'){const n=r.ns[r.j];const set=new Set([n]);while(set.size<3)set.add(Math.max(1,n+ri(-2,2)));const opts=shuf([...set]);api.ask('Quantos '+r.it[r.j][1]+'?','No gráfico, quantos '+r.it[r.j][1]+' tem?');choose(api,opts.map(String),opts.indexOf(n),'num')}
+  if(r.t==='quantos'){const n=r.ns[r.j];const set=new Set([n]);while(set.size<3)set.add(Math.max(1,n+ri(-2,2)));const opts=shuf([...set]);api.ask(Qts(r.it[r.j][1])+' '+r.it[r.j][1]+'?','No gráfico, '+qts(r.it[r.j][1])+' '+r.it[r.j][1]+' tem?');choose(api,opts.map(String),opts.indexOf(n),'num')}
   else{const v=r.t==='mais'?Math.max(...r.ns):Math.min(...r.ns);api.ask('O que tem '+r.t.toUpperCase()+'?','Olhe o gráfico. O que tem '+r.t+'?');choose(api,r.it.map(x=>E(x[0])),r.ns.indexOf(v))}}}}
 function mPular(P){const rounds=[];for(let k=0;k<nR(P);k++){const st=pick(NIV(P)>=4?[2,5,10]:[2,10]);const s0=st===2?ri(0,5)*2:st*ri(0,3);const seq=[0,1,2,3].map(i=>s0+i*st);const a=s0+4*st;const set=new Set([a]);while(set.size<3)set.add(a+pick([-st,st,1,-1,2*st]));rounds.push({seq,a,st,opts:shuf([...set])})}
  return{area:'Matemática',name:'Contar pulando',intro:'Vamos contar pulando números!',rounds,render(r,api){
