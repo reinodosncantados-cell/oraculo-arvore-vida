@@ -121,6 +121,24 @@
   .contagem{fill:#1a1230;font-size:10px;text-anchor:middle;font-family:'Cinzel',serif}
   .bolha{fill:#f0d58a}
   .pratica{border-color:rgba(185,164,240,.45)}
+
+  /* o livro */
+  .busca{width:100%;margin-top:12px;font:inherit;font-size:16px;color:var(--perg);background:rgba(8,6,22,.6);border:1px solid rgba(217,180,90,.35);border-radius:8px;padding:10px}
+  .lv-res{margin-top:8px}.lv-res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(217,180,90,.15);color:var(--perg);font:inherit;font-size:16px;padding:9px 2px;cursor:pointer}
+  .lv-res small{display:block;color:var(--perg-f);font-size:13px}
+  .lv-cap{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(217,180,90,.15);color:var(--perg);font:inherit;padding:11px 2px;cursor:pointer}
+  .lv-cap .n{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(217,180,90,.5);color:var(--ouro);font-size:13px}
+  .lv-cap.lido .n{background:rgba(111,174,111,.22);border-color:#6fae6f;color:#bfe3bf}
+  .lv-cap b{display:block;font-weight:500;font-size:17px;color:var(--ouro-claro)}.lv-cap small{color:var(--perg-f);font-size:14px}
+  .lv-hist{background:var(--painel);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:16px 18px;margin:14px auto;max-width:640px}
+  .lv-hist h3{font-weight:400;font-size:21px;color:var(--ouro-claro);margin-bottom:8px}
+  .lv-hist p{font-size:17px;line-height:1.62;margin-bottom:10px}
+  .lv-mais{border-top:1px solid rgba(217,180,90,.2);margin-top:6px;padding-top:10px}
+  .lv-quem{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lv-quem span{font-size:13.5px;border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:5px 10px;color:var(--perg);cursor:help}
+  .lv-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .lv-acoes button,.lv-link{font:inherit;font-size:14px;background:none;border:1px solid rgba(217,180,90,.45);border-radius:999px;color:var(--ouro-claro);padding:6px 12px;cursor:pointer}
+  .lv-ref{font-size:13px;color:var(--ouro);opacity:.85;margin-bottom:4px;letter-spacing:.04em}
+  .quizlink{text-align:center}.quizlink a{color:var(--perg-f);font-size:14px}
   /* estudo: curso, fontes e conversa (motor compartilhado) */
   :root{--pergaminho:var(--perg);--pergaminho-fosco:var(--perg-f);--ouro-fosco:#a8873c}
   #t-estudo .topbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
@@ -150,30 +168,36 @@
   <div class="topbar"><a href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a><span></span></div>
   <div class="crista">⚚</div>
   <h1>Mitos e Linhas</h1>
-  <div class="sub">as mesmas forças em muitos panteões</div>
+  <div class="sub">os deuses e heróis do livro de Bulfinch, e as mesmas forças em muitos panteões</div>
 
   <section id="t-inicio">
     <div class="painel">
-      <p>Os povos deram nomes diferentes às mesmas forças. O guerreiro grego se chama Ares, o iorubá se chama Ogum. Aqui você encontra essas forças em sete mitologias e vê onde elas reaparecem nos orixás, no tarô e na Árvore da Vida. No estudo, o curso e as fontes trazem também os mitos da Babilônia, da Suméria, do Japão, dos maias e dos hebreus, cada um com a obra e a passagem.</p>
-      <p>Cada força que você visita ou escolhe acende uma roda. Tudo fica guardado só neste aparelho.</p>
-      <div class="barra"><i id="progBarra" style="width:0"></i></div><div class="prog" id="progTxt"></div>
+      <div class="rotulo">O livro de ouro da mitologia</div>
+      <p>Este app percorre o livro de Thomas Bulfinch, capítulo por capítulo: os deuses e o mundo, os amores e as metamorfoses, os heróis, Troia, Eneias e os mitos de outros povos. Cada história vem em resumo, com a opção de aprofundar.</p>
+      <div class="barra"><i id="livBarra" style="width:0"></i></div><div class="prog" id="livTxt"></div>
+      <div class="botoes"><button class="btn ouro" id="livCont">Começar a ler</button></div>
+      <input id="livBusca" class="busca" type="search" placeholder="buscar uma história, um deus, um herói..." aria-label="Buscar no livro">
+      <div id="livRes"></div>
     </div>
-    <div class="painel">
-      <button class="porta" id="abreEspelho"><b>Espelho dos arquétipos</b><small>Escolha uma força e vire as cartas: quem a encarna em cada mitologia e em que orixá, arcano e sephira ela reaparece.</small></button>
-      <button class="porta" id="abreJornada"><b>Jornada do herói</b><small>Sete etapas, cada uma com um mito de um povo diferente, uma escolha sua e uma prática de uma linha espiritual.</small></button>
-      <div class="botoes"><button class="btn" id="abreJogo">Jogo do espelho</button><button class="btn" id="abrePanteoes">Os panteões</button></div>
-    </div>
-    <div class="painel"><div class="rotulo">Estudar os mitos</div>
-      <button class="porta" id="abreCurso"><b>Curso em módulos</b><small>Oito módulos, do que é um mito às três funções de Dumézil: criação, dilúvio, descida aos mortos, trapaceiro, árvore do mundo e fim do mundo, com exercícios.</small></button>
-      <button class="porta" id="abreFontes"><b>As mitologias lado a lado</b><small>O mesmo tema em grego, nórdico, egípcio, babilônico, hindu, japonês, maia, iorubá e celta, cada um com a obra e a passagem.</small></button>
-      <button class="porta" id="abreTutor"><b>Conversa com o tutor</b><small>Pergunte sobre um mito, um deus ou um orixá, ou traga algo que você está vivendo e veja que mito conversa com isso.</small></button>
+    <div class="painel" id="livPartes"></div>
+    <div class="painel"><div class="rotulo">Outras formas de estudar</div>
+      <button class="porta" id="abreEspelho"><b>Espelho dos arquétipos</b><small>A mesma força em sete mitologias e onde ela reaparece nos orixás, no tarô e na Árvore da Vida.</small></button>
+      <button class="porta" id="abreJornada"><b>Jornada do herói</b><small>Sete etapas, cada uma com um mito de um povo diferente e uma escolha sua.</small></button>
+      <button class="porta" id="abreFontes"><b>As mitologias lado a lado</b><small>Criação, dilúvio, descida aos mortos, trapaceiro, árvore do mundo e fim do mundo em vários povos, com a obra e a passagem.</small></button>
+      <button class="porta" id="abreCurso"><b>Curso em módulos</b><small>Oito módulos sobre o que é um mito e como os mitos se comparam.</small></button>
+      <button class="porta" id="abreTutor"><b>Conversa com o tutor</b><small>Pergunte sobre uma história do livro, um deus ou um herói.</small></button>
+      <div class="botoes"><button class="btn" id="abrePanteoes">Os panteões</button></div>
+      <p class="nota">Espelho, jornada e panteões: <span id="progTxt"></span> <span class="barra" style="display:none"><i id="progBarra"></i></span></p>
+      <p class="nota quizlink"><a href="#" id="abreJogo">fazer um quiz (opcional)</a></p>
     </div>
     <div class="painel"><div class="rotulo">Como ler as ligações</div>
       <p><span class="tipo hist">Fonte histórica</span> a ligação foi feita por um autor antigo ou por uma tradição escrita, e a obra e a passagem vêm indicadas.</p>
       <p><span class="tipo terreiro">Tradição de terreiro</span> correspondência viva nos terreiros, que muda conforme a região e a casa.</p>
       <p><span class="tipo la">Leitura comparada do app</span> semelhança de arquétipo proposta pelo app, sem fonte que a afirme.</p>
-      <p class="nota">Os trechos citados foram conferidos e trazem a obra e a passagem. Quando a fonte é estrangeira, a tradução para o português é do app. Resumos dos deuses e das etapas são do app.</p></div>
+      <p class="nota">Os resumos do livro são escritos pelo app, em paráfrase, seguindo a ordem de Bulfinch. Para as palavras do autor e os poemas que ele cita, leia o capítulo indicado: BULFINCH, Thomas. O livro de ouro da mitologia: histórias de deuses e heróis. Trad. David Jardim. Rio de Janeiro: Ediouro, 2006 (The age of fable, 1855).</p></div>
   </section>
+  <section id="t-parte" class="oculto"></section>
+  <section id="t-cap" class="oculto"></section>
   <section id="t-espelho" class="oculto">
     <button class="voltar" id="eVolta">← início</button>
     <div class="painel"><div class="rotulo">Espelho dos arquétipos</div><p id="rodaTxt"></p>
@@ -190,9 +214,10 @@
 
   <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
 </div>
-<script src="estudo/mitos-dados.js?v=2"></script>
+<script src="estudo/mitos-dados.js?v=3"></script>
+<script src="estudo/mitos-livro.js?v=1"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script>
 <script>
-const VERSAO='2026.12.16-b';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.16-c';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -413,8 +438,8 @@ function contagem(){const c={};AIDS.forEach(a=>c[a]=0);for(const e of ETAPAS){co
 function acesos(){const c=contagem(),s=new Set();AIDS.forEach(a=>{if(P.vis[a]||c[a])s.add(a);});return s;}
 const etapasFeitas=()=>ETAPAS.filter(e=>P.jor[e.id]&&P.jor[e.id].op!=null).length;
 /* ───────── Telas ───────── */
-const NAV={tela:'inicio',a:null,e:null,m:null};
-const TELAS=['inicio','espelho','arq','jornada','etapa','retorno','jogo','panteoes','estudo'];
+const NAV={tela:'inicio',a:null,e:null,m:null,p:null,c:null};
+const TELAS=['inicio','espelho','arq','jornada','etapa','retorno','jogo','panteoes','estudo','parte','cap'];
 function mostra(t){NAV.tela=t;TELAS.forEach(x=>$('t-'+x).classList.toggle('oculto',x!==t));scrollTo(0,0);}
 function trecho(x,cls){return `<blockquote class="trecho ${cls||''}">“${esc(x.txt)}”<cite>${esc(x.ref)}</cite></blockquote>`;}
 function imagem(id){return `<img class="retrato" src="mito-art/${id}.jpg" alt="" onerror="this.remove()">`;}
@@ -426,7 +451,65 @@ function inicio(){
   $('progTxt').textContent=`${n} de ${AIDS.length} forças acesas · ${f} de ${ETAPAS.length} etapas da jornada`;
   $('progBarra').style.width=Math.round(100*(n+f)/(AIDS.length+ETAPAS.length))+'%';
   $('abreJornada').querySelector('b').textContent=f===ETAPAS.length?'Jornada do herói ✓':f?`Jornada do herói · etapa ${f+1} de ${ETAPAS.length}`:'Jornada do herói';
+  livroInicio();
   mostra('inicio');
+}
+/* ───────── O livro (Bulfinch) ───────── */
+const LV_K='mitos_livro_v1';
+function lvCarrega(){try{return JSON.parse(localStorage.getItem(LV_K))||{lidos:{},ult:null};}catch(e){return{lidos:{},ult:null};}}
+function lvSalva(o){try{localStorage.setItem(LV_K,JSON.stringify(o));}catch(e){}}
+const ROM=n=>{const v=[[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[a,b]of v)while(n>=a){r+=b;n-=a;}return r;};
+function lvOrdem(){return [].concat(...LIVRO.partes.map(p=>p.caps));}
+function livroInicio(){
+  if(!window.LIVRO)return;
+  const o=lvCarrega(),tot=lvOrdem().length,n=Object.keys(o.lidos).length;
+  $('livTxt').textContent=`${n} de ${tot} capítulos lidos`;
+  $('livBarra').style.width=Math.round(100*n/tot)+'%';
+  const prox=o.ult||lvOrdem().find(c=>!o.lidos[c])||1;
+  $('livCont').textContent=o.ult?`Continuar: capítulo ${ROM(prox)}, ${LIVRO.caps[prox].t}`:'Começar a ler';
+  $('livCont').onclick=()=>capitulo(prox);
+  $('livPartes').innerHTML='<div class="rotulo">As partes do livro</div>'+LIVRO.partes.map(p=>{const f=p.caps.filter(c=>o.lidos[c]).length;
+    return `<button class="porta" data-p="${p.id}"><b>${esc(p.t)}</b><small>${esc(p.d)} · ${f} de ${p.caps.length} lidos</small></button>`;}).join('');
+  $('livPartes').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>parte(b.dataset.p));
+}
+function parte(id){
+  const p=LIVRO.partes.find(x=>x.id===id);if(!p)return inicio();
+  NAV.p=id;NAV.c=null;const o=lvCarrega();
+  $('t-parte').innerHTML=`<button class="voltar" id="ptVolta">‹ voltar</button>
+   <div class="painel"><div class="rotulo">${esc(p.t)}</div><p>${esc(p.d)}</p>
+   ${p.caps.map(c=>{const k=LIVRO.caps[c];return `<button class="lv-cap${o.lidos[c]?' lido':''}" data-c="${c}"><span class="n">${ROM(c)}</span><span><b>${esc(k.t)}</b><small>${k.hist.map(h=>esc(h.t)).join(' · ')}</small></span></button>`;}).join('')}</div>`;
+  mostra('parte');VOLTAR.marca();
+  $('ptVolta').onclick=()=>VOLTAR.volta(inicio);
+  $('t-parte').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>capitulo(+b.dataset.c));
+}
+function capitulo(n){
+  const k=LIVRO.caps[n];if(!k)return inicio();
+  const o=lvCarrega();o.ult=n;lvSalva(o);
+  NAV.c=n;NAV.p=(LIVRO.partes.find(p=>p.caps.includes(n))||{}).id||null;
+  const ord=lvOrdem(),i=ord.indexOf(n),prox=ord[i+1];
+  $('t-cap').innerHTML=`<button class="voltar" id="cpVolta">‹ voltar</button>
+   <div class="painel"><div class="lv-ref">Bulfinch, capítulo ${ROM(n)}</div><div class="rotulo">${esc(k.t)}</div></div>
+   ${k.hist.map((h,j)=>`<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${h.res.map(x=>`<p>${esc(x)}</p>`).join('')}
+     ${h.mais?`<div class="lv-mais oculto" id="m${j}">${h.mais.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
+     ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
+     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`).join('')}
+   <div class="painel centro"><div class="botoes">
+     <button class="btn${o.lidos[n]?'':' ouro'}" id="cpLido">${o.lidos[n]?'Capítulo lido ✓':'Marcar como lido'}</button>
+     ${prox?`<button class="btn" id="cpProx">Próximo: capítulo ${ROM(prox)}</button>`:''}</div>
+     <p class="nota">Resumo e aprofundamento escritos pelo app, em paráfrase. No livro: BULFINCH, O livro de ouro da mitologia, cap. ${ROM(n)}.</p></div>`;
+  mostra('cap');VOLTAR.marca();
+  $('cpVolta').onclick=()=>VOLTAR.volta(inicio);
+  $('t-cap').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=$('m'+b.dataset.m);const ab=m.classList.toggle('oculto');b.textContent=ab?'Aprofundar':'Mostrar menos';});
+  $('t-cap').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>arquetipo(b.dataset.a));
+  $('cpLido').onclick=()=>{const q=lvCarrega();if(q.lidos[n])delete q.lidos[n];else q.lidos[n]=1;lvSalva(q);const l=!!q.lidos[n];$('cpLido').textContent=l?'Capítulo lido ✓':'Marcar como lido';$('cpLido').classList.toggle('ouro',!l);};
+  if(prox)$('cpProx').onclick=()=>{const q=lvCarrega();q.lidos[n]=1;lvSalva(q);capitulo(prox);};
+}
+function livroBusca(q){
+  const r=$('livRes');q=(q||'').trim().toLowerCase();if(q.length<3){r.innerHTML='';return;}
+  const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const qq=nz(q);const out=[];
+  for(const c of lvOrdem()){const k=LIVRO.caps[c];k.hist.forEach((h,j)=>{const t=nz([h.t,...h.res,...(h.mais||[]),...(h.quem||[]).map(x=>x.join(' '))].join(' '));if(t.includes(qq))out.push({c,j,h,k});});}
+  r.innerHTML=out.length?`<div class="lv-res">${out.slice(0,12).map(x=>`<button data-c="${x.c}" data-j="${x.j}">${esc(x.h.t)}<small>capítulo ${ROM(x.c)}, ${esc(x.k.t)}</small></button>`).join('')}</div>`:'<p class="nota">Nada encontrado com essa palavra.</p>';
+  r.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{capitulo(+b.dataset.c);const a=$('h'+b.dataset.j);if(a)a.scrollIntoView({behavior:'smooth'});});
 }
 /* ───────── Roda dos arquétipos ───────── */
 function roda(svg,destaque,comContagem){
@@ -572,14 +655,17 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
    else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
     else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
   volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
-VOLTAR.liga(()=>({t:NAV.tela,a:NAV.a,e:NAV.e,es:NAV.tela==='estudo'?{tela:S.tela,modulo:S.modulo==null?null:S.modulo,fonteG:S.fonteG||null,fonteRef:S.fonteRef||null}:null}),st=>{
+VOLTAR.liga(()=>({t:NAV.tela,a:NAV.a,e:NAV.e,p:NAV.p,c:NAV.c,es:NAV.tela==='estudo'?{tela:S.tela,modulo:S.modulo==null?null:S.modulo,fonteG:S.fonteG||null,fonteRef:S.fonteRef||null}:null}),st=>{
   P=carrega();
   if(st.t==='estudo'){for(const k of ['modulo','fonteG','fonteRef'])S[k]=null;Object.assign(S,st.es||{tela:'curso'});render();return;}
+  if(st.t==='parte'&&st.p){parte(st.p);return;}
+  if(st.t==='cap'&&st.c){capitulo(st.c);return;}
   if(st.t==='espelho')espelho();else if(st.t==='arq'&&st.a)arquetipo(st.a);else if(st.t==='jornada')jornada();else if(st.t==='etapa'&&st.e)etapa(st.e);
   else if(st.t==='retorno')retorno();else if(st.t==='jogo')jogo();else if(st.t==='panteoes')panteoes(NAV.m);else inicio();});
 $('abreEspelho').onclick=()=>espelho();
 $('abreJornada').onclick=()=>jornada();
-$('abreJogo').onclick=jogo;
+$('abreJogo').onclick=e=>{e.preventDefault();jogo();};
+$('livBusca').addEventListener('input',e=>livroBusca(e.target.value));
 $('abreCurso').onclick=()=>{S.tela='curso';S.modulo=null;render();};
 $('abreFontes').onclick=()=>{S.tela='fontes';S.fonteG=null;S.fonteRef=null;render();};
 $('abreTutor').onclick=()=>{S.tela='tutor';render();};$('abrePanteoes').onclick=()=>panteoes('gr');
