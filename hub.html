@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.17-a" />
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.17-a" />
+<link rel="preload" as="image" href="hub-art/arvore14.jpg?v=v2026.12.17-b" />
+<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.17-b" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -151,7 +151,7 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 </div>
 <div class="palco cena" id="cena"><div class="carta" id="carta"><div class="rotulos" id="rotulos" aria-hidden="true"></div><div class="nomeFruto" id="nomeFruto" aria-live="polite"><div class="nt"></div><div class="nd"></div></div></div><div class="dica" id="dica"></div></div>
 <nav class="trilha oculto" id="trilha" aria-label="Frutos da árvore"></nav>
-<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="https://oraculo-arvore-vida.vercel.app/perfil.html">meu caminho</a> · <a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.17-a</span></div>
+<div class="credito">Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><span class="outras"><a href="https://oraculo-arvore-vida.vercel.app/perfil.html">meu caminho</a> · <a href="hub2d.html">versão clássica</a> · <a href="#" id="recomeca">recomeçar o caminho</a> · v2026.12.17-b</span></div>
 </div>
 
 
@@ -161,21 +161,23 @@ h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(26px,6.4vw,40px);l
 
 <script>
 const FRUTOS=[
-  {nome:"Plante sua Dor",curto:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",href:"https://oraculo-arvore-vida.vercel.app/jardim.html"},
-  {nome:"Ervas e Cristais",curto:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",href:"https://oraculo-arvore-vida.vercel.app/ervas.html"},
-  {nome:"Tapeçaria Divina",curto:"Tapeçaria",sig:"✦",desc:"As tradições entrelaçadas",href:"https://oraculo-arvore-vida.vercel.app/tapecaria.html"},
-  {nome:"Animais do Poder",curto:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",href:"https://oraculo-arvore-vida.vercel.app/animais.html"},
-  {nome:"Baralho Vivo",curto:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
-  {nome:"Diário de Sonhos e Sinais",curto:"Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
-  {nome:"Mensagem do Dia",curto:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
-  {nome:"Caminho Espiritual",curto:"Caminho",sig:"⟡",desc:"Trilhas guiadas pelos apps",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"}
+  {nome:"Plante sua Dor",curto:"Plante sua Dor",sig:"❀",sef:"Malkuth",desc:"Deixe a dor florescer",href:"https://oraculo-arvore-vida.vercel.app/jardim.html"},
+  {nome:"Diário de Sonhos e Sinais",curto:"Sonhos e Sinais",sig:"☾",sef:"Yesod",desc:"O registro dos seus sonhos e sinais",href:"https://oraculo-arvore-vida.vercel.app/sonhos.html"},
+  {nome:"Mensagem do Dia",curto:"Mensagem do Dia",sig:"✧",sef:"Hod",desc:"Um arcano para hoje",href:"https://oraculo-arvore-vida.vercel.app/mensagem.html"},
+  {nome:"Ervas e Cristais",curto:"Ervas e Cristais",sig:"❧",sef:"Netzach",desc:"Plantas, pedras e seus usos",href:"https://oraculo-arvore-vida.vercel.app/ervas.html"},
+  {nome:"Caminho Espiritual",curto:"Caminho",sig:"⟡",sef:"Tiphareth",desc:"Trilhas guiadas pelos apps",href:"https://oraculo-arvore-vida.vercel.app/caminho.html"},
+  {nome:"Animais do Poder",curto:"Animais do Poder",sig:"✵",sef:"Geburah",desc:"Os animais que guiam e protegem",href:"https://oraculo-arvore-vida.vercel.app/animais.html"},
+  {nome:"Constelação Familiar",curto:"Constelação",sig:"✶",sef:"Chesed",desc:"O campo sistêmico da família",href:"https://oraculo-arvore-vida.vercel.app/constelacao.html"},
+  {nome:"Tapeçaria Divina",curto:"Tapeçaria",sig:"✦",sef:"Binah",desc:"As tradições entrelaçadas",href:"https://oraculo-arvore-vida.vercel.app/tapecaria.html"},
+  {nome:"Baralho Vivo",curto:"Baralho Vivo",sig:"❖",sef:"Chokmah",desc:"Tarô e baralho cigano",href:"https://oraculo-arvore-vida.vercel.app/cartas.html"},
+  {nome:"Oráculo da Árvore",curto:"Oráculo",sig:"☉",sef:"Kether",desc:"Tarô e Cabala, porta a porta",href:"https://oraculo-arvore-vida.vercel.app/"}
 ];
-// frutos pintados na arte (px da imagem 1080x1920), na ordem do percurso: da semente na terra à copa
-const POS=[[540,1610],[811,1104],[647,892],[311,775],[362,646],[470,693],[609,705],[719,647]];
+// frutos pintados na arte (px da imagem 1080x1920), um em cada sefirá, na ordem do percurso: de Malkuth, na terra, a Kether, no alto
+const POS=[[540,1610],[540,1050],[235,915],[844,916],[540,812],[311,775],[770,777],[362,646],[719,647],[540,505]];
 const IW=1080,IH=1920,RF=44; // raio do fruto na arte
 const $=id=>document.getElementById(id);
 const cena=$('cena'),rotulos=$('rotulos'),topo=$('topo'),dica=$('dica'),trilha=$('trilha'),veu=$('veu');
-const VERSAO='v2026.12.17-a';
+const VERSAO='v2026.12.17-b';
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VKEY='arvore_visitados_v2'; // v2: só conta aberturas a partir da marca violeta
 const getVis=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return[]}};
@@ -193,12 +195,12 @@ precision highp float;
 precision mediump float;
 #endif
 uniform sampler2D uArte,uRel;uniform vec2 uRes;uniform vec2 uTilt;uniform vec4 uLuz[16];
-uniform vec4 uFr[8];uniform float uAp[8];uniform float uVis[8];uniform float uRf,uT;
+uniform vec4 uFr[10];uniform float uAp[10];uniform float uVis[10];uniform float uRf,uT;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
   vec2 pp=p;
-  for(int i=0;i<8;i++){ // balanço: o fruto gira um pouco em torno do cabinho, só dentro do seu círculo
+  for(int i=0;i<10;i++){ // balanço: o fruto gira um pouco em torno do cabinho, só dentro do seu círculo
     vec4 f=uFr[i];if(abs(f.w)<.0004)continue;
     float dist=length(p-f.xy);float w=1.-smoothstep(uRf*.95,uRf*1.7,dist);if(w<=0.)continue;
     vec2 an=f.xy-vec2(0.,uRf*1.15);float a=-f.w*w;float ca=cos(a),sa=sin(a);vec2 d=pp-an;
@@ -225,7 +227,7 @@ void main(){
   float banda=exp(-pow(uv.x*.8+uv.y*.6-(.7+uTilt.x*3.2+uTilt.y*2.4),2.)*22.);
   c+=warm*banda*.16*smoothstep(.35,.8,lu)*(1.-ceu*.6)*min(1.,length(uTilt)*9.);
   c=c*(1.+acc*1.15*warm)+accS*.6*warm+halo*(.04+.05*ceu)*warm;
-  for(int i=0;i<8;i++){
+  for(int i=0;i<10;i++){
     vec4 f=uFr[i];float ap=uAp[i];
     vec2 d=p-f.xy;float r2=dot(d,d)/(uRf*uRf);float rr=sqrt(r2);
     if(ap>.002)c*=1.-.62*ap*exp(-pow(max(rr-.55,0.)*2.2,2.)); // apaga os outros frutos quando um está em foco
@@ -277,7 +279,7 @@ const brilho=FRUTOS.map((f,i)=>({g:0,alvo:vis.includes(f.href)?.22:0,t:0}));
 function acorda(i,forca=1){const b=brilho[i];b.alvo=Math.max(b.alvo,forca);b.t=performance.now();}
 const sel={i:-1,ate:0};const balanco=FRUTOS.map(()=>({t0:-1e9}));
 function mostraNome(i){if(!nome)return;if(i<0){nome.classList.remove('on');return;}
-  const f=FRUTOS[i];if(nome.dataset.i!=String(i)){nome.dataset.i=i;nomeT.textContent=f.sig+'  '+f.nome;nomeD.textContent=f.desc||'';}nome.classList.add('on');}
+  const f=FRUTOS[i];if(nome.dataset.i!=String(i)){nome.dataset.i=i;nomeT.textContent=f.sig+'  '+f.nome;nomeD.textContent=(f.sef?f.sef+' · ':'')+(f.desc||'');}nome.classList.add('on');}
 function seleciona(i,dura){const now=performance.now();if(i!==sel.i&&i>=0){balanco[i].t0=now;if(baixo&&navigator.vibrate)try{navigator.vibrate(8);}catch(e){}}
   if(i>=0){sel.i=i;sel.ate=now+(dura||1400);}}
 function frutoPerto(u,v,f){let m=-1,md=RF*(f||1.5);for(let i=0;i<POS.length;i++){const d=Math.hypot(POS[i][0]-u,POS[i][1]-v);if(d<md){md=d;m=i;}}return m;}
@@ -336,7 +338,7 @@ cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',s
 cena.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!baixo)cursor.alvo=0;});
 
 // ---------- laço ----------
-const luz=new Float32Array(64),fr=new Float32Array(32),apaga=new Float32Array(8),visto=new Float32Array(8);
+const luz=new Float32Array(64),fr=new Float32Array(40),apaga=new Float32Array(10),visto=new Float32Array(10);
 let tAnt=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-tAnt)/1000);tAnt=now;medidas();

@@ -8,32 +8,38 @@ var BASE="https://oraculo-arvore-vida.vercel.app/";
 var HOST_APP="oraculo-arvore-vida.vercel.app";
 var KEY="arvore_perfil_v1";
 
-/* Os frutos deste endereço, na ordem do hub (i = posição do fruto na pintura). */
+var ATLAS="https://atlasdosmundos.vercel.app/";
+/* Frutos da pintura, um em cada sefirá, na ordem do percurso: de Malkuth a Kether.
+   Constelação e Oráculo também moram no Atlas: quem chega de lá volta para lá. */
 var APPS=[
- {id:"jardim",i:0,f:"jardim.html",nome:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",
+ {id:"jardim",i:0,sef:"Malkuth",f:"jardim.html",nome:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",
   sobre:"Jardim de 24 plantas: a pessoa escolhe a dor e a planta; tem o conto O jardim da Mestra Nada, ligado ao sexto raio."},
- {id:"ervas",i:1,f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
-  sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas."},
- {id:"tapecaria",i:2,f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
-  sobre:"Uma só pergunta atravessa seis linhas do sagrado (Kardecismo, Umbanda, Xamanismo, Crística, Kabbalah e Contato estelar) até a travessia cumprida."},
- {id:"animais",i:3,f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
-  sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um e uma prática em que um animal se apresenta."},
- {id:"cartas",i:4,f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
-  sobre:"Tarô com 78 cartas ilustradas e baralho cigano completo de 36 cartas, com tiragens e diário de leituras."},
- {id:"sonhos",i:5,f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
+ {id:"sonhos",i:1,sef:"Yesod",f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
   sobre:"Diário para registrar, buscar e filtrar sonhos e sinais."},
- {id:"mensagem",i:6,f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
+ {id:"mensagem",i:2,sef:"Hod",f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
   sobre:"Um arcano por dia, o mesmo para todos no mesmo dia, com mensagem, caminho na Árvore e prática; em 22 dias passa pelos 22 caminhos."},
- {id:"caminho",i:7,f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
-  sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."}
+ {id:"ervas",i:3,sef:"Netzach",f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
+  sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas."},
+ {id:"caminho",i:4,sef:"Tiphareth",f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
+  sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
+ {id:"animais",i:5,sef:"Geburah",f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
+  sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um e uma prática em que um animal se apresenta."},
+ {id:"constelacao",i:6,sef:"Chesed",f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",desc:"O campo sistêmico da família",
+  sobre:"Constelação guiada: a pessoa conta a questão, monta a imagem do campo e o facilitador lê o que a imagem mostra; a Mesa do Constelador fica dentro dela. Pede o código de acesso.",
+  ir:["/mesa.html","◈ Mesa do Constelador"],atlas:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"tapecaria",i:7,sef:"Binah",f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
+  sobre:"Uma só pergunta atravessa seis linhas do sagrado (Kardecismo, Umbanda, Xamanismo, Crística, Kabbalah e Contato estelar) até a travessia cumprida."},
+ {id:"cartas",i:8,sef:"Chokmah",f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
+  sobre:"Tarô com 78 cartas ilustradas e baralho cigano completo de 36 cartas, com tiragens e diário de leituras."},
+ {id:"oraculo",i:9,sef:"Kether",f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
+  sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso.",
+  atlas:[ATLAS+"tradicoes.html","← Tradições"]}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
 ];
 /* Apps que saíram da árvore e são mundos do Atlas: barra própria, sem o fio. */
-var ATLAS="https://atlasdosmundos.vercel.app/";
 var MUNDOS=[
- {id:"constelacao",f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",volta:[ATLAS,"← Atlas dos Mundos"],ir:["/mesa.html","◈ Mesa do Constelador"]},
  {id:"mesa",f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",volta:["/constelacao.html","← Constelação Familiar"]},
  {id:"circulo",f:"ayahuasca.html",nome:"Círculo da Floresta",sig:"🜂",volta:[ATLAS,"← Atlas dos Mundos"]}
 ];
@@ -60,11 +66,9 @@ var TRAD=[
   sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"budismo",f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
   sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
- {id:"oraculo",f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
-  sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso.",volta:[ATLAS+"tradicoes.html","← Tradições"]}
 ];
 var TODOS=APPS.concat(TRAD);
-var POS=[[540,1610],[811,1104],[647,892],[311,775],[362,646],[470,693],[609,705],[719,647]];
+var POS=[[540,1610],[540,1050],[235,915],[844,916],[540,812],[311,775],[770,777],[362,646],[719,647],[540,505]];
 
 /* Temas da semana. Cada estação aponta para uma tela de um app; a pergunta vai para as anotações.
    O texto é convite do app, não doutrina: o conteúdo e as fontes estão dentro de cada app. */
@@ -237,12 +241,23 @@ function botao(){
  document.addEventListener("focusout",function(){foco=false;setTimeout(upd,200);});
 }
 
+/* Constelação e Oráculo são frutos da árvore e também moram no Atlas: a barra volta para onde a pessoa estava.
+   Vale a última entrada: vindo do Atlas, volta ao Atlas; vindo da árvore ou de Meu caminho, volta à árvore. */
+function viaAtlas(id){var k="arv-via-"+id,r="",v=null;
+ try{r=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}
+ if(/^atlas-?dos-?mundos\.vercel\.app$/.test(r))v="atlas";
+ else if(r&&r!==location.hostname)v="arvore";
+ else if(r===location.hostname){try{var rp=new URL(document.referrer).pathname;if(/(^\/$|hub|perfil|caminho)/.test(rp)&&rp!==location.pathname)v="arvore";}catch(e){}}
+ try{if(v)sessionStorage.setItem(k,v);else v=sessionStorage.getItem(k);}catch(e){}
+ return v==="atlas";}
+
 /* ---------- o mesmo cabeçalho em todos os frutos ----------
    Barra igual no topo (volta à árvore e o nome do app), título no mesmo tamanho e fonte,
    "voltar" igual e o texto corrido em 18px. */
 function padrao(id,mundo){
  var ap=mundo||null;if(!ap)for(var i=0;i<TODOS.length;i++)if(TODOS[i].id===id)ap=TODOS[i];if(!ap||!document.body)return;
  if(!mundo&&ap.volta)mundo=ap;
+ if(!mundo&&ap.atlas&&viaAtlas(ap.id))mundo={volta:ap.atlas,ir:ap.ir};
  if(!document.querySelector('link[href*="cinzel"],link[href*="Cinzel"]')){var lf=document.createElement("link");lf.rel="stylesheet";lf.href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css";document.head.appendChild(lf);}
  var st=document.createElement("style");st.id="arv-padrao";st.textContent=
  ".arv-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 24px 2px;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);"+
@@ -258,7 +273,7 @@ function padrao(id,mundo){
  var a=document.createElement("a");a.href=(location.host===HOST_APP?"/":BASE)+"hub.html";a.textContent="← Árvore da Vida";
  if(mundo){a.href=mundo.volta[0];a.textContent=mundo.volta[1];}
  var nm=document.createElement("span");nm.textContent=ap.sig+" "+ap.nome;
- if(mundo&&mundo.ir){nm=document.createElement("a");nm.href=mundo.ir[0];nm.textContent=mundo.ir[1];}
+ var ir=(mundo&&mundo.ir)||ap.ir;if(ir){nm=document.createElement("a");nm.href=ir[0];nm.textContent=ir[1];}
  nav.appendChild(a);nav.appendChild(nm);
  document.body.insertBefore(nav,document.body.firstChild);
  function ajusta(raiz){
@@ -288,6 +303,7 @@ var mundo=null;(function(){var p=location.pathname.replace(/^\/+/,"");for(var k=
 /* No endereço do Atlas (mesmo site), mundos e cursos das tradições ganham a barra de volta, sem o fio. */
 var noAtlas=/^atlas-?dos-?mundos\.vercel\.app$/.test(hn);
 if(noAtlas&&(mundo||id)){var ap0=mundo;if(!ap0)for(var q=0;q<TRAD.length;q++)if(TRAD[q].id===id)ap0=TRAD[q];
+ if(!ap0)for(q=0;q<APPS.length;q++)if(APPS[q].id===id&&APPS[q].atlas)ap0={id:id,nome:APPS[q].nome,sig:APPS[q].sig,volta:APPS[q].atlas,ir:APPS[q].ir};
  if(ap0){var vai0=function(){try{padrao(ap0.id,ap0);}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vai0);else vai0();}}
 else if(!casa){}
 else if(mundo&&!id){
