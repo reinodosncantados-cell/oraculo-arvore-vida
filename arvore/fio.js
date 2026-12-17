@@ -12,42 +12,20 @@ var KEY="arvore_perfil_v1";
 var APPS=[
  {id:"jardim",i:0,f:"jardim.html",nome:"Plante sua Dor",sig:"❀",desc:"Deixe a dor florescer",
   sobre:"Jardim de 24 plantas: a pessoa escolhe a dor e a planta; tem o conto O jardim da Mestra Nada, ligado ao sexto raio."},
- {id:"oraculo",i:2,f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
-  sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso."},
  {id:"ervas",i:1,f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
   sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas."},
- {id:"tapecaria",i:3,f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
+ {id:"tapecaria",i:2,f:"tapecaria.html",nome:"Tapeçaria Divina",sig:"✦",desc:"As tradições entrelaçadas",
   sobre:"Uma só pergunta atravessa seis linhas do sagrado (Kardecismo, Umbanda, Xamanismo, Crística, Kabbalah e Contato estelar) até a travessia cumprida."},
- {id:"umbanda",i:4,f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
-  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso de pemba com mesa de riscar; curso, fontes, trilha, quiz e tutor."},
- {id:"espiritismo",i:5,f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
-  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor."},
- {id:"animais",i:6,f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
+ {id:"animais",i:3,f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
   sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um e uma prática em que um animal se apresenta."},
- {id:"cartas",i:7,f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
+ {id:"cartas",i:4,f:"cartas.html",nome:"Baralho Vivo",sig:"❖",desc:"Tarô e baralho cigano",
   sobre:"Tarô com 78 cartas ilustradas e baralho cigano completo de 36 cartas, com tiragens e diário de leituras."},
- {id:"sonhos",i:8,f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
+ {id:"sonhos",i:5,f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
   sobre:"Diário para registrar, buscar e filtrar sonhos e sinais."},
- {id:"mensagem",i:9,f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
+ {id:"mensagem",i:6,f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
   sobre:"Um arcano por dia, o mesmo para todos no mesmo dia, com mensagem, caminho na Árvore e prática; em 22 dias passa pelos 22 caminhos."},
- {id:"caminho",i:10,f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
-  sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
- {id:"xamanismo",i:11,f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
-  sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor."},
- {id:"contato",i:12,f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
-  sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor."},
- {id:"geometria",i:13,f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
-  sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor."},
- {id:"ocultismo",i:14,f:"ocultismo.html",nome:"Escolas de Mistério",sig:"☿",desc:"Hermetismo, Blavatsky, Golden Dawn e Crowley",
-  sobre:"Hermetismo, Teosofia de Blavatsky, Golden Dawn e Crowley; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor."},
- {id:"anjos",i:15,f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
-  sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor."},
- {id:"fraternidade",i:16,f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
-  sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor."},
- {id:"gita",i:17,f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
-  sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor."},
- {id:"budismo",i:18,f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
-  sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor."}
+ {id:"caminho",i:7,f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
+  sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
@@ -59,7 +37,34 @@ var MUNDOS=[
  {id:"mesa",f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",volta:["/constelacao.html","← Constelação Familiar"]},
  {id:"circulo",f:"ayahuasca.html",nome:"Círculo da Floresta",sig:"🜂",volta:[ATLAS,"← Atlas dos Mundos"]}
 ];
-var POS=[[540,1610],[811,1104],[844,916],[647,892],[423,886],[235,915],[311,775],[362,646],[470,693],[609,705],[719,647],[752,878],[540,505],[372,530],[708,530],[185,770],[885,770],[250,640],[830,640]];
+/* Cursos das tradições: saíram da árvore e moram no Atlas dos Mundos (mundo Tradições).
+   Seguem no fio (visitas, progresso, temas e guia), mas não são frutos da pintura; o topo volta ao Atlas. */
+var TRAD=[
+ {id:"umbanda",f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
+  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso de pemba com mesa de riscar; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"espiritismo",f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
+  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"xamanismo",f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
+  sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"contato",f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
+  sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"geometria",f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
+  sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"ocultismo",f:"ocultismo.html",nome:"Ocultismo",sig:"☿",desc:"Quinze autores, de Hermes a Gardner, sem mito nem medo",
+  sobre:"Os quinze autores do ocultismo, de Hermes Trismegisto a Gerald Gardner, com o que ensinaram e o que é lenda; hermetismo, Teosofia, Golden Dawn e Thelema; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"anjos",f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
+  sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"fraternidade",f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
+  sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"gita",f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
+  sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"budismo",f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
+  sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+ {id:"oraculo",f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
+  sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso.",volta:[ATLAS,"← Atlas dos Mundos"]}
+];
+var TODOS=APPS.concat(TRAD);
+var POS=[[540,1610],[811,1104],[647,892],[311,775],[362,646],[470,693],[609,705],[719,647]];
 
 /* Temas da semana. Cada estação aponta para uma tela de um app; a pergunta vai para as anotações.
    O texto é convite do app, não doutrina: o conteúdo e as fontes estão dentro de cada app. */
@@ -151,7 +156,7 @@ function avaliaMarcos(o){var v=nVisitados(o),s=seq(o),c=nConcluidos(o),now=Date.
 
 /* ---------- qual app é esta página ---------- */
 function appDaPagina(){var p=location.pathname.replace(/^\/+/,"");if(p===""||p==="index.html")return "oraculo";
- for(var i=0;i<APPS.length;i++)if(APPS[i].f===p)return APPS[i].id;return null;}
+ for(var i=0;i<TODOS.length;i++)if(TODOS[i].f===p)return TODOS[i].id;return null;}
 
 /* ---------- progresso de cada app, lido na própria página ---------- */
 function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
@@ -197,7 +202,7 @@ function irPara(tela){
  }catch(e){}
  return false;
 }
-function linkApp(id,tela){var a=null;for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)a=APPS[i];if(!a)return "#";
+function linkApp(id,tela){var a=null;for(var i=0;i<TODOS.length;i++)if(TODOS[i].id===id)a=TODOS[i];if(!a)return "#";
  return (location.host===HOST_APP?"/":BASE)+a.f+(tela?"#ir="+encodeURIComponent(tela):"");}
 
 /* ---------- versão instalável ---------- */
@@ -236,7 +241,8 @@ function botao(){
    Barra igual no topo (volta à árvore e o nome do app), título no mesmo tamanho e fonte,
    "voltar" igual e o texto corrido em 18px. */
 function padrao(id,mundo){
- var ap=mundo||null;if(!ap)for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)ap=APPS[i];if(!ap||!document.body)return;
+ var ap=mundo||null;if(!ap)for(var i=0;i<TODOS.length;i++)if(TODOS[i].id===id)ap=TODOS[i];if(!ap||!document.body)return;
+ if(!mundo&&ap.volta)mundo=ap;
  if(!document.querySelector('link[href*="cinzel"],link[href*="Cinzel"]')){var lf=document.createElement("link");lf.rel="stylesheet";lf.href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css";document.head.appendChild(lf);}
  var st=document.createElement("style");st.id="arv-padrao";st.textContent=
  ".arv-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 24px 2px;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);"+
@@ -265,7 +271,7 @@ function padrao(id,mundo){
  ajusta();var tm=null;
  try{new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){ajusta();},80);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 }
-window.ARVORE={APPS:APPS,FORA:FORA,POS:POS,TEMAS:TEMAS,MARCOS:MARCOS,KEY:KEY,BASE:BASE,
+window.ARVORE={APPS:APPS,TRAD:TRAD,TODOS:TODOS,FORA:FORA,POS:POS,TEMAS:TEMAS,MARCOS:MARCOS,KEY:KEY,BASE:BASE,
  ler:ler,grava:grava,seq:seq,totalDias:totalDias,concluido:concluido,nConcluidos:nConcluidos,nVisitados:nVisitados,
  avaliaMarcos:avaliaMarcos,temaDaSemana:temaDaSemana,vibra:vibra,progresso:progresso,semanaNum:semanaNum,diaStr:diaStr,linkApp:linkApp,registraDia:registraDia};
 

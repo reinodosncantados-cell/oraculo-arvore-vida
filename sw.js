@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="2fcc252939";
+const VERSAO="e4e246b9c0";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -13,8 +13,8 @@ const LISTA=[
 "/arvore/icone-512.png",
 "/arvore/icone-180.png",
 "/hub.html",
-"/hub-art/arvore14.jpg?v=v2026.12.16-c",
-"/hub-art/relevo.jpg?v=v2026.12.16-c",
+"/hub-art/arvore14.jpg?v=v2026.12.17-a",
+"/hub-art/relevo.jpg?v=v2026.12.17-a",
 "/hub2d.html",
 "/arvore/raizes.js",
 "/arvore/boasvindas.js",
@@ -47,8 +47,9 @@ const LISTA=[
 "/estudo/geometria-dados.js?v=3",
 "/estudo/geometria-telas.js?v=1",
 "/ocultismo.html",
-"/estudo/ocultismo-dados.js?v=1",
+"/estudo/ocultismo-dados.js?v=2",
 "/estudo/ocultismo-telas.js?v=4",
+"/estudo/ocultismo-autores.js?v=1",
 "/anjos.html",
 "/estudo/anjos-dados.js?v=3",
 "/estudo/anjos-telas.js?v=3",
