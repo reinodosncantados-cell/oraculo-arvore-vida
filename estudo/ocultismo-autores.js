@@ -168,20 +168,21 @@ const css=`
 .au-eras{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 10px}
 .au-eras button{cursor:pointer;font:inherit;font-size:13.5px;color:var(--ouro-claro);background:rgba(8,6,22,.55);border:1px solid rgba(217,180,90,.4);border-radius:16px;padding:6px 12px}
 .au-eras button.on{background:rgba(217,180,90,.25);border-color:var(--ouro)}
-.au-linha{position:relative;max-width:560px;margin:6px auto 14px;padding:8px 0 4px}
+.au-linha{position:relative;width:100%;box-sizing:border-box;max-width:560px;margin:6px auto 14px;padding:10px 12px 6px;border-radius:12px;background:rgba(8,6,22,.62);border:1px solid rgba(217,180,90,.25)}
+.au-intro{width:100%;box-sizing:border-box;max-width:560px;margin:0 auto 10px;padding:10px 13px;border-radius:12px;background:rgba(8,6,22,.6);font-size:14.5px;line-height:1.5;color:var(--pergaminho);text-align:center}
 .au-linha .eixo{display:flex;justify-content:space-between;font-size:11px;color:var(--pergaminho-fosco);margin-top:4px}
 .au-faixa{position:relative;height:13px;margin:3px 0;cursor:pointer}
 .au-faixa i{position:absolute;top:2px;height:9px;border-radius:5px;background:linear-gradient(90deg,rgba(217,180,90,.5),rgba(240,213,138,.85));box-shadow:0 0 8px rgba(240,213,138,.3)}
 .au-faixa span{position:absolute;top:-1px;font-size:10.5px;white-space:nowrap;color:var(--pergaminho);opacity:.85}
 .au-faixa.on i{background:#fff6dc;box-shadow:0 0 12px rgba(255,246,220,.7)}
-.au-lista{max-width:560px;margin:0 auto;display:grid;gap:8px}
+.au-lista{width:100%;box-sizing:border-box;max-width:560px;margin:0 auto;display:grid;gap:8px}
 .au-card{cursor:pointer;display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:13px;background:rgba(8,6,22,.6);border:1px solid rgba(217,180,90,.32);transition:border-color .15s,transform .15s}
 .au-card:hover{border-color:var(--ouro);transform:translateY(-1px)}
 .au-card .sg{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--ouro-claro);border:1px solid rgba(217,180,90,.5)}
 .au-card h3{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:15.5px;color:var(--ouro-claro);margin:0}
 .au-card .dd{font-size:12.5px;color:var(--pergaminho-fosco)}
 .au-card.visto{border-color:rgba(205,170,255,.6)}
-.au-det{max-width:560px;margin:0 auto;padding:14px 15px;border-radius:14px;background:rgba(8,6,22,.66);border:1px solid rgba(217,180,90,.4);animation:auSurge .35s ease}
+.au-det{width:100%;box-sizing:border-box;max-width:560px;margin:0 auto;padding:14px 15px;border-radius:14px;background:rgba(8,6,22,.66);border:1px solid rgba(217,180,90,.4);animation:auSurge .35s ease}
 @keyframes auSurge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .au-det h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:20px;color:var(--ouro-claro);margin:0 0 2px}
 .au-det .dd{font-size:13px;color:var(--pergaminho-fosco);margin-bottom:10px}
@@ -197,7 +198,7 @@ const css=`
 .au-mito .doc{display:none}.au-mito.aberto .doc{display:block}
 .au-revela{cursor:pointer;font:inherit;font-size:13px;color:var(--ouro-claro);background:none;border:1px solid rgba(217,180,90,.45);border-radius:14px;padding:5px 12px;margin-top:6px}
 .au-refs{font-size:12px;color:var(--pergaminho-fosco);line-height:1.45;margin:0;padding-left:16px}
-.au-nav{display:flex;justify-content:space-between;max-width:560px;margin:12px auto 0}
+.au-nav{display:flex;justify-content:space-between;width:100%;max-width:560px;margin:12px auto 0}
 .au-nav button{cursor:pointer;font:inherit;font-size:14px;color:var(--ouro-claro);background:rgba(8,6,22,.55);border:1px solid rgba(217,180,90,.4);border-radius:16px;padding:7px 14px}
 .au-nav button:disabled{opacity:.3;cursor:default}
 @media (max-width:520px){.au-mito{grid-template-columns:1fr}}
@@ -221,7 +222,7 @@ function renderAutores(){
  if(i<0){
   const v=vistos(),lista=AUT.filter(a=>S.auEra==null||a.era===S.auEra);
   app.innerHTML=cab("Os quinze autores")+top+
-  `<p class="nota-rodape" style="margin:0 auto 8px;max-width:560px">De Hermes a Gardner, só o que é ponto pacífico: quem foi, o que ensinou segundo a própria obra, e o que é lenda e o que se documenta. ${Object.keys(v).length} de ${AUT.length} vistos.</p>
+  `<p class="au-intro">De Hermes a Gardner, só o que é ponto pacífico: quem foi, o que ensinou segundo a própria obra, e o que é lenda e o que se documenta. ${Object.keys(v).length} de ${AUT.length} vistos.</p>
    <div class="au-eras"><button data-e="" class="${S.auEra==null?"on":""}">Todos</button>${ERAS.map((e,k)=>`<button data-e="${k}" class="${S.auEra===k?"on":""}">${e}</button>`).join("")}</div>
    ${linha(null)}
    <div class="au-lista">${lista.map(a=>`<div class="au-card${v[a.id]?" visto":""}" data-id="${a.id}" role="button" tabindex="0"><div class="sg">${a.sig}</div><div><h3>${esc(a.n)}</h3><div class="dd">${esc(a.d)} · ${esc(ERAS[a.era])}</div></div></div>`).join("")}</div>
