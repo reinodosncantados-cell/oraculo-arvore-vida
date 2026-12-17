@@ -691,6 +691,14 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 #bSom:active{transform:scale(.92)}
 @media print{#bSom{display:none}}
 
+.wart .wfam{width:auto}
+.wart .wfam img{height:100%;width:auto;display:block;filter:drop-shadow(0 4px 3px rgba(43,42,39,.22));transform-origin:50% 100%}
+.wart .wfam.a-hop img{animation:hop 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.wart .wfam.a-bob img{animation:bob2 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.world[data-cena=casa] .wart .wpath{opacity:.5}
+.ph img.hart{object-fit:contain;object-position:50% 100%}
+@media(prefers-reduced-motion:reduce){.wart .wfam img{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -2655,14 +2663,22 @@ const TPOSE={tuca:1,lino:1,pipa:1,dino:1,bia:1,gui:1};
 /* cenários com camadas prontas; frente:false quando a camada ainda não veio */
 const ASC={fazenda:{frente:true,gr:'linear-gradient(#a7c86c,#8fb75a 45%,#7ea94e)',path:'#e7d3a1'},
  cidade:{frente:true,gr:'linear-gradient(#9cc46a,#8ab65a 18%,#d6ccb4 18.5%,#cbbfa3)',path:'#e9e1cf'},
- floresta:{frente:false,gr:'linear-gradient(#93b35f,#78a04d 50%,#668f42)',path:'#cdb27a'}};
+ floresta:{frente:true,gr:'linear-gradient(#93b35f,#78a04d 50%,#668f42)',path:'#cdb27a'},
+ casa:{frente:true,gr:'linear-gradient(#d4a06a,#c48c58 40%,#b07a48)',path:'#ecd2ad'},
+ cachorros:{frente:true,gr:'linear-gradient(#a3cf6e,#8fbf5c 45%,#7fae4f)',path:'#f3dfa8',fam:'pup',ani:'a-hop'},
+ verde:{frente:true,gr:'linear-gradient(#9fcb6c,#88b85a 45%,#76a64b)',path:'#e9dcb1',fam:'gente',ani:'a-bob'}};
+/* famílias que moram nos cenários (x, topo em %, altura em unidades do mundo) */
+const FAMPOS=[[37,72,19],[63,72,18],[43,97,12],[57,97,11]];
+function famHTML(a){return a.fam?FAMPOS.map(([x,y,h],i)=>'<span class="wp wfam '+a.ani+'" style="--d:-'+(i*0.9).toFixed(1)+'s;left:'+x+'%;top:'+y+'%;height:calc(var(--u,5px) * '+h+');z-index:'+y+'"><img alt="" draggable="false" src="'+aU(a.fam+'-'+(i+1))+'"></span>').join(''):''}
+const hostArt0=hostArt;
+hostArt=function(i){const a=artScene();if(a&&a.fam)return '<img class="hart" alt="" draggable="false" src="'+aU(a.fam+'-'+(i%4+1))+'">';return hostArt0(i)};
 const face0=face;
 face=function(id){if(IMG[id]||!ARTOK||!TPOSE[id])return face0(id);
  return '<span class="tpose">'+[1,2,3,4].map(k=>'<img class="p'+k+'" alt="" draggable="false" src="'+aU(id+'-'+k)+'">').join('')+'</span>'};
 function artScene(){return ARTOK&&ASC[S.cena||'fazenda']}
 function artWorldHTML(c){const a=ASC[c];
  return '<div class="wart" style="--gr:'+a.gr+';--path:'+a.path+'"><div class="wfun pl1" style="background-image:url('+aU(c+'-fundo')+')"></div><div class="wgr"><i class="wpath"></i></div>'+
-  '<div class="wmeio pl2"><img alt="" src="'+aU(c+'-meio')+'"></div>'+(a.frente?'<div class="wfre"><div class="fh l pl3" style="background-image:url('+aU(c+'-frente')+')"></div><div class="fh r pl3" style="background-image:url('+aU(c+'-frente')+')"></div></div>':'')+'</div>'}
+  '<div class="wmeio pl2"><img alt="" src="'+aU(c+'-meio')+'"></div>'+(a.frente?'<div class="wfre"><div class="fh l pl3" style="background-image:url('+aU(c+'-frente')+')"></div><div class="fh r pl3" style="background-image:url('+aU(c+'-frente')+')"></div></div>':'')+famHTML(a)+'</div>'}
 const SGN={coz:'🥕',ler:'📚',alb:'🖼️',dob:'🦢'};
 function artPlace(k){if(k==='predio')return '<img class="pimg" alt="" draggable="false" src="'+aU('predio')+'">';
  return '<span class="sgn"><span class="sgb">'+(SGN[k]||'⭐')+'</span><span class="sgp"></span></span>'}
