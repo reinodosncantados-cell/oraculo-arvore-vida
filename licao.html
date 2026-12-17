@@ -1081,7 +1081,10 @@ const TUT=[
  {id:'pipa',nome:'Pipa',a:'a',bicho:'coruja',look:'roxa, de olhos bem grandes',hab:'floresta',voz:'airy',pitch:1.3,oi:'Uh, uh! Eu sei um montão de coisas!'},
  {id:'dino',nome:'Dino',a:'o',bicho:'dinossauro',look:'verde, com espinhos laranja nas costas',hab:'vulcao',voz:'buttery',pitch:.75,oi:'Eu sou grandão, mas sou muito gentil!'},
  {id:'bia',nome:'Bia',a:'a',bicho:'coelha',look:'branquinha, de orelhas compridas',hab:'campo',voz:'glassy',pitch:1.25,oi:'Eu pulo bem alto!'},
- {id:'gui',nome:'Gui',a:'o',bicho:'pinguim',look:'azul-escuro, de cachecol vermelho',hab:'gelo',voz:'',pitch:1.05,oi:'Eu adoro escorregar no gelo!'}];
+ {id:'gui',nome:'Gui',a:'o',bicho:'pinguim',look:'azul-escuro, de cachecol vermelho',hab:'gelo',voz:'',pitch:1.05,oi:'Eu adoro escorregar no gelo!'},
+ {id:'eros',nome:'Eros',a:'o',bicho:'cachorro',look:'tigrado de marrom e branco, com a patinha enfaixada',hab:'campo',voz:'rounded',pitch:.85,oi:'Au, au! Machuquei a patinha, mas já estou pronto para brincar!'},
+ {id:'ayra',nome:'Ayra',a:'a',bicho:'cachorra',look:'branquinha, de sorriso enorme',hab:'campo',voz:'glassy',pitch:1.15,oi:'Au! Eu adoro correr no quintal!'},
+ {id:'hera',nome:'Hera',a:'a',bicho:'filhotinha',look:'pretinha e pequenininha',hab:'campo',voz:'airy',pitch:1.35,oi:'Au, au! Eu sou pequenininha, mas sou muito esperta!'}];
 const tut=()=>TUT.find(t=>t.id===S.tutor)||TUT[0];
 const quem=t=>t.a+' '+t.nome;
 const Cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -2659,7 +2662,7 @@ const ARTB=/(^|\.)vercel\.app$/.test(location.hostname)||location.hostname==='lo
 let ARTOK=!/^(file:|about:)/.test(location.protocol);
 const ARTV='1';
 const aU=n=>ARTB+n+'.webp?v='+ARTV;
-const TPOSE={tuca:1,lino:1,pipa:1,dino:1,bia:1,gui:1};
+const TPOSE={tuca:1,lino:1,pipa:1,dino:1,bia:1,gui:1,eros:1,ayra:1,hera:1};
 /* cenários com camadas prontas; frente:false quando a camada ainda não veio */
 const ASC={fazenda:{frente:true,gr:'linear-gradient(#a7c86c,#8fb75a 45%,#7ea94e)',path:'#e7d3a1'},
  cidade:{frente:true,gr:'linear-gradient(#9cc46a,#8ab65a 18%,#d6ccb4 18.5%,#cbbfa3)',path:'#e9e1cf'},
