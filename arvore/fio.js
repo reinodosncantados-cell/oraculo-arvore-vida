@@ -41,27 +41,27 @@ var MUNDOS=[
    Seguem no fio (visitas, progresso, temas e guia), mas não são frutos da pintura; o topo volta ao Atlas. */
 var TRAD=[
  {id:"umbanda",f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
-  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso de pemba com mesa de riscar; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso de pemba com mesa de riscar; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"espiritismo",f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
-  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"xamanismo",f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
-  sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"contato",f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
-  sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"geometria",f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
-  sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"ocultismo",f:"ocultismo.html",nome:"Ocultismo",sig:"☿",desc:"Quinze autores, de Hermes a Gardner, sem mito nem medo",
-  sobre:"Os quinze autores do ocultismo, de Hermes Trismegisto a Gerald Gardner, com o que ensinaram e o que é lenda; hermetismo, Teosofia, Golden Dawn e Thelema; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"Os quinze autores do ocultismo, de Hermes Trismegisto a Gerald Gardner, com o que ensinaram e o que é lenda; hermetismo, Teosofia, Golden Dawn e Thelema; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"anjos",f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
-  sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"fraternidade",f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
-  sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"gita",f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
-  sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"budismo",f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
-  sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor.",volta:[ATLAS,"← Atlas dos Mundos"]},
+  sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
  {id:"oraculo",f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
-  sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso.",volta:[ATLAS,"← Atlas dos Mundos"]}
+  sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso.",volta:[ATLAS+"tradicoes.html","← Tradições"]}
 ];
 var TODOS=APPS.concat(TRAD);
 var POS=[[540,1610],[811,1104],[647,892],[311,775],[362,646],[470,693],[609,705],[719,647]];
@@ -285,7 +285,11 @@ var hn=location.hostname,casa=(location.host===HOST_APP||hn==="localhost"||hn===
 /* O link que a Mesa gera para o cliente abre a mesma página: na tela do cliente não há fio. */
 if(/(^|\/)mesa\.html$/.test(location.pathname)&&(/[?&]s=/.test(location.search)||location.hash==="#cliente"))casa=false;
 var mundo=null;(function(){var p=location.pathname.replace(/^\/+/,"");for(var k=0;k<MUNDOS.length;k++)if(MUNDOS[k].f===p)mundo=MUNDOS[k];})();
-if(!casa){}
+/* No endereço do Atlas (mesmo site), mundos e cursos das tradições ganham a barra de volta, sem o fio. */
+var noAtlas=/^atlas-?dos-?mundos\.vercel\.app$/.test(hn);
+if(noAtlas&&(mundo||id)){var ap0=mundo;if(!ap0)for(var q=0;q<TRAD.length;q++)if(TRAD[q].id===id)ap0=TRAD[q];
+ if(ap0){var vai0=function(){try{padrao(ap0.id,ap0);}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vai0);else vai0();}}
+else if(!casa){}
 else if(mundo&&!id){
  var vai=function(){try{padrao(mundo.id,mundo);}catch(e){}};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vai);else vai();
