@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tradições · Atlas dos Mundos</title>
+<meta name="description" content="Tradições, no Atlas dos Mundos: os cursos das linhas espirituais lado a lado, cada um com fontes e tutor.">
+<meta name="theme-color" content="#070a1c">
+<meta property="og:title" content="Tradições · Atlas dos Mundos">
+<meta property="og:description" content="Os cursos das linhas espirituais lado a lado, todos no mesmo nível.">
+<meta property="og:image" content="/atlas/fundo.jpg">
+<link rel="icon" href="/atlas/icone-192.png">
+<link rel="apple-touch-icon" href="/atlas/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/atlas/fundo.jpg">
+<style>
+:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.58);--linha:rgba(233,199,123,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--noite);min-height:100%}
+body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+
+/* fundo: a arte do Diário de um médium */
+.fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1030 url(/atlas/fundo-mini.jpg) center/cover}
+.fundo .borrado{position:absolute;inset:-40px;background:url(/atlas/fundo.jpg) center/cover;filter:blur(28px) brightness(.55) saturate(1.1);display:none}
+.fundo .arte{position:absolute;left:50%;top:0;height:100%;width:100%;transform:translateX(-50%) translateY(var(--py,0px)) scale(1.06);
+  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;transition:transform .2s linear;will-change:transform}
+.fundo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,10,28,.55) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.55) 70%,rgba(7,10,28,.86) 100%),
+  radial-gradient(120% 70% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+@media (min-aspect-ratio:3/4){
+  .fundo .borrado{display:block}
+  .fundo .arte{width:calc(100vh * 784 / 1348);background-size:cover;background-position:center top;
+    box-shadow:0 0 120px 40px rgba(0,0,0,.55)}
+}
+/* estrelas que piscam no céu da arte */
+.estrelas{position:fixed;inset:0;z-index:1;pointer-events:none}
+.estrelas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff8e2;box-shadow:0 0 6px 1px rgba(255,240,200,.8);opacity:0;animation:pisca var(--d,5s) ease-in-out var(--t,0s) infinite}
+@keyframes pisca{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.95;transform:scale(1.4)}}
+
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 18px calc(26px + env(safe-area-inset-bottom))}
+
+/* abertura */
+.abertura{min-height:56vh;min-height:56svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(34px + env(safe-area-inset-top))}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--ouro);opacity:0;animation:surge 1.4s .2s ease forwards}
+h1{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size:clamp(38px,11vw,62px);line-height:1.02;letter-spacing:1px;margin-top:14px;
+  background:linear-gradient(180deg,#fff5d6 0%,#f3d27f 45%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(60,30,0,.65)) drop-shadow(0 0 22px rgba(255,214,130,.45));opacity:0;animation:surge 1.6s .5s ease forwards}
+.abertura.curta h1{font-size:clamp(36px,10vw,56px)}
+h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-family:'Cinzel',serif;font-weight:600}
+.lema{font-style:italic;font-size:19px;color:var(--pergaminho);margin-top:12px;max-width:340px;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 14px rgba(0,0,0,.95),0 0 28px rgba(7,10,28,.9);opacity:0;animation:surge 1.6s .9s ease forwards}
+@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gira{to{rotate:360deg}}
+@keyframes respira{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(5px);opacity:1}}
+
+.volta{align-self:flex-start;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--ouro);text-decoration:none;margin-bottom:22px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.volta:hover,.volta:focus-visible{color:var(--ouro-vivo)}
+.abertura.curta{min-height:0}
+/* os mundos */
+.mundos{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.mundo{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.mundo.visto{opacity:1;transform:none}
+.mundo a{position:relative;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-decoration:none;
+  padding:16px 16px 16px 14px;border-radius:16px;background:var(--vidro);border:1px solid var(--linha);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,190,.12);overflow:hidden;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.mundo a::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 120px at var(--mx,20%) var(--my,50%),rgba(255,220,150,.16),transparent 70%);opacity:0;transition:opacity .3s}
+.mundo a:hover,.mundo a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 26px rgba(233,199,123,.22)}
+.mundo a:hover::before,.mundo a:focus-visible::before{opacity:1}
+.mundo a:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:3px}
+.selo{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:27px;color:var(--ouro-vivo);
+  background:radial-gradient(circle at 35% 30%,rgba(255,230,170,.28),rgba(40,30,70,.6) 70%);border:1px solid rgba(233,199,123,.6);
+  box-shadow:0 0 18px rgba(233,199,123,.25),inset 0 0 12px rgba(0,0,0,.5);text-shadow:0 0 12px rgba(255,210,120,.8)}
+.num{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:3px;color:var(--ouro);text-transform:uppercase}
+.nome{display:block;font-family:'Cinzel',serif;font-size:19px;font-weight:600;color:var(--pergaminho);margin:2px 0 3px;line-height:1.15}
+.texto{display:block;font-size:16px;line-height:1.35;color:var(--pergaminho-fosco)}
+.seta{position:absolute;right:14px;top:14px;color:var(--ouro);opacity:.7;font-size:14px}
+
+/* uma porta a mais dentro de um mundo (Mesa dentro da Constelação) */
+.mundo a.porta{display:flex;gap:10px;align-items:center;margin:8px 0 0 30px;padding:10px 40px 10px 16px;border-radius:12px;font-size:15.5px;color:var(--pergaminho-fosco)}
+.mundo a.porta::before{display:none}
+.mundo a.porta .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
+.mundo a.porta b{font-family:'Cinzel',serif;font-weight:600;color:var(--pergaminho);font-size:15px}
+.mundo a.porta .seta{top:50%;transform:translateY(-50%)}
+.mundo.mae a{border-color:rgba(233,199,123,.6);background:linear-gradient(135deg,rgba(40,26,8,.62),rgba(12,14,36,.62))}
+
+/* abaixo dos mundos: os livros do autor */
+.livros{margin:26px auto 4px;text-align:center}
+.livros .fio{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--ouro);font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+.livros .fio::before,.livros .fio::after{content:"";height:1px;width:48px;background:linear-gradient(90deg,transparent,rgba(233,199,123,.7),transparent)}
+.livros a{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:11px 22px;border-radius:999px;text-decoration:none;
+  font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--pergaminho);background:var(--vidro);border:1px solid var(--linha);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s,transform .25s}
+.livros a:hover,.livros a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 22px rgba(233,199,123,.22)}
+.livros a:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:3px}
+.livros .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
+
+/* passagem: luz dourada ao abrir um mundo */
+#portal{position:fixed;z-index:50;left:0;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fffbe9 0%,#ffe3a3 35%,rgba(233,199,123,.6) 60%,rgba(233,199,123,0) 75%);transform:translate(-50%,-50%) scale(0)}
+#portal.abre{opacity:1;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .2s;transform:translate(-50%,-50%) scale(260)}
+
+footer{position:relative;z-index:2;margin-top:30px;text-align:center;color:var(--pergaminho-fosco);font-size:14px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+footer a{color:var(--ouro);text-decoration:none}
+footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
+
+@media (min-width:900px){
+  .abertura{min-height:48vh}
+  .abertura.curta{min-height:0;padding-bottom:26px}
+  h1{font-size:64px}
+}
+/* tela larga: a arte à esquerda, os mundos à direita, sem cobrir a figura */
+@media (min-width:1000px) and (min-aspect-ratio:1/1){
+  .fundo .arte{left:29%}
+  main{margin:0 5vw 0 auto;max-width:min(540px,42vw);padding-top:4vh}
+  .abertura{min-height:0;padding-bottom:28px}
+  .fundo::after{background:linear-gradient(90deg,rgba(7,10,28,0) 40%,rgba(7,10,28,.55) 62%,rgba(7,10,28,.75) 100%),
+    radial-gradient(120% 70% at 29% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .eyebrow,h1,.lema,.mundo{opacity:1!important;transform:none!important}
+  .estrelas{display:none}
+}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><div class="borrado"></div><div class="arte"></div></div>
+<div class="estrelas" aria-hidden="true"></div>
+<div id="portal" aria-hidden="true"></div>
+
+<main>
+  <header class="abertura curta">
+    <a class="volta" href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a>
+    <div class="eyebrow">Atlas dos Mundos</div>
+    <h1>Tradições</h1>
+    <p class="lema">Cada linha com o seu curso, as suas fontes e o seu tutor, todas no mesmo nível.</p>
+  </header>
+
+  <ol class="mundos" id="mundos">
+    <li class="mundo"><a href="/anjos.html">
+      <span class="selo">✥</span>
+      <span><span class="num">Angelologia</span><span class="nome">Anjos e Arcanjos</span>
+      <span class="texto">Os anjos fora da matriz católica: os 72 nomes, as listas de arcanjos e a fonte de cada uma.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/gita.html">
+      <span class="selo">ॐ</span>
+      <span><span class="num">Hinduísmo</span><span class="nome">Bhagavad Gita e Hinduísmo</span>
+      <span class="texto">A canção de Krishna e Arjuna nos 18 capítulos, as três gunas e as escolas.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/budismo.html">
+      <span class="selo">☸</span>
+      <span><span class="num">Budismo</span><span class="nome">Budismo</span>
+      <span class="texto">O caminho do meio: as quatro verdades, a respiração e a bondade amorosa, pelos suttas.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/xamanismo.html">
+      <span class="selo">✺</span>
+      <span><span class="num">Xamanismo</span><span class="nome">Caminho do Xamã</span>
+      <span class="texto">Origens, ramos, práticas e conhecimentos do xamanismo.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/contato.html">
+      <span class="selo">✷</span>
+      <span><span class="num">Ufologia</span><span class="nome">Contato Estelar</span>
+      <span class="texto">A história do contato e os seres estelares, por Jan Val Ellam e Rodrigo Romo.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/ocultismo.html">
+      <span class="selo">☿</span>
+      <span><span class="num">Ocultismo</span><span class="nome">Escolas de Mistério</span>
+      <span class="texto">Hermetismo, Blavatsky, Golden Dawn e Crowley.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/fraternidade.html">
+      <span class="selo">❈</span>
+      <span><span class="num">Esoterismo</span><span class="nome">Fraternidade Branca</span>
+      <span class="texto">Os Mestres e os sete raios, de Alice Bailey à Summit Lighthouse.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/geometria.html">
+      <span class="selo">⬡</span>
+      <span><span class="num">Geometria</span><span class="nome">Geometria Sagrada</span>
+      <span class="texto">Construa as formas sagradas e calcule os seus números.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/umbanda.html">
+      <span class="selo">☽</span>
+      <span><span class="num">Umbanda</span><span class="nome">Gira de Luz</span>
+      <span class="texto">Linhas, orixás e fundamentos, com o curso de pemba.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="mundo"><a href="/espiritismo.html">
+      <span class="selo">☼</span>
+      <span><span class="num">Espiritismo</span><span class="nome">Luz da Razão</span>
+      <span class="texto">O Espiritismo de Allan Kardec e as suas obras.</span></span>
+      <span class="seta">↗</span></a></li>
+  </ol>
+
+
+  <footer>
+    <p class="sobre">Ao fundo, a arte de capa do livro Diário de um médium.</p>
+    Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+
+/* estrelas no céu da arte (terço de cima) */
+if(!calmo){
+  var box=document.querySelector(".estrelas"),n=window.innerWidth>900?26:16;
+  for(var i=0;i<n;i++){var s=document.createElement("i");
+    s.style.left=(4+Math.random()*92)+"%";s.style.top=(2+Math.random()*30)+"%";
+    s.style.setProperty("--d",(3.5+Math.random()*5).toFixed(1)+"s");s.style.setProperty("--t",(Math.random()*6).toFixed(1)+"s");
+    if(Math.random()<.3){s.style.width=s.style.height="3px";}
+    box.appendChild(s);}
+}
+
+/* os mundos surgem ao aparecer na tela */
+var itens=[].slice.call(document.querySelectorAll(".mundo"));
+if("IntersectionObserver" in window&&!calmo){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target);}});},{threshold:.15});
+  itens.forEach(function(el,k){el.style.transitionDelay=(k%3*90)+"ms";io.observe(el);});
+}else itens.forEach(function(el){el.classList.add("visto");});
+
+/* fundo acompanha a rolagem, devagar */
+var arte=document.querySelector(".fundo .arte"),pend=false;
+if(!calmo)addEventListener("scroll",function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;
+  arte.style.setProperty("--py",(-Math.min(scrollY,1200)*0.06).toFixed(1)+"px");});},{passive:true});
+
+/* luz segue o dedo ou o mouse no cartão */
+document.querySelectorAll(".mundo a").forEach(function(a){
+  a.addEventListener("pointermove",function(e){var r=a.getBoundingClientRect();
+    a.style.setProperty("--mx",(e.clientX-r.left)+"px");a.style.setProperty("--my",(e.clientY-r.top)+"px");});
+});
+
+/* passagem dourada ao abrir um mundo */
+var portal=document.getElementById("portal");
+document.getElementById("mundos").addEventListener("click",function(e){
+  var a=e.target.closest("a");if(!a||calmo||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  var r=(a.querySelector(".selo")||a.querySelector(".sig")||a).getBoundingClientRect();
+  portal.style.left=(r.left+r.width/2)+"px";portal.style.top=(r.top+r.height/2)+"px";
+  portal.classList.remove("abre");void portal.offsetWidth;portal.classList.add("abre");
+  setTimeout(function(){location.href=a.href;},620);
+});
+/* ao voltar pelo celular, a página pode vir da memória com a luz acesa */
+addEventListener("pageshow",function(){portal.classList.remove("abre");});
+})();
+</script>
+<script src="/arvore/areia.js" defer></script>
+</body>
+</html>
