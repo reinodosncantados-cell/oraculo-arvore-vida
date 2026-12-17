@@ -11,7 +11,7 @@ const FASE={sumeria:"tabua",tabuas:"tabua",panteao:"tabua",selo:"ceu",enuma:"ceu
 const fase=id=>FASE[id]||"dna";
 const ATO={tabua:"I · As tábuas",ceu:"II · O céu",terra:"III · A descida",dna:"IV · As fitas"};
 /* vídeos curtos (Gemini) para cada fundo, quando existirem: /cronicas-art/v-<fase>.mp4 */
-const VIDEO={};
+const VIDEO={tabua:"/cronicas-art/v-tabua.mp4",ceu:"/cronicas-art/v-ceu.mp4",terra:"/cronicas-art/v-terra.mp4",dna:"/cronicas-art/v-dna.mp4"};
 const CH="pc_fundo";
 const PC={on:false,i:0,beat:0,bs:[],auto:false,autoAt:0,tok:0,idle:0,raf:0,f:"tabua",fa:null,fk:1,t0:0,
   hy:0,hyAlvo:0,ter:{lon:46,lat:30,z:1},terA:null,cv:null,cx:null,W:0,H:0,dpr:1,est:[],cun:[],belt:[],fundo:false};
@@ -28,7 +28,7 @@ window.PCfecha=function(){if(!PC.on)return;PC.on=false;cancelAnimationFrame(PC.r
 function css(){if(document.getElementById("pc-css"))return;const s=document.createElement("style");s.id="pc-css";s.textContent=`
 #vg.pc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #vg.pc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
-#vg.pc video.on{opacity:.55}
+#vg.pc video.on{opacity:1}
 .pc-med{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 136px);width:min(74vw,400px);transform:translateX(-50%);border-radius:14px;overflow:hidden;
  border:1px solid color-mix(in srgb,var(--era) 60%,transparent);background:rgba(6,6,20,.95);box-shadow:0 0 34px rgba(0,0,0,.65),0 0 18px color-mix(in srgb,var(--era) 30%,transparent);
  transition:opacity .6s,transform .6s;opacity:0}
@@ -57,7 +57,7 @@ function centro(){const largo=PC.W/PC.H>1.15;return {x:largo?PC.W*.38:PC.W*.5,y:
 
 function fTabua(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
   const g=cx.createRadialGradient(c.x,c.y,10,c.x,c.y,Math.max(W,H)*.8);g.addColorStop(0,"#3a2816");g.addColorStop(1,"#0b0710");
-  cx.globalAlpha=a;cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.globalAlpha=a*bg("tabua");cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalAlpha=a;
   const tw=c.largo?Math.min(W*.5,H*.62,520):Math.min(W*.64,H*.42,520),th=tw*1.28;cx.save();cx.translate(c.x,c.largo?c.y:H*.5);cx.rotate(-.06+Math.sin(t*.0003)*.02);
   cx.fillStyle="#8a6a44";cx.shadowColor="rgba(0,0,0,.6)";cx.shadowBlur=40;
   cx.beginPath();if(cx.roundRect)cx.roundRect(-tw/2,-th/2,tw,th,tw*.08);else cx.rect(-tw/2,-th/2,tw,th);cx.fill();cx.shadowBlur=0;
@@ -74,7 +74,7 @@ function fTabua(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
   cx.globalAlpha=1;}
 
 function fCeu(cx,t,a,id){const W=PC.W,H=PC.H,c=centro(),R=Math.min(W*(c.largo?.36:.44),H*.42);
-  cx.globalAlpha=a;cx.fillStyle="#04050d";cx.fillRect(0,0,W,H);estrelas(cx,t,a);
+  cx.globalAlpha=a*bg("ceu");cx.fillStyle="#04050d";cx.fillRect(0,0,W,H);cx.globalAlpha=a;estrelas(cx,t,a);
   const sy=.36,ox=c.x,oy=c.largo?c.y-H*.04:H*.6;
   /* o Sol */
   const gs=cx.createRadialGradient(ox,oy,0,ox,oy,R*.22);gs.addColorStop(0,"rgba(255,240,190,1)");gs.addColorStop(.3,"rgba(255,200,90,.85)");gs.addColorStop(1,"rgba(255,160,60,0)");
@@ -108,7 +108,7 @@ function fCeu(cx,t,a,id){const W=PC.W,H=PC.H,c=centro(),R=Math.min(W*(c.largo?.3
   cx.globalAlpha=1;}
 
 function fTerra(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
-  cx.globalAlpha=a;cx.fillStyle="#03040b";cx.fillRect(0,0,W,H);estrelas(cx,t,a*.8);
+  cx.globalAlpha=a*bg("terra");cx.fillStyle="#03040b";cx.fillRect(0,0,W,H);cx.globalAlpha=a;estrelas(cx,t,a*.8);
   const R=Math.max(W,H)*.62,gx=c.x,gy=H*.66+R*.62;
   /* atmosfera */
   const ga=cx.createRadialGradient(gx,gy,R*.96,gx,gy,R*1.09);ga.addColorStop(0,"rgba(120,180,255,.55)");ga.addColorStop(1,"rgba(120,180,255,0)");
@@ -134,7 +134,7 @@ function fTerra(cx,t,a,id){const W=PC.W,H=PC.H,c=centro();
   cx.globalAlpha=1;}
 
 function fDna(cx,t,a,i){const W=PC.W,H=PC.H,c=centro();
-  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050817");g.addColorStop(1,"#0b0620");cx.globalAlpha=a;cx.fillStyle=g;cx.fillRect(0,0,W,H);estrelas(cx,t,a*.5);
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050817");g.addColorStop(1,"#0b0620");cx.globalAlpha=a*bg("dna");cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalAlpha=a;estrelas(cx,t,a*.5);
   const A=Math.min(W*(c.largo?.16:.27),170),P=DNA_PASSO*2.2,rot=reduz?0:t*.00055,yc=H*(c.largo?.5:.58),x0=c.largo?W*.3:W*.5,dy=PC.hy;
   const passo=DNA_PASSO/10,ini=Math.floor((dy-yc)/passo)-2,fim=Math.ceil((dy-yc+H)/passo)+2;
   const ys=v=>yc+(v*passo-dy),ang=v=>v*passo/P*6.283+rot;
@@ -155,9 +155,11 @@ function fDna(cx,t,a,i){const W=PC.W,H=PC.H,c=centro();
     cx.globalAlpha=a*(eh?1:vis?.9:.5);cx.fillStyle=eh?"#fff4d6":cor;cx.beginPath();cx.arc(x0,y,eh?6+pul*2:4,0,6.283);cx.fill();
     cx.fillStyle=eh?"#f6ecd6":"#c3b490";cx.textAlign="left";cx.fillText(curto(o.c),x0+A+16,y+5);cx.textAlign="start";});
   cx.globalAlpha=1;}
+/* com vídeo do Gemini por baixo, o fundo pintado no canvas fica translúcido */
+function bg(f){return PC.vOn===f?.28:1;}
 function P_vistas(id){try{return !!P.vistas[id];}catch(e){return false;}}
 
-function desenha(now){const cx=PC.cx;cx.setTransform(PC.dpr,0,0,PC.dpr,0,0);
+function desenha(now){const cx=PC.cx;cx.setTransform(PC.dpr,0,0,PC.dpr,0,0);if(PC.vOn)cx.clearRect(0,0,PC.W,PC.H);
   const id=CENAS[PC.i].id,f=PC.f;
   /* câmeras */
   PC.hy+=(PC.hyAlvo-PC.hy)*(reduz?1:.06);
@@ -171,7 +173,7 @@ function desenhaFase(f,cx,now,a,id){if(f==="tabua")fTabua(cx,now,a,id);else if(f
 /* ---------- interface ---------- */
 function monta(){css();
   const ov=document.createElement("div");ov.id="vg";ov.className="pc";
-  ov.innerHTML=`<canvas id="pcC" aria-hidden="true"></canvas><video id="pcV" muted loop playsinline aria-hidden="true"></video>
+  ov.innerHTML=`<video id="pcV" muted loop playsinline preload="auto" aria-hidden="true"></video><canvas id="pcC" aria-hidden="true"></canvas>
   <div class="vg-sombra"></div>
   <div class="vg-relogio"><div class="pc-ato" id="pcAto"></div><div class="vg-ano" id="vgAno"></div><div class="vg-loc" id="vgLoc"></div></div>
   <button class="vg-x vgUI" id="vgX" aria-label="Fechar o percurso">✕</button>
@@ -235,8 +237,8 @@ function pips(){const n=PC.bs.length;document.getElementById("vgPips").innerHTML
 let capT=null;
 function legendasMed(c){const el=document.getElementById("pcLeg");clearInterval(capT);let k=0;if(!el)return;el.textContent=c.cap[0]||"";el.style.opacity=1;
   capT=setInterval(()=>{if(!PC.on){clearInterval(capT);return;}k=(k+1)%c.cap.length;el.style.opacity=0;setTimeout(()=>{el.textContent=c.cap[k];el.style.opacity=1;},380);},4200);}
-function video(f){const v=document.getElementById("pcV");if(!v)return;const u=VIDEO[f];if(!u){v.classList.remove("on");v.removeAttribute("src");return;}
-  if(v.dataset.f!==f){v.dataset.f=f;v.src=u;v.oncanplay=()=>{v.classList.add("on");v.play().catch(()=>{});};}}
+function video(f){const v=document.getElementById("pcV");if(!v)return;const u=VIDEO[f];if(!u||reduz){v.classList.remove("on");PC.vOn=null;v.pause();v.removeAttribute("src");v.dataset.f="";return;}
+  if(v.dataset.f!==f){v.dataset.f=f;v.classList.remove("on");PC.vOn=null;v.src=u;v.oncanplay=()=>{if(v.dataset.f!==f)return;v.classList.add("on");PC.vOn=f;v.play().catch(()=>{});};v.onerror=()=>{v.classList.remove("on");PC.vOn=null;};}}
 function paraEm(i,ime){const c=CENAS[i],e=ERA[c.era],f=fase(c.id);PC.i=i;PC.beat=0;PC.bs=batidas(c);S.c=c.id;
   P.vistas[c.id]=1;P.ultT=P.ultT||{};P.ultT[S.tr]=c.id;grava();
   document.documentElement.style.setProperty("--era",e.cor);
