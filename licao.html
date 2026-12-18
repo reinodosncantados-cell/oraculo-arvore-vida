@@ -699,6 +699,45 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .ph img.hart{object-fit:contain;object-position:50% 100%}
 @media(prefers-reduced-motion:reduce){.wart .wfam img{animation:none!important}}
 
+/* ---------- textos no lugar e cenário inteiro pintado ---------- */
+/* balão do amigo no alto do mundo */
+#world>#hBubble.topb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:180;max-width:min(88%,460px);width:max-content;text-align:center;font-size:clamp(14px,3.6vw,19px);line-height:1.25;padding:8px 16px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(43,42,39,.18),0 10px 18px -8px rgba(43,42,39,.45);transition:opacity .5s}
+#world>#hBubble.topb.off{opacity:0;pointer-events:none}
+#world>#hBubble.topb.pop{animation:bpopT .45s}
+@keyframes bpopT{0%{transform:translateX(-50%) scale(.85)}60%{transform:translateX(-50%) scale(1.05)}100%{transform:translateX(-50%) scale(1)}}
+/* nome na placa do Prédio e número da lição num selo no canto */
+.wb .pwrap{position:relative;display:block;line-height:0;container-type:inline-size}
+.wb .pplq{position:absolute;left:38.4%;top:16.6%;width:23.6%;height:7%;display:grid;place-items:center;color:#4a3410;font:400 2.3cqw/1 "Limelight","Baloo 2",serif;white-space:nowrap;pointer-events:none}
+.world.art #bPlay .tag{position:absolute;top:2%;right:-4%;margin:0;font-size:0;padding:4px 9px;border-radius:999px;background:#ffd34d;border:2px solid #fff;box-shadow:0 3px 0 rgba(120,80,0,.3);transform:rotate(6deg)}
+.world.art #bPlay .tag:before{display:none}
+.world.art #bPlay .tag small#hTitle{font-size:clamp(11px,2.9vw,14px);font-weight:800;color:#5a3a00;white-space:nowrap}
+.world.art #bPlay .tag small#hSub{display:none}
+/* placas com o nome escrito na madeira */
+.world.art .wb:not(#bPlay) .tag{display:none}
+.world.art .wb:not(#bPlay){width:clamp(80px,calc(var(--u,1%) * 19),120px)!important}
+.sgn{max-width:none}
+.sgb{aspect-ratio:auto;padding:5px 4px 6px;gap:1px;display:flex;flex-direction:column;align-items:center}
+.sge{font-size:clamp(22px,6.2vmin,34px);line-height:1.05}
+.sgt{font:800 clamp(11px,2.9vw,15px)/1.05 "Baloo 2",system-ui,sans-serif;color:#fff6df;text-shadow:0 1px 0 #5b3517,0 0 3px #5b3517;letter-spacing:-.01em;white-space:nowrap}
+/* barra de cenários: todos à vista, sem cortar */
+.dock{flex-wrap:wrap;justify-content:center;overflow:visible}
+.dock button{font-size:13.5px;padding:5px 9px;min-height:40px}
+/* rodapé longe do botão de som */
+.homeCard .cred{padding:0 50px}
+/* cenário inteiro pintado */
+.world.c2 .mound{display:none}
+.wart.cena2 .wfull{position:absolute;left:-3%;right:-3%;top:0;bottom:0;background-size:cover;background-repeat:no-repeat;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{scale:1}to{scale:1.04}}
+.wart.cena2 .wsun{position:absolute;left:-20%;top:-30%;width:70%;height:80%;background:radial-gradient(closest-side,rgba(255,244,200,.55),rgba(255,244,200,0));mix-blend-mode:screen;animation:sunp 7s ease-in-out infinite;pointer-events:none}
+@keyframes sunp{50%{opacity:.55;transform:translate(3%,2%)}}
+.wlife{position:absolute;inset:0;pointer-events:none;z-index:85;overflow:hidden}
+.wlife i{position:absolute;left:var(--x);top:-6%;width:9px;height:6px;border-radius:60% 0 60% 0;background:#ffb7c9;opacity:.85;animation:fall var(--s) linear infinite;animation-delay:var(--d)}
+.wlife.folha i{background:#e9a23b}.wlife.luz i{width:6px;height:6px;border-radius:50%;background:#fff7b0;box-shadow:0 0 8px 3px rgba(255,240,140,.8);animation-name:vaga}
+.wlife.neve i{background:#fff;border-radius:50%}
+@keyframes fall{0%{transform:translate(0,0) rotate(var(--r))}50%{transform:translate(-30px,55vh) rotate(calc(var(--r) + 180deg))}100%{transform:translate(20px,110vh) rotate(calc(var(--r) + 360deg))}}
+@keyframes vaga{0%{top:70%;opacity:0}20%{opacity:1}50%{transform:translate(25px,-60px)}80%{opacity:1}100%{top:40%;transform:translate(-20px,-120px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wart.cena2 .wfull,.wart.cena2 .wsun,.wlife i{animation:none!important}.wlife{display:none}}
+
 </style>
 </head>
 <body>
@@ -2707,6 +2746,28 @@ function somUI(){let b=document.getElementById('bSom');if(!b){b=document.createE
  b.addEventListener('click',e=>{e.stopPropagation();MUDO=!MUDO;try{localStorage.setItem('licao-mudo',MUDO?'1':'0')}catch(x){}if(MUDO)hush();somUI();if(!MUDO)tone(660,.12,'sine',.15)})}
  b.textContent=MUDO?'🔇':'🔊';b.setAttribute('aria-label',MUDO?'Ligar o som':'Desligar o som');b.title=MUDO?'Ligar o som':'Desligar o som';b.setAttribute('aria-pressed',MUDO?'true':'false');b.classList.toggle('off',MUDO)}
 if(document.body)somUI();else document.addEventListener('DOMContentLoaded',somUI);
+
+/* ---------- cenário inteiro pintado e textos no lugar (dez/2026) ---------- */
+/* cenários com pintura inteira prontas: liga cada um quando a imagem <c>-cena.webp existir */
+const CENA2={};
+const PNAME={coz:'Cozinha',ler:'Biblioteca',alb:'Álbum',dob:'Dobraduras'};
+const artPlace0=artPlace;
+artPlace=function(k){
+ if(k==='predio')return '<span class="pwrap"><img class="pimg" alt="" draggable="false" src="'+aU('predio')+'"><span class="pplq">Prédio do Saber</span></span>';
+ return '<span class="sgn"><span class="sgb"><span class="sge">'+(SGN[k]||'⭐')+'</span><span class="sgt">'+(PNAME[k]||'')+'</span></span><span class="sgp"></span></span>'};
+const artWorldHTML0=artWorldHTML;
+artWorldHTML=function(c){const a=ASC[c];if(!CENA2[c])return artWorldHTML0(c);
+ const P=CENA2[c];
+ return '<div class="wart cena2" data-c="'+c+'"><div class="wfull pl1" style="background-image:url('+aU(c+'-cena')+');background-position:'+(P.pos||'50% 100%')+'"></div>'+
+  '<i class="wsun"></i>'+lifeHTML(P.life||'petala')+famHTML(a)+'</div>'};
+function lifeHTML(t){let h='<div class="wlife '+t+'">';for(let i=0;i<9;i++)h+='<i style="--x:'+((i*37+11)%100)+'%;--d:-'+(i*1.9).toFixed(1)+'s;--s:'+(13+(i*7)%9)+'s;--r:'+((i*53)%360)+'deg"></i>';return h+'</div>'}
+/* posição dos lugares por cenário pintado (x, y do pé, como em PLACES) */
+const PLACES0=PLACES.map(p=>p.slice());
+function placesFor(c){const P=CENA2[c];PLACES.forEach((p,i)=>{const n=P&&P.pl&&P.pl[p[0]];p[2]=n?n[0]:PLACES0[i][2];p[3]=n?n[1]:PLACES0[i][3]})}
+/* o balão do amigo fica no alto do mundo, sem cobrir o Prédio nem as placas */
+(function(){const b=$('#hBubble'),W=$('#world');if(b&&W&&b.parentNode!==W){W.appendChild(b);b.classList.add('topb')}})();
+const renderWorld0=renderWorld;
+renderWorld=function(){try{placesFor(S.cena||'fazenda')}catch(e){}renderWorld0.apply(this,arguments);const W=$('#world');if(W)W.classList.toggle('c2',!!(ARTOK&&CENA2[S.cena||'fazenda']))};
 
 /* ---------- início ---------- */
 function start(d){
