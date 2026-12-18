@@ -726,7 +726,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 .homeCard .cred{padding:0 50px}
 /* cenário inteiro pintado */
 .world.c2 .mound{display:none}
-.wart.cena2 .wfull{position:absolute;left:-3%;right:-3%;top:0;bottom:0;background-size:cover;background-repeat:no-repeat;animation:kb 40s ease-in-out infinite alternate}
+.wart.cena2 .wfull{position:absolute;left:0;right:0;transform-origin:50% 100%;top:0;bottom:0;background-size:cover;background-repeat:no-repeat;animation:kb 40s ease-in-out infinite alternate}
 @keyframes kb{from{scale:1}to{scale:1.04}}
 .wart.cena2 .wsun{position:absolute;left:-20%;top:-30%;width:70%;height:80%;background:radial-gradient(closest-side,rgba(255,244,200,.55),rgba(255,244,200,0));mix-blend-mode:screen;animation:sunp 7s ease-in-out infinite;pointer-events:none}
 @keyframes sunp{50%{opacity:.55;transform:translate(3%,2%)}}
@@ -2749,11 +2749,13 @@ if(document.body)somUI();else document.addEventListener('DOMContentLoaded',somUI
 
 /* ---------- cenário inteiro pintado e textos no lugar (dez/2026) ---------- */
 /* cenários com pintura inteira prontas: liga cada um quando a imagem <c>-cena.webp existir */
-const CENA2={};
+const C2PL={predio:[50,53],coz:[30,68],ler:[68,69],alb:[24,84],dob:[75,83]};
+const CENA2={fazenda:{life:'petala'},cidade:{life:'petala'},floresta:{life:'luz'},cachorros:{life:'folha'},verde:{life:'petala'},casa:{life:'luz'}};
+const C2AR=1320/743;
 const PNAME={coz:'Cozinha',ler:'Biblioteca',alb:'Álbum',dob:'Dobraduras'};
 const artPlace0=artPlace;
 artPlace=function(k){
- if(k==='predio')return '<span class="pwrap"><img class="pimg" alt="" draggable="false" src="'+aU('predio')+'"><span class="pplq">Prédio do Saber</span></span>';
+ if(k==='predio')return '<span class="pwrap"><img class="pimg" alt="" draggable="false" src="'+aU('predio')+'"><span class="pplq" aria-hidden="true">Prédio do Saber</span></span>';
  return '<span class="sgn"><span class="sgb"><span class="sge">'+(SGN[k]||'⭐')+'</span><span class="sgt">'+(PNAME[k]||'')+'</span></span><span class="sgp"></span></span>'};
 const artWorldHTML0=artWorldHTML;
 artWorldHTML=function(c){const a=ASC[c];if(!CENA2[c])return artWorldHTML0(c);
@@ -2763,7 +2765,12 @@ artWorldHTML=function(c){const a=ASC[c];if(!CENA2[c])return artWorldHTML0(c);
 function lifeHTML(t){let h='<div class="wlife '+t+'">';for(let i=0;i<9;i++)h+='<i style="--x:'+((i*37+11)%100)+'%;--d:-'+(i*1.9).toFixed(1)+'s;--s:'+(13+(i*7)%9)+'s;--r:'+((i*53)%360)+'deg"></i>';return h+'</div>'}
 /* posição dos lugares por cenário pintado (x, y do pé, como em PLACES) */
 const PLACES0=PLACES.map(p=>p.slice());
-function placesFor(c){const P=CENA2[c];PLACES.forEach((p,i)=>{const n=P&&P.pl&&P.pl[p[0]];p[2]=n?n[0]:PLACES0[i][2];p[3]=n?n[1]:PLACES0[i][3]})}
+function placesFor(c){const P=ARTOK&&CENA2[c],W=$('#world'),sc=SCN[c]||{};
+ let bw=0,bh=0;if(W){const r=W.getBoundingClientRect();bw=r.width;bh=r.height}
+ PLACES.forEach((p,i)=>{p[2]=PLACES0[i][2];p[3]=PLACES0[i][3];if(!P||!bw||!bh)return;const n=(P.pl||C2PL)[p[0]];if(!n)return;
+  const k=Math.max(bw/C2AR,bh),Dw=k*C2AR,Dh=k;let x=((n[0]/100)*Dw+(bw-Dw)/2)/bw*100,t=(bh-Dh+(n[1]/100)*Dh)/bh*100;
+  x=Math.max(p[0]==='predio'?30:11,Math.min(p[0]==='predio'?70:89,x));p[2]=+x.toFixed(1);p[3]=+((sc.room||sc.yard)?t:(t-20)/.78).toFixed(1)})}
+let c2T=0;addEventListener('resize',()=>{clearTimeout(c2T);c2T=setTimeout(()=>{try{if(cur==='home'&&ARTOK&&CENA2[S.cena||'fazenda'])renderWorld()}catch(e){}},250)});
 /* o balão do amigo fica no alto do mundo, sem cobrir o Prédio nem as placas */
 (function(){const b=$('#hBubble'),W=$('#world');if(b&&W&&b.parentNode!==W){W.appendChild(b);b.classList.add('topb')}})();
 const renderWorld0=renderWorld;
