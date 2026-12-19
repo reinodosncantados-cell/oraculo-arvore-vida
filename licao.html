@@ -605,7 +605,7 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 /* currículo ampliado */
 .vf{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:44px}.vf b{font-size:20px}
 .cash{gap:10px}.coin{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#e8b923 60%,#b8890f);border:3px solid #8a6508;font-weight:800;font-size:16px;color:#5a3d00}
-.note{display:inline-grid;place-items:center;width:96px;height:52px;border-radius:8px;border:3px solid #13324a;font-weight:800;font-size:20px;color:#13324a;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35)}
+span.note{display:inline-grid;place-items:center;width:96px;height:52px;border-radius:8px;border:3px solid #13324a;font-weight:800;font-size:20px;color:#13324a;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35)}
 .chart{display:flex;gap:18px;align-items:flex-end;background:#fff;border-radius:20px;padding:12px 18px;box-shadow:0 4px 0 rgba(19,50,74,.12);border-bottom:4px solid #13324a}
 .chart .col{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;font-size:26px}.chart .col b{font-size:30px;border-top:3px solid #13324a;padding-top:6px;margin-top:4px;opacity:.9;width:100%;text-align:center}.chart{border-bottom:0}
 .tenf{display:grid;grid-template-columns:repeat(5,52px);gap:5px;background:#13324a;padding:6px;border-radius:12px}.tenf span{height:52px;background:#fff;border-radius:7px;display:grid;place-items:center;font-size:30px}
@@ -831,6 +831,11 @@ table.gt tr.gac td.neg{background:#ffd0cf}
 body.bgart #play{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.28)),var(--bgPlay) center 80%/cover no-repeat,var(--sky2)}
 body.bgart #end{background:linear-gradient(rgba(255,226,140,.55),rgba(255,226,160,.72)),var(--bgPlay) center 80%/cover no-repeat,#ffe2a0}
 body.bgart .sala{background:linear-gradient(rgba(255,251,242,.72),rgba(255,251,242,.9) 46%),var(--bgSala) center 40%/cover no-repeat,var(--wall)}
+.world.art #bPlay:has(.pwm) .tag{top:auto;bottom:-26px;right:50%;transform:translateX(50%) rotate(-2deg)}
+.world.art .wsky{z-index:2}
+.sg2[data-c="cachorros"] .sgt{font-size:9.6cqw}.sg2[data-c="cachorros"] .sge{font-size:12cqw}.sg2[data-c="cachorros"] .sgtx{gap:2%}
+.sg2[data-c="cidade"] .sgt{font-size:11cqw}.sg2[data-c="cidade"] .sge{font-size:14cqw}
+body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,224,.93) 55%),var(--bgLer) center 70%/cover no-repeat,#fff7e0}
 
 </style>
 </head>
@@ -2954,7 +2959,7 @@ renderWorld=function(){try{placesFor(S.cena||'fazenda')}catch(e){}renderWorld0.a
 const renderCoz0=renderCoz;
 renderCoz=function(){renderCoz0.apply(this,arguments);const d=document.querySelector('#coz .cozBan');if(!d)return;d.hidden=!ARTOK;const i=d.querySelector('.cbImg');if(ARTOK&&!i.style.backgroundImage)i.style.backgroundImage='url('+aU('coz-cena')+')'};
 /* prédio e placas próprios de cada mundo (pinturas do Gemini, dez/2026) */
-const PB2={fazenda:{b:[10,15,80,44]},cidade:{b:[8,10,84,30],row:1,lt:1},floresta:{b:[18,30,64,34]},casa:{b:[16,30,68,44],lt:1,ch:1},cachorros:{b:[16,14,68,28],row:1},verde:{b:[12,15,76,38]}};
+const PB2={fazenda:{b:[10,15,80,44]},cidade:{b:[8,10,84,30],row:1,lt:1},floresta:{b:[18,30,64,34]},casa:{b:[16,30,68,44],lt:1,ch:1},cachorros:{b:[13,14,74,28],row:1},verde:{b:[12,15,76,38]}};
 const artPlace2=artPlace;
 artPlace=function(k){const c=S.cena||'fazenda',B=ARTOK&&PB2[c];if(!B)return artPlace2(k);
  if(k==='predio')return '<span class="pwrap pwm" data-c="'+c+'"><img class="pimg" alt="" draggable="false" src="'+aU(c+'-predio')+'"><span class="pplq2" aria-hidden="true">Prédio do Saber</span></span>';
@@ -2963,9 +2968,9 @@ artPlace=function(k){const c=S.cena||'fazenda',B=ARTOK&&PB2[c];if(!B)return artP
 function banTop(scr,img,pos){const s=document.getElementById(scr);if(!s)return;let d=s.querySelector('.scBan');
  if(!d){const h=s.querySelector('header.top');if(!h)return;d=document.createElement('div');d.className='cozBan scBan';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="cbImg"></i>';h.after(d)}
  d.hidden=!ARTOK;const i=d.querySelector('.cbImg');if(ARTOK&&!i.style.backgroundImage){i.style.backgroundImage='url('+aU(img)+')';if(pos)i.style.backgroundPosition=pos}}
-function bgArt(){if(!ARTOK)return;const r=document.documentElement.style;r.setProperty('--bgPlay','url('+aU('play-cena')+')');r.setProperty('--bgSala','url('+aU('sala-cena')+')');document.body.classList.add('bgart')}
+function bgArt(){if(!ARTOK)return;const r=document.documentElement.style;r.setProperty('--bgPlay','url('+aU('play-cena')+')');r.setProperty('--bgSala','url('+aU('sala-cena')+')');r.setProperty('--bgLer','url('+aU('ler-cena')+')');document.body.classList.add('bgart')}
 const show2=show;
-show=function(id){if(id==='ler')banTop('ler','ler-cena','center 70%');else if(id==='album')banTop('album','alb-cena','center 62%');else if(id==='dob')banTop('dob','dob-cena','center 66%');if(id==='play'||id==='predio'||id==='end')bgArt();return show2.apply(this,arguments)};
+show=function(id){if(id==='ler')banTop('ler','ler-cena','center 70%');else if(id==='album')banTop('album','alb-cena','center 62%');else if(id==='dob')banTop('dob','dob-cena','center 66%');if(id==='play'||id==='predio'||id==='end'||id==='hist')bgArt();return show2.apply(this,arguments)};
 
 /* ---------- figurinhas viram cartas em 3D: inclinam com o dedo, brilham e viram para mostrar o verso ---------- */
 function seloHTML(i){const s=STK[(i-1)%STK.length],g=i>STK.length,d=(S.done||{})[i]||{};const h=(((i-1)%STK.length)*47+18)%360;
