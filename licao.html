@@ -836,6 +836,21 @@ body.bgart .sala{background:linear-gradient(rgba(255,251,242,.72),rgba(255,251,2
 .sg2[data-c="cachorros"] .sgt{font-size:9.6cqw}.sg2[data-c="cachorros"] .sge{font-size:12cqw}.sg2[data-c="cachorros"] .sgtx{gap:2%}
 .sg2[data-c="cidade"] .sgt{font-size:11cqw}.sg2[data-c="cidade"] .sge{font-size:14cqw}
 body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,224,.93) 55%),var(--bgLer) center 70%/cover no-repeat,#fff7e0}
+/* Prédio por dentro, com o prédio do mundo escolhido */
+#predio.bgw{background:linear-gradient(rgba(255,248,232,.5),rgba(255,244,222,.82) 60%,rgba(255,240,214,.95)),var(--bgWorld) center 30%/cover no-repeat,#f7e4c4;color:#3b2a14}
+#predio.bgw .top h2{color:#4a2e14;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.fac3{position:relative;width:min(78%,360px);margin:4px auto 0;padding-bottom:7%;filter:drop-shadow(0 12px 12px rgba(60,40,10,.3))}
+.fimg3{display:block;width:100%;height:auto}
+.fac3 .pplq2{font-size:clamp(13px,3.6vw,18px)}
+.wins3{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;width:min(100%,520px);margin:8px auto 6px}
+.pw3{position:relative;display:flex;flex-direction:column;align-items:stretch;background:none;border:0;padding:0;cursor:pointer}
+.pw3 .g3{position:relative;display:block;aspect-ratio:4/3;border:6px solid #9a6a3c;border-radius:12px;overflow:hidden;background:linear-gradient(color-mix(in srgb,var(--wall) 70%,#fff),var(--wall));box-shadow:inset 0 0 0 3px #f4ead6,0 6px 0 rgba(90,58,20,.3);transition:transform .38s ease-in,filter .38s}
+.pw3 .g3 .board{left:7%;top:14%;width:36%;height:46%;font-size:clamp(18px,5vw,28px)}
+.pw3 .g3 .ph{right:6%;width:48%;height:90%}
+.pw3 .pplate{align-self:center;margin-top:-10px;position:relative;z-index:1;background:linear-gradient(#fff8e6,#f3e2bc);color:#5a3a14;border:2px solid #c99a5b;border-radius:7px;padding:4px 10px 3px;font:800 clamp(12px,3.2vw,15px)/1 "Baloo 2",system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 0 rgba(90,58,20,.25)}
+.pw3:hover .g3,.pw3:focus-visible .g3{filter:brightness(1.1)}
+.pw3.zoom .g3{transform:scale(1.15);filter:brightness(1.2)}
+#predio.bgw .pnote{color:#6b5320}
 
 </style>
 </head>
@@ -2971,6 +2986,15 @@ function banTop(scr,img,pos){const s=document.getElementById(scr);if(!s)return;l
 function bgArt(){if(!ARTOK)return;const r=document.documentElement.style;r.setProperty('--bgPlay','url('+aU('play-cena')+')');r.setProperty('--bgSala','url('+aU('sala-cena')+')');r.setProperty('--bgLer','url('+aU('ler-cena')+')');document.body.classList.add('bgart')}
 const show2=show;
 show=function(id){if(id==='ler')banTop('ler','ler-cena','center 70%');else if(id==='album')banTop('album','alb-cena','center 62%');else if(id==='dob')banTop('dob','dob-cena','center 66%');if(id==='play'||id==='predio'||id==='end'||id==='hist')bgArt();return show2.apply(this,arguments)};
+/* dentro do Prédio: a fachada é o prédio do mundo escolhido, com as quatro salas como janelas logo abaixo */
+const predioArtHTML0=predioArtHTML;
+predioArtHTML=function(P,nw){const c=S.cena||'fazenda';if(!ARTOK||!PB2[c])return predioArtHTML0(P,nw);const pr=S.prat||{};
+ const win=(fi,i)=>{const F=FLOORS[fi];const done=F.r.filter(r=>pr[F.a+':'+r[1]]).length;
+  return '<button class="pwin pw3" data-fl="'+fi+'" style="--wall:'+F.wall+'" aria-label="Sala de '+esc(F.a)+'"><span class="g3"><span class="board">'+F.e+'</span><span class="ph" style="animation-delay:-'+(i*.7).toFixed(1)+'s">'+hostArt(i)+'</span></span><span class="pplate">'+esc(F.a)+(done?' '+'★'.repeat(Math.min(3,Math.ceil(done/3))):'')+'</span></button>'};
+ return '<div class="fac3" data-c="'+c+'"><img class="fimg3" alt="" src="'+aU(c+'-predio')+'"><span class="pplq2">Prédio do Saber</span></div>'+
+  '<button class="pdoor flic'+(nw?' glow':'')+'" data-lic="1"><span class="e">'+(nw?'⭐':'🔁')+'</span><b>'+(nw?'Lição '+S.cur:'Brincar de novo')+'</b><small>'+(nw?esc(P.L?'Letra '+P.L:'Revisão'):'já feita hoje')+'</small></button>'+
+  '<div class="wins3">'+[2,3,0,1].map(win).join('')+'</div><p class="pnote">Toque na lição do dia ou numa janela para entrar numa sala.</p>'};
+{const _rp=renderPredio;renderPredio=function(){const r=_rp.apply(this,arguments);const s=$('#predio');if(s){const c=S.cena||'fazenda',on=ARTOK&&PB2[c];s.classList.toggle('bgw',!!on);if(on)s.style.setProperty('--bgWorld','url('+aU(c+'-cena')+')')}return r}}
 
 /* ---------- figurinhas viram cartas em 3D: inclinam com o dedo, brilham e viram para mostrar o verso ---------- */
 function seloHTML(i){const s=STK[(i-1)%STK.length],g=i>STK.length,d=(S.done||{})[i]||{};const h=(((i-1)%STK.length)*47+18)%360;
