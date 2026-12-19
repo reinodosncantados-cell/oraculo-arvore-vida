@@ -38,6 +38,10 @@
   p{line-height:1.55}
   p+p{margin-top:10px}
   .mestra{display:block;width:min(56vw,220px);aspect-ratio:9/16;object-fit:cover;margin:2px auto 0;border-radius:12px;border:1px solid rgba(240,213,138,.6);box-shadow:0 0 30px rgba(217,180,90,.3),0 8px 24px rgba(0,0,0,.6)}
+  .mestraBox{position:relative;width:min(56vw,220px);margin:2px auto 0}
+  .mestraBox .mestra{width:100%;margin:0;background:#120d22}
+  .somMestra{position:absolute;right:8px;bottom:8px;font:12px Georgia,serif;letter-spacing:.5px;color:var(--ouro-claro);background:rgba(10,8,24,.62);border:1px solid rgba(240,213,138,.5);border-radius:14px;padding:4px 10px;cursor:pointer}
+  .somMestra[aria-pressed="true"]{background:rgba(217,180,90,.3)}
   .tituloConto{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:20px;letter-spacing:1.5px;color:var(--ouro-claro);margin:2px 0 12px}
   .historia{text-align:left;margin-top:10px}
   details.historia summary{text-align:center;cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1.5px;color:var(--ouro-claro);list-style:none}
@@ -106,7 +110,10 @@
   <!-- 1. escrever -->
   <section id="telaEscrever">
     <div class="painel oculto" id="painelHistoria">
-      <img class="mestra" src="jardim-art/mestra.jpg" alt="A Mestra Nada plantando uma semente de luz no seu jardim" onerror="this.remove()">
+      <div class="mestraBox">
+        <video class="mestra" id="mestraVid" poster="jardim-art/mestra.jpg" muted loop playsinline preload="metadata" aria-label="A Mestra Nada planta uma semente de luz e dela nasce uma rosa"><source src="jardim-art/mestra.mp4?v=1" type="video/mp4"><img class="mestra" src="jardim-art/mestra.jpg" alt="A Mestra Nada plantando uma semente de luz no seu jardim"></video>
+        <button type="button" class="somMestra" id="somMestra" aria-pressed="false" title="Ouvir o jardim">♪ som</button>
+      </div>
       <div class="rotulo" style="text-align:center;margin-top:12px">Uma história</div>
       <div class="tituloConto">O jardim da Mestra Nada</div>
       <div class="historia" id="detHistoria"><div id="textoHistoria"></div></div>
@@ -178,6 +185,15 @@
 </div>
 
 <script>
+// vídeo da Mestra Nada: toca sem som quando o conto aparece; o botão liga o som do jardim
+(function(){var v=document.getElementById("mestraVid"),b=document.getElementById("somMestra");if(!v)return;
+ var quieto=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ v.addEventListener("error",function(){b.remove();},true);
+ function tenta(){if(quieto)return;var r=v.play();if(r&&r.catch)r.catch(function(){});}
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tenta();else v.pause();});},{threshold:.25}).observe(v);}else tenta();
+ v.addEventListener("click",function(){if(v.paused)v.play().catch(function(){});else v.pause();});
+ b.addEventListener("click",function(){v.muted=!v.muted;b.setAttribute("aria-pressed",String(!v.muted));b.textContent=v.muted?"♪ som":"♪ sem som";if(!v.muted&&v.paused)v.play().catch(function(){});});
+})();
 // O conto que abre a semente. Para trocar o texto, edite só o que está entre as crases.
 // Parágrafos separados por uma linha em branco.
 const HISTORIA = `

@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="96051e12ae";
+const VERSAO="799e0fbd39";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -84,7 +84,7 @@ self.addEventListener("activate",e=>{
 function offline(){return new Response('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sem internet</title><body style="background:#07061a;color:#ece0c8;font:18px Georgia,serif;text-align:center;padding:60px 24px"><p style="font-size:30px;color:#f0d58a">⟡</p><p>Esta página ainda não foi guardada no aparelho e precisa de internet.</p><p><a style="color:#f0d58a" href="/hub.html">Voltar à Árvore</a></p>',{headers:{"content-type":"text/html; charset=utf-8"}});}
 async function deCache(req,ign){const r=await caches.match(req,{ignoreSearch:!!ign});return r;}
 self.addEventListener("fetch",e=>{
-  const req=e.request;if(req.method!=="GET")return;
+  const req=e.request;if(req.method!=="GET"||req.headers.has("range")||/\.mp4(\?|$)/.test(req.url))return;
   const url=new URL(req.url);
   if(url.origin===location.origin&&(url.pathname.startsWith("/api/")||url.pathname.startsWith("/_vercel/")))return;
   if(req.mode==="navigate"){
