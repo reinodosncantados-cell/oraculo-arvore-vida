@@ -290,6 +290,8 @@ window.ARVORE={APPS:APPS,TRAD:TRAD,TODOS:TODOS,FORA:FORA,POS:POS,TEMAS:TEMAS,MAR
  ler:ler,grava:grava,seq:seq,totalDias:totalDias,concluido:concluido,nConcluidos:nConcluidos,nVisitados:nVisitados,
  avaliaMarcos:avaliaMarcos,temaDaSemana:temaDaSemana,vibra:vibra,progresso:progresso,semanaNum:semanaNum,diaStr:diaStr,linkApp:linkApp,registraDia:registraDia};
 
+/* Conta única: login e cópia na nuvem do que os apps guardam no aparelho. */
+(function(){try{if(!window.Conta){var me=document.currentScript,src=me&&me.src?me.src.replace(/arvore\/fio\.js(\?.*)?$/,"conta/conta.js?v=1"):"/conta/conta.js?v=1";var sc=document.createElement("script");sc.src=src;document.head.appendChild(sc);}}catch(e){}})();
 /* Efeito de areia ao voltar: vale em todas as páginas, também nos endereços antigos. */
 (function(){try{var me=document.currentScript,src=me&&me.src?me.src.replace(/fio\.js(\?.*)?$/,"areia.js"):"/arvore/areia.js";if(!window.__AREIA){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
 instalavel();

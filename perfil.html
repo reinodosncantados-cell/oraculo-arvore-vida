@@ -159,6 +159,7 @@
 <body>
 <div class="cosmos"></div><div class="arte" aria-hidden="true"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
 <div class="wrap" id="app"></div>
+<script src="/conta/conta.js?v=1"></script>
 <script src="/arvore/fio.js" data-pagina="perfil"></script>
 <script>
 "use strict";
@@ -200,6 +201,7 @@ try{history.replaceState({...S},"");}catch(e){}
 function topo(){return `<div class="topbar"><a href="${HUB}">← Árvore da Vida</a>${S.tela!=="home"?'<span id="volta">voltar</span>':'<span></span>'}</div>`;}
 function cab(sub){return topo()+`<div class="crista">⟡</div><h1>Meu caminho</h1><p class="sub">${sub}</p><div class="divisor"></div>`;}
 function ligaVolta(){const v=document.getElementById("volta");if(v)v.onclick=()=>history.back();}
+let contaPronta=false;if(window.Conta)Conta.aoMudar(()=>{if(contaPronta&&S.tela==="home")render();});
 function render(){recarrega();({home:renderHome,tema:renderTema,tutor:renderTutor,marcos:renderMarcos,notas:renderNotas,instalar:renderInstalar}[S.tela]||renderHome)();ligaVolta();}
 
 /* ---------- casa: números, mapa e portas ---------- */
@@ -228,21 +230,23 @@ function renderHome(){
  const v=A.nVisitados(P),s=A.seq(P),d=A.totalDias(P),c=A.nConcluidos(P);
  const {sem,tema}=A.temaDaSemana(),rt=(P.temas[sem]||{}).f||{},nt=Object.keys(rt).length;
  const nm=Object.keys(P.marcos).length;
- app.innerHTML=cab("o fio que liga os frutos, guardado só neste aparelho")+
+ const CT=window.Conta?Conta.info():{};const UL=CT.usuario;
+ app.innerHTML=cab(UL?"o fio que liga os frutos, guardado na sua conta":"o fio que liga os frutos, guardado só neste aparelho")+
  `<div class="numeros"><div class="num"><b>${v}/${A.APPS.length}</b><small>frutos abertos</small></div><div class="num"><b>${s}</b><small>${s===1?"dia seguido":"dias seguidos"}</small></div><div class="num"><b>${d}</b><small>dias de caminho</small></div><div class="num"><b>${c}</b><small>${c===1?"percurso concluído":"percursos concluídos"}</small></div></div>`+
  mapaSVG()+`<div class="secao">✦ CURSOS DAS TRADIÇÕES ✦</div><p class="sub" style="margin-top:-4px">Moram no Atlas dos Mundos e seguem no seu caminho.</p><div class="chips">${A.TRAD.map(a=>`<button class="chip fr ${estado(a)}${S.sel===a.id?" sel":""}" data-id="${a.id}">${esc(a.sig)} ${esc(a.nome)}</button>`).join("")}</div>`+`<div id="det">${detalhe()}</div>`+
  `<div class="secao">✦ CONTINUAR ✦</div><div class="trilhas">
+  <button class="tcard" data-conta="1"><div class="tt"><b>☁</b>${UL?"Sua conta":"Guardar na nuvem"}</div><div class="td">${UL?esc(UL.nome||UL.email)+(CT.estado==="erro"?", a nuvem não respondeu agora.":", tudo guardado na conta."):"Entre com o Google ou com e-mail para o seu caminho não se perder e abrir em qualquer aparelho."}</div></button>
   <button class="tcard" data-t="tema"><div class="tt"><b>${esc(tema.sig)}</b>Tema da semana: ${esc(tema.nome)}</div><div class="td">${esc(tema.intro)}</div><div class="barra"><i style="width:${nt*20}%"></i></div><div class="tmeta">${nt} de 5 estações</div></button>
   <button class="tcard" data-t="tutor"><div class="tt"><b>❂</b>Conversar com o guia</div><div class="td">Um guia que conhece todos os apps, vê o seu caminho e sugere o próximo passo.</div></button>
   <button class="tcard" data-t="marcos"><div class="tt"><b>✷</b>Marcos</div><div class="td">${nm} de ${A.MARCOS.length} alcançados.</div></button>
   <button class="tcard" data-t="notas"><div class="tt"><b>✎</b>Anotações</div><div class="td">${P.notas.length?P.notas.length+(P.notas.length===1?" anotação guardada.":" anotações guardadas."):"O que você quer lembrar da jornada."}</div></button>
   <button class="tcard" data-t="instalar"><div class="tt"><b>⬇</b>Levar no celular</div><div class="td">Instale a Árvore como app e abra sem internet o que você já visitou.</div></button>
  </div>
- <p class="nota-rodape">Tudo isto fica só neste aparelho e neste navegador.<br><a href="/hub.html?apresentacao=1" style="color:inherit">rever a apresentação</a> · <span id="vibra" role="switch" aria-checked="${vibraOn()}" style="cursor:pointer;text-decoration:underline">vibração ${vibraOn()?"ligada":"desligada"}</span> · <span id="zera" style="cursor:pointer;text-decoration:underline">apagar o meu caminho</span></p>`;
+ <p class="nota-rodape">${UL?"Tudo isto fica neste aparelho e na sua conta.":"Tudo isto fica só neste aparelho e neste navegador, até você entrar na sua conta."}<br><a href="#" data-conta="1" style="color:inherit">minha conta</a> · <a href="/privacidade.html" style="color:inherit">privacidade</a> · <a href="/hub.html?apresentacao=1" style="color:inherit">rever a apresentação</a> · <span id="vibra" role="switch" aria-checked="${vibraOn()}" style="cursor:pointer;text-decoration:underline">vibração ${vibraOn()?"ligada":"desligada"}</span> · <span id="zera" style="cursor:pointer;text-decoration:underline">apagar o meu caminho</span></p>`;
  const sel=el=>{const id=el.dataset.id||("fora"+el.dataset.fora);S.sel=S.sel===id?null:id;try{history.replaceState({...S},"");}catch(e){}
   document.querySelectorAll(".fr").forEach(g=>g.classList.toggle("sel",(g.dataset.id||("fora"+g.dataset.fora))===S.sel));document.getElementById("det").innerHTML=detalhe();};
  app.querySelectorAll(".fr").forEach(g=>{g.onclick=()=>sel(g);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(g);}};});
- app.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>go({tela:b.dataset.t}));
+ app.querySelectorAll(".tcard[data-t]").forEach(b=>b.onclick=()=>go({tela:b.dataset.t}));
  document.getElementById("vibra").onclick=()=>{try{localStorage.setItem("arvore_vibra",vibraOn()?"0":"1");}catch(e){}if(vibraOn())A.vibra(25);render();};
  document.getElementById("zera").onclick=()=>{if(!confirm("Apagar visitas, dias, marcos, anotações, temas e conversa deste aparelho? O progresso dentro de cada app continua."))return;try{localStorage.removeItem(A.KEY);}catch(e){}S.sel=null;render();};
 }
@@ -384,7 +388,7 @@ function renderInstalar(){
 
 if(/[#&]instalar/.test(location.hash))S.tela="instalar";
 try{history.replaceState({...S},"");}catch(e){}
-render();
+render();contaPronta=true;
 </script>
 </body>
 </html>

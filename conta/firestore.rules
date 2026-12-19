@@ -1,0 +1,48 @@
+rules_version = '2';
+// Banco único dos apps (projeto arvore-da-vida-apps).
+// contas/{uid}: o caminho de cada pessoa, que só ela lê e grava.
+// licao_familias/{fid}: nuvem da família do Lição do dia, só para os membros.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function dono(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /contas/{uid} {
+      allow read, delete: if dono(uid);
+      allow create, update: if dono(uid)
+        && request.resource.data.keys().hasOnly(['ts', 'criada', 'atualizada']);
+      match /dados/{chave} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid)
+          && request.resource.data.keys().hasOnly(['k', 'v', 't'])
+          && request.resource.data.k is string
+          && request.resource.data.t is number
+          && (request.resource.data.v == null
+              || (request.resource.data.v is string && request.resource.data.v.size() < 900000));
+      }
+    }
+
+    function membro(fid) {
+      return request.auth != null &&
+        request.auth.uid in get(/databases/$(database)/documents/licao_familias/$(fid)).data.membros;
+    }
+    match /licao_familias/{fid} {
+      allow get: if request.auth != null && request.auth.uid in resource.data.membros;
+      allow create: if request.auth != null
+        && request.resource.data.membros == [request.auth.uid]
+        && request.resource.data.keys().hasOnly(['membros', 'criada', 'aceites']);
+      // membro sai ou registra aceite; quem tem o código entra só a si mesmo, até 4 pessoas
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'aceites'])
+        && request.resource.data.membros.size() <= 4
+        && (request.auth.uid in resource.data.membros
+            || request.resource.data.membros.toSet() == resource.data.membros.toSet().union([request.auth.uid].toSet()));
+      allow delete: if false;
+      match /d/{doc} {
+        allow read, write: if membro(fid);
+      }
+    }
+  }
+}
