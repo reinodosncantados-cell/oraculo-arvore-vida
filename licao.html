@@ -768,7 +768,7 @@ span.note{display:inline-grid;place-items:center;width:96px;height:52px;border-r
 @media (prefers-reduced-motion:reduce){#coz .cozBan .cbImg,#coz .cozBan .cbVap{animation:none}}
 #home .homeCard .cred{font-size:10.5px;line-height:1.35;font-weight:600;opacity:.92}
 /* ---------- cartas 3D (figurinhas) ---------- */
-#albGrid.albgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px;padding:8px 2px 24px;perspective:900px}
+#albGrid.albgrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px;padding:8px 2px 24px;perspective:900px}
 .scard{--rx:0deg;--ry:0deg;--mx:50%;--my:40%;--px:0;--py:0;--h:40;position:relative;aspect-ratio:5/7;width:100%;border:0;padding:0;background:none;border-radius:16px;perspective:700px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .scard .sc3{position:absolute;inset:0;border-radius:inherit;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .scard.live .sc3{transition:transform .08s linear}
@@ -803,7 +803,7 @@ span.note{display:inline-grid;place-items:center;width:96px;height:52px;border-r
 .scard.big .scb b{font-size:28px}.scard.big .scb small{font-size:18px}.scard.big .scst{font-size:26px}.scard.big .sce2{font-size:min(22vw,96px)}.scard.big .scl{font-size:14px;bottom:12px}
 .scview .scard.big{animation:scin .8s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes scsway{0%{transform:rotate(-2deg)}100%{transform:rotate(2deg)}}
-.schint{margin:0;color:#fff8ea;font:700 15px/1.3 "Baloo 2",system-ui,sans-serif;text-align:center;max-width:300px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.schint{margin:22px 0 0;background:rgba(40,26,8,.55);padding:6px 14px;border-radius:99px;color:#fff8ea;font:700 15px/1.3 "Baloo 2",system-ui,sans-serif;text-align:center;max-width:300px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .scx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
 #eSticker.scard.endc{width:150px;height:auto;flex:0 0 auto}
 #eSticker.endc .sc3{animation:scin 1.2s cubic-bezier(.2,.9,.3,1.15)}
@@ -831,7 +831,7 @@ span.note{display:inline-grid;place-items:center;width:96px;height:52px;border-r
 body.bgart #play{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.28)),var(--bgPlay) center 80%/cover no-repeat,var(--sky2)}
 body.bgart #end{background:linear-gradient(rgba(255,226,140,.55),rgba(255,226,160,.72)),var(--bgPlay) center 80%/cover no-repeat,#ffe2a0}
 body.bgart .sala{background:linear-gradient(rgba(255,251,242,.72),rgba(255,251,242,.9) 46%),var(--bgSala) center 40%/cover no-repeat,var(--wall)}
-.world.art #bPlay:has(.pwm) .tag{top:auto;bottom:-26px;right:50%;transform:translateX(50%) rotate(-2deg)}
+.world.art #bPlay:has(.pwm) .tag{top:auto;bottom:7%;right:-9%;transform:rotate(7deg);z-index:2}
 .world.art .wsky{z-index:2}
 .sg2[data-c="cachorros"] .sgt{font-size:9.6cqw}.sg2[data-c="cachorros"] .sge{font-size:12cqw}.sg2[data-c="cachorros"] .sgtx{gap:2%}
 .sg2[data-c="cidade"] .sgt{font-size:11cqw}.sg2[data-c="cidade"] .sge{font-size:14cqw}
@@ -2214,7 +2214,7 @@ function renderPai(){
  const nP=ds.filter(x=>x[1].w==='pai').length,nM=ds.filter(x=>x[1].w==='mae').length;
  $('#pFigs').innerHTML=[[ds.length,'lições feitas'],[strk,'dias seguidos'],[ds.reduce((s,x)=>s+(x[1].stars||0),0),'estrelas'],[st.words,'palavras lidas'],[nP,'com o pai'],[nM,'com a mãe']].map(f=>'<div class="fig"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
  const p=plan(Math.floor((S.cur-1)/5));
- $('#pSemana').innerHTML='<p style="margin:0">Semana '+(p.w+1)+' de 40, próxima lição: '+S.cur+'.</p><p style="margin:4px 0 0">'+esc(planText(p))+'.</p><p class="small">Cada lição tem de sete a nove brincadeiras: duas de Português, duas de Matemática, duas de Mundo (ciências, história e geografia), Artes ou movimento e, quando houver, uma revisão do que foi difícil. A dificuldade sobe a cada bimestre, e as salas do Prédio do Saber abrem conforme as semanas avançam.</p>';
+ $('#pSemana').innerHTML='<p style="margin:0">Semana '+(p.w+1)+' de 40, próxima lição: '+S.cur+'.</p><p style="margin:4px 0 0">'+esc(planText(p))+'.</p><p class="small">Cada lição tem de sete a nove brincadeiras: duas de Português, duas de Matemática, duas de Mundo (ciências, história e geografia), Artes ou movimento e, quando houver, uma revisão do que foi difícil. A dificuldade sobe um pouco a cada dia, as brincadeiras de cada dia da semana mudam de uma semana para outra, e nas salas do Prédio do Saber, quanto mais a criança treina uma sala, mais ela desafia. As salas abrem conforme as semanas avançam.</p>';
  const AR=[['Português','alfabetização: letras, sons, sílabas, rimas, traçado'],['Matemática','contagem, números, juntar e tirar, formas, sequências, localização'],['Mundo','corpo, saúde, rotina, tempo, seres vivos, lugares, materiais'],['Artes','cores, pintura, música e memória']];
  $('#pAreas').innerHTML=AR.map(a=>{const t=tot[a[0]]||0,f=fir[a[0]]||0,pc=t?Math.round(100*f/t):0;return'<div class="bar"><span>'+a[0]+'</span><div><i style="width:'+pc+'%"></i></div><b>'+(t?pc+'%':'–')+'</b></div><p class="small" style="margin:-4px 0 6px">'+a[1]+'</p>'}).join('');
  const rw=Object.entries(S.read).sort((a,b)=>(b[1].s+b[1].h)-(a[1].s+a[1].h));
