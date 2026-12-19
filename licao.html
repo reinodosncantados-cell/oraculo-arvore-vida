@@ -3034,6 +3034,20 @@ addEventListener('popstate',seloFecha);
 {const _f=finish;finish=function(){const r=_f.apply(this,arguments);try{const L=LS;if(L&&!L.prac&&L.stk){const sk=$('#eSticker');
  sk.className='scard endc'+(L.gold?' gold':'');sk.innerHTML=seloHTML(L.n);seloTilt(sk,16)}}catch(_){}return r}}
 
+/* nuvem da família: convite pelo WhatsApp com o código e entrada direta pelo link (dez/2026) */
+function famLink(fid){return location.origin+location.pathname+'#familia='+encodeURIComponent(fid)}
+{const _fu=fbUI;fbUI=function(){_fu.apply(this,arguments);const box=$('#fbBox'),s=fbS();if(!box||box.hidden||!FB_OK||!s.fid||box.querySelector('#fbWa'))return;
+ const p=box.querySelector('.btns');const b=el('button','btn sm go','Convidar pelo WhatsApp');b.id='fbWa';if(p)p.prepend(b);
+ const t=el('p','small','O convite leva o link e o código da família. Quem receber abre o link, entra com a conta Google e o app junta tudo sozinho.');(p||box).after(t)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#fbWa');if(!b)return;const fid=fbS().fid;if(!fid)return;
+ const nm=S.nome?S.nome.trim():'';const msg='Oi! Entra no Lição do dia'+(nm?' da '+nm:'')+' com a sua conta Google para a gente acompanhar juntos: '+famLink(fid)+' (código da família: '+fid+')';
+ const u='https://wa.me/?text='+encodeURIComponent(msg);try{window.open(u,'_blank','noopener')}catch(x){location.href=u}});
+/* quem abre o link do convite cai direto na tela de entrar na família */
+(function(){const m=/^#familia=([A-Za-z0-9-]{15,20})$/.exec(location.hash||'');if(!m)return;const code=decodeURIComponent(m[1]);
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}
+ if(!WEB||!FB_OK||fbS().fid===code)return;
+ setTimeout(()=>{const d=$('#dTermo');if(!d)return;$('#tAceito').checked=false;$('#tSim').disabled=true;$('#tMsg').textContent='Você recebeu um convite para a família. Leia, marque o aceite e entre com o Google.';$('#tCode').value=code;d.hidden=false},600)})();
+
 /* ---------- início ---------- */
 function start(d){
  const l=load();S=Object.assign({},DEF,l||{},d&&d.v?d:{});
