@@ -32,7 +32,7 @@ var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sin
 var lis={};[].forEach.call(document.querySelectorAll("#mundos .mundo[data-id]"),function(li){lis[li.getAttribute("data-id")]=li;});
 function info(id){var li=lis[id];if(!li)return null;var a=li.querySelector("a");
  return {href:a.getAttribute("href"),sig:li.querySelector(".selo").textContent,num:li.querySelector(".num").textContent,
-  nome:li.querySelector(".nome").textContent,texto:li.querySelector(".texto").textContent,porta:li.querySelector("a.porta")};}
+  nome:li.querySelector(".nome").textContent,texto:li.querySelector(".texto").textContent,porta:li.querySelector("a.porta:not(.continuar)")};}
 
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function quando(t){if(!t)return "";var d0=new Date();d0.setHours(0,0,0,0);var d=new Date(t);d.setHours(0,0,0,0);
