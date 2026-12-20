@@ -217,6 +217,34 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "atlasdosmundos.vercel.app"
+        }
+      ],
+      "destination": "/seo/sitemap-atlas.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "atlasdosmundos.vercel.app"
+        }
+      ],
+      "destination": "/seo/robots-atlas.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/seo/sitemap-principal.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/seo/robots-principal.txt"
+    },
+    {
       "source": "/filosofia-em-cenas",
       "destination": "/historia.html"
     },

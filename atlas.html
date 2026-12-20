@@ -6,9 +6,6 @@
 <title>Atlas dos Mundos</title>
 <meta name="description" content="Atlas dos Mundos: os apps de Thiago C Rodrigues reunidos num só mapa. Filosofia em cenas, persuasão, relacionamento, lições para crianças e a Árvore da Vida.">
 <meta name="theme-color" content="#070a1c">
-<meta property="og:title" content="Atlas dos Mundos">
-<meta property="og:description" content="Cada mundo, um mapa. Os apps de Thiago C Rodrigues reunidos num só lugar.">
-<meta property="og:image" content="/atlas/fundo.jpg">
 <link rel="icon" href="/atlas/icone-192.png">
 <link rel="apple-touch-icon" href="/atlas/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,6 +98,20 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 footer{position:relative;z-index:2;margin-top:30px;text-align:center;color:var(--pergaminho-fosco);font-size:14px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 footer a{color:var(--ouro);text-decoration:none}
 footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
+
+/* primeira visita */
+.boas-vindas{position:relative;margin:16px auto 0;max-width:520px;padding:16px 16px 14px;border-radius:18px;background:var(--vidro);border:1px solid rgba(255,220,150,.6);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 24px rgba(233,199,123,.15);animation:surge 1s .6s ease both}
+.boas-vindas[hidden]{display:none}
+.boas-vindas .fecha{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--pergaminho-fosco);font-size:24px;cursor:pointer}
+.bv-titulo{font-family:'Cinzel',serif;font-weight:600;font-size:18px;color:var(--ouro-vivo);padding-right:30px}
+.bv-texto{margin-top:4px;font-size:16.5px;line-height:1.38;color:var(--pergaminho)}
+.bv-portas{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bv-portas a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.04);color:var(--pergaminho)}
+.bv-portas a:hover,.bv-portas a:focus-visible{border-color:rgba(255,220,150,.8)}
+.bv-portas .sig{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--ouro-vivo);border:1px solid rgba(233,199,123,.6);text-shadow:0 0 10px rgba(255,210,120,.8)}
+.bv-portas b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:15px;line-height:1.2}
+.bv-portas small{display:block;font-size:14.5px;color:var(--pergaminho-fosco);line-height:1.3;margin-top:1px}
 
 /* guia de entrada */
 .guia{margin:16px auto 2px;max-width:520px;text-align:center}
@@ -232,6 +243,23 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 }
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<!-- prévia de link e busca -->
+<link rel="canonical" href="https://atlasdosmundos.vercel.app/atlas-dos-mundos">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas dos Mundos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Atlas dos Mundos">
+<meta property="og:description" content="Dez apps gratuitos num só céu: Árvore da Vida, História em Cenas, Tradições, Mitos e Linhas, Constelação Familiar e mais.">
+<meta property="og:url" content="https://atlasdosmundos.vercel.app/atlas-dos-mundos">
+<meta property="og:image" content="https://atlasdosmundos.vercel.app/compartilhar/atlas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atlas dos Mundos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atlas dos Mundos">
+<meta name="twitter:description" content="Dez apps gratuitos num só céu: Árvore da Vida, História em Cenas, Tradições, Mitos e Linhas, Constelação Familiar e mais.">
+<meta name="twitter:image" content="https://atlasdosmundos.vercel.app/compartilhar/atlas.jpg">
+<!-- /prévia -->
 </head>
 <body data-modo="ceu">
 <div class="fundo" aria-hidden="true"><div class="borrado"></div><div class="arte"></div></div>
@@ -244,6 +272,17 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
     <h1>Atlas<span>dos</span>Mundos</h1>
     <p class="lema">Cada mundo, um mapa. Cada mapa, um caminho de volta a si.</p>
   </header>
+
+  <section class="boas-vindas" id="boas-vindas" hidden aria-label="Primeira vez no Atlas">
+    <button type="button" class="fecha" aria-label="Fechar">×</button>
+    <p class="bv-titulo">Primeira vez por aqui?</p>
+    <p class="bv-texto">O Atlas reúne dez apps gratuitos, que abrem direto no navegador. Comece por uma destas portas, ou diga logo abaixo o que você procura.</p>
+    <div class="bv-portas">
+      <a href="/hub.html" data-mundo="arvore"><span class="sig">✦</span><span><b>Uma consulta para hoje</b><small>Árvore da Vida: tarô, baralho cigano, sonhos</small></span></a>
+      <a href="/historia-em-cenas" data-mundo="historia"><span class="sig">Λ</span><span><b>Aprender em cenas de um minuto</b><small>História em Cenas: filosofia e Sapiens</small></span></a>
+      <a href="/tradicoes.html" data-mundo="tradicoes"><span class="sig">✣</span><span><b>Estudar uma linha espiritual</b><small>Tradições: onze cursos com fontes</small></span></a>
+    </div>
+  </section>
 
   <form class="guia" id="guia" role="search" autocomplete="off">
     <label for="guia-q">O que você procura hoje?</label>
@@ -381,7 +420,7 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
 <script src="/atlas/rastro.js?v=1"></script>
-<script src="/atlas/atlas-vivo.js?v=4"></script>
+<script src="/atlas/atlas-vivo.js?v=5"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 </body>

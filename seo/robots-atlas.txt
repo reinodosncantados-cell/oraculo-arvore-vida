@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://atlasdosmundos.vercel.app/sitemap.xml

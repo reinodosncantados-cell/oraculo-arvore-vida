@@ -228,6 +228,17 @@ if(form){
  resp.addEventListener("click",function(e){var a=e.target.closest("a.indica");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
 }
 
+/* ---------- primeira visita ---------- */
+var bv=document.getElementById("boas-vindas");
+if(bv){
+ var fechado=false;try{fechado=localStorage.getItem("atlas_bv_fechado")==="1";}catch(e){}
+ if(!fechado&&!Object.keys(R.ler()).length)bv.hidden=false;
+ bv.addEventListener("click",function(e){
+  if(e.target.closest(".fecha")){bv.hidden=true;try{localStorage.setItem("atlas_bv_fechado","1");}catch(x){}return;}
+  var a=e.target.closest("a[data-mundo]");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}
+ });
+}
+
 function tudo(){calcula();pintaLista();pintaCeu();}
 tudo();
 /* a conta pode trazer o rastro de outro aparelho depois de entrar */
