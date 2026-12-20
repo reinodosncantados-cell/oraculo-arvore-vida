@@ -56,7 +56,7 @@ function css(){if(document.getElementById("pc-css"))return;const s=document.crea
 .pc .vg-p ul{padding-left:20px}.pc .vg-p .pc-r{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-claro);display:block;margin:10px 0 3px}
 @media (max-height:760px){#vg.pc{--jh:clamp(100px,17vh,140px);row-gap:7px}.pc-med .pc-leg{font-size:13px;min-height:2.4em;padding:4px 8px 5px}}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
- #vg.pc{grid-template-columns:minmax(0,1fr) min(38vw,500px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"rel jan" "cap jan" "cap med";column-gap:34px;row-gap:14px;padding:30px 44px 0 0;--jh:calc((100vh - 96px) / 2)}
+ #vg.pc{grid-template-columns:minmax(0,1fr) min(38vw,500px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"rel jan" "cap jan" "cap med";column-gap:34px;row-gap:14px;padding:30px 44px 0 0;--jh:calc((100vh - 66px) / 2)}
  #vg.pc .vg-relogio{padding-left:44px}
  .pc-jan{margin:0;align-self:start}
  .pc-med{margin:0 0 22px}
