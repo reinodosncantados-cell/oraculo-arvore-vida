@@ -159,9 +159,16 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 .astro i{display:block;width:8px;height:8px;border-radius:50%;background:#e9e3d0;opacity:.8;box-shadow:0 0 8px 2px rgba(240,230,200,.45);transition:transform .3s}
 .astro span{position:absolute;top:calc(50% + 11px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Cinzel',serif;letter-spacing:1.6px;
   text-transform:uppercase;color:var(--pergaminho-fosco);text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px rgba(7,10,28,.9);pointer-events:none}
-.astro.mae i{width:12px;height:12px}
+.astro.mae i{width:15px;height:15px;opacity:1;background:#f4f8ff;box-shadow:0 0 12px 4px rgba(200,225,255,.9),0 0 34px 12px rgba(160,200,255,.4)}
+.astro.l-a span{top:auto;bottom:calc(50% + 11px)}
+.astro.l-e span{top:50%;left:auto;right:calc(50% + 12px);transform:translateY(-50%)}
+.astro.l-d span{top:50%;left:calc(50% + 12px);transform:translateY(-50%)}
+.sirius-b{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.sirius-b i{display:block;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(230,240,255,.95),0 0 14px 4px rgba(190,215,255,.55);animation:cintila 2.6s ease-in-out infinite}
+.sirius-b span{position:absolute;left:calc(50% + 8px);bottom:calc(50% + 2px);white-space:nowrap;font:italic 13px 'EB Garamond',Georgia,serif;color:#dfe9ff;text-shadow:0 1px 4px #000,0 0 10px #000}
+.lacos.par line{stroke:rgba(225,235,255,.55);stroke-width:1}
 .astro.aceso i{width:12px;height:12px;background:#fff4d2;opacity:1;box-shadow:0 0 10px 3px rgba(255,220,150,.95),0 0 28px 9px rgba(233,199,123,.5);animation:cintila 3.4s ease-in-out infinite}
-.astro.mae.aceso i{width:16px;height:16px}
+.astro.mae.aceso i{width:17px;height:17px;background:#fffaf0;box-shadow:0 0 12px 4px rgba(255,236,200,.95),0 0 34px 12px rgba(200,220,255,.45)}
 .astro.aceso span{color:var(--ouro-vivo)}
 .astro.recente::after,.astro.indicado::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid rgba(255,227,163,.8);animation:onda 2.6s ease-out infinite}
 .astro.indicado::before{border-color:#fff;animation-duration:1.6s}
@@ -254,9 +261,9 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
   <div class="modos" role="group" aria-label="Ver os mundos"><button type="button" data-modo="ceu" aria-pressed="true">Céu</button><button type="button" data-modo="lista" aria-pressed="false">Lista</button></div>
 
   <section class="ceu-bloco" aria-label="Os mundos como constelação">
-    <p class="ceu-dica">Toque numa estrela para ver o mundo antes de entrar.</p>
+    <p class="ceu-dica">O céu desenha o Cão Maior. Toque numa estrela para ver o mundo antes de entrar.</p>
     <div id="ceu"></div>
-    <p class="ceu-legenda">Acesas, as estrelas dos mundos que você já visitou. O fio dourado liga os que conversam entre si.</p>
+    <p class="ceu-legenda">A Árvore da Vida é Sírius, e Sírius B brilha ao lado. Os mundos que você visita acendem, e o fio dourado vai traçando a figura.</p>
   </section>
 
   <ol class="mundos" id="mundos">
@@ -373,7 +380,7 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
 <script src="/atlas/rastro.js?v=1"></script>
-<script src="/atlas/atlas-vivo.js?v=3"></script>
+<script src="/atlas/atlas-vivo.js?v=4"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 </body>

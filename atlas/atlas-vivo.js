@@ -7,22 +7,25 @@ var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches
 var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.getItem("atlas_rastro_v1")||"{}")||{};}catch(e){return {};}},grava:function(o){try{localStorage.setItem("atlas_rastro_v1",JSON.stringify(o));}catch(e){}}};
 
 /* os dez mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
+/* o céu desenha o Cão Maior: a Árvore da Vida é Sírius (A), com Sírius B ao lado.
+   posição em % do quadro, a partir das estrelas reais; lado do nome: b abaixo, a acima, e à esquerda, d à direita */
 var MUNDOS=[
- {id:"historia",x:17,y:17,curto:"História",ids:["historia"]},
- {id:"mitos",x:36,y:31,curto:"Mitos",ids:["mitos"]},
- {id:"diario",x:83,y:17,curto:"Diário",ids:["diario"]},
- {id:"constelacao",x:66,y:33,curto:"Constelação",ids:["constelacao","mesa"]},
- {id:"arvore",x:50,y:53,curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
- {id:"persuasao",x:85,y:56,curto:"Persuasão",ids:["persuasao"]},
- {id:"instrumentos",x:15,y:56,curto:"Instrumentos",ids:["instrumentos"]},
- {id:"tradicoes",x:35,y:75,curto:"Tradições",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
- {id:"circulo",x:14,y:88,curto:"Círculo",ids:["circulo"]},
- {id:"licao",x:68,y:83,curto:"Lição do dia",ids:["licao"]}
+ {id:"historia",x:48,y:11,lado:"a",estrela:"θ",curto:"História",ids:["historia"]},
+ {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos",ids:["mitos"]},
+ {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"]},
+ {id:"arvore",x:60,y:31,lado:"b",estrela:"Sírius",curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
+ {id:"tradicoes",x:86,y:39,lado:"b",estrela:"Mirzam",curto:"Tradições",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
+ {id:"diario",x:50,y:62,lado:"d",estrela:"ο¹",curto:"Diário",ids:["diario"]},
+ {id:"instrumentos",x:30,y:71,lado:"e",estrela:"Wezen",curto:"Instrumentos",ids:["instrumentos"]},
+ {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
+ {id:"circulo",x:12,y:86,lado:"b",estrela:"Aludra",curto:"Círculo",ids:["circulo"]},
+ {id:"licao",x:88,y:88,lado:"e",estrela:"Furud",curto:"Lição do dia",ids:["licao"]}
 ];
-/* os que conversam entre si */
-var LACOS=[["historia","mitos"],["mitos","arvore"],["mitos","tradicoes"],["arvore","tradicoes"],["tradicoes","instrumentos"],
- ["instrumentos","circulo"],["circulo","tradicoes"],["arvore","constelacao"],["constelacao","diario"],["diario","persuasao"],
- ["persuasao","constelacao"],["arvore","licao"],["historia","instrumentos"]];
+/* Sírius B, a anã branca que acompanha Sírius */
+var SIRIUS_B={x:64.5,y:27};
+/* os traços do Cão Maior; acendem em ouro quando os dois mundos já foram visitados */
+var LACOS=[["tradicoes","arvore"],["arvore","constelacao"],["constelacao","mitos"],["mitos","historia"],["historia","constelacao"],
+ ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","persuasao"],["tradicoes","licao"]];
 var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sinais",mensagem:"Mensagem do Dia",ervas:"Ervas e Cristais",
  caminho:"Caminho Espiritual",animais:"Animais do Poder",tapecaria:"Tapeçaria Divina",cartas:"Baralho Vivo",oraculo:"Oráculo da Árvore",
  umbanda:"Gira de Luz",espiritismo:"Luz da Razão",xamanismo:"Caminho do Xamã",contato:"Contato Estelar",geometria:"Geometria Sagrada",
@@ -98,8 +101,11 @@ function pintaCeu(){
  svg+='</svg>';
  var rec=maisRecente(),html=svg;
  MUNDOS.forEach(function(m){var e=estado[m.id],inf=info(m.id);if(!inf)return;
-  html+='<button type="button" class="astro'+(e?" aceso":"")+(m.id==="arvore"?" mae":"")+(m.id===rec?" recente":"")+'" data-id="'+m.id+'" style="left:'+m.x+'%;top:'+m.y+'%"'+
+  html+='<button type="button" class="astro l-'+(m.lado||"b")+(e?" aceso":"")+(m.id==="arvore"?" mae":"")+(m.id===rec?" recente":"")+'" data-id="'+m.id+'" style="left:'+m.x+'%;top:'+m.y+'%"'+
    ' aria-label="'+esc(inf.nome+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto)+'</span></button>';});
+ var ar=pos.arvore;
+ html+='<svg class="lacos par" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="'+ar.x+'" y1="'+ar.y+'" x2="'+SIRIUS_B.x+'" y2="'+SIRIUS_B.y+'" vector-effect="non-scaling-stroke"/></svg>'+
+  '<span class="sirius-b" style="left:'+SIRIUS_B.x+'%;top:'+SIRIUS_B.y+'%" aria-hidden="true"><i></i><span>Sírius B</span></span>';
  ceu.innerHTML=html;
 }
 
