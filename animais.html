@@ -151,9 +151,9 @@ function caderno(){try{const v=JSON.parse(localStorage.getItem(CKEY)||"[]");retu
 function gravaCaderno(c){try{localStorage.setItem(CKEY,JSON.stringify(c));}catch(e){}}
 function dataBR(t){return new Date(t).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});}
 function fasesDe(a){return [
-  "Sente-se com as costas retas, feche os olhos e respire devagar. Veja "+a.n+" se aproximar, no lugar onde vive.",
-  "Observe como "+a.n+" se move e respira. Nele vive "+a.p+". Onde isso já existe em você, e onde falta?",
-  "Pergunte em silêncio o que "+a.n+" traz para você agora. Receba a primeira imagem ou palavra, agradeça e abra os olhos devagar."];}
+  "Sente-se com as costas retas, feche os olhos e respire devagar. Traga à sua frente a imagem: "+a.n+". Deixe que se aproxime, no lugar onde vive.",
+  "Observe como este animal se move e respira. Nele vive "+a.p+". Onde isso já existe em você, e onde falta?",
+  "Pergunte em silêncio o que este animal traz para você agora. Receba a primeira imagem ou palavra, agradeça e abra os olhos devagar."];}
 function blocoPratica(a){
   const vezes=caderno().filter(e=>e.s===a.s),ult=vezes[vezes.length-1];
   return `<div class="pratica" id="pratica">
@@ -162,7 +162,7 @@ function blocoPratica(a){
     <div class="medit"><div class="respira" id="respira"></div><div class="fase" id="fase">${esc(fasesDe(a)[0])}</div>
       <div class="barra"><i id="barra"></i></div>
       <button class="btn ghost" id="bMed">Começar (3 min)</button></div>
-    <label for="cTexto">O que ${esc(a.n)} trouxe para você?</label>
+    <label for="cTexto">O que este animal trouxe para você?</label>
     <textarea id="cTexto" maxlength="2000" placeholder="Uma imagem, uma palavra, um sentimento..."></textarea>
     <label for="cInt">Uma intenção para os próximos dias (opcional)</label>
     <input id="cInt" maxlength="160" placeholder="Ex.: agir com a calma do urso antes de responder">
