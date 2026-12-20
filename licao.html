@@ -23,7 +23,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .top h2{margin:0;font-size:26px;flex:1}
 .pill{background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:46px;box-shadow:0 3px 0 rgba(19,50,74,.18)}
 .pill.ghost{background:rgba(255,255,255,.5)}
-.atlas-volta{text-decoration:none;color:#13324a;display:inline-flex;align-items:center;font-size:15px;white-space:nowrap}
 .round{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 3px 0 rgba(19,50,74,.18);flex:none}
 .round svg{width:28px;height:28px}
 .big{background:var(--coral);color:#fff;font-weight:800;font-size:30px;border-radius:24px;padding:12px 40px;min-height:68px;box-shadow:0 6px 0 #c93d43}
@@ -854,6 +853,8 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 #predio.bgw .pnote{color:#6b5320}
 @media (min-width:700px){.wins3{grid-template-columns:repeat(4,1fr)}}
 .tEmail{margin:8px 0 4px}.tEmail #tEmailBox{margin-top:8px}.tEmail label{display:block;margin-top:6px}.tEmail input{width:100%;box-sizing:border-box}
+.famConv{border:3px solid #2fbf71}.famConv h3{margin:0 0 6px}.famConv .btn{margin:6px 0}
+.famPulse{animation:famPulse 1.2s ease-in-out infinite}@keyframes famPulse{50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(47,191,113,.3)}}
 
 </style>
 </head>
@@ -863,7 +864,6 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 <section id="home" class="scr on">
   <div class="hab" id="homeHab"></div>
   <header class="top">
-    <a class="pill ghost atlas-volta" href="https://atlasdosmundos.vercel.app/">← Atlas</a>
     <h2 class="wt" id="wTitle">Meu mundo</h2>
     <span class="sp"></span>
     <button id="bPai" class="pill ghost">Pais</button>
@@ -3042,7 +3042,7 @@ function famLink(fid){return location.origin+location.pathname+'#familia='+encod
 {const _fu=fbUI;fbUI=function(){_fu.apply(this,arguments);const box=$('#fbBox'),s=fbS();if(!box||box.hidden||!FB_OK||!s.fid||box.querySelector('#fbWa'))return;
  const p=box.querySelector('.btns');const b=el('button','btn sm go','Convidar pelo WhatsApp');b.id='fbWa';if(p)p.prepend(b);
  const t=el('p','small','O convite leva o link e o código da família. Quem receber abre o link, entra com a conta Google ou com e-mail e senha, e o app junta tudo sozinho.');(p||box).after(t)}}
-document.addEventListener('click',e=>{const b=e.target.closest('#fbWa');if(!b)return;const fid=fbS().fid;if(!fid)return;
+document.addEventListener('click',e=>{const b=e.target.closest('#fbWa,.famWa');if(!b)return;const fid=fbS().fid;if(!fid)return;
  const nm=S.nome?S.nome.trim():'';const msg='Oi! Entra no Lição do dia'+(nm?' da '+nm:'')+' com a sua conta Google ou com e-mail para a gente acompanhar juntos: '+famLink(fid)+' (código da família: '+fid+')';
  const u='https://wa.me/?text='+encodeURIComponent(msg);try{window.open(u,'_blank','noopener')}catch(x){location.href=u}});
 /* quem abre o link do convite cai direto na tela de entrar na família */
@@ -3081,6 +3081,17 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#tUsaEmail
  if(t.id==='tUsaEmail'){famModo(FB_MODO==='email'?'google':'email');return}
  e.preventDefault();const em=($('#tEm').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#tMsg').textContent='Escreva o seu e-mail acima e toque de novo em "Esqueci a senha".';return}
  try{await fbLoad();await FB.au.sendPasswordResetEmail(FB.auth,em);$('#tMsg').textContent='Se esse e-mail tiver conta, chega nele um link para criar uma senha nova.'}catch(x){$('#tMsg').textContent=famErr(x)}});
+/* convite à vista na primeira tela da área dos pais (dez/2026) */
+let FAM_CONV=false;
+const famOutro=()=>S.eu==='mae'?'o pai':'a mãe';
+function famConvHTML(){const s=fbS(),o=famOutro();
+ if(!s.fid)return '<div class="box famConv"><h3>Pai e mãe no mesmo app</h3><p>Convide '+o+' para ver as lições, a agenda e os recados no celular '+(o==='a mãe'?'dela':'dele')+'.</p><button class="btn go" id="famConv">Convidar '+o+' pelo WhatsApp</button><p class="small">Primeiro você entra com a conta Google ou com e-mail e senha. Depois o convite abre no WhatsApp com o link e o código da família.</p></div>';
+ return '<div class="box famConv"><h3>Pai e mãe no mesmo app</h3><p>A família está na nuvem. Código: <b>'+esc(s.fid)+'</b></p><button class="btn go famWa'+(FAM_CONV?' famPulse':'')+'">Convidar '+o+' pelo WhatsApp</button>'+(FAM_CONV?'<p class="small">Pronto, você entrou. Agora toque no botão acima para mandar o convite.</p>':'')+'</div>'}
+{const _rf=renderFam;renderFam=function(){_rf.apply(this,arguments);if(ftab!=='hoje'||!WEB||!FB_OK)return;const B=$('#famBody');if(B)B.insertAdjacentHTML('afterbegin',famConvHTML())}}
+{const _fu2=fbUI;fbUI=function(){_fu2.apply(this,arguments);const box=$('#fbBox');if(!box||box.hidden||!FB_OK||fbS().fid||box.querySelector('#famConv2'))return;
+ const on=box.querySelector('#fbOn');if(!on)return;const b=el('button','btn sm','Convidar '+famOutro()+' pelo WhatsApp');b.id='famConv2';on.after(b)}}
+function famAbreTermo(){FAM_CONV=true;$('#tAceito').checked=false;$('#tSim').disabled=true;$('#tCode').value='';if($('#tPw'))$('#tPw').value='';$('#tMsg').textContent='Para convidar, primeiro entre. Leia, marque o aceite e entre com o Google ou com e-mail e senha.';$('#dTermo').hidden=false}
+document.addEventListener('click',e=>{const t=e.target.closest('#famConv,#famConv2');if(!t)return;famAbreTermo()});
 
 /* ---------- início ---------- */
 function start(d){
@@ -3097,6 +3108,5 @@ if(CL?.hot?.ready)CL.hot.ready(start);else start(CL?.hot?.data??{});
 }
 </script>
 <script src="/arvore/areia.js" defer></script>
-<script src="/atlas/rastro.js?v=1" defer></script>
 </body>
 </html>
