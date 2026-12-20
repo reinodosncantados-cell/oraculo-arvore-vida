@@ -79,6 +79,10 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 .seta{position:absolute;right:14px;top:14px;color:var(--ouro);opacity:.7;font-size:14px}
 
 /* uma porta a mais dentro de um mundo (Mesa dentro da Constelação) */
+.mundo.aceso>a:first-child{border-color:rgba(255,220,150,.7)}
+.mundo.aceso .selo{box-shadow:0 0 24px rgba(255,214,130,.6),inset 0 0 12px rgba(0,0,0,.4);background:radial-gradient(circle at 35% 30%,rgba(255,236,180,.45),rgba(60,42,80,.6) 70%)}
+.quando{display:block;margin-top:5px;font-size:14px;font-style:italic;color:var(--ouro)}
+.mundo a.continuar{border-color:rgba(255,220,150,.55);color:var(--pergaminho)}
 .mundo a.porta{display:flex;gap:10px;align-items:center;margin:8px 0 0 30px;padding:10px 40px 10px 16px;border-radius:12px;font-size:15.5px;color:var(--pergaminho-fosco)}
 .mundo a.porta::before{display:none}
 .mundo a.porta .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
@@ -249,6 +253,44 @@ document.getElementById("mundos").addEventListener("click",function(e){
 });
 /* ao voltar pelo celular, a página pode vir da memória com a luz acesa */
 addEventListener("pageshow",function(){portal.classList.remove("abre");});
+})();
+</script>
+<script src="/atlas/rastro.js?v=1"></script>
+<script>
+/* Tradições: cursos já visitados acendem e mostram onde você parou (rastro do Atlas). */
+(function(){
+"use strict";
+var R=window.ATLAS_RASTRO;if(!R)return;
+var MAIN="oraculo-arvore-vida.vercel.app";
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function quando(t){var d0=new Date();d0.setHours(0,0,0,0);var d=new Date(t);d.setHours(0,0,0,0);var n=Math.round((d0-d)/864e5);
+ if(n<=0)return "hoje";if(n===1)return "ontem";if(n<30)return "há "+n+" dias";return "em "+new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});}
+function idDe(a){try{var u=new URL(a.href);var f=u.pathname.replace(/^\/+/,"").replace(/\.html$/,"");return f===""?"oraculo":f;}catch(e){return null;}}
+function pinta(){
+ var o=R.ler();
+ [].forEach.call(document.querySelectorAll("#mundos .mundo"),function(li){
+  var a=li.querySelector("a");var id=idDe(a);var e=id&&o[id];
+  li.classList.toggle("aceso",!!e);
+  var v=li.querySelector(".quando");if(v)v.remove();var c=li.querySelector("a.continuar");if(c)c.remove();
+  if(!e||!e.t)return;
+  li.querySelector(".texto").insertAdjacentHTML("afterend",'<span class="quando">visitado '+esc(quando(e.t))+'</span>');
+  if(e.s&&e.s.length){
+   var host=e.h&&e.h!==location.host?"https://"+e.h:"https://"+MAIN;var u=(e.u||"/").split("#")[0];
+   var c2=document.createElement("a");c2.className="porta continuar";c2.href=host+u+(u.indexOf("?")<0?"?":"&")+"retomar=1";
+   c2.innerHTML='<span class="sig">↻</span><span><b>Continuar</b> · '+esc(e.s.slice(-2).join(" › "))+'</span><span class="seta">↗</span>';
+   li.appendChild(c2);
+  }
+ });
+}
+document.getElementById("mundos").addEventListener("click",function(ev){
+ var li=ev.target.closest(".mundo");if(!li||!ev.target.closest("a"))return;var id=idDe(li.querySelector("a"));if(!id)return;
+ var o=R.ler(),e=o[id]||{};e.t=Date.now();if(!e.u){try{e.u=new URL(li.querySelector("a").href).pathname;}catch(x){}}if(!e.h)e.h=MAIN;o[id]=e;
+ var t=o.tradicoes||{};t.t=Date.now();t.u="/tradicoes.html";t.h=location.host;o.tradicoes=t;R.grava(o);
+},true);
+var o0=R.ler(),t0=o0.tradicoes||{};t0.t=Date.now();t0.u="/tradicoes.html";t0.h=location.host;o0.tradicoes=t0;R.grava(o0);
+pinta();
+addEventListener("storage",function(e){if(e.key==="atlas_rastro_v1")pinta();});
+addEventListener("pageshow",function(e){if(e.persisted)pinta();});
 })();
 </script>
 <script src="/arvore/areia.js" defer></script>

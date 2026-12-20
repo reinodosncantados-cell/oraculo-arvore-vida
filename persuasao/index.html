@@ -29,6 +29,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:6px;padding:8px 16px;flex-wrap:wrap}
+.volta-atlas{max-width:1080px;margin:auto;padding:8px 16px 0}.volta-atlas a{font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;letter-spacing:.3px}.volta-atlas a:hover{color:var(--ink)}
 .brand{font-family:Archivo;font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);margin-right:auto;padding:8px 0}
 .brand b{color:var(--red)}
 nav{display:flex;gap:2px;flex-wrap:wrap}
@@ -124,7 +125,7 @@ footer{max-width:1080px;margin:auto;padding:0 16px 40px;color:var(--soft);font-s
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="#caminho">A sutil arte da <b>persuasão</b></a>
+<header><div class="volta-atlas"><a href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a></div><div class="bar"><a class="brand" href="#caminho">A sutil arte da <b>persuasão</b></a>
 <nav id="nav"><a href="#caminho">Caminho</a><a href="#treinar">Treinar</a><a href="#bastidores">Bastidores<span class="cnt" id="cnt"></span></a><a href="#fontes">Fontes</a><a href="#perfil">Perfil</a></nav></div></header>
 <main id="view"><p>Carregando o curso…</p></main>
 <footer>Material de estudo com ideias atribuídas a seus autores. Nada aqui substitui terapia, mediação ou aconselhamento profissional. Seu perfil e suas anotações ficam neste aparelho e, se você entrar, na sua conta.<br><span class="credito">Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · <a href="#" data-conta="1">minha conta</a></span></footer>
@@ -664,4 +665,5 @@ addEventListener("hashchange",render);render();
 }
 </script><script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
+<script src="/atlas/rastro.js?v=1" defer></script>
 </body></html>

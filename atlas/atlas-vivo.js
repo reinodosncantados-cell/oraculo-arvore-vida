@@ -1,0 +1,228 @@
+/* Atlas dos Mundos vivo: continuar de onde parou, mundos que acendem com o fio dourado,
+   o céu de constelações com prévia e o guia de entrada. Lê o rastro (atlas/rastro.js). */
+(function(){
+"use strict";
+var BASE="https://oraculo-arvore-vida.vercel.app";
+var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.getItem("atlas_rastro_v1")||"{}")||{};}catch(e){return {};}},grava:function(o){try{localStorage.setItem("atlas_rastro_v1",JSON.stringify(o));}catch(e){}}};
+
+/* os dez mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
+var MUNDOS=[
+ {id:"historia",x:17,y:17,curto:"História",ids:["historia"]},
+ {id:"mitos",x:36,y:31,curto:"Mitos",ids:["mitos"]},
+ {id:"diario",x:83,y:17,curto:"Diário",ids:["diario"]},
+ {id:"constelacao",x:66,y:33,curto:"Constelação",ids:["constelacao","mesa"]},
+ {id:"arvore",x:50,y:53,curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
+ {id:"persuasao",x:85,y:56,curto:"Persuasão",ids:["persuasao"]},
+ {id:"instrumentos",x:15,y:56,curto:"Instrumentos",ids:["instrumentos"]},
+ {id:"tradicoes",x:35,y:75,curto:"Tradições",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
+ {id:"circulo",x:14,y:88,curto:"Círculo",ids:["circulo"]},
+ {id:"licao",x:68,y:83,curto:"Lição do dia",ids:["licao"]}
+];
+/* os que conversam entre si */
+var LACOS=[["historia","mitos"],["mitos","arvore"],["mitos","tradicoes"],["arvore","tradicoes"],["tradicoes","instrumentos"],
+ ["instrumentos","circulo"],["circulo","tradicoes"],["arvore","constelacao"],["constelacao","diario"],["diario","persuasao"],
+ ["persuasao","constelacao"],["arvore","licao"],["historia","instrumentos"]];
+var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sinais",mensagem:"Mensagem do Dia",ervas:"Ervas e Cristais",
+ caminho:"Caminho Espiritual",animais:"Animais do Poder",tapecaria:"Tapeçaria Divina",cartas:"Baralho Vivo",oraculo:"Oráculo da Árvore",
+ umbanda:"Gira de Luz",espiritismo:"Luz da Razão",xamanismo:"Caminho do Xamã",contato:"Contato Estelar",geometria:"Geometria Sagrada",
+ ocultismo:"Ocultismo",anjos:"Anjos e Arcanjos",fraternidade:"Fraternidade Branca",gita:"Bhagavad Gita",budismo:"Budismo",mesa:"Mesa do Constelador",
+ tradicoes:"Tradições",constelacao:"Constelação"};
+
+var lis={};[].forEach.call(document.querySelectorAll("#mundos .mundo[data-id]"),function(li){lis[li.getAttribute("data-id")]=li;});
+function info(id){var li=lis[id];if(!li)return null;var a=li.querySelector("a");
+ return {href:a.getAttribute("href"),sig:li.querySelector(".selo").textContent,num:li.querySelector(".num").textContent,
+  nome:li.querySelector(".nome").textContent,texto:li.querySelector(".texto").textContent,porta:li.querySelector("a.porta")};}
+
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function quando(t){if(!t)return "";var d0=new Date();d0.setHours(0,0,0,0);var d=new Date(t);d.setHours(0,0,0,0);
+ var n=Math.round((d0-d)/864e5);if(n<=0)return "hoje";if(n===1)return "ontem";if(n<30)return "há "+n+" dias";return "em "+new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});}
+
+/* o último ponto de cada mundo */
+var rastro={},estado={};
+function link(e,retomar){
+ var u=e.u||"/";var host=e.h&&e.h!==location.host?"https://"+e.h:"";
+ if(!retomar||!(e.s&&e.s.length)||/#/.test(u))return host+u;
+ var i=u.indexOf("#"),cam=i<0?u:u.slice(0,i),h=i<0?"":u.slice(i);
+ return host+cam+(cam.indexOf("?")<0?"?":"&")+"retomar=1"+h;
+}
+function calcula(){
+ rastro=R.ler();estado={};
+ MUNDOS.forEach(function(m){
+  var ult=null,uid=null;
+  m.ids.forEach(function(k){var e=rastro[k];if(e&&e.t&&(!ult||e.t>ult.t)){ult=e;uid=k;}});
+  if(!ult){estado[m.id]=null;return;}
+  var partes=[];
+  if(uid!==m.id&&NOMES[uid]&&!(m.id==="arvore"&&uid==="arvore"))partes.push(NOMES[uid]);
+  (ult.s||[]).slice(-2).forEach(function(x){partes.push(x);});
+  var temPonto=(ult.s&&ult.s.length)||/#./.test(ult.u||"")||(uid!==m.id&&uid!=="arvore");
+  estado[m.id]={t:ult.t,uid:uid,rot:partes.join(" › "),href:link(ult,true),ponto:!!temPonto};
+ });
+}
+function aceso(id){return !!estado[id];}
+function maisRecente(){var r=null;MUNDOS.forEach(function(m){var e=estado[m.id];if(e&&(!r||e.t>estado[r].t))r=m.id;});return r;}
+
+/* marca a visita ao tocar num mundo (vale também sem o rastro da página do mundo) */
+function marcaVisita(id){var o=R.ler(),e=o[id]||{};if(!e.u){var inf=info(id);if(inf)e.u=inf.href;}e.t=Date.now();if(!e.h)e.h=location.host;o[id]=e;R.grava(o);}
+
+/* ---------- lista: acesos e "continuar" ---------- */
+function pintaLista(){
+ MUNDOS.forEach(function(m){
+  var li=lis[m.id];if(!li)return;var e=estado[m.id];
+  li.classList.toggle("aceso",!!e);
+  var c=li.querySelector("a.continuar");if(c)c.remove();
+  var v=li.querySelector(".quando");if(v)v.remove();
+  if(!e)return;
+  var tx=li.querySelector(".texto");tx.insertAdjacentHTML("afterend",'<span class="quando">visitado '+esc(quando(e.t))+'</span>');
+  if(e.ponto&&e.rot){
+   var a=document.createElement("a");a.className="porta continuar";a.href=e.href;
+   a.innerHTML='<span class="sig">↻</span><span><b>Continuar</b> · '+esc(e.rot)+'</span><span class="seta">↗</span>';
+   var depois=li.querySelector("a.porta:not(.continuar)");li.insertBefore(a,depois||null);
+  }
+ });
+}
+
+/* ---------- céu ---------- */
+var ceu=document.getElementById("ceu");
+function pintaCeu(){
+ if(!ceu)return;
+ var svg='<svg class="lacos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+ var pos={};MUNDOS.forEach(function(m){pos[m.id]=m;});
+ LACOS.forEach(function(l){var a=pos[l[0]],b=pos[l[1]];var ouro=aceso(l[0])&&aceso(l[1]);
+  var d='x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"';
+  if(ouro)svg+='<line class="brilho" '+d+' vector-effect="non-scaling-stroke"/><line class="ouro" pathLength="1" '+d+' vector-effect="non-scaling-stroke"/>';
+  else svg+='<line class="fraco" '+d+' vector-effect="non-scaling-stroke"/>';});
+ svg+='</svg>';
+ var rec=maisRecente(),html=svg;
+ MUNDOS.forEach(function(m){var e=estado[m.id],inf=info(m.id);if(!inf)return;
+  html+='<button type="button" class="astro'+(e?" aceso":"")+(m.id==="arvore"?" mae":"")+(m.id===rec?" recente":"")+'" data-id="'+m.id+'" style="left:'+m.x+'%;top:'+m.y+'%"'+
+   ' aria-label="'+esc(inf.nome+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto)+'</span></button>';});
+ ceu.innerHTML=html;
+}
+
+/* ---------- prévia de um mundo ---------- */
+var previa=document.getElementById("previa"),antesFoco=null;
+function abrePrevia(id){
+ var inf=info(id);if(!inf||!previa)return;var e=estado[id];
+ var h='<div class="cartao" role="document"><button type="button" class="fecha" aria-label="Fechar">×</button>'+
+  '<div class="topo"><span class="selo">'+esc(inf.sig)+'</span><div><span class="num">'+esc(inf.num)+'</span><span class="nome" id="previa-nome">'+esc(inf.nome)+'</span></div></div>'+
+  '<p class="texto">'+esc(inf.texto)+'</p>';
+ if(e)h+='<p class="visto">Visitado '+esc(quando(e.t))+'</p>';
+ h+='<div class="acoes">';
+ if(e&&e.ponto&&e.rot)h+='<a class="botao cheio" href="'+esc(e.href)+'">↻ Continuar<small>'+esc(e.rot)+'</small></a>';
+ h+='<a class="botao'+(e&&e.ponto&&e.rot?"":" cheio")+'" href="'+esc(inf.href)+'">'+(e?"Entrar":"Entrar neste mundo")+' ↗</a></div>';
+ if(inf.porta)h+='<a class="porta-previa" href="'+esc(inf.porta.getAttribute("href"))+'">'+inf.porta.innerHTML+'</a>';
+ h+='</div>';
+ previa.innerHTML=h;previa.hidden=false;previa.setAttribute("data-id",id);
+ antesFoco=document.activeElement;
+ requestAnimationFrame(function(){previa.classList.add("aberta");var f=previa.querySelector(".botao");if(f)f.focus({preventScroll:true});});
+}
+function fechaPrevia(){if(!previa||previa.hidden)return;previa.classList.remove("aberta");setTimeout(function(){previa.hidden=true;previa.innerHTML="";},calmo?0:220);
+ if(antesFoco&&antesFoco.focus)try{antesFoco.focus({preventScroll:true});}catch(e){}}
+if(previa){
+ previa.addEventListener("click",function(e){if(e.target===previa||e.target.closest(".fecha")){fechaPrevia();return;}
+  var a=e.target.closest("a");if(a){var id=previa.getAttribute("data-id");if(id)marcaVisita(id);portal(e,a);}});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaPrevia();});
+}
+if(ceu)ceu.addEventListener("click",function(e){var b=e.target.closest(".astro");if(b)abrePrevia(b.getAttribute("data-id"));});
+
+/* passagem dourada (a mesma dos cartões) */
+function portal(e,a){
+ var p=document.getElementById("portal");if(!p||calmo||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ e.preventDefault();var r=a.getBoundingClientRect();
+ p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top+r.height/2)+"px";
+ p.classList.remove("abre");void p.offsetWidth;p.classList.add("abre");
+ setTimeout(function(){location.href=a.href;},620);
+}
+window.ATLAS_PORTAL=portal;
+
+/* toque num mundo da lista também conta como visita */
+var lista=document.getElementById("mundos");
+if(lista)lista.addEventListener("click",function(e){var li=e.target.closest(".mundo[data-id]");if(li&&e.target.closest("a"))marcaVisita(li.getAttribute("data-id"));},true);
+
+/* ---------- céu ou lista ---------- */
+var MODO="atlas_modo";
+function modo(m,salvar){
+ document.body.setAttribute("data-modo",m);
+ [].forEach.call(document.querySelectorAll(".modos button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-modo")===m?"true":"false");});
+ if(m==="lista")[].forEach.call(document.querySelectorAll(".mundo"),function(li){li.classList.add("visto");});
+ if(salvar)try{localStorage.setItem(MODO,m);}catch(e){}
+}
+[].forEach.call(document.querySelectorAll(".modos button"),function(b){b.addEventListener("click",function(){modo(b.getAttribute("data-modo"),true);});});
+var m0="ceu";try{m0=localStorage.getItem(MODO)||"ceu";}catch(e){}
+modo(m0==="lista"?"lista":"ceu",false);
+
+/* ---------- guia de entrada ---------- */
+var B=BASE;
+var GUIA=[
+ {kw:["acalmar","calma","ansiedade","ansioso","ansiosa","respirar","respiracao","meditar","meditacao","estresse","paz","mente","relaxar","dormir"],
+  mundo:"tradicoes",ponto:"Budismo › Respirar",por:"Os dezesseis passos da respiração, um de cada vez.",href:B+"/budismo.html?ir=Respirar"},
+ {kw:["sonho","sonhei","sonhos","sinal","sinais","pesadelo"],mundo:"arvore",ponto:"Sonhos e Sinais",por:"Para registrar o sonho e ler o que ele traz.",href:B+"/sonhos.html"},
+ {kw:["leitura","tarot","taro","carta","cartas","baralho","cigano","oraculo para hoje","consulta","jogar"],mundo:"arvore",ponto:"Baralho Vivo",por:"Tarô e baralho cigano, com a tiragem na hora.",href:B+"/cartas.html"},
+ {kw:["mensagem","conselho","hoje","dia","arcano do dia"],mundo:"arvore",ponto:"Mensagem do Dia",por:"Um arcano e uma mensagem para hoje.",href:B+"/mensagem.html"},
+ {kw:["dor","luto","perda","perdi","tristeza","triste","saudade","sofrimento","magoa","machucado","ferida"],mundo:"arvore",ponto:"Plante sua Dor",por:"A dor vira semente e floresce no jardim da Mestra Nada.",href:B+"/jardim.html"},
+ {kw:["erva","ervas","cristal","cristais","pedra","pedras","planta","plantas","cha"],mundo:"arvore",ponto:"Ervas e Cristais",por:"Plantas e pedras e os seus usos.",href:B+"/ervas.html"},
+ {kw:["animal","animais","animal de poder","totem"],mundo:"arvore",ponto:"Animais do Poder",por:"O animal que guia e protege, por tradição.",href:B+"/animais.html"},
+ {kw:["pergunta","duvida espiritual","varias linhas","tapecaria"],mundo:"arvore",ponto:"Tapeçaria Divina",por:"Uma pergunta respondida por várias linhas lado a lado.",href:B+"/tapecaria.html"},
+ {kw:["comecar","por onde","trilha","iniciante","caminho espiritual"],mundo:"arvore",ponto:"Caminho Espiritual",por:"Trilhas guiadas para começar.",href:B+"/caminho.html"},
+ {kw:["cabala","sefira","sefirot","arvore da vida","kether","malkuth"],mundo:"tradicoes",ponto:"Oráculo da Árvore",por:"Uma pergunta percorre as portas da Árvore da Vida. Pede o código de acesso.",href:B+"/"},
+ {kw:["familia","pai","mae","irmao","irma","avo","ancestral","ancestrais","heranca","constelacao","hellinger","sistemica"],mundo:"constelacao",ponto:"Constelação guiada",por:"Você conta a questão e monta a imagem do campo da família.",href:"/constelacao.html"},
+ {kw:["constelador","conduzir","atendimento","cliente de constelacao","mesa"],mundo:"constelacao",ponto:"Mesa do Constelador",por:"Para quem conduz o campo num atendimento.",href:"/mesa.html"},
+ {kw:["casal","namoro","namorada","namorado","relacionamento","relacao","parceiro","parceira","casamento","marido","esposa","amor"],mundo:"diario",ponto:"Diário de um Relacionamento",por:"Tarefas a dois, práticas que aproximam e um diário que só você lê.",href:"/diario-do-casal"},
+ {kw:["convencer","negociar","negociacao","vender","venda","persuadir","persuasao","influencia","reuniao","falar em publico","cliente","pnl","hipnose","carnegie"],mundo:"persuasao",ponto:"Caminho do curso",por:"Lições curtas de influência, ajustadas a quem você é.",href:"/persuasao/"},
+ {kw:["mito","mitos","mitologia","deus","deuses","deusa","heroi","zeus","odin","grego","grega","arquetipo","bulfinch","jornada"],mundo:"mitos",ponto:"Mitos e Linhas",por:"As histórias de Bulfinch e os arquétipos lado a lado.",href:"/mitologia.html"},
+ {kw:["filosofia","filosofo","platao","aristoteles","socrates","kant","nietzsche","habermas","russell"],mundo:"historia",ponto:"História da Filosofia",por:"De Tales a Habermas, em cenas de um minuto.",href:"/historia-em-cenas?ir="+encodeURIComponent("História da Filosofia")},
+ {kw:["sapiens","humanidade","pre historia","evolucao","harari"],mundo:"historia",ponto:"História do Sapiens",por:"De animal insignificante a senhor do planeta.",href:"/historia-em-cenas?ir="+encodeURIComponent("História do Sapiens")},
+ {kw:["anunnaki","sitchin","sumeria","sumerios","nibiru","cronicas"],mundo:"historia",ponto:"Crônicas da Terra",por:"A história dos humanos segundo Zecharia Sitchin.",href:"/historia-em-cenas?ir="+encodeURIComponent("Crônicas da Terra")},
+ {kw:["tambor","musica","ritmo","djembe","atabaque","maraca","tigela","instrumento","tocar","metronomo"],mundo:"instrumentos",ponto:"Instrumentos do Poder",por:"Instrumentos, lições de ritmo e metrônomo.",href:"/instrumentos.html"},
+ {kw:["ayahuasca","cerimonia","daime","medicina","floresta","trabalho espiritual","agenda"],mundo:"circulo",ponto:"Círculo da Floresta",por:"Agenda de trabalhos, relatos e rede de apoio.",href:"/ayahuasca.html"},
+ {kw:["crianca","filha","filho","escola","licao","alfabetizacao","primeiro ano","luiza","brincadeira"],mundo:"licao",ponto:"Lição do dia",por:"Uma lição por dia, com um amigo que acompanha.",href:"/licao.html"},
+ {kw:["estudar","curso","tradicao","tradicoes","religiao","doutrina","linha espiritual"],mundo:"tradicoes",ponto:"Os onze cursos",por:"Cada linha com o seu curso, as suas fontes e o seu tutor.",href:"/tradicoes.html"},
+ {kw:["umbanda","orixa","orixas","guia","caboclo","preto velho","exu","terreiro","gira"],mundo:"tradicoes",ponto:"Gira de Luz",por:"Linhas, orixás e fundamentos de Umbanda.",href:B+"/umbanda.html"},
+ {kw:["pemba","ponto riscado","riscar"],mundo:"tradicoes",ponto:"Gira de Luz › Curso de pemba",por:"Como se risca um ponto e o que os sinais querem dizer.",href:B+"/umbanda.html?ir="+encodeURIComponent("Curso de pemba")},
+ {kw:["espiritismo","kardec","espirita","mediunidade","medium","reencarnacao","chico xavier"],mundo:"tradicoes",ponto:"Luz da Razão",por:"O Espiritismo de Allan Kardec e as suas obras.",href:B+"/espiritismo.html"},
+ {kw:["xama","xamanismo","xamanico","pajé","paje"],mundo:"tradicoes",ponto:"Caminho do Xamã",por:"Origens, ramos e práticas do xamanismo.",href:B+"/xamanismo.html"},
+ {kw:["et","ets","extraterrestre","ovni","ufo","ufologia","estelar","estelares","contato"],mundo:"tradicoes",ponto:"Contato Estelar",por:"A história do contato e os seres estelares.",href:B+"/contato.html"},
+ {kw:["geometria","flor da vida","metatron","numerologia","numero","proporcao"],mundo:"tradicoes",ponto:"Geometria Sagrada",por:"Construa as formas e calcule os seus números.",href:B+"/geometria.html"},
+ {kw:["ocultismo","oculto","hermes","hermetismo","crowley","thelema","golden dawn","blavatsky","rosa cruz","magia"],mundo:"tradicoes",ponto:"Ocultismo",por:"Os quinze autores, de Hermes a Gardner.",href:B+"/ocultismo.html"},
+ {kw:["cruz cabalistica","ritual de abertura"],mundo:"tradicoes",ponto:"Ocultismo › Cruz Cabalística",por:"A prática de abertura da Golden Dawn, passo a passo.",href:B+"/ocultismo.html?ir="+encodeURIComponent("Cruz Cabalística")},
+ {kw:["anjo","anjos","arcanjo","arcanjos","miguel","rafael","gabriel","lucifer"],mundo:"tradicoes",ponto:"Anjos e Arcanjos",por:"Os 72 nomes e as listas de arcanjos, com a fonte de cada uma.",href:B+"/anjos.html"},
+ {kw:["mestre","mestres","raio","raios","saint germain","fraternidade","chama violeta","eu sou"],mundo:"tradicoes",ponto:"Fraternidade Branca",por:"Os Mestres e os sete raios.",href:B+"/fraternidade.html"},
+ {kw:["krishna","gita","hindu","hinduismo","yoga","ioga","karma","vedanta"],mundo:"tradicoes",ponto:"Bhagavad Gita e Hinduísmo",por:"A canção de Krishna e Arjuna e as três gunas.",href:B+"/gita.html"},
+ {kw:["buda","budismo","budista","zen","sutta","nirvana","dharma"],mundo:"tradicoes",ponto:"Budismo",por:"O caminho do meio, pelos suttas.",href:B+"/budismo.html"}
+];
+function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function procura(q){
+ var n=norm(q);if(!n)return [];var ws=n.split(" ");
+ var r=[];GUIA.forEach(function(g,i){var s=0;g.kw.forEach(function(k){k=norm(k);
+  if(k.indexOf(" ")>=0){if((" "+n+" ").indexOf(" "+k+" ")>=0||n.indexOf(k)>=0)s+=3;}
+  else if(ws.some(function(w){return w===k||(k.length>=4&&w.indexOf(k)===0)||(w.length>=5&&k.indexOf(w)===0);}))s+=2;});
+  if(s)r.push({g:g,s:s,i:i});});
+ r.sort(function(a,b){return b.s-a.s||a.i-b.i;});
+ var vistos={},out=[];r.forEach(function(x){var k=x.g.ponto;if(!vistos[k]&&out.length<2){vistos[k]=1;out.push(x.g);}});
+ return out;
+}
+var form=document.getElementById("guia"),campo=document.getElementById("guia-q"),resp=document.getElementById("guia-r");
+function responde(q){
+ var achou=procura(q);
+ [].forEach.call(document.querySelectorAll(".astro.indicado"),function(b){b.classList.remove("indicado");});
+ if(!achou.length){resp.innerHTML='<p class="nada">Não achei um mundo para isso. Tente outras palavras ou toque numa estrela do céu.</p>';resp.hidden=false;return;}
+ var h="";achou.forEach(function(g,k){var inf=info(g.mundo);
+  h+='<a class="indica'+(k?" segunda":"")+'" href="'+esc(g.href)+'" data-mundo="'+g.mundo+'"><span class="selo">'+esc(inf?inf.sig:"✦")+'</span>'+
+   '<span><span class="num">'+esc(inf?inf.nome:"")+'</span><b>'+esc(g.ponto)+'</b><small>'+esc(g.por)+'</small></span><span class="seta">↗</span></a>';});
+ resp.innerHTML=(achou.length>1?'<p class="dica">Indico estes:</p>':'<p class="dica">Indico este:</p>')+h;resp.hidden=false;
+ var b=ceu&&ceu.querySelector('.astro[data-id="'+achou[0].mundo+'"]');if(b)b.classList.add("indicado");
+}
+if(form){
+ form.addEventListener("submit",function(e){e.preventDefault();responde(campo.value);});
+ [].forEach.call(form.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){campo.value=c.textContent;responde(c.getAttribute("data-q")||c.textContent);});});
+ resp.addEventListener("click",function(e){var a=e.target.closest("a.indica");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
+}
+
+function tudo(){calcula();pintaLista();pintaCeu();}
+tudo();
+/* a conta pode trazer o rastro de outro aparelho depois de entrar */
+addEventListener("storage",function(e){if(e.key==="atlas_rastro_v1")tudo();});
+addEventListener("pageshow",function(e){if(e.persisted)tudo();});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tudo();});
+})();

@@ -23,6 +23,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .top h2{margin:0;font-size:26px;flex:1}
 .pill{background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:46px;box-shadow:0 3px 0 rgba(19,50,74,.18)}
 .pill.ghost{background:rgba(255,255,255,.5)}
+.atlas-volta{text-decoration:none;color:#13324a;display:inline-flex;align-items:center;font-size:15px;white-space:nowrap}
 .round{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 3px 0 rgba(19,50,74,.18);flex:none}
 .round svg{width:28px;height:28px}
 .big{background:var(--coral);color:#fff;font-weight:800;font-size:30px;border-radius:24px;padding:12px 40px;min-height:68px;box-shadow:0 6px 0 #c93d43}
@@ -862,6 +863,7 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 <section id="home" class="scr on">
   <div class="hab" id="homeHab"></div>
   <header class="top">
+    <a class="pill ghost atlas-volta" href="https://atlasdosmundos.vercel.app/">← Atlas</a>
     <h2 class="wt" id="wTitle">Meu mundo</h2>
     <span class="sp"></span>
     <button id="bPai" class="pill ghost">Pais</button>
@@ -3095,5 +3097,6 @@ if(CL?.hot?.ready)CL.hot.ready(start);else start(CL?.hot?.data??{});
 }
 </script>
 <script src="/arvore/areia.js" defer></script>
+<script src="/atlas/rastro.js?v=1" defer></script>
 </body>
 </html>

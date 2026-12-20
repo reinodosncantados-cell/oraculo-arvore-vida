@@ -102,6 +102,101 @@ footer{position:relative;z-index:2;margin-top:30px;text-align:center;color:var(-
 footer a{color:var(--ouro);text-decoration:none}
 footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
 
+/* guia de entrada */
+.guia{margin:16px auto 2px;max-width:520px;text-align:center}
+.guia label{display:block;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);margin-bottom:9px;text-shadow:0 1px 6px #000,0 0 14px rgba(0,0,0,.9)}
+.guia .campo{display:flex;gap:8px;align-items:center;background:var(--vidro);border:1px solid var(--linha);border-radius:999px;padding:5px 5px 5px 18px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.guia .campo:focus-within{border-color:rgba(255,220,150,.8);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 18px rgba(233,199,123,.25)}
+.guia input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--pergaminho);font:18px 'EB Garamond',Georgia,serif;padding:6px 0}
+.guia input::placeholder{color:var(--pergaminho-fosco);opacity:.8}
+.guia input::-webkit-search-cancel-button{display:none}
+.guia .ir{flex:none;border:0;border-radius:999px;padding:9px 18px;background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;font:600 14px 'Cinzel',serif;letter-spacing:1px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:11px}
+.chip{border:1px solid var(--linha);background:rgba(10,14,34,.5);color:var(--pergaminho);border-radius:999px;padding:6px 13px;font:15.5px 'EB Garamond',Georgia,serif;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s}
+.chip:hover,.chip:focus-visible{border-color:rgba(255,220,150,.8)}
+.resposta{margin-top:12px;text-align:left}
+.resposta .dica,.resposta .nada{font-size:14.5px;font-style:italic;color:var(--pergaminho-fosco);text-align:center;margin-bottom:4px;text-shadow:0 1px 6px #000}
+a.indica{position:relative;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;margin-top:8px;padding:12px 36px 12px 12px;border-radius:14px;text-decoration:none;
+  background:var(--vidro);border:1px solid rgba(255,220,150,.65);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(233,199,123,.2)}
+a.indica.segunda{border-color:var(--linha);box-shadow:none}
+a.indica .selo{width:46px;height:46px;font-size:21px}
+a.indica b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:16.5px;color:var(--pergaminho);line-height:1.2;margin:1px 0 2px}
+a.indica small{display:block;font-size:15.5px;line-height:1.3;color:var(--pergaminho-fosco)}
+a.indica .seta{top:50%;transform:translateY(-50%)}
+
+/* céu ou lista */
+.modos{display:flex;margin:22px auto 8px;width:max-content;border:1px solid var(--linha);border-radius:999px;padding:3px;background:rgba(10,14,34,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modos button{border:0;background:none;color:var(--pergaminho-fosco);font:600 12px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px}
+.modos button[aria-pressed="true"]{background:rgba(233,199,123,.24);color:var(--ouro-vivo)}
+body[data-modo="ceu"] #mundos{display:none}
+body[data-modo="lista"] .ceu-bloco{display:none}
+body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
+
+/* o céu dos mundos */
+.ceu-dica,.ceu-legenda{text-align:center;font-style:italic;font-size:14.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
+.ceu-legenda{font-size:13.5px;margin-top:2px;opacity:.9}
+#ceu{position:relative;width:100%;aspect-ratio:1/1.06;margin:4px 0 0;
+  background:radial-gradient(closest-side,rgba(7,10,28,.8),rgba(7,10,28,.6) 70%,rgba(7,10,28,0) 100%)}
+#ceu .lacos{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lacos line{fill:none;stroke-linecap:round}
+.lacos .fraco{stroke:rgba(244,234,210,.24);stroke-width:1;stroke-dasharray:2 6}
+.lacos .brilho{stroke:rgba(255,214,130,.32);stroke-width:7;animation:acende 1.8s ease both}
+.lacos .ouro{stroke:#ffe3a3;stroke-width:1.7;animation:acende 1.4s ease both}
+@keyframes acende{from{opacity:0}to{opacity:1}}
+.astro{position:absolute;width:52px;height:52px;transform:translate(-50%,-50%);border:0;background:none;padding:0;margin:0;cursor:pointer;
+  display:grid;place-items:center;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+.astro i{display:block;width:8px;height:8px;border-radius:50%;background:#e9e3d0;opacity:.8;box-shadow:0 0 8px 2px rgba(240,230,200,.45);transition:transform .3s}
+.astro span{position:absolute;top:calc(50% + 11px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Cinzel',serif;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--pergaminho-fosco);text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px rgba(7,10,28,.9);pointer-events:none}
+.astro.mae i{width:12px;height:12px}
+.astro.aceso i{width:12px;height:12px;background:#fff4d2;opacity:1;box-shadow:0 0 10px 3px rgba(255,220,150,.95),0 0 28px 9px rgba(233,199,123,.5);animation:cintila 3.4s ease-in-out infinite}
+.astro.mae.aceso i{width:16px;height:16px}
+.astro.aceso span{color:var(--ouro-vivo)}
+.astro.recente::after,.astro.indicado::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid rgba(255,227,163,.8);animation:onda 2.6s ease-out infinite}
+.astro.indicado::before{border-color:#fff;animation-duration:1.6s}
+.astro.indicado i{transform:scale(1.5)}
+.astro:hover i,.astro:focus-visible i{transform:scale(1.6)}
+.astro:focus-visible{outline:none}
+.astro:focus-visible span{color:#fff}
+@keyframes cintila{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+@keyframes onda{from{transform:scale(.55);opacity:.95}to{transform:scale(1.9);opacity:0}}
+
+/* lista: mundos acesos e continuar */
+.mundo.aceso>a:first-child{border-color:rgba(255,220,150,.7)}
+.mundo.aceso .selo{box-shadow:0 0 24px rgba(255,214,130,.6),inset 0 0 12px rgba(0,0,0,.4);background:radial-gradient(circle at 35% 30%,rgba(255,236,180,.45),rgba(60,42,80,.6) 70%)}
+.quando{display:block;margin-top:5px;font-size:14px;font-style:italic;color:var(--ouro)}
+.mundo a.continuar{border-color:rgba(255,220,150,.55);color:var(--pergaminho)}
+
+/* prévia de um mundo */
+#previa{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,5,15,.6);opacity:0;transition:opacity .2s}
+#previa[hidden]{display:none}
+#previa.aberta{opacity:1}
+#previa .cartao{position:relative;width:min(560px,100%);padding:22px 20px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;
+  background:linear-gradient(180deg,rgba(24,26,56,.97),rgba(9,11,30,.98));border:1px solid var(--linha);border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.6);
+  transform:translateY(40px);transition:transform .25s ease;max-height:88vh;overflow:auto}
+#previa.aberta .cartao{transform:none}
+@media (min-width:700px){#previa{align-items:center}#previa .cartao{border-radius:22px;border-bottom:1px solid var(--linha);padding-bottom:22px}}
+#previa .fecha{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;background:none;color:var(--pergaminho-fosco);font-size:28px;cursor:pointer}
+#previa .topo{display:flex;gap:14px;align-items:center;padding-right:30px}
+#previa .topo .num,#previa .topo .nome{display:block}
+#previa .texto{margin-top:12px;font-size:17px;line-height:1.4;color:var(--pergaminho)}
+#previa .visto{margin-top:6px;font-size:15px;font-style:italic;color:var(--ouro)}
+#previa .acoes{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.botao{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:12px 16px;border-radius:14px;border:1px solid var(--linha);
+  font:600 15px 'Cinzel',serif;letter-spacing:1px;color:var(--pergaminho);background:rgba(255,255,255,.04)}
+.botao small{font:italic 15.5px 'EB Garamond',Georgia,serif;letter-spacing:0;margin-top:2px;color:var(--pergaminho-fosco)}
+.botao.cheio{background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;border-color:transparent}
+.botao.cheio small{color:#3b2706}
+.botao:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:3px}
+.porta-previa{position:relative;display:flex;gap:10px;align-items:center;margin-top:10px;padding:11px 40px 11px 14px;border-radius:12px;border:1px solid var(--linha);
+  text-decoration:none;color:var(--pergaminho-fosco);font-size:15.5px}
+.porta-previa .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
+.porta-previa b{font-family:'Cinzel',serif;font-weight:600;color:var(--pergaminho);font-size:15px}
+.porta-previa .seta{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ouro);opacity:.7}
+
 @media (min-width:900px){
   .abertura{min-height:48vh}
   h1{font-size:64px}
@@ -117,11 +212,12 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .eyebrow,h1,.lema,.mundo{opacity:1!important;transform:none!important}
+  .astro{transform:translate(-50%,-50%)!important}
   .estrelas{display:none}
 }
 </style>
 </head>
-<body>
+<body data-modo="ceu">
 <div class="fundo" aria-hidden="true"><div class="borrado"></div><div class="arte"></div></div>
 <div class="estrelas" aria-hidden="true"></div>
 <div id="portal" aria-hidden="true"></div>
@@ -133,54 +229,76 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
     <p class="lema">Cada mundo, um mapa. Cada mapa, um caminho de volta a si.</p>
   </header>
 
+  <form class="guia" id="guia" role="search" autocomplete="off">
+    <label for="guia-q">O que você procura hoje?</label>
+    <div class="campo"><input id="guia-q" type="search" enterkeyhint="go" placeholder="acalmar a mente, um sonho, a família…"><button class="ir" type="submit">Ir</button></div>
+    <div class="chips">
+      <button type="button" class="chip">Acalmar a mente</button>
+      <button type="button" class="chip">Entender um sonho</button>
+      <button type="button" class="chip">Uma leitura para hoje</button>
+      <button type="button" class="chip">Atravessar uma dor</button>
+      <button type="button" class="chip">Questões de família</button>
+      <button type="button" class="chip">Estudar uma tradição</button>
+    </div>
+    <div class="resposta" id="guia-r" hidden aria-live="polite"></div>
+  </form>
+
+  <div class="modos" role="group" aria-label="Ver os mundos"><button type="button" data-modo="ceu" aria-pressed="true">Céu</button><button type="button" data-modo="lista" aria-pressed="false">Lista</button></div>
+
+  <section class="ceu-bloco" aria-label="Os mundos como constelação">
+    <p class="ceu-dica">Toque numa estrela para ver o mundo antes de entrar.</p>
+    <div id="ceu"></div>
+    <p class="ceu-legenda">Acesas, as estrelas dos mundos que você já visitou. O fio dourado liga os que conversam entre si.</p>
+  </section>
+
   <ol class="mundos" id="mundos">
-    <li class="mundo mae"><a href="/hub.html">
+    <li data-id="arvore" class="mundo mae"><a href="/hub.html">
       <span class="selo">✦</span>
       <span><span class="num">Mundo I</span><span class="nome">Árvore da Vida</span>
       <span class="texto">Prática e consulta: tarô, baralho cigano, mensagem do dia, Plante sua Dor e outros frutos da mesma árvore.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/historia-em-cenas">
+    <li data-id="historia" class="mundo"><a href="/historia-em-cenas">
       <span class="selo">Λ</span>
       <span><span class="num">Mundo II</span><span class="nome">História em Cenas</span>
       <span class="texto">A filosofia de Tales a Habermas e a história do Sapiens, contadas em cenas animadas.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/persuasao/">
+    <li data-id="persuasao" class="mundo"><a href="/persuasao/">
       <span class="selo">❦</span>
       <span><span class="num">Mundo III</span><span class="nome">A sutil arte da persuasão</span>
       <span class="texto">Carnegie, PNL, hipnose e negociação em lições curtas, ajustadas a quem você é.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/diario-do-casal">
+    <li data-id="diario" class="mundo"><a href="/diario-do-casal">
       <span class="selo">♡</span>
       <span><span class="num">Mundo IV</span><span class="nome">Diário de um Relacionamento</span>
       <span class="texto">Para casais: tarefas a dois, práticas que aproximam, presentes e um diário que só você lê.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/mitologia.html">
+    <li data-id="mitos" class="mundo"><a href="/mitologia.html">
       <span class="selo">⚚</span>
       <span><span class="num">Mundo V</span><span class="nome">Mitos e Linhas</span>
       <span class="texto">Os arquétipos em sete mitologias, cruzados com as linhas espirituais, e a jornada do herói.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/constelacao.html">
+    <li data-id="constelacao" class="mundo"><a href="/constelacao.html">
       <span class="selo">✶</span>
       <span><span class="num">Mundo VI</span><span class="nome">Constelação Familiar</span>
       <span class="texto">Constelação guiada: você conta a questão, monta a imagem do campo da família e recebe a leitura do que ela mostra.</span></span>
       <span class="seta">↗</span></a>
       <a class="porta" href="/mesa.html"><span class="sig">◈</span><span><b>Mesa do Constelador</b> · para quem conduz o campo</span><span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/ayahuasca.html">
+    <li data-id="circulo" class="mundo"><a href="/ayahuasca.html">
       <span class="selo">🜂</span>
       <span><span class="num">Mundo VII</span><span class="nome">Círculo da Floresta</span>
       <span class="texto">A comunidade de quem trabalha com ayahuasca: agenda de trabalhos, relatos e rede de apoio.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/instrumentos.html">
+    <li data-id="instrumentos" class="mundo"><a href="/instrumentos.html">
       <span class="selo">♪</span>
       <span><span class="num">Mundo VIII</span><span class="nome">Instrumentos do Poder</span>
       <span class="texto">Tambor, maraca, atabaque, tigela e outros instrumentos, com 47 lições, ritmos e metrônomo.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/tradicoes.html">
+    <li data-id="tradicoes" class="mundo"><a href="/tradicoes.html">
       <span class="selo">✣</span>
       <span><span class="num">Mundo IX</span><span class="nome">Tradições</span>
       <span class="texto">Os cursos das linhas espirituais lado a lado, todos no mesmo nível, cada um com fontes e tutor.</span></span>
       <span class="seta">↗</span></a></li>
-    <li class="mundo"><a href="/licao.html">
+    <li data-id="licao" class="mundo"><a href="/licao.html">
       <span class="selo">✎</span>
       <span><span class="num">Mundo X</span><span class="nome">Lição do dia</span>
       <span class="texto">Uma lição por dia para crianças do primeiro ano, com histórias, cozinha e um amigo que acompanha.</span></span>
@@ -197,6 +315,7 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
     Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><a href="#" data-conta="1">minha conta</a> &middot; <a href="https://oraculo-arvore-vida.vercel.app/privacidade.html">privacidade</a>
   </footer>
 </main>
+<div id="previa" hidden role="dialog" aria-modal="true" aria-labelledby="previa-nome"></div>
 
 <script>
 (function(){
@@ -245,6 +364,8 @@ document.getElementById("mundos").addEventListener("click",function(e){
 addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
+<script src="/atlas/rastro.js?v=1"></script>
+<script src="/atlas/atlas-vivo.js?v=1"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 </body>

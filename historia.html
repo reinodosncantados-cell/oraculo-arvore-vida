@@ -164,7 +164,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
   <main id="app"></main>
   <footer>Texto e animações originais. O percurso segue a <i>History of Western Philosophy</i> de Bertrand Russell (1945), que não é reproduzida aqui.<br>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><a href="filosofia.html">Φ Filosofia e Espiritualidade</a></footer>
 </div>
-<script>if(window.SOLO){document.querySelector(".topbar").innerHTML='<a href="#" class="marca" id="marca">Λ História em Cenas</a><span></span>';
+<script>if(window.SOLO){document.querySelector(".topbar").innerHTML='<a href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a><a href="#" class="marca" id="marca">Λ História em Cenas</a>';
  document.querySelector("footer").innerHTML='Texto e animações originais. As trilhas seguem, como roteiro, a <i>History of Western Philosophy</i> de Bertrand Russell (1945), <i>Sapiens</i> de Yuval Noah Harari (2011) e as <i>Crônicas da Terra</i> de Zecharia Sitchin (1976 a 2007), que não são reproduzidos aqui.<br>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>';}</script>
 <script src="/historia/cenas.js?v=3"></script>
 <script src="/historia/anim.js?v=2"></script>
@@ -498,5 +498,6 @@ render();
 <script>if(!window.SOLO)document.write('<script src="/arvore/fio.js"><\/script>');
 else if("serviceWorker" in navigator&&/^(historia|filosofia)-em-cenas\./.test(location.hostname)){addEventListener("load",function(){navigator.serviceWorker.register("/historia/sw.js",{scope:"/"}).catch(function(){});});}</script>
 <script src="/arvore/areia.js" defer></script>
+<script src="/atlas/rastro.js?v=1" defer></script>
 </body>
 </html>
