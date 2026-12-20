@@ -49,14 +49,17 @@ function link(e,retomar){
 function calcula(){
  rastro=R.ler();estado={};
  MUNDOS.forEach(function(m){
-  var ult=null,uid=null;
-  m.ids.forEach(function(k){var e=rastro[k];if(e&&e.t&&(!ult||e.t>ult.t)){ult=e;uid=k;}});
+  var ult=null,pt=null,uid=null;
+  m.ids.forEach(function(k){var e=rastro[k];if(!e||!e.t)return;
+   if(!ult||e.t>ult.t)ult=e;
+   var temPonto=(e.s&&e.s.length)||/#./.test(e.u||"")||(k!==m.id&&k!=="arvore");
+   if(temPonto&&(!pt||e.t>pt.t)){pt=e;uid=k;}});
   if(!ult){estado[m.id]=null;return;}
+  if(!pt){estado[m.id]={t:ult.t,rot:"",href:"",ponto:false};return;}
   var partes=[];
-  if(uid!==m.id&&NOMES[uid]&&!(m.id==="arvore"&&uid==="arvore"))partes.push(NOMES[uid]);
-  (ult.s||[]).slice(-2).forEach(function(x){partes.push(x);});
-  var temPonto=(ult.s&&ult.s.length)||/#./.test(ult.u||"")||(uid!==m.id&&uid!=="arvore");
-  estado[m.id]={t:ult.t,uid:uid,rot:partes.join(" › "),href:link(ult,true),ponto:!!temPonto};
+  if(uid!==m.id&&NOMES[uid])partes.push(NOMES[uid]);
+  (pt.s||[]).slice(-2).forEach(function(x){partes.push(x);});
+  estado[m.id]={t:ult.t,uid:uid,rot:partes.join(" › "),href:link(pt,true),ponto:true};
  });
 }
 function aceso(id){return !!estado[id];}
