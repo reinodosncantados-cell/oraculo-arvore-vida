@@ -17,13 +17,13 @@ var APPS=[
  {id:"sonhos",i:1,sef:"Yesod",f:"sonhos.html",nome:"Diário de Sonhos e Sinais",sig:"☾",desc:"O registro dos seus sonhos e sinais",
   sobre:"Diário para registrar, buscar e filtrar sonhos e sinais."},
  {id:"mensagem",i:2,sef:"Hod",f:"mensagem.html",nome:"Mensagem do Dia",sig:"✧",desc:"Um arcano para hoje",
-  sobre:"Um arcano por dia, o mesmo para todos no mesmo dia, com mensagem, caminho na Árvore e prática; em 22 dias passa pelos 22 caminhos."},
+  sobre:"Um arcano por dia, o mesmo para todos no mesmo dia, com mensagem, caminho na Árvore e prática; a pessoa marca se praticou, responde à pergunta do dia e, quando o arcano volta, revê o que escreveu; em 22 dias passa pelos 22 caminhos."},
  {id:"ervas",i:3,sef:"Netzach",f:"ervas.html",nome:"Ervas e Cristais",sig:"❧",desc:"Plantas, pedras e seus usos",
-  sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas."},
+  sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas e um caderno onde a pessoa guarda ervas, pedras e banhos com a sua intenção, registra cada uso e vê o que mais lhe fez bem."},
  {id:"caminho",i:4,sef:"Tiphareth",f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
   sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
  {id:"animais",i:5,sef:"Geburah",f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
-  sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um e uma prática em que um animal se apresenta."},
+  sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um uma prática guiada de três minutos com o animal e um caderno dos encontros, que mostra o animal que mais visitou a pessoa."},
  {id:"constelacao",i:6,sef:"Chesed",f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",desc:"O campo sistêmico da família",
   sobre:"Constelação guiada: a pessoa conta a questão, monta a imagem do campo e o facilitador lê o que a imagem mostra; a Mesa do Constelador fica dentro dela. Pede o código de acesso.",
   ir:["/mesa.html","◈ Mesa do Constelador"],atlas:[ATLAS,"← Atlas dos Mundos"]},
@@ -181,6 +181,8 @@ function progresso(id){
   if(id==="jardim")return {f:(J("jardim_dor_v1",[])||[]).length,t:0,r:"dores plantadas"};
   if(id==="sonhos")return {f:(J("diario_sonhos",[])||[]).length,t:0,r:"registros no diário"};
   if(id==="cartas")return {f:(J("baralhovivo_diario",[])||[]).length,t:0,r:"leituras no diário"};
+  if(id==="animais")return {f:(J("animais_caderno_v1",[])||[]).length,t:0,r:"encontros no caderno"};
+  if(id==="ervas"){var ec=J("ervas_caderno_v1",[])||[],eu=0;ec.forEach(function(x){eu+=(x&&x.usos||[]).length;});return {f:eu,t:0,r:"usos registrados no caderno"};}
  }catch(e){}
  return null;
 }

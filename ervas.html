@@ -132,6 +132,33 @@
       flex-wrap: wrap;
     }
 
+
+    /* caderno */
+    .guarda-bar{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .guarda-bar input{flex:1 1 220px;min-width:0;padding:10px 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-main);color:var(--text-main);font:inherit;font-size:1rem}
+    .guarda-ok{font-size:.95rem;color:var(--gold-light)}
+    .cad-wrap{max-width:760px;margin:0 auto}
+    .cad-tit{font-family:"Cinzel",Georgia,serif;font-weight:400;color:var(--gold-light);letter-spacing:.06em;margin-bottom:8px}
+    .cad-desc,.cad-nota{color:var(--text-muted);line-height:1.55}
+    .cad-nota{font-size:.88rem;font-style:italic;margin-top:18px;color:var(--text-soft)}
+    .cad-resumo{margin:16px 0;padding:14px 16px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--bg-surface);line-height:1.55}
+    .cad-resumo b{color:var(--gold-light);font-weight:400}
+    .cad-item{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-surface);padding:14px 16px;margin-bottom:12px}
+    .cad-item h3{font-family:"Cinzel",Georgia,serif;font-weight:400;color:var(--gold-light);font-size:1.05rem}
+    .cad-item .tipo{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim)}
+    .cad-item .det{color:var(--text-muted);font-size:.95rem;margin-top:4px;line-height:1.5}
+    .cad-item .int{width:100%;margin-top:10px;padding:9px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-main);color:var(--text-main);font:inherit;font-size:1rem}
+    .cad-item .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+    .cad-item .mini-btn{font:inherit;font-size:.92rem;padding:7px 13px;border-radius:999px;border:1px solid var(--border-strong);background:var(--bg-surface-2);color:var(--text-main);cursor:pointer}
+    .cad-item .mini-btn.on{border-color:var(--gold);color:var(--gold-light);background:rgba(201,164,92,.18)}
+    .cad-item .apaga{margin-left:auto;background:none;border:none;color:var(--text-soft);cursor:pointer;font:inherit;font-size:.88rem}
+    .cad-item .apaga.confirma{color:var(--warn-text)}
+    .cad-item .uso{display:none;margin-top:10px;padding:10px;border-radius:8px;background:var(--bg-main);border:1px solid var(--border)}
+    .cad-item .uso.on{display:block}
+    .cad-item .uso p{color:var(--text-muted);margin-bottom:8px}
+    .cad-item .uso textarea{width:100%;min-height:60px;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-main);font:inherit}
+    .cad-item .hist{margin-top:8px;font-size:.92rem;color:var(--text-muted);line-height:1.5}
+
     .tab-btn {
       font-family: "Cinzel", Georgia, serif;
       font-size: 0.88rem;
@@ -684,6 +711,7 @@
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="ervas">Consultar erva</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="pedras">Consultar pedra/cristal</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="banho">Montar banho de ervas</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="caderno">Meu caderno <span id="cad-n"></span></button>
     </nav>
 
     <!-- ABA 1: CONSULTAR ERVA -->
@@ -767,6 +795,16 @@
         </div>
 
         <div id="bath-result" class="oracle-result" style="display:none;" aria-live="polite"></div>
+      </div>
+    </section>
+    <!-- ABA 4: MEU CADERNO -->
+    <section id="tab-caderno" class="tab-panel" role="tabpanel">
+      <div class="cad-wrap">
+        <h2 class="cad-tit">Meu caderno</h2>
+        <p class="cad-desc">Guarde aqui as ervas, pedras e banhos que você escolheu, com a sua intenção. Depois de usar, registre como ficou: com o tempo, o caderno mostra o que mais te faz bem.</p>
+        <div id="cad-resumo" class="cad-resumo"></div>
+        <div id="cad-lista"></div>
+        <p class="cad-nota">O caderno fica guardado só neste aparelho. Banhos e pedras são práticas rituais e não substituem cuidado de saúde.</p>
       </div>
     </section>
   </main>
@@ -2190,6 +2228,97 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
     else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
   volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
       let abaAtual = "ervas";
+
+      /* ---------- Meu caderno: guardar, usar e ver o que faz bem ---------- */
+      const CKEY = "ervas_caderno_v1";
+      const NIVEIS = ["Pior", "Igual", "Um pouco melhor", "Melhor", "Muito melhor"];
+      function cad() { try { const v = JSON.parse(localStorage.getItem(CKEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+      function gravaCad(c) { try { localStorage.setItem(CKEY, JSON.stringify(c)); } catch (e) {} contaCad(); }
+      function contaCad() { const n = cad().length, b = document.getElementById("cad-n"); if (b) b.textContent = n ? "(" + n + ")" : ""; }
+      function dataBR(t) { return new Date(t).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }); }
+      function media(u) { if (!u || !u.length) return null; return u.reduce((a, x) => a + x.s, 0) / u.length; }
+      function addGuarda(alvo, tipo, nome, ref, det) {
+        const bar = document.createElement("div");
+        bar.className = "guarda-bar";
+        const ja = cad().some((x) => x.tipo === tipo && x.ref === ref && tipo !== "banho");
+        bar.innerHTML = ja
+          ? `<span class="guarda-ok">Já está no seu caderno.</span> <button type="button" class="btn-primary" data-ir>Abrir o caderno</button>`
+          : `<input type="text" maxlength="160" placeholder="Sua intenção (ex.: dormir melhor, firmar a coragem)" aria-label="Sua intenção" />
+             <button type="button" class="btn-primary" data-g>Guardar no caderno</button>`;
+        alvo.appendChild(bar);
+        bar.addEventListener("click", (ev) => {
+          if (ev.target.closest("[data-ir]")) { ativaAba("caderno"); renderCaderno(); VOLTAR.marca(); scrollTo(0, 0); return; }
+          if (!ev.target.closest("[data-g]")) return;
+          const inp = bar.querySelector("input");
+          const c = cad();
+          c.push({ id: Date.now(), tipo, nome, ref, det: det || "", int: (inp && inp.value.trim()) || "", t: Date.now(), usos: [] });
+          gravaCad(c);
+          bar.innerHTML = `<span class="guarda-ok">Guardado no seu caderno.</span> <button type="button" class="btn-primary" data-ir>Abrir o caderno</button>`;
+          if (window.ARVORE && ARVORE.vibra) ARVORE.vibra(25);
+        });
+      }
+      function renderCaderno() {
+        const c = cad(), lista = document.getElementById("cad-lista"), res = document.getElementById("cad-resumo");
+        if (!lista) return;
+        const usos = c.reduce((a, x) => a + (x.usos || []).length, 0);
+        if (!c.length) {
+          res.innerHTML = "Seu caderno está vazio. Abra uma erva, uma pedra ou monte um banho e toque em <b>Guardar no caderno</b>.";
+        } else {
+          let txt = `<b>${c.length}</b> ${c.length === 1 ? "item guardado" : "itens guardados"} e <b>${usos}</b> ${usos === 1 ? "uso registrado" : "usos registrados"}.`;
+          const avaliados = c.filter((x) => (x.usos || []).length).sort((a, b) => media(b.usos) - media(a.usos));
+          if (avaliados.length) {
+            const m = media(avaliados[0].usos);
+            txt += ` O que mais te fez bem até agora: <b>${escapeHtml(avaliados[0].nome)}</b> (${NIVEIS[Math.round(m) - 1].toLowerCase()}, em ${avaliados[0].usos.length} ${avaliados[0].usos.length === 1 ? "uso" : "usos"}).`;
+          }
+          res.innerHTML = txt;
+        }
+        lista.innerHTML = c.slice().reverse().map((x) => {
+          const u = x.usos || [], m = media(u);
+          return `<div class="cad-item" data-id="${x.id}">
+            <div class="tipo">${x.tipo === "erva" ? "Erva" : x.tipo === "pedra" ? "Pedra ou cristal" : "Banho"} · guardado em ${escapeHtml(dataBR(x.t))}</div>
+            <h3>${escapeHtml(x.nome)}</h3>
+            ${x.det ? `<div class="det">${escapeHtml(x.det)}</div>` : ""}
+            <input class="int" type="text" maxlength="160" value="${escapeHtml(x.int || "")}" placeholder="Sua intenção" aria-label="Intenção para ${escapeHtml(x.nome)}" />
+            <div class="linha">
+              <button type="button" class="mini-btn" data-usar>${x.tipo === "pedra" ? "Usei hoje" : x.tipo === "banho" ? "Tomei o banho" : "Usei hoje"}</button>
+              ${u.length ? `<span class="hist">${u.length} ${u.length === 1 ? "uso" : "usos"} · em média: ${NIVEIS[Math.round(m) - 1].toLowerCase()}</span>` : ""}
+              <button type="button" class="apaga" data-apaga>apagar</button>
+            </div>
+            <div class="uso">
+              <p>Como você ficou depois?</p>
+              <div class="linha">${NIVEIS.map((n, i) => `<button type="button" class="mini-btn" data-nivel="${i + 1}">${n}</button>`).join("")}</div>
+              <textarea maxlength="600" placeholder="Uma nota sobre o que sentiu (opcional)"></textarea>
+              <div class="linha"><button type="button" class="btn-primary" data-salvauso>Registrar</button></div>
+            </div>
+            ${u.length ? `<div class="hist">${u.slice(-3).reverse().map((v) => escapeHtml(dataBR(v.t)) + ": " + escapeHtml(NIVEIS[v.s - 1].toLowerCase()) + (v.n ? ", " + escapeHtml(v.n) : "")).join("<br>")}</div>` : ""}
+          </div>`;
+        }).join("");
+      }
+      document.getElementById("cad-lista").addEventListener("click", (ev) => {
+        const item = ev.target.closest(".cad-item"); if (!item) return;
+        const id = +item.dataset.id;
+        if (ev.target.closest("[data-usar]")) { item.querySelector(".uso").classList.toggle("on"); return; }
+        const nv = ev.target.closest("[data-nivel]");
+        if (nv) { item.querySelectorAll("[data-nivel]").forEach((b) => b.classList.toggle("on", b === nv)); item.dataset.escolha = nv.dataset.nivel; return; }
+        if (ev.target.closest("[data-salvauso]")) {
+          if (!item.dataset.escolha) { item.querySelector(".uso p").textContent = "Escolha como você ficou depois, e registre."; return; }
+          const c = cad(), x = c.find((y) => y.id === id); if (!x) return;
+          (x.usos = x.usos || []).push({ t: Date.now(), s: +item.dataset.escolha, n: item.querySelector(".uso textarea").value.trim() });
+          gravaCad(c); renderCaderno(); if (window.ARVORE && ARVORE.vibra) ARVORE.vibra(25); return;
+        }
+        const ap = ev.target.closest("[data-apaga]");
+        if (ap) {
+          if (!ap.classList.contains("confirma")) { ap.classList.add("confirma"); ap.textContent = "confirmar"; setTimeout(() => { if (ap.isConnected) { ap.classList.remove("confirma"); ap.textContent = "apagar"; } }, 4000); return; }
+          gravaCad(cad().filter((y) => y.id !== id)); renderCaderno();
+        }
+      });
+      document.getElementById("cad-lista").addEventListener("change", (ev) => {
+        if (!ev.target.classList.contains("int")) return;
+        const id = +ev.target.closest(".cad-item").dataset.id, c = cad(), x = c.find((y) => y.id === id);
+        if (x) { x.int = ev.target.value.trim(); gravaCad(c); }
+      });
+      contaCad();
+
       function ativaAba(target) {
         abaAtual = target;
         el.tabs.forEach((b) => {
@@ -2200,6 +2329,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
         el.panels.forEach((p) => {
           p.classList.toggle("active", p.id === "tab-" + target);
         });
+        if (target === "caderno") renderCaderno();
       }
       el.tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2357,6 +2487,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
           </div>
         `;
 
+        addGuarda(el.detailErvas, "erva", item.nome, item.id, banho.indicacao || "");
         if (window.innerWidth <= 860) {
           el.detailErvas.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -2435,6 +2566,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
           </div>
         `;
 
+        addGuarda(el.detailPedras, "pedra", item.nome, item.id, Array.isArray(item.usos) ? item.usos.slice(0, 3).join(", ") : (item.propriedade || ""));
         if (window.innerWidth <= 860) {
           el.detailPedras.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -2595,6 +2727,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
           </div>
         `;
         el.bathResult.style.display = "block";
+        addGuarda(el.bathResult, "banho", parsed.titulo || "Banho ritual", "", ervasArr.map((it) => (typeof it === "string" ? it : it.nome || "")).filter(Boolean).join(", "));
         el.bathResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 

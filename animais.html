@@ -47,6 +47,30 @@
   .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:18px}
   .carregando .pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{0%,100%{opacity:.4}50%{opacity:1}}
   .sorteio-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  /* prática com o animal e caderno */
+  .pratica{max-width:560px;margin:22px auto 0;background:rgba(14,17,13,.72);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:17px 18px}
+  .pratica h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px;text-align:center}
+  .pratica p{line-height:1.55;font-size:15.5px}
+  .medit{text-align:center;margin:12px 0 4px}
+  .fase{min-height:74px;font-size:17px;line-height:1.5;font-style:italic;color:var(--pergaminho);padding:4px 2px 10px}
+  .respira{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:3px;color:var(--ouro-claro);height:18px;margin-bottom:8px}
+  .barra{height:4px;border-radius:2px;background:rgba(217,180,90,.18);overflow:hidden;margin:0 0 14px}
+  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ouro-fosco),var(--ouro-claro));transition:width 1s linear}
+  .pratica label{display:block;font-size:14.5px;color:var(--pergaminho-fosco);margin:14px 0 6px}
+  .pratica textarea,.pratica input{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(217,180,90,.35);border-radius:10px;color:var(--pergaminho);font:16px/1.5 'EB Garamond',Georgia,serif;padding:10px 12px}
+  .pratica textarea{min-height:90px;resize:vertical}
+  .pratica .btn{font-size:13px;padding:11px 20px;letter-spacing:1.5px}
+  .pratica .ok{min-height:20px;text-align:center;font-size:14px;color:var(--ouro-claro);margin-top:8px}
+  .eco{margin-top:12px;padding:10px 12px;border-left:2px solid var(--ouro);background:rgba(217,180,90,.07);font-size:15px;line-height:1.5}
+  .resumo{max-width:560px;margin:0 auto 8px;text-align:center;font-size:16px;line-height:1.55}
+  .resumo b{color:var(--ouro-claro);font-weight:400}
+  .ent{max-width:560px;margin:10px auto;display:flex;gap:12px;background:rgba(14,17,13,.72);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:10px}
+  .ent .mini{flex:0 0 56px;height:74px;border-radius:8px;background:#1a1f1a center/cover;display:flex;align-items:center;justify-content:center;color:var(--ouro-fosco)}
+  .ent .tx{flex:1;font-size:15px;line-height:1.5}
+  .ent .tx small{display:block;color:var(--pergaminho-fosco);font-size:13px}
+  .ent .tx b{font-family:'Cinzel',Georgia,serif;font-weight:400;color:var(--ouro-claro)}
+  .ent .apaga{align-self:flex-start;background:none;border:none;color:var(--pergaminho-fosco);font-size:13px;cursor:pointer;padding:2px 4px}
+  .ent .apaga.confirma{color:#f2b7a5}
   .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
   .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
 </style>
@@ -122,12 +146,81 @@ const app=document.getElementById("app");
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 
+const CKEY="animais_caderno_v1";
+function caderno(){try{const v=JSON.parse(localStorage.getItem(CKEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
+function gravaCaderno(c){try{localStorage.setItem(CKEY,JSON.stringify(c));}catch(e){}}
+function dataBR(t){return new Date(t).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});}
+function fasesDe(a){return [
+  "Sente-se com as costas retas, feche os olhos e respire devagar. Veja "+a.n+" se aproximar, no lugar onde vive.",
+  "Observe como "+a.n+" se move e respira. Nele vive "+a.p+". Onde isso já existe em você, e onde falta?",
+  "Pergunte em silêncio o que "+a.n+" traz para você agora. Receba a primeira imagem ou palavra, agradeça e abra os olhos devagar."];}
+function blocoPratica(a){
+  const vezes=caderno().filter(e=>e.s===a.s),ult=vezes[vezes.length-1];
+  return `<div class="pratica" id="pratica">
+    <h2>Caminhar com ${esc(a.n)}</h2>
+    <p>Uma prática de três minutos, em três tempos. Se preferir, só leia os passos e siga no seu ritmo.</p>
+    <div class="medit"><div class="respira" id="respira"></div><div class="fase" id="fase">${esc(fasesDe(a)[0])}</div>
+      <div class="barra"><i id="barra"></i></div>
+      <button class="btn ghost" id="bMed">Começar (3 min)</button></div>
+    <label for="cTexto">O que ${esc(a.n)} trouxe para você?</label>
+    <textarea id="cTexto" maxlength="2000" placeholder="Uma imagem, uma palavra, um sentimento..."></textarea>
+    <label for="cInt">Uma intenção para os próximos dias (opcional)</label>
+    <input id="cInt" maxlength="160" placeholder="Ex.: agir com a calma do urso antes de responder">
+    <div class="acoes" style="margin-top:14px"><button class="btn" id="bGuarda">Guardar no meu caderno</button></div>
+    <div class="ok" id="cOk" aria-live="polite"></div>
+    ${ult?`<div class="eco">${vezes.length===1?"Este animal já esteve com você uma vez":"Este animal já esteve com você "+vezes.length+" vezes"}. Em ${esc(dataBR(ult.t))} você anotou: “${esc(ult.r||ult.i||"")}”</div>`:""}
+  </div>`;
+}
+let medTimer=null;
+function paraMeditacao(){if(medTimer){clearInterval(medTimer);medTimer=null;}}
+function ligaPratica(a){
+  const fases=fasesDe(a),bMed=document.getElementById("bMed"),fase=document.getElementById("fase"),barra=document.getElementById("barra"),resp=document.getElementById("respira");
+  const TOT=180;
+  bMed.onclick=()=>{
+    if(medTimer){paraMeditacao();bMed.textContent="Começar de novo (3 min)";resp.textContent="";return;}
+    let t=0;fase.textContent=fases[0];barra.style.width="0";bMed.textContent="Pausar";
+    medTimer=setInterval(()=>{t++;barra.style.width=(t/TOT*100)+"%";resp.textContent=(Math.floor(t/4)%2?"expire":"inspire");
+      const f=Math.min(2,Math.floor(t/60));if(fase.textContent!==fases[f]){fase.textContent=fases[f];if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(20);}
+      if(t>=TOT){paraMeditacao();resp.textContent="";fase.textContent="Prática concluída. Anote abaixo o que veio.";bMed.textContent="Fazer de novo (3 min)";if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra([30,60,30]);document.getElementById("cTexto").focus({preventScroll:true});}},1000);
+  };
+  document.getElementById("bGuarda").onclick=()=>{
+    const r=document.getElementById("cTexto").value.trim(),i=document.getElementById("cInt").value.trim(),ok=document.getElementById("cOk");
+    if(!r&&!i){ok.textContent="Escreva algo antes de guardar.";return;}
+    const c=caderno();c.push({s:a.s,t:Date.now(),r:r,i:i,via:S.volta==="sorteio"?"sorteio":"indice"});gravaCaderno(c);
+    document.getElementById("cTexto").value="";document.getElementById("cInt").value="";
+    ok.innerHTML='Guardado. <a href="#" id="vCad" style="color:var(--ouro-claro)">Ver o meu caderno</a>';
+    document.getElementById("vCad").onclick=ev=>{ev.preventDefault();S.tela="caderno";render();};
+    if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(25);
+  };
+}
+function contagem(c){const m={};c.forEach(e=>{m[e.s]=(m[e.s]||0)+1;});return m;}
+function renderCaderno(){
+  const c=caderno().slice().reverse(),m=contagem(c),ids=Object.keys(m).sort((x,y)=>m[y]-m[x]);
+  const top=ids[0]&&AMAP[ids[0]];
+  let resumo="Ainda não há encontros guardados. Chame um animal ou escolha um no índice, faça a prática e guarde o que veio.";
+  if(c.length){resumo=`<b>${c.length}</b> ${c.length===1?"encontro":"encontros"} com <b>${ids.length}</b> ${ids.length===1?"animal":"animais"}.`;
+    if(top&&m[ids[0]]>=2)resumo+=` Quem mais te visitou: <b>${esc(top.n)}</b>, ${m[ids[0]]} vezes${m[ids[0]]>=3?", talvez um guardião do seu caminho neste tempo":""}.`;}
+  app.innerHTML=cab("Meu caderno")+`
+    <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
+    <p class="resumo">${resumo}</p>
+    <div id="lista">${c.map(e=>{const a=AMAP[e.s]||{n:e.s};return `<div class="ent"><div class="mini" style="${a.img?`background-image:url('animais-art/${a.s}.jpg')`:""}">${a.img?"":"✦"}</div>
+      <div class="tx"><small>${esc(dataBR(e.t))}${e.via==="sorteio"?" · veio no sorteio":""}</small><b>${esc(a.n)}</b>${e.r?"<br>"+esc(e.r):""}${e.i?`<br><i>Intenção: ${esc(e.i)}</i>`:""}</div>
+      <button class="apaga" data-t="${e.t}" aria-label="Apagar este registro">apagar</button></div>`;}).join("")}</div>
+    <p class="nota-rodape">O caderno fica guardado só neste aparelho.</p>
+    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  document.getElementById("volta").onclick=()=>history.back();
+  document.getElementById("lista").addEventListener("click",ev=>{const b=ev.target.closest(".apaga");if(!b)return;
+    if(!b.classList.contains("confirma")){b.classList.add("confirma");b.textContent="confirmar";setTimeout(()=>{if(b.isConnected){b.classList.remove("confirma");b.textContent="apagar";}},4000);return;}
+    gravaCaderno(caderno().filter(e=>String(e.t)!==b.dataset.t));renderCaderno();});
+}
+
 function render(){
-  _pushHist();
+  _pushHist();paraMeditacao();
   if(S.tela==="home")renderHome();
   else if(S.tela==="indice")renderIndice();
   else if(S.tela==="animal")renderAnimal();
   else if(S.tela==="sorteio")renderSorteio();
+  else if(S.tela==="caderno")renderCaderno();
   window.scrollTo(0,0);
 }
 const S={tela:"home"};
@@ -142,11 +235,13 @@ function renderHome(){
    <div class="acoes">
      <button class="btn" id="b-ind">Índice dos animais</button>
      <button class="btn ghost" id="b-sort">✶ Sortear um animal</button>
+     <button class="btn ghost" id="b-cad">✎ Meu caderno (${caderno().length})</button>
    </div>
    <p class="nota-rodape">Um animal de poder não pertence a uma só linha: cada tradição o lê à sua maneira. Material simbólico de estudo e inspiração.</p>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.getElementById("b-ind").onclick=()=>{S.tela="indice";render();};
   document.getElementById("b-sort").onclick=()=>{S.tela="sorteio";S.sorteado=null;render();};
+  document.getElementById("b-cad").onclick=()=>{S.tela="caderno";render();};
 }
 function cardFoto(a){
   return a.img? `<div class="foto" style="background-image:url('animais-art/${a.s}.jpg')"></div>`
@@ -171,6 +266,7 @@ function renderAnimal(){
     <div class="animal-elem">Elemento: ${esc(a.e)}</div>
     <div class="animal-poder">${esc(a.p)}</div>
     <div class="leituras" id="leituras"></div>
+    ${blocoPratica(a)}
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.getElementById("volta").onclick=()=>history.back();
   const alvo=document.getElementById("leituras");
@@ -178,6 +274,7 @@ function renderAnimal(){
   alvo.innerHTML = ls.length
     ? ls.map(l=>`<div class="leitura"><b>${esc(l.t)}:</b> ${esc(l.x)}</div>`).join("")
     : `<div class="leitura">Leituras em preparação para este animal.</div>`;
+  ligaPratica(a);
 }
 function renderSorteio(){
   if(S.sorteado){S.animal=S.sorteado;S.volta="sorteio";S.tela="animal";render();return;}

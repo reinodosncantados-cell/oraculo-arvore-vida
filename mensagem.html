@@ -72,6 +72,22 @@
   .bloco .via{font-size:13.5px;color:var(--pergaminho-fosco);margin-top:6px;font-style:italic}
   .mini-arvore{display:block;margin:10px auto 2px;width:120px;height:auto}
   .pergunta{font-size:18px;font-style:italic;color:var(--ouro-claro);line-height:1.5}
+  .pratica .mini{font-size:15px;margin:0}
+  .pratica .opc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+  .pratica .opc button{font:14px Georgia,serif;color:var(--pergaminho);background:none;border:1px solid var(--ouro-fosco);border-radius:18px;padding:7px 14px;cursor:pointer}
+  .pratica .opc button.on{background:rgba(217,180,90,.25);border-color:var(--ouro);color:var(--ouro-claro)}
+  .pratica label{display:block;font-size:14px;color:var(--pergaminho-fosco);margin:4px 0 6px}
+  .pratica textarea{width:100%;min-height:92px;resize:vertical;background:rgba(0,0,0,.35);border:1px solid rgba(217,180,90,.35);border-radius:10px;color:var(--pergaminho);font:16px/1.5 Georgia,serif;padding:10px 12px}
+  .pratica .salvo{font-size:13px;color:var(--pergaminho-fosco);min-height:18px;margin-top:4px}
+  .eco{margin-top:12px;padding:10px 12px;border-left:2px solid var(--ouro);background:rgba(217,180,90,.07);font-size:15px;line-height:1.5}
+  .eco b{color:var(--ouro-claro);font-weight:400}
+  .semana{display:flex;gap:6px;justify-content:center;margin:10px 0 4px}
+  .semana span{width:30px;text-align:center;font-size:11px;color:var(--pergaminho-fosco)}
+  .semana i{display:block;width:14px;height:14px;margin:0 auto 3px;border-radius:50%;border:1px solid var(--ouro-fosco)}
+  .semana i.sim{background:var(--ouro)}.semana i.parte{background:linear-gradient(90deg,var(--ouro) 50%,transparent 50%)}.semana i.nao{border-style:dashed}
+  details.diario summary{cursor:pointer;color:var(--ouro-claro);font-size:15px;text-align:center;margin-top:8px}
+  details.diario .ent{border-top:1px solid rgba(217,180,90,.18);padding:9px 0;font-size:15px;line-height:1.5}
+  details.diario .ent small{color:var(--pergaminho-fosco)}
   .acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
   .btn{font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1.5px;color:#1a1430;cursor:pointer;border:none;border-radius:3px;padding:11px 20px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 60%,var(--ouro-fosco));box-shadow:0 0 22px rgba(217,180,90,.4),0 2px 6px rgba(0,0,0,.6);text-decoration:none;display:inline-block}
   .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
@@ -184,6 +200,44 @@ function sequencia(hoje){const h=hist();let s=0;for(let n=hoje;h[n]!==undefined;
 function caminhosVistos(){const h=hist(),v=new Set();for(const k in h)v.add(h[k]);return v;}
 
 const HOJE=diaNum(new Date());
+const PKEY="mensagem_pratica_v1";
+function pratica(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}")||{};}catch(e){return{};}}
+function salvaPratica(p){try{localStorage.setItem(PKEY,JSON.stringify(p));}catch(e){}}
+function ecoAnterior(n,a){const p=pratica();let m=null;for(const k in p){const kk=+k;if(kk<n&&p[k].a===a&&p[k].r&&(!m||kk>m))m=kk;}return m==null?null:{n:m,r:p[m].r};}
+const PR_TXT={sim:"Pratiquei",parte:"Em parte",nao:"Ainda não"};
+function blocoPratica(n,a,A){
+  const p=pratica()[n]||{},eco=ecoAnterior(n,a);
+  return `<div class="bloco pratica" id="pratica"><h2>Sua prática</h2>
+    <p class="mini">Você viveu o convite ${n===HOJE?"de hoje":"deste dia"}?</p>
+    <div class="opc" role="group" aria-label="Como foi a prática">${Object.keys(PR_TXT).map(k=>`<button type="button" data-pr="${k}" class="${p.pr===k?"on":""}" aria-pressed="${p.pr===k}">${PR_TXT[k]}</button>`).join("")}</div>
+    <label for="resp">Sua resposta à pergunta</label>
+    <textarea id="resp" maxlength="3000" placeholder="Escreva com calma. Fica guardado só neste aparelho.">${esc(p.r||"")}</textarea>
+    <div class="salvo" id="salvo" aria-live="polite"></div>
+    ${eco?`<div class="eco"><b>Da última vez que ${esc(A.n)} veio, em ${esc(dataDe(eco.n))}</b>, você escreveu: “${esc(eco.r)}”</div>`:""}
+  </div>`;
+}
+function ligaPratica(n,a){
+  const box=document.getElementById("pratica");if(!box)return;
+  const salvo=document.getElementById("salvo");let tm;
+  function grava(m){const P=pratica(),e=P[n]||{a:a};e.a=a;Object.assign(e,m);e.t=Date.now();if(!e.pr&&!e.r)delete P[n];else P[n]=e;salvaPratica(P);salvo.textContent="guardado";clearTimeout(tm);tm=setTimeout(()=>{salvo.textContent="";},1800);atualizaSemana();}
+  box.querySelectorAll(".opc button").forEach(b=>b.onclick=()=>{const k=b.dataset.pr,atual=(pratica()[n]||{}).pr,novo=atual===k?undefined:k;
+    box.querySelectorAll(".opc button").forEach(x=>{x.classList.toggle("on",x.dataset.pr===novo);x.setAttribute("aria-pressed",String(x.dataset.pr===novo));});
+    grava({pr:novo});if(novo==="sim"&&window.ARVORE&&ARVORE.vibra)ARVORE.vibra(25);});
+  const t=document.getElementById("resp");let td;
+  t.addEventListener("input",()=>{clearTimeout(td);td=setTimeout(()=>grava({r:t.value.trim()}),600);});
+  t.addEventListener("blur",()=>{clearTimeout(td);grava({r:t.value.trim()});});
+}
+function atualizaSemana(){
+  const el=document.getElementById("semana");if(!el)return;const P=pratica();let feitos=0,html="";
+  for(let n=HOJE-6;n<=HOJE;n++){const e=P[n]||{},d=new Date(n*86400000).toLocaleDateString("pt-BR",{timeZone:"UTC",weekday:"short"}).replace(".","");
+    if(e.pr==="sim")feitos++;html+=`<span><i class="${e.pr||""}" title="${e.pr?PR_TXT[e.pr]:"sem registro"}"></i>${esc(d)}</span>`;}
+  el.innerHTML=html;
+  const tx=document.getElementById("semana-txt");if(tx)tx.textContent=feitos?`Você praticou em ${feitos} dos últimos 7 dias.`:"Marque a prática de cada dia e ela aparece aqui.";
+  const di=document.getElementById("diario-lista");if(di){const ks=Object.keys(P).map(Number).sort((x,y)=>y-x);
+    di.innerHTML=ks.length?ks.map(k=>{const e=P[k],A=ARCANOS[e.a]||{n:""};return `<div class="ent"><small>${esc(dataDe(k))} · ${esc(A.n)}${e.pr?" · "+PR_TXT[e.pr]:""}</small>${e.r?"<br>"+esc(e.r):""}</div>`;}).join(""):'<div class="ent"><small>Nada registrado ainda.</small></div>';
+    const sm=document.getElementById("diario-n");if(sm)sm.textContent=ks.length;}
+}
+
 const S={n:HOJE};
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -227,6 +281,7 @@ function render(){
         <p class="via">${esc(A.cam)}.</p></div>
       <div class="bloco"><h2>Para viver hoje</h2><p>${esc(A.pr)}</p></div>
       <div class="bloco"><h2>Pergunta para levar</h2><p class="pergunta">${esc(A.pg)}</p></div>
+      ${blocoPratica(n,a,A)}
       <div class="acoes">
         <a class="btn" id="tap" href="${LINKS.tapecaria}" target="_blank" rel="noopener">Levar à Tapeçaria</a>
         <button class="btn ghost" id="part">Partilhar</button>
@@ -235,7 +290,10 @@ function render(){
       <div class="aviso" id="aviso"></div>
       <div class="bloco"><h2>Seus caminhos percorridos</h2>
         <div class="trilha">${ARCANOS.map((x,i)=>'<span title="'+esc(x.n)+'" class="'+(caminhosVistos().has(i)?"on":"")+'">'+i+'</span>').join("")}</div>
-        <p class="trilha-txt" id="trilha-txt"></p></div>
+        <p class="trilha-txt" id="trilha-txt"></p>
+        <div class="semana" id="semana" aria-label="Sua prática nos últimos 7 dias"></div>
+        <p class="trilha-txt" id="semana-txt"></p>
+        <details class="diario"><summary>Diário das mensagens (<span id="diario-n">0</span>)</summary><div id="diario-lista"></div></details></div>
     </div>
     <p class="nota-rodape">Uma mensagem para reflexão e autoconhecimento. Não substitui orientação médica, psicológica ou jurídica.<br>Base: Waite, <i>The Pictorial Key to the Tarot</i> (1910); Robert Wang, <i>The Qabalistic Tarot</i>; Gareth Knight.</p>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
@@ -250,6 +308,7 @@ function render(){
   document.getElementById("tap").addEventListener("click",()=>copiaPergunta(A.pg));
   document.getElementById("part").onclick=()=>partilha(A);
   atualizaTrilha(a);
+  ligaPratica(n,a);atualizaSemana();
 }
 function atualizaTrilha(a){
   const v=caminhosVistos(),seq=sequencia(HOJE);
