@@ -13,7 +13,7 @@ const L=window.LIVRO={
   {id:"poetas",t:"Poetas e músicos",d:"Orfeu, Árion, Safo e os que encantaram deuses e feras com a voz e a lira.",caps:[24,25]},
   {id:"troia",t:"Troia e os regressos",d:"A guerra, a queda da cidade e a longa volta de Ulisses.",caps:[27,28,29,30]},
   {id:"eneias",t:"Eneias",d:"O troiano que fugiu da cidade em chamas, desceu aos infernos e fundou o povo de Roma.",caps:[31,32,33]},
-  {id:"outros",t:"Outros povos",d:"Egito, Pérsia, Índia, os nórdicos, os druidas e Beowulf, como Bulfinch os apresenta.",caps:[34,36,37,38,39,40,41,42]}
+  {id:"outros",t:"Outros povos, para comparar",d:"Fora da Grécia: Egito, Pérsia, Índia, os nórdicos, os druidas e Beowulf, como Bulfinch os apresenta.",caps:[34,36,37,38,39,40,41,42]}
  ],
  caps:{}
 };

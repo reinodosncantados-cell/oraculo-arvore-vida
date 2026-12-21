@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mitos e Linhas</title>
-<meta name="description" content="Mitos e Linhas: o espelho dos arquétipos em sete mitologias, cruzado com orixás, tarô e Cabala, e a jornada do herói em sete etapas.">
+<title>Mitos e Linhas · Mitologia grega</title>
+<meta name="description" content="Mitos e Linhas: a mitologia grega pelo livro de Bulfinch, história por história, com os deuses pelos nomes gregos e romanos, e outros povos ao lado para comparar.">
 <style>
   @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
   @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -22,6 +22,9 @@
   .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;min-height:100vh;padding:22px 16px 60px}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
   .topbar a{color:var(--ouro-claro);text-decoration:none;opacity:.85}
+  .genero{text-align:center;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--ouro);margin:6px 0 2px}
+  .grego{color:var(--ouro-claro);font-style:italic}
+  .nota-nomes{font-size:15px;font-style:italic;color:var(--pergaminho-fosco,#c3b490);margin-top:8px}
   .crista{font-size:26px;color:var(--ouro-claro);text-align:center;text-shadow:0 0 16px rgba(217,180,90,.8)}
   h1{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(24px,6.6vw,38px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.15;text-shadow:0 0 22px rgba(217,180,90,.6),0 2px 6px #000}
   .sub{font-style:italic;text-align:center;font-size:17px;margin:6px 0 18px}
@@ -184,20 +187,22 @@
 <div class="wrap">
   <div class="topbar"><a href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a><span></span></div>
   <div class="crista">⚚</div>
+  <div class="genero">Mitologia grega</div>
   <h1>Mitos e Linhas</h1>
-  <div class="sub">os deuses e heróis do livro de Bulfinch, e as mesmas forças em muitos panteões</div>
+  <div class="sub">os deuses e heróis da Grécia antiga, pelo livro de Bulfinch, e outros povos ao lado para comparar</div>
 
   <section id="t-inicio">
     <div class="painel">
-      <div class="rotulo">O livro de ouro da mitologia</div>
-      <p>Este app percorre o livro de Thomas Bulfinch, capítulo por capítulo: os deuses e o mundo, os amores e as metamorfoses, os heróis, Troia, Eneias e os mitos de outros povos. Cada história vem em resumo, com a opção de aprofundar.</p>
+      <div class="rotulo">Mitologia grega · O livro de ouro da mitologia</div>
+      <p>O centro deste app é a mitologia grega. Ele percorre o livro de Thomas Bulfinch, capítulo por capítulo: os deuses do Olimpo e a criação do mundo, os amores e as metamorfoses, os heróis, a Guerra de Troia, Eneias e, no fim, os mitos de outros povos para comparar. Cada história vem em resumo, com a opção de aprofundar.</p>
+      <p class="nota-nomes">Bulfinch usa os nomes romanos dos deuses. Aqui o nome grego vem ao lado na primeira vez em cada história: Júpiter (Zeus), Juno (Hera), Minerva (Atena), Vênus (Afrodite).</p>
       <div class="barra"><i id="livBarra" style="width:0"></i></div><div class="prog" id="livTxt"></div>
       <div class="botoes"><button class="btn ouro" id="livCont">Começar a ler</button></div>
       <input id="livBusca" class="busca" type="search" placeholder="buscar uma história, um deus, um herói..." aria-label="Buscar no livro">
       <div id="livRes"></div>
     </div>
     <div class="painel" id="livPartes"></div>
-    <div class="painel"><div class="rotulo">Outras formas de estudar</div>
+    <div class="painel"><div class="rotulo">Outras formas de estudar: a Grécia ao lado de outros povos</div>
       <button class="porta" id="abreEspelho"><b>Espelho dos arquétipos</b><small>A mesma força em sete mitologias e onde ela reaparece nos orixás, no tarô e na Árvore da Vida.</small></button>
       <button class="porta" id="abreJornada"><b>Jornada do herói</b><small>Sete etapas, cada uma com um mito de um povo diferente e uma escolha sua.</small></button>
       <button class="porta" id="abreFontes"><b>As mitologias lado a lado</b><small>Criação, dilúvio, descida aos mortos, trapaceiro, árvore do mundo e fim do mundo em vários povos, com a obra e a passagem.</small></button>
@@ -234,9 +239,9 @@
   <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
 </div>
 <script src="estudo/mitos-dados.js?v=3"></script>
-<script src="estudo/mitos-livro.js?v=1"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script>
+<script src="estudo/mitos-livro.js?v=2"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script>
 <script>
-const VERSAO='2026.12.16-c';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.21-a';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -484,6 +489,9 @@ const VISOES={
 };
 const VISOES_DE={'Perseu e Medusa':'pegaso','Gigantes, Esfinge, Pégaso e Quimera':'pegaso','A Fênix, o Basilisco, o Unicórnio e a Salamandra':'fenix'};
 function visao(id){const v=VISOES[id];if(!v||!window.PoeiraLuz)return;PoeiraLuz.abrir({titulo:v.titulo,sub:v.sub,formas:v.formas.map(f=>({img:f.img,modo:'mascara',cor:f.cor,leg:f.leg}))});}
+/* nomes gregos ao lado dos romanos que Bulfinch usa, na primeira vez em cada história */
+const GREGO=[['Júpiter','Zeus'],['Juno','Hera'],['Minerva','Atena'],['Vênus','Afrodite'],['Marte','Ares'],['Mercúrio','Hermes'],['Netuno','Poseidon'],['Plutão','Hades'],['Vulcano','Hefesto'],['Diana','Ártemis'],['Ceres','Deméter'],['Baco','Dioniso'],['Cupido','Eros'],['Vesta','Héstia'],['Saturno','Cronos'],['Prosérpina','Perséfone'],['Latona','Leto'],['Ulisses','Odisseu'],['Hércules','Héracles'],['Esculápio','Asclépio']];
+function comGrego(textos){const vistos=new Set();return textos.map(t=>{let x=esc(t);for(const[ro,gr]of GREGO){if(vistos.has(ro))continue;const re=new RegExp('(^|[^\\p{L}])('+ro+')(?![\\p{L}])(?!\\s*\\()','u');if(re.test(x)){x=x.replace(re,(m,a,b)=>a+b+' <span class="grego">('+gr+')</span>');vistos.add(ro);}}return x;});}
 /* ───────── O livro (Bulfinch) ───────── */
 const LV_K='mitos_livro_v1';
 function lvCarrega(){try{return JSON.parse(localStorage.getItem(LV_K))||{lidos:{},ult:null};}catch(e){return{lidos:{},ult:null};}}
@@ -498,7 +506,7 @@ function livroInicio(){
   const prox=o.ult||lvOrdem().find(c=>!o.lidos[c])||1;
   $('livCont').textContent=o.ult?`Continuar: capítulo ${ROM(prox)}, ${LIVRO.caps[prox].t}`:'Começar a ler';
   $('livCont').onclick=()=>capitulo(prox);
-  $('livPartes').innerHTML='<div class="rotulo">As partes do livro</div>'+LIVRO.partes.map(p=>{const f=p.caps.filter(c=>o.lidos[c]).length;
+  $('livPartes').innerHTML='<div class="rotulo">As partes do livro: seis gregas e uma de outros povos</div>'+LIVRO.partes.map(p=>{const f=p.caps.filter(c=>o.lidos[c]).length;
     return `<button class="porta" data-p="${p.id}"><b>${esc(p.t)}</b><small>${esc(p.d)} · ${f} de ${p.caps.length} lidos</small></button>`;}).join('');
   $('livPartes').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>parte(b.dataset.p));
 }
@@ -519,10 +527,10 @@ function capitulo(n){
   const ord=lvOrdem(),i=ord.indexOf(n),prox=ord[i+1];
   $('t-cap').innerHTML=`<button class="voltar" id="cpVolta">‹ voltar</button>
    <div class="painel"><div class="lv-ref">Bulfinch, capítulo ${ROM(n)}</div><div class="rotulo">${esc(k.t)}</div></div>
-   ${k.hist.map((h,j)=>`<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${h.res.map(x=>`<p>${esc(x)}</p>`).join('')}
-     ${h.mais?`<div class="lv-mais oculto" id="m${j}">${h.mais.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
+   ${k.hist.map((h,j)=>{const gx=comGrego(h.res.concat(h.mais||[])),rs=gx.slice(0,h.res.length),ms=gx.slice(h.res.length);return `<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${rs.map(x=>`<p>${x}</p>`).join('')}
+     ${h.mais?`<div class="lv-mais oculto" id="m${j}">${ms.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
      ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
-     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`).join('')}
+     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`;}).join('')}
    <div class="painel centro"><div class="botoes">
      <button class="btn${o.lidos[n]?'':' ouro'}" id="cpLido">${o.lidos[n]?'Capítulo lido ✓':'Marcar como lido'}</button>
      ${prox?`<button class="btn" id="cpProx">Próximo: capítulo ${ROM(prox)}</button>`:''}</div>
