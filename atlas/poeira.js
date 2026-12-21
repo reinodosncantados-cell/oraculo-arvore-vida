@@ -8,7 +8,7 @@ var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches
 var FORMAS={
  historia:[["🏛️","o templo de Atenas"],["🦉","a coruja de Minerva"],["📜","o pergaminho"]],
  mitos:[["🐉","o dragão"],["🐎","o cavalo alado"],["🦅","a águia de Zeus"]],
- constelacao:[["👪","a família"],["🌳","a árvore dos ancestrais"],["🕊️","a paz entre todos"]],
+ constelacao:[["👥","as pessoas do campo"],["🌳","a árvore dos ancestrais"],["🕊️","a paz entre todos"]],
  arvore:[["🌳","a Árvore da Vida"],["🍎","o fruto"],["🌟","Sírius"]],
  tradicoes:[["🕉️","o som primordial"],["☸️","a roda do Dharma"],["☯️","o equilíbrio"]],
  diario:[["💞","dois corações"],["🌹","a rosa"],["🕯️","a vela acesa"]],
@@ -24,8 +24,8 @@ var N=celular?760:1300;
 var cache={};
 
 /* tira os pontos de uma forma desenhando-a escondida e lendo os pixels */
-function amostra(glifo,reserva){
- var key=glifo;if(cache[key])return cache[key];
+function amostra(glifo){
+ var key=glifo;if(key in cache)return cache[key];
  var S=140,c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d",{willReadFrequently:true});
  g.textAlign="center";g.textBaseline="middle";
  g.font="112px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";g.fillStyle="#fff";g.fillText(glifo,S/2,S/2+6);
@@ -34,13 +34,15 @@ function amostra(glifo,reserva){
   var lum=(d[i]*.3+d[i+1]*.55+d[i+2]*.15)/255;
   var vz=d[i+3-4]<120||d[i+3+4]<120||d[i+3-S*4]<120||d[i+3+S*4]<120;
   (vz?borda:cheio).push([x/S-.5,y/S-.5,lum]);}
- if(borda.length+cheio.length<60){
-  if(reserva&&reserva!==glifo)return amostra(reserva,null);
- }
+ /* aparelho sem essa figura desenha um quadrado vazio: troca pelo sinal do mundo */
+ var tot=borda.length+cheio.length,mx=1,Mx=0,my=1,My=0;
+ borda.forEach(function(p){if(p[0]<mx)mx=p[0];if(p[0]>Mx)Mx=p[0];if(p[1]<my)my=p[1];if(p[1]>My)My=p[1];});
+ var area=Math.max(1e-4,(Mx-mx)*(My-my))*S*S,cheia=tot/area;
+ if(tot<60||cheia>.93||sinal(glifo,d))return (cache[key]=null);
  return (cache[key]={b:borda,c:cheio});
 }
-function alvos(glifo,reserva){
- var s=amostra(glifo,reserva),out=new Float32Array(N*3),tot=s.b.length+s.c.length;
+function alvos(s){
+ var out=new Float32Array(N*3),tot=s?s.b.length+s.c.length:0;if(!s)s={b:[],c:[]};
  for(var k=0;k<N;k++){var p;
   if(!tot){var a=k/N*Math.PI*2*7;p=[Math.cos(a)*.3*(k/N),Math.sin(a)*.3*(k/N),.5];}
   else if(s.b.length&&(Math.random()<.42||!s.c.length))p=s.b[(Math.random()*s.b.length)|0];
@@ -50,6 +52,15 @@ function alvos(glifo,reserva){
  return out;
 }
 
+/* o desenho de um caractere que nenhum aparelho tem: se a figura sair igual, o aparelho não tem a figura */
+var tofu=null;
+function sinal(glifo,d){
+ if(tofu===null){var S=140,c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d",{willReadFrequently:true});
+  g.textAlign="center";g.textBaseline="middle";g.font="112px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";g.fillStyle="#fff";g.fillText("\uDB3F\uDFFD",S/2,S/2+6);
+  tofu=g.getImageData(0,0,S,S).data;}
+ var dif=0,n=0;for(var i=3;i<d.length;i+=16){var a=d[i]>120,b=tofu[i]>120;if(a||b){n++;if(a!==b)dif++;}}
+ return n>0&&dif/n<.08;
+}
 var P=null;
 function abre(box,id,sig){
  fecha();
@@ -67,7 +78,11 @@ function abre(box,id,sig){
  for(var k=0;k<N;k++){var a=Math.random()*6.283,r=.55+Math.random()*.6;pos[k*3]=Math.cos(a)*r;pos[k*3+1]=Math.sin(a)*r;pos[k*3+2]=(Math.random()-.5)*.6;tw[k]=Math.random()*6.283;}
  var st={i:0,alvo:null,rot:0,vrot:calmo?0:.0035,arr:false,x0:0,r0:0,ondas:[],raf:0,vivo:true,t:0,cor:COR[id]||[255,230,180]};
  P={st:st,cv:cv,cap:cap};
- function forma(i){st.i=(i+formas.length)%formas.length;var f=formas[st.i];st.alvo=alvos(f[0],sig);
+ function forma(i){
+  /* pula a figura que o aparelho não tiver; sem nenhuma, usa o sinal do mundo */
+  var f=null,a=null;for(var k2=0;k2<formas.length;k2++){var j2=(i+k2+formas.length)%formas.length;a=amostra(formas[j2][0]);if(a){st.i=j2;f=formas[j2];break;}}
+  if(!a){a=amostra(sig||"✦");f=[sig||"✦",""];st.i=(i+formas.length)%formas.length;}
+  st.alvo=alvos(a);
   leg.textContent=f[1]?f[1].charAt(0).toUpperCase()+f[1].slice(1):"";cv.setAttribute("aria-label","Pontos de luz formando "+(f[1]||"o mundo"));
   for(var k=0;k<N*3;k++)vel[k]+=(Math.random()-.5)*.03;}
  mede();forma(0);
