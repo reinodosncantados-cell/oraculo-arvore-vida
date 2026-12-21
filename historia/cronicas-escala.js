@@ -72,7 +72,7 @@ function css(){if(document.getElementById("es-css"))return;const s=document.crea
 .es-tri{grid-area:tri;position:relative;min-height:0}
 .es-rol{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
 .es-rol::-webkit-scrollbar{display:none}
-.es-fx{position:relative;height:100%}
+.es-fx{position:relative;height:100%;background-image:radial-gradient(1px 1px at 23px 41px,rgba(243,234,214,.45),transparent),radial-gradient(1px 1px at 97px 113px,rgba(243,234,214,.3),transparent),radial-gradient(1.4px 1.4px at 151px 19px,rgba(243,234,214,.4),transparent),radial-gradient(1px 1px at 61px 157px,rgba(243,234,214,.25),transparent);background-size:190px 180px}
 .es-seg{position:absolute;top:0;bottom:0;border-left:1px solid rgba(236,224,200,.08)}
 .es-seg i{position:absolute;inset:0;opacity:.07}
 .es-seg b{position:absolute;top:6px;left:10px;font-family:'Cinzel',serif;font-weight:400;font-size:10px;letter-spacing:.2em;white-space:nowrap;opacity:.85}
@@ -157,7 +157,7 @@ function desenha(yCentro){
   (window.CRO_MARCOS||[]).forEach((m,k)=>{h+=`<button class="es-mc" data-m="${k}" style="left:${xDe(m.a)}px;top:${eixo}px" aria-label="${esc(cont(m.a))}: ${esc(m.t)}"></button>`;});
   /* cenas */
   E.cl=agrupa(CW);const nl=Math.max(2,Math.min(4,Math.floor((eixo-34)/150))),lh=(eixo-34)/nl,ult=new Array(nl).fill(-1e9);
-  E.cl.forEach((g,k)=>{let l=ult.findIndex(r=>r<g.x-14-12);if(l<0){l=ult.indexOf(Math.min(...ult));}ult[l]=g.x-14+CW;g.l=l;
+  E.cl.forEach((g,k)=>{let l=-1;for(let j=0;j<nl;j++){const c=(k+j)%nl;if(ult[c]<g.x-14-12){l=c;break;}}if(l<0){l=ult.indexOf(Math.min(...ult));}ult[l]=g.x-14+CW;g.l=l;
     const fundo=eixo-14-l*lh,hs=eixo-fundo;
     const q=g.it.length>1?`${esc(g.it[0].c.quando)}${g.it.length>1?` · ${g.it.length} cenas`:""}`:esc(g.it[0].c.quando);
     h+=`<div class="es-cl" id="esCl${k}" style="left:${g.x-14}px;bottom:${E.H-fundo}px;--hs:${hs}px;max-height:${lh-14}px;overflow:hidden;z-index:${10+k}"><div class="q">${q}</div>${g.it.map(o=>`<button data-c="${o.c.id}" style="--c:${ERA[o.c.era].cor}">${esc(o.c.titulo)}</button>`).join("")}</div>`;
