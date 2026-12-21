@@ -15,9 +15,10 @@ function carrega(url){if(cacheImg[url])return cacheImg[url];
 /* Amostra pontos de uma imagem.
    modo "mascara": silhueta clara sobre fundo escuro; os pontos ficam onde há luz.
    modo "cor": pintura; os pontos preferem contornos e o centro, e levam a cor da pintura. */
-function amostra(img,n,modo,corFixa){
+function amostra(img,n,modo,corFixa,masc,semRecorte){
  var W=160,H=Math.round(W*img.height/img.width),cv=document.createElement("canvas");cv.width=W;cv.height=H;
- var g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,W,H);var d=g.getImageData(0,0,W,H).data;
+ var g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,W,H);var d=g.getImageData(0,0,W,H).data,md=null;
+ if(masc){g.clearRect(0,0,W,H);g.drawImage(masc,0,0,W,H);md=g.getImageData(0,0,W,H).data;g.drawImage(img,0,0,W,H);}
  var lum=new Float32Array(W*H),i,x,y;
  for(i=0;i<W*H;i++)lum[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
  var peso=new Float32Array(W*H),tot=0;
@@ -31,7 +32,7 @@ function amostra(img,n,modo,corFixa){
    var borda=Math.min(1,Math.sqrt(gx*gx+gy*gy)*2.2),k2=i*4;
    var dif=Math.min(1,(Math.abs(d[k2]-br)+Math.abs(d[k2+1]-bg)+Math.abs(d[k2+2]-bb))/220);
    var cx=(x/W-.5)*2,cy=(y/H-.52)*2,centro=Math.exp(-(cx*cx*1.1+cy*cy*.9)*1.4);
-   peso[i]=(borda*.75+dif*.6+.05)*(.25+centro);tot+=peso[i];}
+   peso[i]=md?(md[k2]>127?(.35+borda*.9):0):(borda*.75+dif*.6+.05)*(.25+centro);tot+=peso[i];}
  }
  var pts=[];if(!tot)return pts;
  /* amostragem por peso acumulado, com um pouco de jitter */
@@ -39,10 +40,10 @@ function amostra(img,n,modo,corFixa){
  for(var j=0;j<n;j++){var r=Math.random()*s,lo=0,hi=W*H-1;while(lo<hi){var m=(lo+hi)>>1;if(acum[m]<r)lo=m+1;else hi=m;}
   x=lo%W;y=(lo/W)|0;var k3=lo*4,c;
   if(corFixa)c=[corFixa[0],corFixa[1],corFixa[2]];
-  else{var l=lum[lo],f=1.25+(1-l)*.6;c=[Math.min(255,d[k3]*f+18),Math.min(255,d[k3+1]*f+14),Math.min(255,d[k3+2]*f+10)];}
+  else{var l=lum[lo],f=1.45+(1-l)*.9;c=[Math.min(255,d[k3]*f+30),Math.min(255,d[k3+1]*f+24),Math.min(255,d[k3+2]*f+16)];}
   pts.push({x:(x+Math.random())/W,y:(y+Math.random())/H,c:c,a:modo==="mascara"?.7+lum[lo]*.3:.8});}
  pts.asp=W/H;
- if(modo==="mascara"&&pts.length){/* recorta na forma, para ela ocupar a tela */
+ if((modo==="mascara"||md)&&!semRecorte&&pts.length){/* recorta na forma, para ela ocupar a tela */
   var x0=1,y0=1,x1=0,y1=0;pts.forEach(function(p){if(p.x<x0)x0=p.x;if(p.y<y0)y0=p.y;if(p.x>x1)x1=p.x;if(p.y>y1)y1=p.y;});
   var bw=Math.max(.05,x1-x0),bh=Math.max(.05,y1-y0);pts.forEach(function(p){p.x=(p.x-x0)/bw;p.y=(p.y-y0)/bh;});pts.asp=(bw*W)/(bh*H);}
  return pts;
@@ -118,7 +119,7 @@ function abrir(o){
  requestAnimationFrame(function(){v.classList.add("on");});
  campo=new Campo(cv,{base:o.formas.length>1?110:60,margem:.07});
  var N=nPontos();
- Promise.all(o.formas.map(function(f){return carrega(f.img).then(function(im){return amostra(im,N,f.modo||"mascara",f.cor);}).catch(function(){return null;});})).then(function(lista){
+ Promise.all(o.formas.map(function(f){return Promise.all([carrega(f.img),f.masc?carrega(f.masc).catch(function(){return null;}):null]).then(function(r){return amostra(r[0],N,f.modo||"mascara",f.cor,r[1]);}).catch(function(){return null;});})).then(function(lista){
   pts=lista;var p0=pts[0];if(!p0){leg.textContent="Não foi possível carregar a forma.";return;}
   campo.forma(p0,true);leg.textContent=o.formas[0].leg||"";
  });
@@ -138,7 +139,7 @@ function sobre(el,o){
  if(getComputedStyle(el).position==="static")el.style.position="relative";el.appendChild(cv);
  var img=el.querySelector("img");if(img&&o.revela!==false){img.style.transition="opacity 1.4s";img.style.opacity="0";}
  var campo=new Campo(cv,{fundo:false,margem:0,n:Math.round(nPontos()*.9)});
- carrega(o.img).then(function(im){var pts=amostra(im,campo?nPontos():1500,"cor");campo.forma(pts,true);
+ Promise.all([carrega(o.img),o.masc?carrega(o.masc).catch(function(){return null;}):null]).then(function(r){var im=r[0],pts=amostra(im,nPontos(),"cor",null,r[1],true);campo.forma(pts,true);
   if(REDUZ){if(img)img.style.opacity="1";cv.style.opacity="0";setTimeout(function(){campo.fecha();cv.remove();},1300);return;}
   setTimeout(function(){if(o.revela===false)return;if(img)img.style.opacity="1";cv.style.opacity=".35";},o.tempo||3200);
   setTimeout(function(){if(o.revela===false)return;cv.style.opacity="0";},(o.tempo||3200)+1600);

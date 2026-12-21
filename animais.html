@@ -198,20 +198,21 @@ function ligaPratica(a){
 }
 
 /* poeira de estrelas: o animal sorteado surge em pontos de luz; o botão ✦ abre a tela cheia, onde ele muda de forma */
+const SEM_MASC={jacare:1,libelula:1,raposa:1};
 function parentes(a){const el=(a.e||"").toLowerCase().split(/\s+e\s+|,\s*/)[0];
-  let l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&(x.e||"").toLowerCase().indexOf(el)>=0);
-  if(l.length<2)l=ANIMAIS.filter(x=>x.s!==a.s&&x.img);
+  let l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&!SEM_MASC[x.s]&&(x.e||"").toLowerCase().indexOf(el)>=0);
+  if(l.length<2)l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&!SEM_MASC[x.s]);
   l=l.slice().sort(()=>Math.random()-.5).slice(0,2);return [a].concat(l);}
 function ligaPoeira(a){
   if(!a.img)return;const b=document.getElementById("bPoeira");
   if(b)b.onclick=()=>{if(!window.PoeiraLuz)return;const fs=parentes(a);
     PoeiraLuz.abrir({titulo:a.n,sub:"Toque a água para fazer ondas. O botão transforma o animal.",
-      formas:fs.map((x,i)=>({img:"animais-art/"+x.s+".jpg",modo:"cor",leg:i===0?x.n+": "+x.p:"O animal muda de forma: "+x.n+", "+x.p}))});};
+      formas:fs.map((x,i)=>({img:"animais-art/"+x.s+".jpg",masc:SEM_MASC[x.s]?null:"animais-art/mascara/"+x.s+".png",modo:"cor",leg:i===0?x.n+": "+x.p:"O animal muda de forma: "+x.n+", "+x.p}))});};
   const bi=document.getElementById("bImgA");
   if(bi)bi.onclick=()=>{if(!window.PartilhaImagem)return;const ls=(LEITURAS[a.s]||[]).slice(0,2);
     PartilhaImagem.gerar({kicker:"Animais do Poder",titulo:a.n,sub:a.p,img:"animais-art/"+a.s+".jpg",
       texto:ls.map(l=>l.t+": "+l.x).join("\n\n"),arquivo:"animal-"+a.s});};
-  if(S.volta==="sorteio"&&S.surgiu!==S.animal&&window.PoeiraLuz){S.surgiu=S.animal;PoeiraLuz.sobre(document.getElementById("retrato"),{img:"animais-art/"+a.s+".jpg",tempo:3000});}
+  if(S.volta==="sorteio"&&S.surgiu!==S.animal&&window.PoeiraLuz){S.surgiu=S.animal;PoeiraLuz.sobre(document.getElementById("retrato"),{img:"animais-art/"+a.s+".jpg",masc:SEM_MASC[a.s]?null:"animais-art/mascara/"+a.s+".png",tempo:4200});}
 }
 function contagem(c){const m={};c.forEach(e=>{m[e.s]=(m[e.s]||0)+1;});return m;}
 function renderCaderno(){
@@ -315,7 +316,7 @@ function renderSorteio(){
 render();
 </script>
 <script src="/arvore/fio.js"></script>
-<script src="/arvore/poeira.js?v=2"></script>
+<script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/partilha-img.js?v=1"></script>
 </body>
 </html>
