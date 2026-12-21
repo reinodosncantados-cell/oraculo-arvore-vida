@@ -41,7 +41,7 @@ function desenha(o,im){
   g.fillStyle=PERG;var tam=36;g.font="400 "+tam+"px 'EB Garamond', Georgia, serif";var ls=linhas(g,o.texto,W-220),lim=Math.floor((H-170-y)/(tam*1.32));
   if(ls.length>lim){tam=31;g.font="400 "+tam+"px 'EB Garamond', Georgia, serif";ls=linhas(g,o.texto,W-210);lim=Math.floor((H-170-y)/(tam*1.32));}
   if(ls.length>lim){ls=ls.slice(0,lim);var u=ls[lim-1]||"";while(u&&g.measureText(u+"…").width>W-210)u=u.replace(/\s*\S+$/,"");ls[lim-1]=u+"…";}
-  ls.forEach(function(l){g.fillText(l,W/2,y);y+=tam*1.32;});}
+  ls.forEach(function(l){if(!l){y+=tam*.55;return;}g.fillText(l,W/2,y);y+=tam*1.32;});}
  g.fillStyle="rgba(217,180,90,.85)";g.font="400 30px Cinzel, Georgia, serif";g.fillText(LINK,W/2,H-102);
  g.fillStyle="rgba(236,224,200,.55)";g.font="italic 400 24px 'EB Garamond', Georgia, serif";g.fillText("Thiago Cabral Rodrigues",W/2,H-68);
  return c;

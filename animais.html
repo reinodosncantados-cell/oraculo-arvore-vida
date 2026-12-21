@@ -198,10 +198,10 @@ function ligaPratica(a){
 }
 
 /* poeira de estrelas: o animal sorteado surge em pontos de luz; o botão ✦ abre a tela cheia, onde ele muda de forma */
-const SEM_MASC={jacare:1,libelula:1,raposa:1};
+const SEM_MASC={jacare:1,libelula:1,raposa:1},FRACA={aranha:1};
 function parentes(a){const el=(a.e||"").toLowerCase().split(/\s+e\s+|,\s*/)[0];
-  let l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&!SEM_MASC[x.s]&&(x.e||"").toLowerCase().indexOf(el)>=0);
-  if(l.length<2)l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&!SEM_MASC[x.s]);
+  let l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&!SEM_MASC[x.s]&&!FRACA[x.s]&&(x.e||"").toLowerCase().indexOf(el)>=0);
+  if(l.length<2)l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&!SEM_MASC[x.s]&&!FRACA[x.s]);
   l=l.slice().sort(()=>Math.random()-.5).slice(0,2);return [a].concat(l);}
 function ligaPoeira(a){
   if(!a.img)return;const b=document.getElementById("bPoeira");
@@ -317,6 +317,6 @@ render();
 </script>
 <script src="/arvore/fio.js"></script>
 <script src="/arvore/poeira.js?v=3"></script>
-<script src="/arvore/partilha-img.js?v=1"></script>
+<script src="/arvore/partilha-img.js?v=2"></script>
 </body>
 </html>
