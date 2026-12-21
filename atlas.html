@@ -40,8 +40,9 @@ body[data-hora="dia"] .fundo .arte::after,body[data-hora="dia"] .fundo .borrado:
   linear-gradient(180deg,rgba(120,180,240,.92) 0%,rgba(140,195,245,.78) 22%,rgba(160,205,240,.42) 42%,rgba(170,210,235,.12) 60%,rgba(0,0,0,0) 78%)}
 body[data-hora="dia"] .fundo .arte{filter:brightness(1.1) saturate(1.06)}
 body[data-hora="dia"] .fundo .borrado{filter:blur(28px) brightness(.85) saturate(1.1)}
-body[data-hora="dia"] .fundo::after{background:linear-gradient(180deg,rgba(7,10,28,.12) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.5) 70%,rgba(7,10,28,.84) 100%)}
+body[data-hora="dia"] .fundo::after{background:linear-gradient(180deg,rgba(7,10,28,.3) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.5) 70%,rgba(7,10,28,.84) 100%)}
 body[data-hora="dia"] .estrelas{display:none}
+body[data-hora="dia"] .eyebrow,body[data-hora="dia"] .guia label,body[data-hora="dia"] .lema,body[data-hora="dia"] .ceu-dica{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.7)}
 body[data-hora] .fundo .borrado::after{opacity:.55}
 body[data-hora="entardecer"] .fundo .arte::after,body[data-hora="entardecer"] .fundo .borrado::after{mix-blend-mode:screen;
   background:radial-gradient(45% 20% at 50% 36%,rgba(255,170,90,.55),rgba(255,170,90,0) 100%),
@@ -499,7 +500,7 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 <script src="/atlas/rastro.js?v=2"></script>
 <script src="/atlas/poeira.js?v=7"></script>
 <script src="/atlas/atlas-vivo.js?v=10"></script>
-<script src="/atlas/ambiente.js?v=3"></script>
+<script src="/atlas/ambiente.js?v=4"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 </body>
