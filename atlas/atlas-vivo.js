@@ -217,7 +217,7 @@ function procura(q){
 var IDX=null,idxPedido=false,idxEspera=[];
 function carregaIdx(cb){
  if(IDX){cb&&cb();return;}if(cb)idxEspera.push(cb);if(idxPedido)return;idxPedido=true;
- fetch("/atlas/busca.json?v=1").then(function(r){return r.json();}).then(function(d){
+ fetch("/atlas/busca.json?v=2").then(function(r){return r.json();}).then(function(d){
   var K=d.k;IDX=d.e.map(function(r){var k=K[r[2]];return {t:r[0],s:r[1],k:k[0],m:k[1],b:k[2],ir:r[3],ac:r[4],n:" "+norm(r[0])+" ",x:" "+norm(r[0]+" "+k[0]+" "+r[1])+" "};});
   var f=idxEspera;idxEspera=[];f.forEach(function(g){g();});
  }).catch(function(){idxPedido=false;});
