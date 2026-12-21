@@ -22,7 +22,7 @@ var APPS=[
   sobre:"Guia de consulta de ervas e de pedras e cristais, com a montagem de um banho de ervas e um caderno onde a pessoa guarda ervas, pedras e banhos com a sua intenção, registra cada uso e vê o que mais lhe fez bem."},
  {id:"caminho",i:4,sef:"Tiphareth",f:"caminho.html",nome:"Caminho Espiritual",sig:"⟡",desc:"Trilhas guiadas pelos apps",
   sobre:"Cinco trilhas guiadas que atravessam vários apps, com estações, perguntas e anotações."},
- {id:"animais",i:5,sef:"Geburah",f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",
+ {id:"animais",i:5,sef:"Geburah",f:"animais.html",nome:"Animais do Poder",sig:"✵",desc:"Os animais que guiam e protegem",atlas:[ATLAS,"← Atlas dos Mundos"],
   sobre:"Animais de poder lidos em várias tradições, com o elemento de cada um uma prática guiada de três minutos com o animal e um caderno dos encontros, que mostra o animal que mais visitou a pessoa."},
  {id:"constelacao",i:6,sef:"Chesed",f:"constelacao.html",nome:"Constelação Familiar",sig:"✶",desc:"O campo sistêmico da família",
   sobre:"Constelação guiada: a pessoa conta a questão, monta a imagem do campo e o facilitador lê o que a imagem mostra; a Mesa do Constelador fica dentro dela. Pede o código de acesso.",

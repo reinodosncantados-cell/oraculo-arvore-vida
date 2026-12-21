@@ -6,15 +6,16 @@ var BASE="https://oraculo-arvore-vida.vercel.app";
 var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
 var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.getItem("atlas_rastro_v1")||"{}")||{};}catch(e){return {};}},grava:function(o){try{localStorage.setItem("atlas_rastro_v1",JSON.stringify(o));}catch(e){}}};
 
-/* os dez mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
+/* os onze mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
 /* o céu desenha o Cão Maior: a Árvore da Vida é Sírius (A), com Sírius B ao lado.
    posição em % do quadro, a partir das estrelas reais; lado do nome: b abaixo, a acima, e à esquerda, d à direita */
 var MUNDOS=[
  {id:"historia",x:48,y:11,lado:"a",estrela:"θ",curto:"História",ids:["historia"]},
  {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos gregos",ids:["mitos"]},
- {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"]},
+ {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"],tambem:1},
  {id:"arvore",x:60,y:31,lado:"b",estrela:"Sírius",curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
  {id:"tradicoes",x:86,y:39,lado:"b",estrela:"Mirzam",curto:"Tradições\nespirituais",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
+ {id:"animais",x:72,y:66,lado:"d",estrela:"σ",curto:"Animais",ids:["animais"],tambem:1},
  {id:"diario",x:50,y:62,lado:"d",estrela:"ο¹",curto:"Diário",ids:["diario"]},
  {id:"instrumentos",x:30,y:71,lado:"e",estrela:"Wezen",curto:"Instrumentos",ids:["instrumentos"]},
  {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
@@ -25,7 +26,7 @@ var MUNDOS=[
 var SIRIUS_B={x:64.5,y:27};
 /* os traços do Cão Maior; acendem em ouro quando os dois mundos já foram visitados */
 var LACOS=[["tradicoes","arvore"],["arvore","constelacao"],["constelacao","mitos"],["mitos","historia"],["historia","constelacao"],
- ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","persuasao"],["tradicoes","licao"]];
+ ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","persuasao"],["tradicoes","licao"],["diario","animais"]];
 var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sinais",mensagem:"Mensagem do Dia",ervas:"Ervas e Cristais",
  caminho:"Caminho Espiritual",animais:"Animais do Poder",tapecaria:"Tapeçaria Divina",cartas:"Baralho Vivo",oraculo:"Oráculo da Árvore",
  umbanda:"Gira de Luz",espiritismo:"Luz da Razão",xamanismo:"Caminho do Xamã",contato:"Contato Estelar",geometria:"Geometria Sagrada",
@@ -35,7 +36,7 @@ var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sin
 var lis={};[].forEach.call(document.querySelectorAll("#mundos .mundo[data-id]"),function(li){lis[li.getAttribute("data-id")]=li;});
 function info(id){var li=lis[id];if(!li)return null;var a=li.querySelector("a");
  return {href:a.getAttribute("href"),sig:li.querySelector(".selo").textContent,num:li.querySelector(".num").textContent,
-  nome:li.querySelector(".nome").textContent,texto:li.querySelector(".texto").textContent,porta:li.querySelector("a.porta:not(.continuar)")};}
+  nome:li.querySelector(".nome").textContent,texto:li.querySelector(".texto").textContent,tambem:li.querySelector(".tambem"),porta:li.querySelector("a.porta:not(.continuar)")};}
 
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function quando(t){if(!t)return "";var d0=new Date();d0.setHours(0,0,0,0);var d=new Date(t);d.setHours(0,0,0,0);
@@ -102,7 +103,7 @@ function pintaCeu(){
  var rec=maisRecente(),html=svg;
  MUNDOS.forEach(function(m){var e=estado[m.id],inf=info(m.id);if(!inf)return;
   html+='<button type="button" class="astro l-'+(m.lado||"b")+(e?" aceso":"")+(m.id==="arvore"?" mae":"")+(m.id===rec?" recente":"")+'" data-id="'+m.id+'" style="left:'+m.x+'%;top:'+m.y+'%"'+
-   ' aria-label="'+esc(inf.nome+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto).replace(/\n/g,"<br>")+'</span></button>';});
+   ' aria-label="'+esc(inf.nome+(m.tambem?", também na Árvore da Vida":"")+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto).replace(/\n/g,"<br>")+(m.tambem?'<b class="marca" aria-hidden="true">⟡</b>':'')+'</span></button>';});
  var ar=pos.arvore;
  html+='<svg class="lacos par" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="'+ar.x+'" y1="'+ar.y+'" x2="'+SIRIUS_B.x+'" y2="'+SIRIUS_B.y+'" vector-effect="non-scaling-stroke"/></svg>'+
   '<span class="sirius-b" style="left:'+SIRIUS_B.x+'%;top:'+SIRIUS_B.y+'%" aria-hidden="true"><i></i><span>Sírius B</span></span>';
@@ -115,7 +116,7 @@ function abrePrevia(id){
  var inf=info(id);if(!inf||!previa)return;var e=estado[id];
  var h='<div class="cartao" role="document"><button type="button" class="fecha" aria-label="Fechar">×</button>'+(window.ATLAS_POEIRA?'<div class="poeira"></div>':'')+
   '<div class="topo"><span class="selo">'+esc(inf.sig)+'</span><div><span class="num">'+esc(inf.num)+'</span><span class="nome" id="previa-nome">'+esc(inf.nome)+'</span></div></div>'+
-  '<p class="texto">'+esc(inf.texto)+'</p>';
+  '<p class="texto">'+esc(inf.texto)+'</p>'+(inf.tambem?'<p class="tambem-previa">⟡ Também na Árvore da Vida, como fruto de '+esc(inf.tambem.getAttribute("data-fruto"))+'.</p>':'');
  if(e)h+='<p class="visto">Visitado '+esc(quando(e.t))+'</p>';
  h+='<div class="acoes">';
  if(e&&e.ponto&&e.rot)h+='<a class="botao cheio" href="'+esc(e.href)+'">↻ Continuar<small>'+esc(e.rot)+'</small></a>';
@@ -172,7 +173,7 @@ var GUIA=[
  {kw:["mensagem","conselho","hoje","dia","arcano do dia"],mundo:"arvore",ponto:"Mensagem do Dia",por:"Um arcano e uma mensagem para hoje.",href:B+"/mensagem.html"},
  {kw:["dor","luto","perda","perdi","tristeza","triste","saudade","sofrimento","magoa","machucado","ferida"],mundo:"arvore",ponto:"Plante sua Dor",por:"A dor vira semente e floresce no jardim da Mestra Nada.",href:B+"/jardim.html"},
  {kw:["erva","ervas","cristal","cristais","pedra","pedras","planta","plantas","cha"],mundo:"arvore",ponto:"Ervas e Cristais",por:"Plantas e pedras e os seus usos.",href:B+"/ervas.html"},
- {kw:["animal","animais","animal de poder","totem"],mundo:"arvore",ponto:"Animais do Poder",por:"O animal que guia e protege, por tradição.",href:B+"/animais.html"},
+ {kw:["animal","animais","animal de poder","totem"],mundo:"animais",ponto:"Animais do Poder",por:"O animal que guia e protege, por tradição.",href:B+"/animais.html"},
  {kw:["pergunta","duvida espiritual","varias linhas","tapecaria"],mundo:"arvore",ponto:"Tapeçaria Divina",por:"Uma pergunta respondida por várias linhas lado a lado.",href:B+"/tapecaria.html"},
  {kw:["comecar","por onde","trilha","iniciante","caminho espiritual"],mundo:"arvore",ponto:"Caminho Espiritual",por:"Trilhas guiadas para começar.",href:B+"/caminho.html"},
  {kw:["cabala","sefira","sefirot","arvore da vida","kether","malkuth"],mundo:"tradicoes",ponto:"Oráculo da Árvore",por:"Uma pergunta percorre as portas da Árvore da Vida. Pede o código de acesso.",href:B+"/"},
@@ -182,8 +183,8 @@ var GUIA=[
  {kw:["convencer","negociar","negociacao","vender","venda","persuadir","persuasao","influencia","reuniao","falar em publico","cliente","pnl","hipnose","carnegie"],mundo:"persuasao",ponto:"Caminho do curso",por:"Lições curtas de influência, ajustadas a quem você é.",href:"/persuasao/"},
  {kw:["mito","mitos","mitologia","deus","deuses","deusa","heroi","zeus","odin","grego","grega","arquetipo","bulfinch","jornada"],mundo:"mitos",ponto:"Mitologia Grega",por:"Os deuses e heróis gregos pelo livro de Bulfinch, com outras mitologias ao lado para comparar.",href:"/mitologia.html"},
  {kw:["filosofia","filosofo","platao","aristoteles","socrates","kant","nietzsche","habermas","russell"],mundo:"historia",ponto:"História da Filosofia",por:"De Tales a Habermas, em cenas de um minuto.",href:"/historia-em-cenas?ir="+encodeURIComponent("História da Filosofia")},
- {kw:["sapiens","humanidade","pre historia","evolucao","harari"],mundo:"historia",ponto:"História do Sapiens",por:"De animal insignificante a senhor do planeta.",href:"/historia-em-cenas?ir="+encodeURIComponent("História do Sapiens")},
- {kw:["anunnaki","sitchin","sumeria","sumerios","nibiru","cronicas"],mundo:"historia",ponto:"Crônicas da Terra",por:"A história dos humanos segundo Zecharia Sitchin.",href:"/historia-em-cenas?ir="+encodeURIComponent("Crônicas da Terra")},
+ {kw:["sapiens","humanidade","pre historia","evolucao","harari"],mundo:"historia",ponto:"História do Homo sapiens",por:"De animal insignificante a senhor do planeta.",href:"/historia-em-cenas?ir="+encodeURIComponent("História do Homo sapiens")},
+ {kw:["anunnaki","sitchin","sumeria","sumerios","nibiru","cronicas"],mundo:"historia",ponto:"História da humanidade na visão espiritual",por:"As Crônicas da Terra, de Zecharia Sitchin.",href:"/historia-em-cenas?ir="+encodeURIComponent("História da humanidade na visão espiritual")},
  {kw:["tambor","musica","ritmo","djembe","atabaque","maraca","tigela","instrumento","tocar","metronomo"],mundo:"instrumentos",ponto:"Instrumentos do Poder",por:"Instrumentos, lições de ritmo e metrônomo.",href:"/instrumentos.html"},
  {kw:["ayahuasca","cerimonia","daime","medicina","floresta","trabalho espiritual","agenda"],mundo:"circulo",ponto:"Círculo da Floresta",por:"Agenda de trabalhos, relatos e rede de apoio.",href:"/ayahuasca.html"},
  {kw:["crianca","filha","filho","escola","licao","alfabetizacao","primeiro ano","luiza","brincadeira"],mundo:"licao",ponto:"Lição do dia",por:"Uma lição por dia, com um amigo que acompanha.",href:"/licao.html"},

@@ -211,6 +211,9 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 .lacos .brilho{stroke:rgba(255,214,130,.4);stroke-width:9;animation:acende 1.8s ease both}
 .lacos .ouro{stroke:#ffe9b8;stroke-width:2.4;animation:acende 1.4s ease both}
 @keyframes acende{from{opacity:0}to{opacity:1}}
+.tambem{display:inline-block;margin-top:7px;padding:2px 9px;border:1px solid var(--linha);border-radius:999px;font:600 10px 'Cinzel',serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--ouro);opacity:.85}
+#previa .tambem-previa{margin:-4px 0 12px;font-style:italic;font-size:14px;color:var(--ouro)}
+.astro .marca{display:inline;margin-left:4px;color:var(--ouro);font-size:10px}
 .astro{position:absolute;width:52px;height:52px;transform:translate(-50%,-50%);border:0;background:none;padding:0;margin:0;cursor:pointer;
   display:grid;place-items:center;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 .astro i{display:block;width:8px;height:8px;border-radius:50%;background:#e9e3d0;opacity:.8;box-shadow:0 0 8px 2px rgba(240,230,200,.45);transition:transform .3s}
@@ -295,7 +298,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 <meta property="og:site_name" content="Atlas dos Mundos">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Atlas dos Mundos">
-<meta property="og:description" content="Dez apps gratuitos num só céu: Árvore da Vida, História em Cenas, Mitologia Grega, Tradições espirituais, Constelação Familiar e mais.">
+<meta property="og:description" content="Onze apps gratuitos num só céu: Árvore da Vida, História em Cenas, Mitologia Grega, Tradições espirituais, Animais do Poder, Constelação Familiar e mais.">
 <meta property="og:url" content="https://atlasdosmundos.vercel.app/atlas-dos-mundos">
 <meta property="og:image" content="https://atlasdosmundos.vercel.app/compartilhar/atlas.jpg">
 <meta property="og:image:width" content="1200">
@@ -303,7 +306,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 <meta property="og:image:alt" content="Atlas dos Mundos">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Atlas dos Mundos">
-<meta name="twitter:description" content="Dez apps gratuitos num só céu: Árvore da Vida, História em Cenas, Mitologia Grega, Tradições espirituais, Constelação Familiar e mais.">
+<meta name="twitter:description" content="Onze apps gratuitos num só céu: Árvore da Vida, História em Cenas, Mitologia Grega, Tradições espirituais, Animais do Poder, Constelação Familiar e mais.">
 <meta name="twitter:image" content="https://atlasdosmundos.vercel.app/compartilhar/atlas.jpg">
 <!-- /prévia -->
 </head>
@@ -322,7 +325,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
   <section class="boas-vindas" id="boas-vindas" hidden aria-label="Primeira vez no Atlas">
     <button type="button" class="fecha" aria-label="Fechar">×</button>
     <p class="bv-titulo">Primeira vez por aqui?</p>
-    <p class="bv-texto">O Atlas reúne dez apps gratuitos, que abrem direto no navegador. Comece por uma destas portas, ou diga logo abaixo o que você procura.</p>
+    <p class="bv-texto">O Atlas reúne onze apps gratuitos, que abrem direto no navegador. Comece por uma destas portas, ou diga logo abaixo o que você procura.</p>
     <div class="bv-portas">
       <a href="/hub.html" data-mundo="arvore"><span class="sig">✦</span><span><b>Uma consulta para hoje</b><small>Árvore da Vida: tarô, baralho cigano, sonhos</small></span></a>
       <a href="/historia-em-cenas" data-mundo="historia"><span class="sig">Λ</span><span><b>Aprender em cenas de um minuto</b><small>História em Cenas: filosofia e Sapiens</small></span></a>
@@ -349,7 +352,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
   <section class="ceu-bloco" aria-label="Os mundos como constelação">
     <p class="ceu-dica">O céu desenha o Cão Maior. Toque numa estrela para ver o mundo antes de entrar.</p>
     <div id="ceu"></div>
-    <p class="ceu-legenda">A Árvore da Vida é Sírius, e Sírius B brilha ao lado. Os mundos que você visita acendem, e o fio dourado vai traçando a figura.<span class="ceu-hora" id="ceu-hora"></span></p>
+    <p class="ceu-legenda">A Árvore da Vida é Sírius, e Sírius B brilha ao lado. Os mundos que você visita acendem, e o fio dourado vai traçando a figura. ⟡ marca os mundos que também estão na Árvore.<span class="ceu-hora" id="ceu-hora"></span></p>
   </section>
 
   <ol class="mundos" id="mundos">
@@ -361,7 +364,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
     <li data-id="historia" class="mundo"><a href="/historia-em-cenas">
       <span class="selo">Λ</span>
       <span><span class="num">Mundo II</span><span class="nome">História em Cenas</span>
-      <span class="texto">A filosofia de Tales a Habermas e a história do Sapiens, contadas em cenas animadas.</span></span>
+      <span class="texto">Três histórias em cenas animadas de um minuto: a história da filosofia, a história do Homo sapiens e a história da humanidade na visão espiritual.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="mitos" class="mundo"><a href="/mitologia.html">
       <span class="selo">⚚</span>
@@ -383,25 +386,32 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
       <span><span class="num">Mundo VI</span><span class="nome">Tradições espirituais</span>
       <span class="texto">Os cursos das linhas espirituais lado a lado, todos no mesmo nível, cada um com fontes e tutor.</span></span>
       <span class="seta">↗</span></a></li>
+    <li data-id="animais" class="mundo"><a href="https://oraculo-arvore-vida.vercel.app/animais.html">
+      <span class="selo">✵</span>
+      <span><span class="num">Mundo VII</span><span class="nome">Animais do Poder</span>
+      <span class="texto">Os animais que guiam e protegem em várias tradições: sorteio do seu animal, leitura por linha, prática guiada de 3 minutos e caderno dos encontros.</span>
+      <span class="tambem" data-fruto="Geburah">⟡ também na Árvore da Vida</span></span>
+      <span class="seta">↗</span></a></li>
     <li data-id="constelacao" class="mundo"><a href="/constelacao.html">
       <span class="selo">✶</span>
-      <span><span class="num">Mundo VII</span><span class="nome">Constelação Familiar</span>
-      <span class="texto">Constelação guiada: você conta a questão, monta a imagem do campo da família e recebe a leitura do que ela mostra.</span></span>
+      <span><span class="num">Mundo VIII</span><span class="nome">Constelação Familiar</span>
+      <span class="texto">Constelação guiada: você conta a questão, monta a imagem do campo da família e recebe a leitura do que ela mostra.</span>
+      <span class="tambem" data-fruto="Chesed">⟡ também na Árvore da Vida</span></span>
       <span class="seta">↗</span></a>
       <a class="porta" href="/mesa.html"><span class="sig">◈</span><span><b>Mesa do Constelador</b> · para quem conduz o campo</span><span class="seta">↗</span></a></li>
     <li data-id="persuasao" class="mundo"><a href="/persuasao/">
       <span class="selo">❦</span>
-      <span><span class="num">Mundo VIII</span><span class="nome">A sutil arte da persuasão</span>
+      <span><span class="num">Mundo IX</span><span class="nome">A sutil arte da persuasão</span>
       <span class="texto">Carnegie, PNL, hipnose e negociação em lições curtas, ajustadas a quem você é.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="diario" class="mundo"><a href="/diario-do-casal">
       <span class="selo">♡</span>
-      <span><span class="num">Mundo IX</span><span class="nome">Diário de um Relacionamento</span>
+      <span><span class="num">Mundo X</span><span class="nome">Diário de um Relacionamento</span>
       <span class="texto">Para casais: tarefas a dois, práticas que aproximam, presentes e um diário que só você lê.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="licao" class="mundo"><a href="/licao.html">
       <span class="selo">✎</span>
-      <span><span class="num">Mundo X</span><span class="nome">Lição do dia</span>
+      <span><span class="num">Mundo XI</span><span class="nome">Lição do dia</span>
       <span class="texto">Uma lição por dia para crianças do primeiro ano, com histórias, cozinha e um amigo que acompanha.</span></span>
       <span class="seta">↗</span></a></li>
   </ol>
@@ -466,8 +476,8 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
 <script src="/atlas/rastro.js?v=2"></script>
-<script src="/atlas/poeira.js?v=6"></script>
-<script src="/atlas/atlas-vivo.js?v=9"></script>
+<script src="/atlas/poeira.js?v=7"></script>
+<script src="/atlas/atlas-vivo.js?v=10"></script>
 <script src="/atlas/ambiente.js?v=1"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
