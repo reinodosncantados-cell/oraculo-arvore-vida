@@ -117,21 +117,32 @@ function acha(lbl){
 function refaz(lista){
  refazendo=true;var i=0,tent=0;
  (function passo(){
-  if(i>=lista.length){refazendo=false;pilha=lista.slice();salva(true);return;}
+  if(i>=lista.length){refazendo=false;pilha=lista.slice();salva(true);destaca();return;}
   var el=acha(lista[i]);
   if(el){(clicavel(el)||el).click();i++;tent=0;setTimeout(passo,750);}
   else if(++tent<24)setTimeout(passo,250);
-  else{refazendo=false;pilha=lista.slice(0,i);if(i)salva(true);}
+  else{refazendo=false;pilha=lista.slice(0,i);if(i)salva(true);destaca();}
  })();
 }
 var q;try{q=new URLSearchParams(location.search);}catch(e){q=null;}
-var ir=q&&q.get("ir"),ret=q&&q.get("retomar");
-if(ir||ret){
- q.delete("ir");q.delete("retomar");var qs=q.toString();
+var ir=q&&q.get("ir"),ret=q&&q.get("retomar"),achar=q&&q.get("achar");
+/* a busca do Atlas pede para mostrar um verbete: rola até ele e acende por um instante */
+function destaca(){
+ if(!achar)return;var alvo=achar;achar=null;var t=0;
+ (function busca(){var el=acha(alvo);
+  if(el){var c=el.closest("button,a,.item,li,article,.painel,section")||el;
+   try{c.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){c.scrollIntoView();}
+   var a=c.style.boxShadow,b=c.style.transition;c.style.transition="box-shadow .5s";c.style.boxShadow="0 0 0 2px rgba(240,200,120,.95),0 0 26px rgba(240,200,120,.55)";
+   setTimeout(function(){c.style.boxShadow=a;setTimeout(function(){c.style.transition=b;},600);},2600);}
+  else if(++t<12)setTimeout(busca,300);})();
+}
+if(ir||ret||achar){
+ q.delete("ir");q.delete("retomar");q.delete("achar");var qs=q.toString();
  try{history.replaceState(history.state,"",location.pathname+(qs?"?"+qs:"")+location.hash);}catch(e){}
- var lista=ir?ir.split("|").map(function(x){return x.trim();}).filter(Boolean):(location.hash?[]:((ler()[id]||{}).s||[]));
+ var lista=ir?ir.split("|").map(function(x){return x.trim();}).filter(Boolean):((!ret||location.hash)?[]:((ler()[id]||{}).s||[]));
  if(lista.length){var vai=function(){setTimeout(function(){refaz(lista);},450);};
   if(document.readyState==="complete")vai();else addEventListener("load",vai);}
+ else if(achar){var vai2=function(){setTimeout(destaca,450);};if(document.readyState==="complete")vai2();else addEventListener("load",vai2);}
 }
 salva(false);
 })();

@@ -113,7 +113,7 @@ function pintaCeu(){
 var previa=document.getElementById("previa"),antesFoco=null;
 function abrePrevia(id){
  var inf=info(id);if(!inf||!previa)return;var e=estado[id];
- var h='<div class="cartao" role="document"><button type="button" class="fecha" aria-label="Fechar">×</button>'+
+ var h='<div class="cartao" role="document"><button type="button" class="fecha" aria-label="Fechar">×</button>'+(window.ATLAS_POEIRA?'<div class="poeira"></div>':'')+
   '<div class="topo"><span class="selo">'+esc(inf.sig)+'</span><div><span class="num">'+esc(inf.num)+'</span><span class="nome" id="previa-nome">'+esc(inf.nome)+'</span></div></div>'+
   '<p class="texto">'+esc(inf.texto)+'</p>';
  if(e)h+='<p class="visto">Visitado '+esc(quando(e.t))+'</p>';
@@ -124,9 +124,10 @@ function abrePrevia(id){
  h+='</div>';
  previa.innerHTML=h;previa.hidden=false;previa.setAttribute("data-id",id);
  antesFoco=document.activeElement;
- requestAnimationFrame(function(){previa.classList.add("aberta");var f=previa.querySelector(".botao");if(f)f.focus({preventScroll:true});});
+ requestAnimationFrame(function(){previa.classList.add("aberta");var f=previa.querySelector(".botao");if(f)f.focus({preventScroll:true});
+  var pz=previa.querySelector(".poeira");if(pz&&window.ATLAS_POEIRA)try{window.ATLAS_POEIRA.abre(pz,id,inf.sig);}catch(x){}});
 }
-function fechaPrevia(){if(!previa||previa.hidden)return;previa.classList.remove("aberta");setTimeout(function(){previa.hidden=true;previa.innerHTML="";},calmo?0:220);
+function fechaPrevia(){if(!previa||previa.hidden)return;if(window.ATLAS_POEIRA)window.ATLAS_POEIRA.fecha();previa.classList.remove("aberta");setTimeout(function(){previa.hidden=true;previa.innerHTML="";},calmo?0:220);
  if(antesFoco&&antesFoco.focus)try{antesFoco.focus({preventScroll:true});}catch(e){}}
 if(previa){
  previa.addEventListener("click",function(e){if(e.target===previa||e.target.closest(".fecha")){fechaPrevia();return;}
@@ -211,21 +212,68 @@ function procura(q){
  var vistos={},out=[];r.forEach(function(x){var k=x.g.ponto;if(!vistos[k]&&out.length<2){vistos[k]=1;out.push(x.g);}});
  return out;
 }
-var form=document.getElementById("guia"),campo=document.getElementById("guia-q"),resp=document.getElementById("guia-r");
-function responde(q){
- var achou=procura(q);
+/* ---------- busca única: verbetes de todos os mundos ---------- */
+var IDX=null,idxPedido=false,idxEspera=[];
+function carregaIdx(cb){
+ if(IDX){cb&&cb();return;}if(cb)idxEspera.push(cb);if(idxPedido)return;idxPedido=true;
+ fetch("/atlas/busca.json?v=1").then(function(r){return r.json();}).then(function(d){
+  var K=d.k;IDX=d.e.map(function(r){var k=K[r[2]];return {t:r[0],s:r[1],k:k[0],m:k[1],b:k[2],ir:r[3],ac:r[4],n:" "+norm(r[0])+" ",x:" "+norm(r[0]+" "+k[0]+" "+r[1])+" "};});
+  var f=idxEspera;idxEspera=[];f.forEach(function(g){g();});
+ }).catch(function(){idxPedido=false;});
+}
+function procuraIdx(q){
+ if(!IDX)return [];var n=norm(q);if(n.length<2)return [];var ws=n.split(" ").filter(function(w){return w.length>1||n.length<3;});if(!ws.length)return [];
+ var r=[];IDX.forEach(function(e){var s=0;
+  for(var i=0;i<ws.length;i++){var w=ws[i];if(e.x.indexOf(" "+w)<0)return;
+   if(e.n.indexOf(" "+w+" ")>=0)s+=24;else if(e.n.indexOf(" "+w)>=0)s+=14;else s+=3;}
+  if(e.n===" "+n+" ")s+=120;else if(e.n.indexOf(" "+n)===0)s+=50;
+  r.push({e:e,s:s});});
+ r.sort(function(a,b){return b.s-a.s||a.e.t.length-b.e.t.length;});
+ return r.slice(0,30).map(function(x){return x.e;});
+}
+function linkIdx(e){
+ var base=e.b.charAt(0)==="~"?B+e.b.slice(1):e.b,q=[];
+ var ir=e.ir===1?e.t:(typeof e.ir==="string"&&e.ir.charAt(0)==="+"?e.ir.slice(1)+"|"+e.t:e.ir);
+ var ac=e.ac===1?e.t:e.ac;
+ if(ir)q.push("ir="+encodeURIComponent(ir));if(ac)q.push("achar="+encodeURIComponent(ac));
+ return base+(q.length?"?"+q.join("&"):"");
+}
+var form=document.getElementById("guia"),campo=document.getElementById("guia-q"),resp=document.getElementById("guia-r"),ultimaQ="",todos=false;
+function responde(q,vivo){
+ ultimaQ=q;
+ var achou=procura(q),itens=procuraIdx(q);
  [].forEach.call(document.querySelectorAll(".astro.indicado"),function(b){b.classList.remove("indicado");});
- if(!achou.length){resp.innerHTML='<p class="nada">Não achei um mundo para isso. Tente outras palavras ou toque numa estrela do céu.</p>';resp.hidden=false;return;}
- var h="";achou.forEach(function(g,k){var inf=info(g.mundo);
+ if(!norm(q)){resp.hidden=true;resp.innerHTML="";return;}
+ if(!IDX)carregaIdx(function(){if(ultimaQ===q)responde(q,vivo);});
+ if(!achou.length&&!itens.length){
+  if(vivo&&!IDX)return;
+  resp.innerHTML='<p class="nada">Não achei nada com essas palavras. Tente outras, ou toque numa estrela do céu.</p>';resp.hidden=false;return;}
+ var h="";
+ if(achou.length){h+=(achou.length>1?'<p class="dica">Indico estes:</p>':'<p class="dica">Indico este:</p>');
+  achou.forEach(function(g,k){var inf=info(g.mundo);
   h+='<a class="indica'+(k?" segunda":"")+'" href="'+esc(g.href)+'" data-mundo="'+g.mundo+'"><span class="selo">'+esc(inf?inf.sig:"✦")+'</span>'+
-   '<span><span class="num">'+esc(inf?inf.nome:"")+'</span><b>'+esc(g.ponto)+'</b><small>'+esc(g.por)+'</small></span><span class="seta">↗</span></a>';});
- resp.innerHTML=(achou.length>1?'<p class="dica">Indico estes:</p>':'<p class="dica">Indico este:</p>')+h;resp.hidden=false;
- var b=ceu&&ceu.querySelector('.astro[data-id="'+achou[0].mundo+'"]');if(b)b.classList.add("indicado");
+   '<span><span class="num">'+esc(inf?inf.nome:"")+'</span><b>'+esc(g.ponto)+'</b><small>'+esc(g.por)+'</small></span><span class="seta">↗</span></a>';});}
+ if(itens.length){
+  var mostra=todos?itens:itens.slice(0,achou.length?4:6);
+  h+='<p class="dica">'+(achou.length?"E nos mundos:":"Achei nos mundos:")+'</p><div class="achados">';
+  mostra.forEach(function(e){var inf=info(e.m);
+   h+='<a class="achado" href="'+esc(linkIdx(e))+'" data-mundo="'+esc(e.m)+'"><span class="selo">'+esc(inf?inf.sig:"✦")+'</span>'+
+    '<span><b>'+esc(e.t)+'</b><span class="onde">'+esc(e.k)+'</span><small>'+esc(e.s)+'</small></span></a>';});
+  h+='</div>';
+  if(itens.length>mostra.length)h+='<button type="button" class="mais-achados">ver mais '+(itens.length>=30?"":"("+(itens.length-mostra.length)+")")+'</button>';
+ }
+ resp.innerHTML=h;resp.hidden=false;
+ if(achou.length){var b=ceu&&ceu.querySelector('.astro[data-id="'+achou[0].mundo+'"]');if(b)b.classList.add("indicado");}
 }
 if(form){
- form.addEventListener("submit",function(e){e.preventDefault();responde(campo.value);});
- [].forEach.call(form.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){campo.value=c.textContent;responde(c.getAttribute("data-q")||c.textContent);});});
- resp.addEventListener("click",function(e){var a=e.target.closest("a.indica");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
+ var tmr=0;
+ form.addEventListener("submit",function(e){e.preventDefault();todos=false;responde(campo.value);});
+ campo.addEventListener("focus",function(){carregaIdx();},{once:true});
+ campo.addEventListener("input",function(){clearTimeout(tmr);todos=false;tmr=setTimeout(function(){var v=campo.value;if(norm(v).length>=2||!norm(v))responde(v,true);},200);});
+ [].forEach.call(form.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){campo.value=c.textContent;todos=false;responde(c.getAttribute("data-q")||c.textContent);});});
+ resp.addEventListener("click",function(e){
+  if(e.target.closest(".mais-achados")){todos=true;responde(ultimaQ);return;}
+  var a=e.target.closest("a.indica,a.achado");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
 }
 
 /* ---------- primeira visita ---------- */

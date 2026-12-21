@@ -137,6 +137,52 @@ a.indica b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:16
 a.indica small{display:block;font-size:15.5px;line-height:1.3;color:var(--pergaminho-fosco)}
 a.indica .seta{top:50%;transform:translateY(-50%)}
 
+/* busca única: verbetes dos mundos */
+.achados{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+a.achado{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;text-decoration:none;
+  background:var(--vidro);border:1px solid var(--linha);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+a.achado:hover,a.achado:focus-visible{border-color:rgba(255,220,150,.7);outline:none}
+a.achado .selo{width:36px;height:36px;font-size:16px;margin-top:2px}
+a.achado b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:15px;color:var(--pergaminho);line-height:1.25}
+a.achado .onde{display:block;font-size:12.5px;letter-spacing:.4px;color:var(--ouro);margin:1px 0 2px}
+a.achado small{display:block;font-size:14.5px;line-height:1.3;color:var(--pergaminho-fosco)}
+.mais-achados{display:block;margin:8px auto 0;border:1px solid var(--linha);background:rgba(10,14,34,.55);color:var(--ouro-vivo);border-radius:999px;
+  padding:8px 18px;font:600 12px 'Cinzel',serif;letter-spacing:1.6px;cursor:pointer;min-height:38px}
+
+/* poeira de estrelas na prévia */
+#previa .poeira{position:relative;height:200px;margin:-8px -10px 6px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 55%,rgba(40,48,96,.45),rgba(4,6,20,0) 70%)}
+@media (min-width:700px){#previa .poeira{height:240px}}
+.poeira-tela{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.poeira-tela:active{cursor:grabbing}
+.poeira-rodape{position:absolute;left:12px;right:10px;bottom:8px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.poeira-nome{font-style:italic;font-size:14px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000}
+.poeira-muda{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,220,150,.7);cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,rgba(255,236,180,.35),rgba(20,18,40,.85) 70%);color:var(--ouro-vivo);font-size:20px;
+  box-shadow:0 0 16px rgba(233,199,123,.35)}
+.poeira-muda i{display:inline-block;font-style:normal}
+.poeira-muda.gira i{animation:poeira-gira .7s ease}
+@keyframes poeira-gira{to{transform:rotate(360deg) scale(1.1)}}
+
+/* som ambiente, desligado até a pessoa ligar */
+.som-ambiente{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:50px;height:50px;border-radius:50%;
+  border:1px solid var(--linha);background:rgba(10,14,34,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:var(--pergaminho-fosco);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
+.som-ambiente span{font-size:18px}
+.som-ambiente small{font:600 9px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.som-ambiente:not(.on) span{opacity:.55;text-decoration:line-through}
+.som-ambiente.on{color:var(--ouro-vivo);border-color:rgba(255,220,150,.7);box-shadow:0 0 16px rgba(233,199,123,.35)}
+.som-ambiente.espera{border-style:dashed}
+
+/* o céu segue a hora de quem visita */
+body[data-hora="amanhecer"] #ceu{background:radial-gradient(closest-side,rgba(30,26,66,.95),rgba(64,40,86,.9) 58%,rgba(170,98,96,.5) 84%,rgba(170,98,96,0) 100%)}
+body[data-hora="dia"] #ceu{background:radial-gradient(closest-side,rgba(18,46,98,.95),rgba(28,72,140,.9) 60%,rgba(80,140,205,.45) 84%,rgba(80,140,205,0) 100%)}
+body[data-hora="dia"] #ceu::before{opacity:.28}
+body[data-hora="entardecer"] #ceu{background:radial-gradient(closest-side,rgba(22,18,52,.95),rgba(60,30,72,.9) 58%,rgba(196,110,70,.5) 84%,rgba(196,110,70,0) 100%)}
+body[data-hora="madrugada"] #ceu{background:radial-gradient(closest-side,rgba(2,3,12,.97),rgba(2,3,14,.93) 62%,rgba(2,3,14,.65) 84%,rgba(2,3,14,0) 100%)}
+body[data-hora="madrugada"] #ceu::before{opacity:.95}
+.ceu-hora{display:block;margin-top:4px;font-size:13px;opacity:.85;letter-spacing:.3px}
+
 /* céu ou lista */
 .modos{display:flex;margin:22px auto 8px;width:max-content;border:1px solid var(--linha);border-radius:999px;padding:3px;background:rgba(10,14,34,.55);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -286,7 +332,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 
   <form class="guia" id="guia" role="search" autocomplete="off">
     <label for="guia-q">O que você procura hoje?</label>
-    <div class="campo"><input id="guia-q" type="search" enterkeyhint="go" placeholder="acalmar a mente, um sonho, a família…"><button class="ir" type="submit">Ir</button></div>
+    <div class="campo"><input id="guia-q" type="search" enterkeyhint="go" placeholder="um mito, um orixá, uma erva, um sonho…"><button class="ir" type="submit">Ir</button></div>
     <div class="chips">
       <button type="button" class="chip">Acalmar a mente</button>
       <button type="button" class="chip">Entender um sonho</button>
@@ -303,7 +349,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
   <section class="ceu-bloco" aria-label="Os mundos como constelação">
     <p class="ceu-dica">O céu desenha o Cão Maior. Toque numa estrela para ver o mundo antes de entrar.</p>
     <div id="ceu"></div>
-    <p class="ceu-legenda">A Árvore da Vida é Sírius, e Sírius B brilha ao lado. Os mundos que você visita acendem, e o fio dourado vai traçando a figura.</p>
+    <p class="ceu-legenda">A Árvore da Vida é Sírius, e Sírius B brilha ao lado. Os mundos que você visita acendem, e o fio dourado vai traçando a figura.<span class="ceu-hora" id="ceu-hora"></span></p>
   </section>
 
   <ol class="mundos" id="mundos">
@@ -419,8 +465,10 @@ document.getElementById("mundos").addEventListener("click",function(e){
 addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
-<script src="/atlas/rastro.js?v=1"></script>
-<script src="/atlas/atlas-vivo.js?v=5"></script>
+<script src="/atlas/rastro.js?v=2"></script>
+<script src="/atlas/poeira.js?v=1"></script>
+<script src="/atlas/atlas-vivo.js?v=6"></script>
+<script src="/atlas/ambiente.js?v=1"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 </body>
