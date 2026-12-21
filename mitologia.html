@@ -135,7 +135,7 @@
   .lv-res{margin-top:8px}.lv-res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(217,180,90,.15);color:var(--perg);font:inherit;font-size:16px;padding:9px 2px;cursor:pointer}
   .lv-res small{display:block;color:var(--perg-f);font-size:13px}
   .lv-cap{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(217,180,90,.15);color:var(--perg);font:inherit;padding:11px 2px;cursor:pointer}
-  .lv-cap .n{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(217,180,90,.5);color:var(--ouro);font-size:13px}
+  .lv-cap .n{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(217,180,90,.5);color:var(--ouro);font-size:11px;letter-spacing:-.3px;white-space:nowrap}
   .lv-cap.lido .n{background:rgba(111,174,111,.22);border-color:#6fae6f;color:#bfe3bf}
   .lv-cap b{display:block;font-weight:500;font-size:17px;color:var(--ouro-claro)}.lv-cap small{color:var(--perg-f);font-size:14px}
   .lv-hist{background:var(--painel);border:1px solid rgba(217,180,90,.25);border-radius:12px;padding:16px 18px;margin:14px auto;max-width:640px}
@@ -247,7 +247,7 @@
 <script src="estudo/mitos-dados.js?v=3"></script>
 <script src="estudo/mitos-livro.js?v=2"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script>
 <script>
-const VERSAO='2026.12.21-b';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.21-c';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -497,7 +497,7 @@ const VISOES_DE={'Perseu e Medusa':'pegaso','Gigantes, Esfinge, Pégaso e Quimer
 function visao(id){const v=VISOES[id];if(!v||!window.PoeiraLuz)return;PoeiraLuz.abrir({titulo:v.titulo,sub:v.sub,formas:v.formas.map(f=>({img:f.img,modo:'mascara',cor:f.cor,leg:f.leg}))});}
 /* nomes gregos ao lado dos romanos que Bulfinch usa, na primeira vez em cada história */
 const GREGO=[['Júpiter','Zeus'],['Juno','Hera'],['Minerva','Atena'],['Vênus','Afrodite'],['Marte','Ares'],['Mercúrio','Hermes'],['Netuno','Poseidon'],['Plutão','Hades'],['Vulcano','Hefesto'],['Diana','Ártemis'],['Ceres','Deméter'],['Baco','Dioniso'],['Cupido','Eros'],['Vesta','Héstia'],['Saturno','Cronos'],['Prosérpina','Perséfone'],['Latona','Leto'],['Ulisses','Odisseu'],['Hércules','Héracles'],['Esculápio','Asclépio']];
-function comGrego(textos){const vistos=new Set();return textos.map(t=>{let x=esc(t);for(const[ro,gr]of GREGO){if(vistos.has(ro))continue;const re=new RegExp('(^|[^\\p{L}])('+ro+')(?![\\p{L}])(?!\\s*\\()','u');if(re.test(x)){x=x.replace(re,(m,a,b)=>a+b+' <span class="grego">('+gr+')</span>');vistos.add(ro);}}return x;});}
+function comGrego(textos){const vistos=new Set();return textos.map(t=>{let x=esc(t);for(const[ro,gr]of GREGO){if(vistos.has(ro))continue;if(new RegExp('(^|[^\\p{L}])'+ro+'\\s*\\(','u').test(x)){vistos.add(ro);continue;}const re=new RegExp('(^|[^\\p{L}])('+ro+')(?![\\p{L}])(?!\\s*\\()','u');if(re.test(x)){x=x.replace(re,(m,a,b)=>a+b+' <span class="grego">('+gr+')</span>');vistos.add(ro);}}return x;});}
 /* ───────── O livro (Bulfinch) ───────── */
 const LV_K='mitos_livro_v1';
 function lvCarrega(){try{return JSON.parse(localStorage.getItem(LV_K))||{lidos:{},ult:null};}catch(e){return{lidos:{},ult:null};}}
