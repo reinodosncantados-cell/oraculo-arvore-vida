@@ -188,7 +188,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <script src="/historia/lugares.js?v=2"></script>
 <script src="/historia/profundo.js?v=1"></script><script src="/historia/aprofundar.js?v=1"></script>
 <script src="/historia/viagem.js?v=9"></script><script src="/historia/escala.js?v=1"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=2"><\/script><script src="/historia/cronicas-profundo.js?v=1"><\/script><script src="/historia/cronicas-percurso.js?v=9"><\/script>');</script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=2"><\/script><script src="/historia/cronicas-profundo.js?v=1"><\/script><script src="/historia/cronicas-percurso.js?v=10"><\/script><script src="/historia/cronicas-escala.js?v=1"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -239,11 +239,12 @@ function ultDe(){const u=(P.ultT||{})[S.tr]||(S.tr==="filo"?P.ult:null);return u
 function nVistas(f){return CENAS.filter(c=>P.vistas[c.id]&&(!f||f(c))).length;}
 
 function render(){
-  PALCO.para();parar();if(window.VGfecha)VGfecha();if(window.ESfecha)ESfecha();if(window.PCfecha)PCfecha();
+  PALCO.para();parar();if(window.VGfecha)VGfecha();if(window.ESfecha)ESfecha();if(window.PCfecha)PCfecha();if(window.ESCfecha)ESCfecha();
   const t=S.tela;
   if(t==="viagem"&&window.viagem)viagem();
   else if(t==="escala"&&window.escala)escala();
   else if(t==="percurso"&&window.percurso)percurso();
+  else if(t==="escalaCro"&&window.croEscala)croEscala();
   else if(t==="cena"&&S.c&&IDX[S.c]!=null)cena(S.c);
   else if(t==="era"&&S.era&&ERA[S.era])era(S.era);
   else if(t==="linha")linha();
@@ -279,6 +280,7 @@ function inicio(){
       <button class="btn ouro" id="bCont">${n?"Continuar":"Começar"}: ${esc(curto(CENAS[IDX[cont]]))}</button>
       <button class="btn ouro" id="bViagem">${T.cro&&window.percurso?"Do céu ao DNA":"Viagem pelo mapa"}</button>
       ${window.escala&&!T.cro?'<button class="btn ouro" id="bEscala">Viagem em escala</button>':""}
+      ${T.cro&&window.croEscala?'<button class="btn ouro" id="bEsc">Viagem em escala</button>':""}
       <button class="btn" id="bLinha">Linha do tempo</button>
       <button class="btn" id="bSobre">${esc(T.bSobre)}</button>
     </div>
@@ -291,6 +293,7 @@ function inicio(){
   $("bCont").onclick=()=>ir({tela:"cena",c:cont});
   $("bLinha").onclick=()=>ir({tela:"linha"});
   if($("bEscala"))$("bEscala").onclick=()=>ir({tela:"escala"});
+  if($("bEsc"))$("bEsc").onclick=()=>ir({tela:"escalaCro",c:null});
   $("bViagem").onclick=()=>ir({tela:T.cro&&window.percurso?"percurso":"viagem",c:cont});
   $("bSobre").onclick=()=>ir({tela:"sobre"});
   document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>ir({tela:"era",era:b.dataset.e}));

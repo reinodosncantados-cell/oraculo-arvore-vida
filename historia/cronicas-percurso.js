@@ -50,6 +50,7 @@ function css(){if(document.getElementById("pc-css"))return;const s=document.crea
 #vg.pc .vg-mais,#vg.pc .vg-nav{flex:0 0 auto}
 .pc-ato{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.24em;color:var(--ouro);opacity:.85;margin-bottom:4px}
 .pc-fundo{height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(217,180,90,.45);background:rgba(10,8,28,.6);color:var(--perg);font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:1px;cursor:pointer;margin-left:auto;white-space:nowrap}
+.pc-esc{margin-left:auto}
 .pc-fundo.on{background:var(--era);color:#140f28;border-color:var(--era)}
 .pc .vg-p{scrollbar-width:thin;scrollbar-color:rgba(217,180,90,.45) transparent}
 .pc .vg-p::-webkit-scrollbar{width:6px}.pc .vg-p::-webkit-scrollbar-thumb{background:rgba(217,180,90,.45);border-radius:3px}.pc .vg-p::-webkit-scrollbar-track{background:transparent}
@@ -197,7 +198,7 @@ function monta(){css();
   <button class="vg-x vgUI" id="vgX" aria-label="Fechar o percurso">✕</button>
   <div class="pc-med vgUI" id="pcMed"><svg id="pcPalco" viewBox="0 0 360 220" role="img"></svg><div class="pc-leg" id="pcLeg"></div></div>
   <div class="vg-cap"><p class="vg-h" id="vgH" aria-live="polite"></p><div class="vg-p" id="vgP"></div>
-   <div class="vg-mais"><span class="vg-pips" id="vgPips"></span><span class="vg-dica" id="vgDica"></span><button class="pc-fundo vgUI" id="pcFundo" aria-pressed="false">aprofundar</button></div>
+   <div class="vg-mais"><span class="vg-pips" id="vgPips"></span><span class="vg-dica" id="vgDica"></span><button class="pc-fundo pc-esc vgUI" id="pcEsc">em escala ↔</button><button class="pc-fundo vgUI" id="pcFundo" aria-pressed="false" style="margin-left:0">aprofundar</button></div>
    <div class="vg-nav vgUI"><button class="vg-b" id="vgAnt" aria-label="Parada anterior">‹</button>
     <div class="vg-tl" id="vgTl" role="slider" aria-label="As paradas do percurso" tabindex="0"></div>
     <span class="vg-n" id="vgN"></span>
@@ -222,6 +223,7 @@ function monta(){css();
   ov.querySelector("#vgAnt").onclick=volta;
   ov.querySelector("#vgAuto").onclick=function(){PC.auto=!PC.auto;this.textContent=PC.auto?"❚❚":"▶";this.classList.toggle("on",PC.auto);if(PC.auto)PC.autoAt=performance.now()+1500;};
   ov.querySelector("#vgAbre").onclick=()=>ir({tela:"cena",c:CENAS[PC.i].id});
+  ov.querySelector("#pcEsc").onclick=()=>{if(window.croEscala)ir({tela:"escalaCro",c:CENAS[PC.i].id});};
   const bf=ov.querySelector("#pcFundo");bf.onclick=()=>{PC.fundo=!PC.fundo;try{localStorage.setItem(CH,PC.fundo?"1":"");}catch(e){}marcaFundo();
     const b0=PC.beat;PC.bs=batidas(CENAS[PC.i]);if(PC.fundo&&PC.bs.length>3){PC.beat=3;legenda(PC.bs[3]);}else{PC.beat=Math.min(b0,PC.bs.length-1);legenda(PC.bs[PC.beat]);}pips();};
   marcaFundo();
