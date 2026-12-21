@@ -63,7 +63,7 @@ function odo(a){a=Math.round(a);
   if(a<0)return (-a)+" a.C.";
   return String(Math.max(1,a));}
 function rotulo(a){
-  if(fundo(a)){const n=-a;return n>=1e6?(n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":(n/1000).toLocaleString("pt-BR")+" mil";}
+  if(fundo(a)){const n=-a;return "há "+(n>=1e6?(n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+(n>=2e6?" milhões":" milhão"):(n/1000).toLocaleString("pt-BR")+" mil");}
   return a<0?(-a)+" a.C.":a===0?"1 d.C.":String(a);}
 function quanto(n){n=Math.round(Math.abs(n));if(n>=1e6)return (n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+(n>=2e6?" milhões":" milhão")+" de anos";
   if(n>=1e4)return Math.round(n/1000).toLocaleString("pt-BR")+" mil anos";return n.toLocaleString("pt-BR")+(n===1?" ano":" anos");}
@@ -137,7 +137,7 @@ function regua(){
   const sl=E.pista.scrollLeft,ya=anoEm(sl-E.vw),yb=anoEm(sl+E.vw*2);
   if(E.regFaixa&&ya>=E.regFaixa[0]&&yb<=E.regFaixa[1])return;
   const ra=anoEm(sl-E.vw*2.5),rb=anoEm(sl+E.vw*3.5);E.regFaixa=[ra,rb];
-  const minL=fundo(centro())?96:84;let st=PASSOS.find(p=>p*E.k>=minL)||PASSOS[PASSOS.length-1];
+  const minL=fundo(centro())?120:84;let st=PASSOS.find(p=>p*E.k>=minL)||PASSOS[PASSOS.length-1];
   let mi=[st/10,st/5,st/4,st/2].find(p=>Number.isInteger(p)&&p*E.k>=9)||0;
   let h="";const top=E.eixo;
   if(mi){for(let a=Math.ceil(Math.max(ra,E.a0)/mi)*mi;a<=Math.min(rb,E.a1);a+=mi){if(a%st===0)continue;h+=`<i class="es-t" style="left:${x(a)}px;top:${top-4}px;height:8px;opacity:.6"></i>`;}}
