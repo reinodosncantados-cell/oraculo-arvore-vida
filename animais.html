@@ -37,6 +37,9 @@
   /* pagina do animal */
   .retrato{width:100%;max-width:420px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid rgba(217,180,90,.3);box-shadow:0 14px 40px rgba(0,0,0,.5)}
   .retrato img{width:100%;display:block}
+  .retrato{position:relative;background:#06050f}
+  .rbtn{position:absolute;right:10px;bottom:10px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,213,138,.7);background:radial-gradient(circle at 50% 40%,rgba(240,213,138,.3),rgba(10,8,24,.75));color:#f0d58a;font-size:19px;cursor:pointer;box-shadow:0 0 18px rgba(217,180,90,.4)}
+  .rbtn.esq{left:10px;right:auto;display:flex;align-items:center;justify-content:center}
   .retrato.sem{aspect-ratio:3/4;background:radial-gradient(circle at 50% 35%, #2a2416, #10140f);display:flex;align-items:center;justify-content:center;color:var(--ouro-fosco);font-size:54px}
   .animal-nome{font-family:'Cinzel',Georgia,serif;font-weight:400;text-align:center;font-size:28px;color:var(--ouro-claro);letter-spacing:1px;margin-top:16px}
   .animal-elem{text-align:center;font-style:italic;color:var(--ouro);font-size:14px;margin-top:3px}
@@ -193,6 +196,23 @@ function ligaPratica(a){
     if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(25);
   };
 }
+
+/* poeira de estrelas: o animal sorteado surge em pontos de luz; o botão ✦ abre a tela cheia, onde ele muda de forma */
+function parentes(a){const el=(a.e||"").toLowerCase().split(/\s+e\s+|,\s*/)[0];
+  let l=ANIMAIS.filter(x=>x.s!==a.s&&x.img&&(x.e||"").toLowerCase().indexOf(el)>=0);
+  if(l.length<2)l=ANIMAIS.filter(x=>x.s!==a.s&&x.img);
+  l=l.slice().sort(()=>Math.random()-.5).slice(0,2);return [a].concat(l);}
+function ligaPoeira(a){
+  if(!a.img)return;const b=document.getElementById("bPoeira");
+  if(b)b.onclick=()=>{if(!window.PoeiraLuz)return;const fs=parentes(a);
+    PoeiraLuz.abrir({titulo:a.n,sub:"Toque a água para fazer ondas. O botão transforma o animal.",
+      formas:fs.map((x,i)=>({img:"animais-art/"+x.s+".jpg",modo:"cor",leg:i===0?x.n+": "+x.p:"O animal muda de forma: "+x.n+", "+x.p}))});};
+  const bi=document.getElementById("bImgA");
+  if(bi)bi.onclick=()=>{if(!window.PartilhaImagem)return;const ls=(LEITURAS[a.s]||[]).slice(0,2);
+    PartilhaImagem.gerar({kicker:"Animais do Poder",titulo:a.n,sub:a.p,img:"animais-art/"+a.s+".jpg",
+      texto:ls.map(l=>l.t+": "+l.x).join("\n\n"),arquivo:"animal-"+a.s});};
+  if(S.volta==="sorteio"&&S.surgiu!==S.animal&&window.PoeiraLuz){S.surgiu=S.animal;PoeiraLuz.sobre(document.getElementById("retrato"),{img:"animais-art/"+a.s+".jpg",tempo:3000});}
+}
 function contagem(c){const m={};c.forEach(e=>{m[e.s]=(m[e.s]||0)+1;});return m;}
 function renderCaderno(){
   const c=caderno().slice().reverse(),m=contagem(c),ids=Object.keys(m).sort((x,y)=>m[y]-m[x]);
@@ -224,7 +244,7 @@ function render(){
   window.scrollTo(0,0);
 }
 const S={tela:"home"};
-var _pop=false,_DENY={__h:1};
+var _pop=false,_DENY={__h:1,surgiu:1};
 function _snap(){var o={};for(var k in S){if(!_DENY[k]&&typeof S[k]!=="function")o[k]=S[k];}return o;}
 var _ultH=null;function _pushHist(){var sn=_snap(),k=JSON.stringify(sn);if(_pop){_pop=false;_ultH=k;return;}if(S.__h){try{if(k===_ultH)history.replaceState(sn,"");else history.pushState(sn,"");}catch(e){}}else{S.__h=1;try{history.replaceState(sn,"");}catch(e){}}_ultH=k;}
 window.addEventListener("popstate",function(ev){_pop=true;var st=ev.state;if(st){for(var j in S){if(!_DENY[j]&&typeof S[j]!=="function"&&!(j in st))delete S[j];}for(var k in st){if(!_DENY[k])S[k]=st[k];}}else{S.tela="home";}render();});
@@ -261,7 +281,7 @@ function renderAnimal(){
   const a=AMAP[S.animal];
   app.innerHTML=cab("")+`
     <div class="topbar"><span class="voltar" id="volta">‹ ${S.volta==="sorteio"?"sortear de novo":"voltar ao índice"}</span><span></span></div>
-    <div class="retrato ${a.img?'':'sem'}">${a.img?`<img src="animais-art/${a.s}.jpg" alt="${esc(a.n)}">`:'✦'}</div>
+    <div class="retrato ${a.img?'':'sem'}" id="retrato">${a.img?`<img src="animais-art/${a.s}.jpg" alt="${esc(a.n)}"><button class="rbtn" id="bPoeira" aria-label="Ver ${esc(a.n)} em poeira de estrelas" title="Poeira de estrelas">✦</button><button class="rbtn esq" id="bImgA" aria-label="Partilhar como imagem" title="Partilhar como imagem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:'✦'}</div>
     <div class="animal-nome">${esc(a.n)}</div>
     <div class="animal-elem">Elemento: ${esc(a.e)}</div>
     <div class="animal-poder">${esc(a.p)}</div>
@@ -275,6 +295,7 @@ function renderAnimal(){
     ? ls.map(l=>`<div class="leitura"><b>${esc(l.t)}:</b> ${esc(l.x)}</div>`).join("")
     : `<div class="leitura">Leituras em preparação para este animal.</div>`;
   ligaPratica(a);
+  ligaPoeira(a);
 }
 function renderSorteio(){
   if(S.sorteado){S.animal=S.sorteado;S.volta="sorteio";S.tela="animal";render();return;}
@@ -294,5 +315,7 @@ function renderSorteio(){
 render();
 </script>
 <script src="/arvore/fio.js"></script>
+<script src="/arvore/poeira.js?v=1"></script>
+<script src="/arvore/partilha-img.js?v=1"></script>
 </body>
 </html>

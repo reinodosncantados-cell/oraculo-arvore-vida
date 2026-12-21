@@ -386,10 +386,16 @@ function renderCarta(){
   app.innerHTML=cab(esc(c.n))+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
     <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${taro?esc(c.g):S.carta+1}</div><div class="ico" style="font-size:44px;height:150px">${icoHTML(S.baralho,S.carta,c.ico)}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
     <div class="item"><div class="dom">${esc(c.kw)}</div><p style="margin-bottom:8px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p>${esc(c.l)}</p>${taro?"":`<p style="margin-top:8px;font-size:13px;color:var(--pergaminho-fosco)">No Grand Tableau, a casa ${S.carta+1} carrega este mesmo tema.</p>`}</div>
+    <div class="centrado"><button class="btn ghost" id="pImg">Partilhar como imagem</button></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
+  document.getElementById("pImg").onclick=()=>partilhaCarta(c,S.carta);
 }
 
+function partilhaCarta(c,i){if(!window.PartilhaImagem)return;PartilhaImagem.gerar({kicker:"Baralho Vivo · "+deckNome(),titulo:c.n,sub:c.c,img:artSrc(S.baralho==="taro"?"taro":"cigano",i),texto:c.l,arquivo:"carta-"+String(c.n).normalize("NFD").replace(/[\u0300-\u036f]/g,"")});}
+function partilhaTiragem(T,d,labels){if(!window.PartilhaImagem)return;const D=deckArr(),k0=S.baralho==="taro"?"taro":"cigano";
+  const txt=(S.pergunta?"Pergunta: "+S.pergunta+"\n\n":"")+d.map((i,k)=>(labels?labels[k]:(k+1)+".")+" "+D[i].n+": "+D[i].c).join("\n")+(S.leitura&&S.leitura.corpo?"\n\n"+S.leitura.corpo:"");
+  PartilhaImagem.gerar({kicker:"Baralho Vivo · "+T.nome,titulo:d.length>1?"Minha tiragem":D[d[0]].n,imgs:d.slice(0,5).map(i=>artSrc(k0,i)),rotulos:labels?labels.slice(0,5):null,texto:txt,arquivo:"tiragem"});}
 function renderPergunta(){
   setBg(ARTE);
   const T=TIRAGENS[S.tir]||TIRAGENS.tres;
@@ -418,11 +424,12 @@ function renderTiragem(){
     <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${labels?esc(labels[k]):(k+1)+"."} ${esc(D[i].n)}:</b> ${esc(D[i].c)}</p>`).join("")}
       <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">${nota}</p></div>
     <textarea id="perg" placeholder="sua pergunta ou o tema em que está pensando (opcional)">${esc(S.pergunta||"")}</textarea>
-    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button></div>
+    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button> <button class="btn ghost" id="pImg">Partilhar como imagem</button></div>
     <div id="rev"></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.getElementById("denovo").onclick=()=>{S.draw=embaralha(n);S.leitura=null;S.pergunta=document.getElementById("perg").value;registra(S.tir,S.draw,S.pergunta);render();};
+  document.getElementById("pImg").onclick=()=>{S.pergunta=document.getElementById("perg").value.trim();partilhaTiragem(T,d,labels);};
   const rev=document.getElementById("rev");
   if(S.leitura){pintaLeitura(rev,S.leitura);}
   document.getElementById("aprof").onclick=async()=>{
@@ -567,5 +574,6 @@ PERGUNTA: ${q}`;
 render();
 </script>
 <script src="/arvore/fio.js"></script>
+<script src="/arvore/partilha-img.js?v=1"></script>
 </body>
 </html>

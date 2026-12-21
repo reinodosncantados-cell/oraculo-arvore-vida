@@ -202,6 +202,8 @@
       <button class="porta" id="abreJornada"><b>Jornada do herói</b><small>Sete etapas, cada uma com um mito de um povo diferente e uma escolha sua.</small></button>
       <button class="porta" id="abreFontes"><b>As mitologias lado a lado</b><small>Criação, dilúvio, descida aos mortos, trapaceiro, árvore do mundo e fim do mundo em vários povos, com a obra e a passagem.</small></button>
       <button class="porta" id="abreCurso"><b>Curso em módulos</b><small>Oito módulos sobre o que é um mito e como os mitos se comparam.</small></button>
+      <button class="porta" id="abreVisoes"><b>✦ Visões em poeira de estrelas</b><small>A Fênix renasce das cinzas e Pégaso nasce da Medusa, em pontos de luz que mudam de forma ao toque.</small></button>
+      <div class="botoes oculto" id="visoesEsc"><button class="btn" data-vi="fenix">A Fênix</button><button class="btn" data-vi="pegaso">Pégaso</button></div>
       <button class="porta" id="abreTutor"><b>Conversa com o tutor</b><small>Pergunte sobre uma história do livro, um deus ou um herói.</small></button>
       <div class="botoes"><button class="btn" id="abrePanteoes">Os panteões</button></div>
       <p class="nota">Espelho, jornada e panteões: <span id="progTxt"></span> <span class="barra" style="display:none"><i id="progBarra"></i></span></p>
@@ -471,6 +473,17 @@ function inicio(){
   livroInicio();
   mostra('inicio');
 }
+/* ───────── Visões em poeira de estrelas: a forma se desfaz e renasce em outra ───────── */
+const VISOES={
+ pegaso:{titulo:'Pégaso',sub:'Toque o céu para fazer ondas. O botão transforma a forma.',formas:[
+  {img:'mito-art/poeira-medusa.png',cor:[176,226,206],leg:'A cabeça da Medusa, que Perseu cortou olhando só o reflexo no escudo.'},
+  {img:'mito-art/poeira-pegaso.png',cor:[255,234,186],leg:'Do sangue da Medusa nasce Pégaso, o cavalo alado (Bulfinch, cap. XV).'}]},
+ fenix:{titulo:'A Fênix',sub:'Toque o céu para fazer ondas. O botão transforma a forma.',formas:[
+  {img:'mito-art/poeira-cinzas.png',cor:[255,150,80],leg:'Depois de quinhentos anos, o ninho de especiarias arde e vira cinza.'},
+  {img:'mito-art/poeira-fenix.png',cor:[255,206,130],leg:'Das próprias cinzas, a Fênix renasce (Bulfinch, cap. XXXVI).'}]}
+};
+const VISOES_DE={'Perseu e Medusa':'pegaso','Gigantes, Esfinge, Pégaso e Quimera':'pegaso','A Fênix, o Basilisco, o Unicórnio e a Salamandra':'fenix'};
+function visao(id){const v=VISOES[id];if(!v||!window.PoeiraLuz)return;PoeiraLuz.abrir({titulo:v.titulo,sub:v.sub,formas:v.formas.map(f=>({img:f.img,modo:'mascara',cor:f.cor,leg:f.leg}))});}
 /* ───────── O livro (Bulfinch) ───────── */
 const LV_K='mitos_livro_v1';
 function lvCarrega(){try{return JSON.parse(localStorage.getItem(LV_K))||{lidos:{},ult:null};}catch(e){return{lidos:{},ult:null};}}
@@ -509,7 +522,7 @@ function capitulo(n){
    ${k.hist.map((h,j)=>`<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${h.res.map(x=>`<p>${esc(x)}</p>`).join('')}
      ${h.mais?`<div class="lv-mais oculto" id="m${j}">${h.mais.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
      ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
-     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`).join('')}
+     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`).join('')}
    <div class="painel centro"><div class="botoes">
      <button class="btn${o.lidos[n]?'':' ouro'}" id="cpLido">${o.lidos[n]?'Capítulo lido ✓':'Marcar como lido'}</button>
      ${prox?`<button class="btn" id="cpProx">Próximo: capítulo ${ROM(prox)}</button>`:''}</div>
@@ -518,6 +531,7 @@ function capitulo(n){
   $('cpVolta').onclick=()=>VOLTAR.volta(inicio);
   $('t-cap').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=$('m'+b.dataset.m);const ab=m.classList.toggle('oculto');b.textContent=ab?'Aprofundar':'Mostrar menos';});
   $('t-cap').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>arquetipo(b.dataset.a));
+  $('t-cap').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>visao(b.dataset.v));
   $('cpLido').onclick=()=>{const q=lvCarrega();if(q.lidos[n])delete q.lidos[n];else q.lidos[n]=1;lvSalva(q);const l=!!q.lidos[n];$('cpLido').textContent=l?'Capítulo lido ✓':'Marcar como lido';$('cpLido').classList.toggle('ouro',!l);};
   if(prox)$('cpProx').onclick=()=>{const q=lvCarrega();q.lidos[n]=1;lvSalva(q);capitulo(prox);};
 }
@@ -685,13 +699,14 @@ $('abreJogo').onclick=e=>{e.preventDefault();jogo();};
 $('livBusca').addEventListener('input',e=>livroBusca(e.target.value));
 $('abreCurso').onclick=()=>{S.tela='curso';S.modulo=null;render();};
 $('abreFontes').onclick=()=>{S.tela='fontes';S.fonteG=null;S.fonteRef=null;render();};
-$('abreTutor').onclick=()=>{S.tela='tutor';render();};$('abrePanteoes').onclick=()=>panteoes('gr');
+$('abreTutor').onclick=()=>{S.tela='tutor';render();};$('abreVisoes').onclick=()=>$('visoesEsc').classList.toggle('oculto');document.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>visao(b.dataset.vi));$('abrePanteoes').onclick=()=>panteoes('gr');
 $('eVolta').onclick=()=>VOLTAR.volta(inicio);
 $('sorteiaArq').onclick=()=>{const nv=AIDS.filter(a=>!P.vis[a]),l=nv.length?nv:AIDS;arquetipo(l[Math.floor(Math.random()*l.length)]);};
 inicio();VOLTAR.marca();
 </script>
 <script src="estudo/estudo.js?v=7"></script>
 <script src="/arvore/fio.js"></script>
+<script src="/arvore/poeira.js?v=1"></script>
 <script src="/arvore/areia.js" defer></script>
 </body>
 </html>

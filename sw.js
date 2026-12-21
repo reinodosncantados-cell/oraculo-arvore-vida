@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="5c693f24b4";
+const VERSAO="d207e4eb29";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -27,6 +27,7 @@ const LISTA=[
 "/jardim.html",
 "/arvore/jardim-vivo.js",
 "/cartas.html",
+"/arvore/partilha-img.js?v=1",
 "/sonhos.html",
 "/mensagem.html",
 "/caminho.html",
@@ -41,6 +42,7 @@ const LISTA=[
 "/estudo/mitos-livro-4.js?v=1",
 "/estudo/mitos-livro-5.js?v=1",
 "/estudo/estudo.js?v=7",
+"/arvore/poeira.js?v=1",
 "/xamanismo.html",
 "/estudo/xamanismo-dados.js?v=1",
 "/contato.html",

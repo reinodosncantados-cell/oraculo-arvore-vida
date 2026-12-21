@@ -285,6 +285,7 @@ function render(){
       <div class="acoes">
         <a class="btn" id="tap" href="${LINKS.tapecaria}" target="_blank" rel="noopener">Levar à Tapeçaria</a>
         <button class="btn ghost" id="part">Partilhar</button>
+        <button class="btn ghost" id="partImg">Partilhar como imagem</button>
         <a class="btn ghost" href="${LINKS.sonhos}">Anotar um sinal</a>
       </div>
       <div class="aviso" id="aviso"></div>
@@ -307,6 +308,8 @@ function render(){
   else if(ehHoje)marca(n,a);
   document.getElementById("tap").addEventListener("click",()=>copiaPergunta(A.pg));
   document.getElementById("part").onclick=()=>partilha(A);
+  document.getElementById("partImg").onclick=()=>{if(window.PartilhaImagem)PartilhaImagem.gerar({kicker:"Mensagem do Dia",data:dataDe(n),titulo:A.n,sub:A.c,img:img(a),
+    texto:A.l+"\n\nPara viver hoje: "+A.pr,arquivo:"mensagem-"+A.n.normalize("NFD").replace(/[\u0300-\u036f]/g,"")});};
   atualizaTrilha(a);
   ligaPratica(n,a);atualizaSemana();
 }
@@ -341,5 +344,6 @@ VOLTAR.liga(()=>({n:S.n}),st=>{S.n=st.n;render();});
 render();VOLTAR.marca();
 </script>
 <script src="/arvore/fio.js"></script>
+<script src="/arvore/partilha-img.js?v=1"></script>
 </body>
 </html>
