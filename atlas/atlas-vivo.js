@@ -14,7 +14,7 @@ var MUNDOS=[
  {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos gregos",ids:["mitos"]},
  {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"]},
  {id:"arvore",x:60,y:31,lado:"b",estrela:"Sírius",curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
- {id:"tradicoes",x:86,y:39,lado:"e",estrela:"Mirzam",curto:"Tradições espirituais",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
+ {id:"tradicoes",x:86,y:39,lado:"b",estrela:"Mirzam",curto:"Tradições\nespirituais",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
  {id:"diario",x:50,y:62,lado:"d",estrela:"ο¹",curto:"Diário",ids:["diario"]},
  {id:"instrumentos",x:30,y:71,lado:"e",estrela:"Wezen",curto:"Instrumentos",ids:["instrumentos"]},
  {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
@@ -102,7 +102,7 @@ function pintaCeu(){
  var rec=maisRecente(),html=svg;
  MUNDOS.forEach(function(m){var e=estado[m.id],inf=info(m.id);if(!inf)return;
   html+='<button type="button" class="astro l-'+(m.lado||"b")+(e?" aceso":"")+(m.id==="arvore"?" mae":"")+(m.id===rec?" recente":"")+'" data-id="'+m.id+'" style="left:'+m.x+'%;top:'+m.y+'%"'+
-   ' aria-label="'+esc(inf.nome+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto)+'</span></button>';});
+   ' aria-label="'+esc(inf.nome+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto).replace(/\n/g,"<br>")+'</span></button>';});
  var ar=pos.arvore;
  html+='<svg class="lacos par" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="'+ar.x+'" y1="'+ar.y+'" x2="'+SIRIUS_B.x+'" y2="'+SIRIUS_B.y+'" vector-effect="non-scaling-stroke"/></svg>'+
   '<span class="sirius-b" style="left:'+SIRIUS_B.x+'%;top:'+SIRIUS_B.y+'%" aria-hidden="true"><i></i><span>Sírius B</span></span>';
