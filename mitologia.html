@@ -89,6 +89,11 @@
   footer a{color:var(--perg-f)}
   .porta{display:block;width:100%;text-align:left;padding:16px;border-radius:14px;border:1px solid rgba(217,180,90,.45);background:rgba(20,14,48,.82);color:var(--perg);cursor:pointer;font:inherit}
   .porta+.porta{margin-top:10px}
+  .lv-hero{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid rgba(240,213,138,.4);margin:0 0 12px;background:rgba(16,12,40,.6)}
+  .porta.com-img{display:flex;gap:14px;align-items:center}
+  .porta .mini{flex:0 0 96px;width:96px;height:64px;object-fit:cover;border-radius:10px;border:1px solid rgba(240,213,138,.35)}
+  .lv-cap .mini{flex:0 0 72px;width:72px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(240,213,138,.3);margin-left:auto;align-self:center}
+  @media (max-width:420px){.porta .mini{flex-basis:76px;width:76px;height:51px}.lv-cap .mini{flex-basis:60px;width:60px;height:40px}}
   .porta b{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:19px;color:var(--ouro-claro);display:block;margin-bottom:3px}
   .porta small{display:block;color:var(--perg-f);font-size:16px;line-height:1.4}
   .cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
@@ -193,6 +198,7 @@
 
   <section id="t-inicio">
     <div class="painel">
+      <img class="lv-hero" src="mito-art/livro/c01.jpg" alt="Os deuses do Olimpo reunidos" onerror="this.remove()">
       <div class="rotulo">Mitologia grega · O livro de ouro da mitologia</div>
       <p>O centro deste app é a mitologia grega. Ele percorre o livro de Thomas Bulfinch, capítulo por capítulo: os deuses do Olimpo e a criação do mundo, os amores e as metamorfoses, os heróis, a Guerra de Troia, Eneias e, no fim, os mitos de outros povos para comparar. Cada história vem em resumo, com a opção de aprofundar.</p>
       <p class="nota-nomes">Bulfinch usa os nomes romanos dos deuses. Aqui o nome grego vem ao lado na primeira vez em cada história: Júpiter (Zeus), Juno (Hera), Minerva (Atena), Vênus (Afrodite).</p>
@@ -241,7 +247,7 @@
 <script src="estudo/mitos-dados.js?v=3"></script>
 <script src="estudo/mitos-livro.js?v=2"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script>
 <script>
-const VERSAO='2026.12.21-a';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.21-b';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -497,6 +503,8 @@ const LV_K='mitos_livro_v1';
 function lvCarrega(){try{return JSON.parse(localStorage.getItem(LV_K))||{lidos:{},ult:null};}catch(e){return{lidos:{},ult:null};}}
 function lvSalva(o){try{localStorage.setItem(LV_K,JSON.stringify(o));}catch(e){}}
 const ROM=n=>{const v=[[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[a,b]of v)while(n>=a){r+=b;n-=a;}return r;};
+const CAPA_PARTE={deuses:1,amores:11,herois:15,poetas:24,troia:28,eneias:31,outros:38};
+function CIMG(n){return 'mito-art/livro/c'+String(n).padStart(2,'0')+'.jpg';}
 function lvOrdem(){return [].concat(...LIVRO.partes.map(p=>p.caps));}
 function livroInicio(){
   if(!window.LIVRO)return;
@@ -507,7 +515,7 @@ function livroInicio(){
   $('livCont').textContent=o.ult?`Continuar: capítulo ${ROM(prox)}, ${LIVRO.caps[prox].t}`:'Começar a ler';
   $('livCont').onclick=()=>capitulo(prox);
   $('livPartes').innerHTML='<div class="rotulo">As partes do livro: seis gregas e uma de outros povos</div>'+LIVRO.partes.map(p=>{const f=p.caps.filter(c=>o.lidos[c]).length;
-    return `<button class="porta" data-p="${p.id}"><b>${esc(p.t)}</b><small>${esc(p.d)} · ${f} de ${p.caps.length} lidos</small></button>`;}).join('');
+    return `<button class="porta com-img" data-p="${p.id}"><img class="mini" src="${CIMG(CAPA_PARTE[p.id]||p.caps[0])}" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(p.t)}</b><small>${esc(p.d)} · ${f} de ${p.caps.length} lidos</small></span></button>`;}).join('');
   $('livPartes').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>parte(b.dataset.p));
 }
 function parte(id){
@@ -515,7 +523,7 @@ function parte(id){
   NAV.p=id;NAV.c=null;const o=lvCarrega();
   $('t-parte').innerHTML=`<button class="voltar" id="ptVolta">‹ voltar</button>
    <div class="painel"><div class="rotulo">${esc(p.t)}</div><p>${esc(p.d)}</p>
-   ${p.caps.map(c=>{const k=LIVRO.caps[c];return `<button class="lv-cap${o.lidos[c]?' lido':''}" data-c="${c}"><span class="n">${ROM(c)}</span><span><b>${esc(k.t)}</b><small>${k.hist.map(h=>esc(h.t)).join(' · ')}</small></span></button>`;}).join('')}</div>`;
+   ${p.caps.map(c=>{const k=LIVRO.caps[c];return `<button class="lv-cap${o.lidos[c]?' lido':''}" data-c="${c}"><span class="n">${ROM(c)}</span><span><b>${esc(k.t)}</b><small>${k.hist.map(h=>esc(h.t)).join(' · ')}</small></span><img class="mini" src="${CIMG(c)}" alt="" loading="lazy" onerror="this.remove()"></button>`;}).join('')}</div>`;
   mostra('parte');VOLTAR.marca();
   $('ptVolta').onclick=()=>VOLTAR.volta(inicio);
   $('t-parte').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>capitulo(+b.dataset.c));
@@ -526,7 +534,7 @@ function capitulo(n){
   NAV.c=n;NAV.p=(LIVRO.partes.find(p=>p.caps.includes(n))||{}).id||null;
   const ord=lvOrdem(),i=ord.indexOf(n),prox=ord[i+1];
   $('t-cap').innerHTML=`<button class="voltar" id="cpVolta">‹ voltar</button>
-   <div class="painel"><div class="lv-ref">Bulfinch, capítulo ${ROM(n)}</div><div class="rotulo">${esc(k.t)}</div></div>
+   <div class="painel"><img class="lv-hero" src="${CIMG(n)}" alt="" onerror="this.remove()"><div class="lv-ref">Bulfinch, capítulo ${ROM(n)}</div><div class="rotulo">${esc(k.t)}</div></div>
    ${k.hist.map((h,j)=>{const gx=comGrego(h.res.concat(h.mais||[])),rs=gx.slice(0,h.res.length),ms=gx.slice(h.res.length);return `<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${rs.map(x=>`<p>${x}</p>`).join('')}
      ${h.mais?`<div class="lv-mais oculto" id="m${j}">${ms.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
      ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
