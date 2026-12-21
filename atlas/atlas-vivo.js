@@ -14,7 +14,7 @@ var MUNDOS=[
  {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos gregos",ids:["mitos"]},
  {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"]},
  {id:"arvore",x:60,y:31,lado:"b",estrela:"Sírius",curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
- {id:"tradicoes",x:86,y:39,lado:"b",estrela:"Mirzam",curto:"Tradições",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
+ {id:"tradicoes",x:86,y:39,lado:"e",estrela:"Mirzam",curto:"Tradições espirituais",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
  {id:"diario",x:50,y:62,lado:"d",estrela:"ο¹",curto:"Diário",ids:["diario"]},
  {id:"instrumentos",x:30,y:71,lado:"e",estrela:"Wezen",curto:"Instrumentos",ids:["instrumentos"]},
  {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
@@ -30,7 +30,7 @@ var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sin
  caminho:"Caminho Espiritual",animais:"Animais do Poder",tapecaria:"Tapeçaria Divina",cartas:"Baralho Vivo",oraculo:"Oráculo da Árvore",
  umbanda:"Gira de Luz",espiritismo:"Luz da Razão",xamanismo:"Caminho do Xamã",contato:"Contato Estelar",geometria:"Geometria Sagrada",
  ocultismo:"Ocultismo",anjos:"Anjos e Arcanjos",fraternidade:"Fraternidade Branca",gita:"Bhagavad Gita",budismo:"Budismo",mesa:"Mesa do Constelador",
- tradicoes:"Tradições",constelacao:"Constelação"};
+ tradicoes:"Tradições espirituais",constelacao:"Constelação"};
 
 var lis={};[].forEach.call(document.querySelectorAll("#mundos .mundo[data-id]"),function(li){lis[li.getAttribute("data-id")]=li;});
 function info(id){var li=lis[id];if(!li)return null;var a=li.querySelector("a");
