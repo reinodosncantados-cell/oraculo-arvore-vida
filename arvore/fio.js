@@ -33,7 +33,7 @@ var APPS=[
   sobre:"Tarô com 78 cartas ilustradas e baralho cigano completo de 36 cartas, com tiragens e diário de leituras."},
  {id:"oraculo",i:9,sef:"Kether",f:"",nome:"Oráculo da Árvore",sig:"☉",desc:"Tarô e Cabala, porta a porta",
   sobre:"Tarô e Cabala: uma pergunta percorre as portas da Árvore da Vida até o encerramento nos Quatro Mundos. Pede o código de acesso.",
-  atlas:[ATLAS+"tradicoes.html","← Tradições"]}
+  atlas:[ATLAS+"tradicoes.html","← Tradições espirituais"]}
 ];
 /* Frutos que abrem fora daqui: aparecem no mapa, mas não entram no fio. */
 var FORA=[
@@ -47,25 +47,25 @@ var MUNDOS=[
    Seguem no fio (visitas, progresso, temas e guia), mas não são frutos da pintura; o topo volta ao Atlas. */
 var TRAD=[
  {id:"umbanda",f:"umbanda.html",nome:"Gira de Luz",sig:"☽",desc:"Umbanda: linhas, orixás e fundamentos",
-  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso de pemba com mesa de riscar; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"Umbanda: doutrina e origem, história, as sete linhas, as entidades, práticas de terreiro, pontos, banhos e simpatias; curso de pemba com mesa de riscar; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"espiritismo",f:"espiritismo.html",nome:"Luz da Razão",sig:"☼",desc:"O Espiritismo de Kardec",
-  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"O Espiritismo de Kardec: princípios, a Codificação, as leis morais, a mediunidade, figuras e obras; curso, fontes, trilha, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"xamanismo",f:"xamanismo.html",nome:"Caminho do Xamã",sig:"✺",desc:"Origens, ramos, práticas e conhecimentos do xamanismo",
-  sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"Origens, ramos, seres e vozes, o xamã e o aprendiz, práticas e conhecimentos do xamanismo; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"contato",f:"contato.html",nome:"Contato Estelar",sig:"✷",desc:"História do contato, seres estelares e ufologia",
-  sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"História do contato, correntes, raças e autores (Jan Val Ellam e Rodrigo Romo, com panorama e ufologia), casos marcantes; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"geometria",f:"geometria.html",nome:"Geometria Sagrada",sig:"⬡",desc:"Construa formas e calcule os seus números",
-  sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"Construção guiada com compasso e régua (vesica, Flor da Vida, Metatron, pentagrama), numerologia com a conta à vista, história e tradições; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"ocultismo",f:"ocultismo.html",nome:"Ocultismo",sig:"☿",desc:"Quinze autores, de Hermes a Gardner, sem mito nem medo",
-  sobre:"Os quinze autores do ocultismo, de Hermes Trismegisto a Gerald Gardner, com o que ensinaram e o que é lenda; hermetismo, Teosofia, Golden Dawn e Thelema; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"Os quinze autores do ocultismo, de Hermes Trismegisto a Gerald Gardner, com o que ensinaram e o que é lenda; hermetismo, Teosofia, Golden Dawn e Thelema; as 22 correspondências entre letras, arcanos e astros e a Cruz Cabalística passo a passo; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"anjos",f:"anjos.html",nome:"Anjos e Arcanjos",sig:"✥",desc:"Anjos fora da matriz católica",
-  sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"Anjos fora da matriz católica: Enoque, os 72 nomes do Êxodo, os arcanjos em onze listas, a história do nome Lúcifer em onze passos e Capela; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"fraternidade",f:"fraternidade.html",nome:"Fraternidade Branca",sig:"❈",desc:"Os Mestres e os sete raios",
-  sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"Os Mestres e os sete raios em Blavatsky, Bailey, EU SOU, Summit e Saint Germain: o prisma dos raios, a linhagem dos Mestres e a chama do dia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"gita",f:"gita.html",nome:"Bhagavad Gita e Hinduísmo",sig:"ॐ",desc:"A canção de Krishna e Arjuna",
-  sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"A carruagem dos 18 capítulos da Gita, as três gunas do capítulo 14, os caminhos e o mapa das escolas da Índia; curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
  {id:"budismo",f:"budismo.html",nome:"Budismo",sig:"☸",desc:"O caminho do meio",
-  sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições"]},
+  sobre:"A roda do caminho óctuplo (MN 44), as quatro verdades em doze aspectos (SN 56.11), a respiração em dezesseis passos (MN 118) e a bondade amorosa (Sn 1.8); curso, fontes, quiz e tutor.",volta:[ATLAS+"tradicoes.html","← Tradições espirituais"]},
 ];
 var TODOS=APPS.concat(TRAD);
 var POS=[[540,1610],[540,1050],[235,915],[844,916],[540,812],[311,775],[770,777],[362,646],[719,647],[540,505]];

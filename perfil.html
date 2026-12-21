@@ -233,7 +233,7 @@ function renderHome(){
  const CT=window.Conta?Conta.info():{};const UL=CT.usuario;
  app.innerHTML=cab(UL?"o fio que liga os frutos, guardado na sua conta":"o fio que liga os frutos, guardado só neste aparelho")+
  `<div class="numeros"><div class="num"><b>${v}/${A.APPS.length}</b><small>frutos abertos</small></div><div class="num"><b>${s}</b><small>${s===1?"dia seguido":"dias seguidos"}</small></div><div class="num"><b>${d}</b><small>dias de caminho</small></div><div class="num"><b>${c}</b><small>${c===1?"percurso concluído":"percursos concluídos"}</small></div></div>`+
- mapaSVG()+`<div class="secao">✦ CURSOS DAS TRADIÇÕES ✦</div><p class="sub" style="margin-top:-4px">Moram no Atlas dos Mundos e seguem no seu caminho.</p><div class="chips">${A.TRAD.map(a=>`<button class="chip fr ${estado(a)}${S.sel===a.id?" sel":""}" data-id="${a.id}">${esc(a.sig)} ${esc(a.nome)}</button>`).join("")}</div>`+`<div id="det">${detalhe()}</div>`+
+ mapaSVG()+`<div class="secao">✦ TRADIÇÕES ESPIRITUAIS ✦</div><p class="sub" style="margin-top:-4px">Moram no Atlas dos Mundos e seguem no seu caminho.</p><div class="chips">${A.TRAD.map(a=>`<button class="chip fr ${estado(a)}${S.sel===a.id?" sel":""}" data-id="${a.id}">${esc(a.sig)} ${esc(a.nome)}</button>`).join("")}</div>`+`<div id="det">${detalhe()}</div>`+
  `<div class="secao">✦ CONTINUAR ✦</div><div class="trilhas">
   <button class="tcard" data-conta="1"><div class="tt"><b>☁</b>${UL?"Sua conta":"Guardar na nuvem"}</div><div class="td">${UL?esc(UL.nome||UL.email)+(CT.estado==="erro"?", a nuvem não respondeu agora.":", tudo guardado na conta."):"Entre com o Google ou com e-mail para o seu caminho não se perder e abrir em qualquer aparelho."}</div></button>
   <button class="tcard" data-t="tema"><div class="tt"><b>${esc(tema.sig)}</b>Tema da semana: ${esc(tema.nome)}</div><div class="td">${esc(tema.intro)}</div><div class="barra"><i style="width:${nt*20}%"></i></div><div class="tmeta">${nt} de 5 estações</div></button>
@@ -292,7 +292,7 @@ function renderNotas(){
 }
 
 /* ---------- o guia que conhece todos os apps ---------- */
-function catalogo(){return A.TODOS.map(a=>{const t=Object.keys(telasDe(a.id));return `- ${a.id}: ${a.nome}${a.volta?" (curso das tradições, mora no Atlas dos Mundos)":""}${a.sef?" (fruto da árvore em "+a.sef+(a.atlas?"; também no Atlas dos Mundos":"")+")":""}. ${a.sobre}${t.length?" Telas que abrem direto: "+t.join(", ")+".":""}`;}).join("\n");}
+function catalogo(){return A.TODOS.map(a=>{const t=Object.keys(telasDe(a.id));return `- ${a.id}: ${a.nome}${a.volta?" (curso do mundo Tradições espirituais, no Atlas dos Mundos)":""}${a.sef?" (fruto da árvore em "+a.sef+(a.atlas?"; também no Atlas dos Mundos":"")+")":""}. ${a.sobre}${t.length?" Telas que abrem direto: "+t.join(", ")+".":""}`;}).join("\n");}
 function resumoPerfil(){
  const linhas=A.TODOS.map(a=>{const r=P.apps[a.id];if(!r||!r.n)return `- ${a.nome}: ainda não aberto`;const pr=r.prog;
   return `- ${a.nome}: aberto ${r.n} vez(es), última em ${dataBR(r.u)}${pr?(pr.t?`, ${pr.f} de ${pr.t} ${pr.r}`:(pr.f?`, ${pr.f} ${pr.r}`:"")):""}${A.concluido(r)?", concluído":""}`;});
