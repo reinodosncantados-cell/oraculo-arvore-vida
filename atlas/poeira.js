@@ -82,7 +82,7 @@ function abre(box,id,sig){
  addEventListener("resize",mede);
  function quadro(){
   if(!st.vivo)return;
-  st.t++;if(!st.arr)st.rot+=st.vrot;
+  st.t++;if(!st.arr&&!calmo){var alvoR=Math.sin(st.t*.009)*.55;st.rot+=(alvoR-st.rot)*.03;}
   var cs=Math.cos(st.rot),sn=Math.sin(st.rot),esc=Math.min(W,H)*1.12,cx=W/2,cy=H/2,A=st.alvo,c=st.cor;
   g.globalCompositeOperation="source-over";g.clearRect(0,0,W,H);
   g.globalCompositeOperation="lighter";
