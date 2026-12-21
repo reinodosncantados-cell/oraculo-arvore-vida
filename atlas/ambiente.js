@@ -5,7 +5,8 @@
 /* ---------- céu pela hora ---------- */
 var NOMES={madrugada:"Céu da madrugada",amanhecer:"Céu do amanhecer",dia:"Céu do dia",entardecer:"Céu do entardecer",noite:"Céu da noite"};
 function fase(h){return h<5?"madrugada":h<7?"amanhecer":h<17?"dia":h<19?"entardecer":"noite";}
-function poeHora(){var f=fase(new Date().getHours());document.body.setAttribute("data-hora",f);
+var FORCA=null;try{FORCA=new URLSearchParams(location.search).get("hora");}catch(e){}
+function poeHora(){var f=NOMES[FORCA]?FORCA:fase(new Date().getHours());document.body.setAttribute("data-hora",f);
  var el=document.getElementById("ceu-hora");if(el)el.textContent=NOMES[f]+", pela sua hora.";}
 poeHora();setInterval(poeHora,5*60*1000);
 
