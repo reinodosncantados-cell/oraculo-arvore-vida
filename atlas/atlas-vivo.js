@@ -11,7 +11,7 @@ var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.ge
    posição em % do quadro, a partir das estrelas reais; lado do nome: b abaixo, a acima, e à esquerda, d à direita */
 var MUNDOS=[
  {id:"historia",x:48,y:11,lado:"a",estrela:"θ",curto:"História",ids:["historia"]},
- {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos",ids:["mitos"]},
+ {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos gregos",ids:["mitos"]},
  {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"]},
  {id:"arvore",x:60,y:31,lado:"b",estrela:"Sírius",curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
  {id:"tradicoes",x:86,y:39,lado:"b",estrela:"Mirzam",curto:"Tradições",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
@@ -180,7 +180,7 @@ var GUIA=[
  {kw:["constelador","conduzir","atendimento","cliente de constelacao","mesa"],mundo:"constelacao",ponto:"Mesa do Constelador",por:"Para quem conduz o campo num atendimento.",href:"/mesa.html"},
  {kw:["casal","namoro","namorada","namorado","relacionamento","relacao","parceiro","parceira","casamento","marido","esposa","amor"],mundo:"diario",ponto:"Diário de um Relacionamento",por:"Tarefas a dois, práticas que aproximam e um diário que só você lê.",href:"/diario-do-casal"},
  {kw:["convencer","negociar","negociacao","vender","venda","persuadir","persuasao","influencia","reuniao","falar em publico","cliente","pnl","hipnose","carnegie"],mundo:"persuasao",ponto:"Caminho do curso",por:"Lições curtas de influência, ajustadas a quem você é.",href:"/persuasao/"},
- {kw:["mito","mitos","mitologia","deus","deuses","deusa","heroi","zeus","odin","grego","grega","arquetipo","bulfinch","jornada"],mundo:"mitos",ponto:"Mitos e Linhas",por:"As histórias de Bulfinch e os arquétipos lado a lado.",href:"/mitologia.html"},
+ {kw:["mito","mitos","mitologia","deus","deuses","deusa","heroi","zeus","odin","grego","grega","arquetipo","bulfinch","jornada"],mundo:"mitos",ponto:"Mitologia Grega",por:"Os deuses e heróis gregos pelo livro de Bulfinch, com outras mitologias ao lado para comparar.",href:"/mitologia.html"},
  {kw:["filosofia","filosofo","platao","aristoteles","socrates","kant","nietzsche","habermas","russell"],mundo:"historia",ponto:"História da Filosofia",por:"De Tales a Habermas, em cenas de um minuto.",href:"/historia-em-cenas?ir="+encodeURIComponent("História da Filosofia")},
  {kw:["sapiens","humanidade","pre historia","evolucao","harari"],mundo:"historia",ponto:"História do Sapiens",por:"De animal insignificante a senhor do planeta.",href:"/historia-em-cenas?ir="+encodeURIComponent("História do Sapiens")},
  {kw:["anunnaki","sitchin","sumeria","sumerios","nibiru","cronicas"],mundo:"historia",ponto:"Crônicas da Terra",por:"A história dos humanos segundo Zecharia Sitchin.",href:"/historia-em-cenas?ir="+encodeURIComponent("Crônicas da Terra")},

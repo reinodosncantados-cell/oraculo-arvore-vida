@@ -7,7 +7,7 @@
 var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
 var FORMAS={
  historia:[["🏛️","o templo de Atenas"],["🦉","a coruja de Minerva"],["📜","o pergaminho"]],
- mitos:[["🐉","o dragão"],["🐎","o cavalo alado"],["🦅","a águia de Zeus"]],
+ mitos:[["🏺","a ânfora grega"],["⚡","o raio de Zeus"],["🦉","a coruja de Atena"]],
  constelacao:[["👥","as pessoas do campo"],["🌳","a árvore dos ancestrais"],["🕊️","a paz entre todos"]],
  arvore:[["🌳","a Árvore da Vida"],["🍎","o fruto"],["🌟","Sírius"]],
  tradicoes:[["🕉️","o som primordial"],["☸️","a roda do Dharma"],["☯️","o equilíbrio"]],
