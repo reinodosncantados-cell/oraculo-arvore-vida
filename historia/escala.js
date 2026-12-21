@@ -64,9 +64,9 @@ function odo(a){a=Math.round(a);
   return String(Math.max(1,a));}
 function rotulo(a){
   if(fundo(a)){const n=-a;return n>=1e6?(n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":(n/1000).toLocaleString("pt-BR")+" mil";}
-  return a<0?(-a)+" a.C.":a===0?"1":String(a);}
+  return a<0?(-a)+" a.C.":a===0?"1 d.C.":String(a);}
 function quanto(n){n=Math.round(Math.abs(n));if(n>=1e6)return (n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+(n>=2e6?" milhões":" milhão")+" de anos";
-  if(n>=1e4)return Math.round(n/1000).toLocaleString("pt-BR")+" mil anos";return n0(n)+(n===1?" ano":" anos");}
+  if(n>=1e4)return Math.round(n/1000).toLocaleString("pt-BR")+" mil anos";return n.toLocaleString("pt-BR")+(n===1?" ano":" anos");}
 
 /* ---------- geometria ---------- */
 function x(a){return E.pad+(a-E.a0)*E.k;}
@@ -112,7 +112,7 @@ function desenha(){
   let h="";
   E.eras.forEach(o=>{const l=x(o.a),w=Math.max(2,x(o.b)-l);
     h+=`<div class="es-faixa" style="left:${l}px;width:${w}px;background:${o.e.cor}"></div><div class="es-fio" style="left:${l}px;width:${w}px;top:${E.eixo-1}px;background:${o.e.cor};color:${o.e.cor}"></div>
-      <div class="es-erarot" style="left:${l+8}px;top:${E.eixo+34}px;color:${o.e.cor}">${esc(o.e.nome)}</div>`;});
+      ${w>o.e.nome.length*9+24?`<div class="es-erarot" style="left:${l+8}px;top:${E.eixo+34}px;color:${o.e.cor}">${esc(o.e.nome)}</div>`:""}`;});
   h+=`<div class="es-eixo" style="top:${E.eixo}px"></div><div class="es-reg" id="esReg"></div>`;
   /* cenas em faixas: cada uma na primeira faixa livre; sem faixa, vira um ponto no eixo */
   const fim=new Array(nf).fill(-1e9),larg=E.vw>=800?100:88;
@@ -193,7 +193,7 @@ function auto(){
   if(E.auto){para();return;}
   E.auto=true;E.fixo=null;E.pausa=0;E.pos=E.pista.scrollLeft;E.t=performance.now();
   E.ov.querySelector("#esAuto").textContent="❚❚ pausar";
-  const passo=t=>{if(!E.auto||!E.on)return;const dt=Math.min(.05,(t-E.t)/1000);E.t=t;
+  const passo=t=>{if(!E.auto||!E.on)return;const dt=Math.max(0,Math.min(.05,(t-E.t)/1000));E.t=t;
     if(E.pausa>0){E.pausa-=dt;E.raf=requestAnimationFrame(passo);return;}
     const cx=E.pos+E.vw/2,p=E.cs.find(o=>o.px>cx+.5);
     if(!p){const fimx=x(E.a1)-E.vw/2;if(E.pos>=fimx-.5){para();return;}E.pos=Math.min(fimx,E.pos+Math.max(120,(fimx-E.pos)*1.3)*dt);E.pista.scrollLeft=E.pos;E.raf=requestAnimationFrame(passo);return;}
