@@ -83,7 +83,7 @@ function abre(box,id,sig){
  function quadro(){
   if(!st.vivo)return;
   st.t++;if(!st.arr)st.rot+=st.vrot;
-  var cs=Math.cos(st.rot),sn=Math.sin(st.rot),esc=Math.min(W,H)*.92,cx=W/2,cy=H/2,A=st.alvo,c=st.cor;
+  var cs=Math.cos(st.rot),sn=Math.sin(st.rot),esc=Math.min(W,H)*1.12,cx=W/2,cy=H/2,A=st.alvo,c=st.cor;
   g.globalCompositeOperation="source-over";g.clearRect(0,0,W,H);
   g.globalCompositeOperation="lighter";
   var mola=calmo?1:.045,atrito=.86;
@@ -97,9 +97,9 @@ function abre(box,id,sig){
    var sx=cx+x*esc,sy=cy+y*esc;
    for(o=0;o<st.ondas.length;o++){var w=st.ondas[o],dx=sx/W-w.x,dy=sy/H-w.y,dd=Math.sqrt(dx*dx+dy*dy),fr=w.t*.9;
     var dif=dd-fr;if(Math.abs(dif)<.07){var f=(1-Math.abs(dif)/.07)*(1-w.t)*.035;vel[j]+=dx/(dd||1)*f;vel[j+1]+=dy/(dd||1)*f;}}
-   var luz=.38+.42*Math.sin(st.t*.045+tw[k])*.5+.3*(.5-z);
+   var luz=.55+.22*Math.sin(st.t*.045+tw[k])+.35*(.5-z);
    if(luz<.08)continue;
-   var tam=(celular?1.15:1.25)*(1+(.5-z)*.6);
+   var tam=(celular?1.45:1.6)*(1+(.5-z)*.6);
    g.fillStyle="rgba("+c[0]+","+c[1]+","+c[2]+","+Math.min(1,luz).toFixed(2)+")";
    g.fillRect(sx-tam/2,sy-tam/2,tam,tam);
    if((k&15)===0){g.fillStyle="rgba("+c[0]+","+c[1]+","+c[2]+","+(luz*.16).toFixed(2)+")";g.fillRect(sx-tam*2,sy-tam*2,tam*4,tam*4);}
