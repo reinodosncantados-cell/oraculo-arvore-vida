@@ -106,7 +106,7 @@ function css(){if(document.getElementById("es-css"))return;const s=document.crea
 .es-piloto.on{background:var(--ouro);color:#1a1230;border-color:var(--ouro)}
 .es-leg{font-size:11px;color:var(--perg-f);padding:0 18px;grid-area:nav;align-self:start;margin-top:-22px;pointer-events:none;display:none}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
- #esc{grid-template-columns:minmax(0,1fr) min(34vw,440px);grid-template-areas:"top jan" "tri tri" "nav nav";column-gap:30px;padding:26px 0 0;--jh:clamp(150px,30vh,260px)}
+ #esc{grid-template-columns:minmax(0,1fr) min(34vw,440px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top jan" "tri tri" "nav nav";column-gap:30px;padding:26px 0 0;--jh:clamp(150px,30vh,260px)}
  .es-top{padding-left:44px;align-self:end}
  .es-jan{margin:0 44px 0 0}
  .es-x{right:auto;left:calc(100% - min(34vw,440px) - 44px - 52px)}
