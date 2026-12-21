@@ -162,7 +162,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <meta property="og:site_name" content="Atlas dos Mundos">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="História em Cenas">
-<meta property="og:description" content="A filosofia de Tales a Habermas, a história do Sapiens e as Crônicas da Terra, em cenas animadas de um minuto.">
+<meta property="og:description" content="A história da filosofia, a história do Homo sapiens e a história da humanidade na visão espiritual, em cenas animadas de um minuto.">
 <meta property="og:url" content="https://atlasdosmundos.vercel.app/historia-em-cenas">
 <meta property="og:image" content="https://atlasdosmundos.vercel.app/compartilhar/historia.jpg">
 <meta property="og:image:width" content="1200">
@@ -170,7 +170,7 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <meta property="og:image:alt" content="História em Cenas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="História em Cenas">
-<meta name="twitter:description" content="A filosofia de Tales a Habermas, a história do Sapiens e as Crônicas da Terra, em cenas animadas de um minuto.">
+<meta name="twitter:description" content="A história da filosofia, a história do Homo sapiens e a história da humanidade na visão espiritual, em cenas animadas de um minuto.">
 <meta name="twitter:image" content="https://atlasdosmundos.vercel.app/compartilhar/historia.jpg">
 <!-- /prévia -->
 </head>
@@ -197,20 +197,20 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 /* trilhas: a de filosofia sempre; a do Sapiens só no app próprio */
 function anoFilo(a){return a<0?(-a)+" a.C.":String(a);}
 function anoSap(a){if(a<=-12000){const n=-a;return "há "+(n>=1e6?String(n/1e6).replace(".",",")+" milhões de anos":(n/1000)+" mil anos");}return anoFilo(a);}
-const TRILHAS={filo:{E:ERAS,C:CENAS,M:MARCOS_H,sig:"Λ",nome:"História da Filosofia",sub:"de Tales a Habermas",
+const TRILHAS={filo:{E:ERAS,C:CENAS,M:MARCOS_H,sig:"Λ",nome:"História da Filosofia",sub:"de Tales a Habermas, no roteiro de Bertrand Russell",
    intro:"Cada cena dura um minuto: uma animação, a ideia em poucas linhas, um trecho do próprio filósofo com a referência, e, se quiser, um quiz. Toque em “Aprofundar o tema” para ler mais. Algumas animações você pode tocar.",
    livro:"Russell",bSobre:"Sobre o livro de Russell",fala:"Nas palavras dele: ",linha:"Do século VI a.C. ao XX",ano:anoFilo,
    alem:"Este pensador não está no livro de Russell, que vai até a filosofia analítica dos anos 1940; a cena completa o percurso.",
    tutor:"um tutor de história da filosofia, em português do Brasil, para um leitor adulto formado em Filosofia",
    refs:"Atribua cada afirmação a uma obra ou passagem identificável (autor, obra, livro ou parágrafo)"}};
-if(window.SAP_CENAS)TRILHAS.sap={E:SAP_ERAS,C:SAP_CENAS,M:SAP_MARCOS,sig:"✺",nome:"História do Sapiens",sub:"de animal insignificante a senhor do planeta",
+if(window.SAP_CENAS)TRILHAS.sap={E:SAP_ERAS,C:SAP_CENAS,M:SAP_MARCOS,sig:"✺",nome:"História do Homo sapiens",sub:"de animal insignificante a senhor do planeta, no roteiro de Yuval Noah Harari",
    intro:"Cada cena dura um minuto: uma animação, a tese de Harari em poucas linhas, com o capítulo, o que outros estudiosos dizem dela, e, se quiser, um quiz. Toque em “Aprofundar o tema” para ler mais. Algumas animações você pode tocar.",
    livro:"Harari",bSobre:"Sobre o livro de Harari",fala:"Na leitura de Harari: ",linha:"De 2,5 milhões de anos atrás a hoje",ano:anoSap,alem:"",
    tutor:"um tutor de história e pré-história, em português do Brasil, para um leitor adulto e curioso",
    refs:"Distinga o que é tese de Harari em Sapiens (com o capítulo) do que é consenso ou controvérsia entre historiadores e arqueólogos, e atribua cada afirmação a uma obra ou estudo identificável"};
 function anoCro(a){if(a<=-1e9)return "há c. "+Math.round(-a/1e9)+" bilhões de anos";if(a<=-1e6)return "há milhões de anos";if(a<=-20000)return "há c. "+Math.round(-a/1000)+" mil anos";
   return a<0?(-a).toLocaleString("pt-BR")+" a.C.":String(a);}
-if(window.CRO_CENAS)TRILHAS.cro={E:CRO_ERAS,C:CRO_CENAS,M:CRO_MARCOS,sig:"⊕",nome:"Crônicas da Terra",sub:"a história dos humanos segundo Zecharia Sitchin",cro:1,
+if(window.CRO_CENAS)TRILHAS.cro={E:CRO_ERAS,C:CRO_CENAS,M:CRO_MARCOS,sig:"⊕",nome:"História da humanidade na visão espiritual",sub:"as Crônicas da Terra, de Zecharia Sitchin",cro:1,
    intro:"Cada cena dura um minuto: uma animação, o texto antigo que Sitchin lia, a leitura dele, o que dizem os especialistas e, se quiser, um quiz. Toque em “Aprofundar o tema” para ver o argumento de Sitchin passo a passo, a objeção mais forte e leituras. Algumas animações você pode tocar.",
    livro:"Sitchin",bSobre:"Sobre Sitchin e as Crônicas",fala:"O texto antigo diz: ",linha:"Da formação do sistema solar ao futuro, segundo Sitchin",ano:anoCro,alem:"",
    tutor:"um tutor sobre a obra de Zecharia Sitchin (as Crônicas da Terra) e sobre os textos antigos que ele lia, em português do Brasil, para um leitor adulto com formação em Filosofia e Direito",
@@ -259,7 +259,7 @@ function ir(o){Object.assign(S,o);render();}
 
 function portal(){
   S.tela="portal";
-  $("app").innerHTML=`<div class="crista">Λ</div><h1>História em Cenas</h1><div class="sub">${Object.keys(TRILHAS).length===3?"três":"duas"} trilhas, cenas de um minuto</div>
+  $("app").innerHTML=`<div class="crista">Λ</div><h1>História em Cenas</h1><div class="sub">a história da filosofia, a história do Homo sapiens e a história da humanidade na visão espiritual, em cenas de um minuto</div>
   ${Object.keys(TRILHAS).map(k=>{const t=TRILHAS[k],v=t.C.filter(c=>P.vistas[c.id]).length;
     return `<button class="era trilha" style="--c:${t.E[0].cor}" data-t="${k}"><b>${t.sig} ${esc(t.nome)}</b><small>${esc(t.sub)} · ${t.C.length} cenas · ${v} vistas</small></button>`;}).join("")}
   <p class="nota" style="text-align:center;margin-top:14px">Texto e animações originais. Os livros servem só de roteiro, e cada cena diz o capítulo correspondente.</p>`;
