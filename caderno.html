@@ -38,7 +38,7 @@ a{color:var(--ouro-vivo)}
 
 /* ---------- o caderno fechado sobre a mesa ---------- */
 #mesa{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px 30px;perspective:1600px}
-.dica{margin-top:46px;color:#cdb98a;font-style:italic;font-size:16px;text-align:center;transition:opacity .4s}
+.dica{margin-top:62px;color:#cdb98a;font-style:italic;font-size:16px;text-align:center;transition:opacity .4s}
 .conta-notas{font:600 12px Cinzel,serif;letter-spacing:1px;color:#a8946a;margin-top:4px}
 .livro{position:relative;width:min(72vw,330px);aspect-ratio:.69;transform-style:preserve-3d;cursor:pointer;
  transform:rotateX(14deg) rotateZ(-4deg);transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 26px 22px rgba(0,0,0,.55)) drop-shadow(0 4px 4px rgba(0,0,0,.5))}
@@ -90,6 +90,7 @@ a{color:var(--ouro-vivo)}
   repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--L)*.79),rgba(70,100,160,.26) calc(var(--L)*.79),rgba(70,100,160,.26) calc(var(--L)*.81),transparent calc(var(--L)*.81),transparent var(--L))}
 .folha.branca{background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.4),transparent 60%)}
 .spread.dupla .folha.esq{border-radius:10px 3px 3px 10px;transform-origin:right center}
+.spread.dupla .folha.esq .marcador{display:none}
 .spread.dupla .folha.esq::before{left:auto;right:0;background:linear-gradient(270deg,rgba(0,0,0,.2),transparent)}
 .marcador{position:absolute;top:-4px;right:calc(var(--u)*190);width:calc(var(--u)*22);height:calc(var(--u)*120);z-index:4;
  background:linear-gradient(90deg,#7c1220,var(--fita) 45%,#c2384a 60%,#7f1424);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);opacity:.92}
