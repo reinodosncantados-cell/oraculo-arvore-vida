@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caderno · Atlas dos Mundos</title>
 <meta name="description" content="Um caderno de bolso para guardar trechos dos apps do Atlas dos Mundos, escrever pelo teclado ou à mão e desenhar numa folha em branco.">
-<meta name="theme-color" content="#120d09">
+<meta name="theme-color" content="#070a1c">
 <link rel="icon" href="/atlas/icone-192.png">
 <link rel="apple-touch-icon" href="/atlas/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cinzel:wght@500;600&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <style>
 :root{--ouro:#d6b25e;--ouro-vivo:#efcf86;--papel:#f6efdf;--papel2:#efe6d0;--tinta:#231d16;--fita:#9c1a2a;--u:.6px;--L:calc(var(--u)*48)}
@@ -179,19 +179,105 @@ a{color:var(--ouro-vivo)}
 footer{text-align:center;color:#a8946a;font-size:14px;padding:26px 16px calc(28px + env(safe-area-inset-bottom,0px))}
 footer a{color:#cdb98a}
 [hidden]{display:none!important}
+
+/* ================= tema do Atlas: a noite pintada, o ouro e o pergaminho ================= */
+:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.78);--linha:rgba(233,199,123,.35);--papel:#f4ead2;--tinta:#2a2118}
+body{background:var(--noite);color:var(--pergaminho);background-image:none}
+.fundo{position:fixed;inset:0;z-index:0;pointer-events:none;background:#0b1030 url(/atlas/fundo-mini.jpg) center/cover}
+.fundo::before{content:"";position:absolute;inset:0;background:url(/atlas/fundo-borrado.jpg) center/cover;filter:brightness(.62) saturate(1.1)}
+.fundo::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 50% 38%,rgba(255,214,130,.14),rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,rgba(7,10,28,.55),rgba(7,10,28,.35) 40%,rgba(7,10,28,.8) 100%)}
+.estrelas{position:fixed;inset:0;z-index:1;pointer-events:none}
+.estrelas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff8e2;box-shadow:0 0 6px 1px rgba(255,240,200,.8);opacity:0;animation:pisca var(--d,5s) ease-in-out var(--t,0s) infinite}
+@keyframes pisca{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.95;transform:scale(1.4)}}
+.topo,#mesa,#aberto,footer{position:relative;z-index:2}
+.topo a.atlas{font:15px/1 "EB Garamond",serif;letter-spacing:.5px;color:var(--pergaminho);text-shadow:0 1px 6px #000}
+.nuvem{background:var(--vidro);border-color:var(--linha);color:var(--pergaminho);font-size:14.5px}
+#mesa{justify-content:flex-start;padding-top:8px}
+.cab-mundo{text-align:center;margin:4px 0 26px}
+.cab-mundo .eyebrow{font:11px Cinzel,serif;letter-spacing:6px;text-transform:uppercase;color:var(--ouro);text-shadow:0 1px 6px #000}
+.cab-mundo h1{margin:8px 0 0;font:700 clamp(34px,10vw,52px)/1.02 'Cinzel Decorative',Cinzel,serif;letter-spacing:1px;
+ background:linear-gradient(180deg,#fff5d6 0%,#f3d27f 45%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 0 rgba(60,30,0,.65)) drop-shadow(0 0 22px rgba(255,214,130,.4))}
+.cab-mundo .lema{margin-top:8px;font-style:italic;font-size:17px;color:var(--pergaminho);text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.9)}
+.dica{color:var(--pergaminho);text-shadow:0 1px 6px #000}
+.conta-notas{color:var(--ouro);text-shadow:0 1px 6px #000}
+.livro{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(233,199,123,.12))}
+/* capa de couro azul-noite com ouro batido */
+.capa{background:
+  radial-gradient(ellipse 60% 40% at 30% 18%,rgba(255,255,255,.08),transparent 70%),
+  repeating-radial-gradient(circle at 37% 63%,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),
+  linear-gradient(140deg,#1b2350 0%,#0c1030 48%,#141a40 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 0 9px rgba(0,0,0,.22),inset 0 0 0 10px rgba(233,199,123,.55),inset 0 0 0 13px rgba(0,0,0,0),inset 0 0 0 14px rgba(233,199,123,.28),inset 10px 0 14px -6px rgba(0,0,0,.7)}
+.capa::before{background:linear-gradient(90deg,#060818,#1a2048 60%,#0a0d24)}
+.capa .frente{justify-content:center;padding-bottom:0}
+.emblema{position:relative;width:46%;aspect-ratio:1;margin-bottom:12%}
+.emblema svg{width:100%;height:100%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,214,130,.35))}
+.selo-capa{background:linear-gradient(180deg,#fff1c4,#e9c77b 45%,#a8792c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:6px}
+.sub-capa{color:rgba(233,199,123,.7)}
+.canto{position:absolute;width:12%;aspect-ratio:1;color:rgba(233,199,123,.75)}
+.canto svg{width:100%;height:100%}
+.canto.c1{left:9%;top:3.5%}.canto.c2{right:3.5%;top:3.5%;transform:scaleX(-1)}.canto.c3{left:9%;bottom:3.5%;transform:scaleY(-1)}.canto.c4{right:3.5%;bottom:3.5%;transform:scale(-1)}
+/* borda das folhas dourada */
+.miolo{box-shadow:inset -2px 0 0 #d9b45a,inset -3px 0 0 #f3dc95,inset -5px 0 0 #c99c45,inset 0 -2px 0 #d9b45a,inset 0 -3px 0 #f0d58a;background-color:var(--pergaminho)}
+.miolo::after{background:rgba(185,140,60,.45)}
+.elastico{background:repeating-linear-gradient(0deg,#0d1028 0 2px,#1c2148 2px 4px)}
+/* a passagem dourada ao abrir, como nos mundos do Atlas */
+#portal{position:fixed;z-index:50;left:50%;top:45%;width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,#fffbe9 0%,#ffe3a3 35%,rgba(233,199,123,.55) 60%,rgba(233,199,123,0) 75%);transform:translate(-50%,-50%) scale(0)}
+#portal.abre{opacity:.9;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .9s;transform:translate(-50%,-50%) scale(90)}
+#portal.some{opacity:0;transition:opacity .6s}
+/* páginas de pergaminho com pauta sépia e margem dourada */
+.folha{background-color:var(--pergaminho);color:var(--tinta);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 30px rgba(233,199,123,.08),0 2px 0 #e3cf9a,0 4px 0 #c99c45}
+.folha::after{content:"";position:absolute;inset:calc(var(--u)*10);border:1px solid rgba(185,140,60,.28);border-radius:4px;pointer-events:none;z-index:1}
+.folha.pautada{background-image:
+  linear-gradient(90deg,transparent calc(var(--u)*66),rgba(185,140,60,.55) calc(var(--u)*66),rgba(185,140,60,.55) calc(var(--u)*67.5),transparent calc(var(--u)*67.5)),
+  repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--L)*.79),rgba(120,90,50,.2) calc(var(--L)*.79),rgba(120,90,50,.2) calc(var(--L)*.81),transparent calc(var(--L)*.81),transparent var(--L)),
+  radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 65%)}
+.folha.branca{background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.4),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(185,140,60,.12),transparent 60%)}
+.sum h2{font:600 calc(var(--u)*34)/var(--L) Cinzel,serif;letter-spacing:2px;color:#6b4d1d}
+.sum h2::after{content:" ✦";font-size:.6em;color:#b8862f}
+.filtros button{border-color:rgba(185,140,60,.5);color:#5a4423}
+.filtros button[aria-pressed=true]{background:#1b2350;color:var(--ouro-vivo);border-color:#1b2350}
+.novas button{color:#8a5a14}
+.lista .ic{color:#b8862f}
+.lista button:hover .tx,.lista button.atual .tx{text-decoration-color:rgba(184,134,47,.7)}
+.aviso-nuvem{background:rgba(27,35,80,.07);border-color:rgba(185,140,60,.45)}
+.aviso-nuvem button{background:#1b2350;color:var(--ouro-vivo);border-color:#b8862f}
+.pg-cab span:first-child{font-family:Cinzel,serif;font-size:calc(var(--u)*19);letter-spacing:1.5px;color:#7a5a24}
+.trecho{border-left-color:#b8862f}
+.trecho .de a{color:#8a5a14}
+.texto{color:#1b2350}
+/* barra de ferramentas como os cartões do Atlas */
+.ferr{background:var(--vidro);border-color:rgba(255,220,150,.45);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(233,199,123,.12)}
+.ferr button{color:var(--pergaminho)}
+.ferr button[aria-pressed=true]{background:rgba(233,199,123,.16);border-color:rgba(255,220,150,.75);color:var(--ouro-vivo);box-shadow:0 0 14px rgba(233,199,123,.25)}
+.ferr .esp{background:var(--pergaminho)}
+.menu{background:#0d1230;border-color:var(--linha)}
+.toast{background:var(--vidro);border-color:rgba(255,220,150,.5)}
+footer{color:var(--pergaminho-fosco);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+footer a{color:var(--ouro);text-decoration:none}
 </style>
 </head>
 <body>
+<div class="fundo" aria-hidden="true"></div>
+<div class="estrelas" aria-hidden="true"></div>
+<div id="portal" aria-hidden="true"></div>
 <div class="topo">
  <a class="atlas" href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a>
  <button type="button" class="nuvem" id="nuvem" data-conta="1">☁ <span>Guardar na conta</span></button>
 </div>
 
 <section id="mesa" aria-label="O caderno sobre a mesa">
+ <header class="cab-mundo"><div class="eyebrow">Atlas dos Mundos · Mundo XII</div><h1>Caderno</h1><p class="lema">Os trechos que ficam, e o que eles despertam.</p></header>
  <div class="livro" id="livro" role="button" tabindex="0" aria-label="Abrir o caderno">
   <div class="miolo"></div>
   <div class="fita"></div>
-  <div class="capa"><div class="verso"></div><div class="frente"><div class="selo-capa">CADERNO</div><div class="sub-capa">ATLAS DOS MUNDOS</div></div></div>
+  <div class="capa"><div class="verso"></div><div class="frente"><span class="canto c1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V8a6 6 0 0 1 6-6h30" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 33V12a5 5 0 0 1 5-5h21" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg></span><span class="canto c2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V8a6 6 0 0 1 6-6h30" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 33V12a5 5 0 0 1 5-5h21" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg></span><span class="canto c3"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V8a6 6 0 0 1 6-6h30" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 33V12a5 5 0 0 1 5-5h21" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg></span><span class="canto c4"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V8a6 6 0 0 1 6-6h30" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 33V12a5 5 0 0 1 5-5h21" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg></span><div class="emblema"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".5" stop-color="#e9c77b"/><stop offset="1" stop-color="#a8792c"/></linearGradient></defs>
+<circle cx="50" cy="50" r="46" fill="none" stroke="url(#og)" stroke-width="1.6"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#og)" stroke-width=".7" stroke-dasharray="1.5 3"/>
+<path d="M32 30l-6 12 10 8 14-10 16 6 8-14" fill="none" stroke="url(#og)" stroke-width=".8" opacity=".75"/><g fill="url(#og)"><circle cx="32" cy="30" r="1.8"/><circle cx="26" cy="42" r="1.4"/><circle cx="36" cy="50" r="1.4"/><circle cx="50" cy="40" r="2.4"/><circle cx="66" cy="46" r="1.6"/><circle cx="74" cy="32" r="1.4"/></g>
+<path d="M50 54c6 6 8 14 6 24l-6 8-6-8c-2-10 0-18 6-24z" fill="url(#og)"/><path d="M50 60v20" stroke="#141a40" stroke-width="1.2"/><circle cx="50" cy="64" r="1.6" fill="#141a40"/></svg></div><div class="selo-capa">CADERNO</div><div class="sub-capa">ATLAS DOS MUNDOS</div></div></div>
   <div class="elastico"></div>
  </div>
  <p class="dica">toque para abrir</p>
@@ -208,7 +294,7 @@ footer a{color:#cdb98a}
  <a href="#" data-conta="1">minha conta</a> &middot; <a href="https://oraculo-arvore-vida.vercel.app/privacidade.html">privacidade</a>
 </footer>
 
-<script src="/caderno/caderno.js?v=3"></script>
+<script src="/caderno/caderno.js?v=4"></script>
 <script src="/atlas/rastro.js?v=2" async></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>

@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="ff6c909023";
+const VERSAO="ff6c9090c8";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -21,6 +21,9 @@ const LISTA=[
 "/hub-art/fundo-pintura.jpg",
 "/perfil.html",
 "/conta/conta.js?v=1",
+"/caderno.html",
+"/caderno/caderno.js?v=4",
+"/arvore/notas.js?v=4",
 "/privacidade.html",
 "/hub.html?apresentacao=1",
 "/index.html",

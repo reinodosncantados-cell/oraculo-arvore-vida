@@ -77,7 +77,9 @@ window.addEventListener("popstate",function(e){
 function abreCaderno(){
  if(S.tela!=="capa")return;
  var lv=$("#livro");lv.classList.add("abre");vibra(15);
- setTimeout(function(){S.tela="sumario";S.id=null;profundidade++;vai(S,"push");render("entra");},calmo?0:950);
+ var po=$("#portal");if(po&&!calmo){po.classList.remove("some");setTimeout(function(){po.classList.add("abre");},450);}
+ setTimeout(function(){S.tela="sumario";S.id=null;profundidade++;vai(S,"push");render("entra");
+  if(po){po.classList.add("some");setTimeout(function(){po.classList.remove("abre","some");},650);}},calmo?0:1150);
 }
 function fecha(){
  S.tela="capa";S.id=null;
@@ -505,7 +507,13 @@ window.addEventListener("pagehide",function(){var n=nota();if(n&&n.__mudou){salv
 document.addEventListener("visibilitychange",function(){if(document.hidden){var n=nota();if(n&&n.__mudou)salva(n,true);}});
 
 /* ---------- início ---------- */
+function estrelas(){
+ if(calmo)return;var box=$(".estrelas");if(!box)return;var n=innerWidth>900?26:14;
+ for(var i=0;i<n;i++){var e=document.createElement("i");e.style.left=(3+Math.random()*94)+"%";e.style.top=(2+Math.random()*92)+"%";
+  e.style.setProperty("--d",(3.5+Math.random()*5).toFixed(1)+"s");e.style.setProperty("--t",(Math.random()*6).toFixed(1)+"s");if(Math.random()<.3)e.style.width=e.style.height="3px";box.appendChild(e);}
+}
 function inicio(){
+ estrelas();
  if(!LS){$("#conta-notas").textContent="Este navegador não deixa guardar notas.";return;}
  contaNotas();
  var lv=$("#livro");
