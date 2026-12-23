@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caderno · Atlas dos Mundos</title>
+<meta name="description" content="Um caderno de bolso para guardar trechos dos apps do Atlas dos Mundos, escrever pelo teclado ou à mão e desenhar numa folha em branco.">
+<meta name="theme-color" content="#120d09">
+<link rel="icon" href="/atlas/icone-192.png">
+<link rel="apple-touch-icon" href="/atlas/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root{--ouro:#d6b25e;--ouro-vivo:#efcf86;--papel:#f6efdf;--papel2:#efe6d0;--tinta:#231d16;--fita:#9c1a2a;--u:.6px;--L:calc(var(--u)*48)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{color:#efe4c8;font:17px/1.5 "EB Garamond",Georgia,serif;overflow-x:hidden;
+ background:#140e0a;
+ background-image:
+  radial-gradient(ellipse 70% 55% at 50% 32%,rgba(255,196,120,.16),transparent 70%),
+  repeating-linear-gradient(97deg,rgba(255,220,170,.025) 0 2px,transparent 2px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 29px),
+  linear-gradient(180deg,#2a1d14 0%,#1b130d 55%,#100b08 100%);
+ background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ouro-vivo)}
+:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:2px}
+
+/* barra do topo */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1120px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 4px}
+.topo a.atlas{font:600 13px/1 Cinzel,serif;letter-spacing:.4px;color:#cdb98a;text-decoration:none}
+.topo a.atlas:hover{color:var(--ouro-vivo)}
+.nuvem{border:1px solid rgba(214,178,94,.45);background:rgba(20,14,10,.6);color:#e9d9ae;border-radius:999px;padding:6px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
+.nuvem.ok{border-color:rgba(150,200,140,.5);color:#cfe6c4}
+
+/* ---------- o caderno fechado sobre a mesa ---------- */
+#mesa{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px 30px;perspective:1600px}
+.dica{margin-top:22px;color:#cdb98a;font-style:italic;font-size:16px;text-align:center;transition:opacity .4s}
+.conta-notas{font:600 12px Cinzel,serif;letter-spacing:1px;color:#a8946a;margin-top:4px}
+.livro{position:relative;width:min(72vw,330px);aspect-ratio:.69;transform-style:preserve-3d;cursor:pointer;
+ transform:rotateX(14deg) rotateZ(-4deg);transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 26px 22px rgba(0,0,0,.55)) drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.livro:hover{transform:rotateX(10deg) rotateZ(-3deg) translateY(-4px)}
+/* o miolo: folhas que aparecem por baixo da capa */
+.miolo{position:absolute;inset:3% 2% 2.5% 3%;border-radius:4px 9px 9px 4px;background:var(--papel);
+ box-shadow:inset -2px 0 0 #e3d8bf,inset -4px 0 0 #efe5cd,inset -6px 0 0 #e1d5ba,inset 0 -2px 0 #e3d8bf,inset 0 -4px 0 #ece2c9;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(70,100,150,.22) 23px 24px)}
+.miolo::after{content:"";position:absolute;left:12%;top:0;bottom:0;width:1px;background:rgba(170,50,50,.3)}
+.capa{position:absolute;inset:0;border-radius:6px 14px 14px 6px;transform-origin:left center;transform-style:preserve-3d;
+ transition:transform 1s cubic-bezier(.55,.05,.3,1);
+ background:
+  radial-gradient(ellipse 60% 40% at 30% 20%,rgba(255,255,255,.07),transparent 70%),
+  repeating-radial-gradient(circle at 37% 63%,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+  linear-gradient(140deg,#2b2a2c 0%,#121113 45%,#1d1b1e 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 0 7px rgba(0,0,0,.25),inset 0 0 0 8px rgba(255,255,255,.035),inset 10px 0 14px -6px rgba(0,0,0,.7)}
+.capa::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;border-radius:6px 0 0 6px;
+ background:linear-gradient(90deg,#0a090b,#232124 60%,#0f0e10)}
+.capa .verso{position:absolute;inset:0;border-radius:6px 14px 14px 6px;transform:rotateY(180deg);backface-visibility:hidden;
+ background:linear-gradient(90deg,#d9ccb0,#efe5cd 30%,#e8dcc1)}
+.capa .frente{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16%}
+.selo-capa{font:600 clamp(15px,4.6vw,20px)/1 Cinzel,serif;letter-spacing:5px;color:#b8975a;
+ text-shadow:0 -1px 0 rgba(0,0,0,.8),0 1px 0 rgba(255,230,170,.15);
+ background:linear-gradient(180deg,#e7cd8c,#a37c37 60%,#d8b56c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub-capa{margin-top:8px;font:500 9.5px/1 Cinzel,serif;letter-spacing:3px;color:rgba(200,170,110,.55)}
+/* elástico */
+.elastico{position:absolute;top:-2.5%;bottom:-2.5%;right:13%;width:5.2%;min-width:10px;border-radius:3px;transform:translateZ(2px);
+ background:repeating-linear-gradient(0deg,#1c1c1e 0 2px,#2a2a2d 2px 4px);box-shadow:-2px 0 4px rgba(0,0,0,.6),inset 1px 0 0 rgba(255,255,255,.08);
+ transition:transform .45s ease,opacity .45s ease}
+/* fita marcadora */
+.fita{position:absolute;bottom:-11%;left:31%;width:5.5%;min-width:11px;height:15%;background:linear-gradient(90deg,#7c1220,var(--fita) 45%,#c2384a 60%,#7f1424);
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:rotate(7deg);transform-origin:top center;box-shadow:0 2px 3px rgba(0,0,0,.4);transition:transform .6s}
+.livro.abre .elastico{transform:translateX(160%) translateZ(2px);opacity:0}
+.livro.abre .capa{transform:rotateY(-168deg)}
+.livro.abre .fita{transform:rotate(0deg)}
+.livro.abre{transform:rotateX(0) rotateZ(0) scale(1.04)}
+.livro.abre+.dica{opacity:0}
+@media (prefers-reduced-motion:reduce){.livro,.capa,.elastico,.fita{transition:none!important}}
+
+/* ---------- o caderno aberto ---------- */
+#aberto{max-width:1160px;margin:auto;padding:4px 10px 24px}
+.spread{display:flex;justify-content:center;gap:0;position:relative;perspective:1800px}
+.folha{position:relative;width:min(100%,calc(var(--u)*600));background:var(--papel);color:var(--tinta);
+ border-radius:3px 10px 10px 3px;box-shadow:0 18px 40px rgba(0,0,0,.5),0 2px 0 #e5d9bd,0 4px 0 #ddd0b2;overflow:hidden;
+ transform-origin:left center;font-size:calc(var(--u)*30)}
+.folha::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*26);background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);pointer-events:none;z-index:3}
+.folha.pautada{background-image:
+  linear-gradient(90deg,transparent calc(var(--u)*66),rgba(180,50,50,.32) calc(var(--u)*66),rgba(180,50,50,.32) calc(var(--u)*67.5),transparent calc(var(--u)*67.5)),
+  repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--L)*.79),rgba(70,100,160,.26) calc(var(--L)*.79),rgba(70,100,160,.26) calc(var(--L)*.81),transparent calc(var(--L)*.81),transparent var(--L))}
+.folha.branca{background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.4),transparent 60%)}
+.spread.dupla .folha.esq{border-radius:10px 3px 3px 10px;transform-origin:right center}
+.spread.dupla .folha.esq::before{left:auto;right:0;background:linear-gradient(270deg,rgba(0,0,0,.2),transparent)}
+.marcador{position:absolute;top:-4px;right:calc(var(--u)*70);width:calc(var(--u)*22);height:calc(var(--u)*120);z-index:4;
+ background:linear-gradient(90deg,#7c1220,var(--fita) 45%,#c2384a 60%,#7f1424);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);opacity:.92}
+
+/* sumário */
+.sum{padding:calc(var(--L)*1) calc(var(--u)*40) var(--L) calc(var(--u)*86);min-height:calc(var(--u)*900)}
+.sum h2{font:600 calc(var(--u)*46)/var(--L) Caveat,cursive;margin:0;color:#3a2c1c}
+.sum .busca{display:flex;gap:6px;align-items:center;height:var(--L)}
+.sum .busca input{flex:1;border:0;border-bottom:1px dashed rgba(60,45,25,.4);background:transparent;font:calc(var(--u)*30) Caveat,cursive;color:var(--tinta);padding:0 2px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;min-height:var(--L);align-items:center}
+.filtros button{border:1px solid rgba(80,60,30,.35);background:transparent;border-radius:999px;padding:1px 10px;font:calc(var(--u)*25) Caveat,cursive;color:#4a3a24}
+.filtros button[aria-pressed=true]{background:#2b2219;color:#f4e9cd;border-color:#2b2219}
+.novas{display:flex;gap:8px;flex-wrap:wrap;min-height:var(--L);align-items:center}
+.novas button{border:0;background:none;padding:0;font:600 calc(var(--u)*28) Caveat,cursive;color:var(--fita);text-decoration:underline;text-underline-offset:3px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{min-height:calc(var(--L)*2)}
+.lista button{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:var(--tinta);font:calc(var(--u)*28)/var(--L) Caveat,cursive}
+.lista .l1{display:flex;gap:8px;align-items:baseline;overflow:hidden}
+.lista .ic{color:var(--fita);flex:none}
+.lista .tx{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista .dt{flex:none;color:#7a6647;font-size:calc(var(--u)*23)}
+.lista .l2{color:#7a6647;font-size:calc(var(--u)*23);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista button:hover .tx,.lista button.atual .tx{color:#000;text-decoration:underline;text-decoration-color:rgba(156,26,42,.5)}
+.vazio{font:calc(var(--u)*27)/var(--L) Caveat,cursive;color:#6c5a3e}
+.aviso-nuvem{font:calc(var(--u)*24)/calc(var(--L)*.5) "EB Garamond",serif;color:#5c4b31;background:rgba(214,178,94,.16);border:1px solid rgba(160,120,50,.3);border-radius:8px;padding:calc(var(--u)*10) calc(var(--u)*14);margin:calc(var(--L)*.25) 0 calc(var(--L)*.25)}
+.aviso-nuvem button{margin-top:6px;border:1px solid #8a6a2c;background:#2b2219;color:#f4e9cd;border-radius:7px;padding:3px 10px;font:inherit}
+
+/* uma página */
+.pagina{position:relative}
+.pg-cab{height:calc(var(--L)*2);padding:0 calc(var(--u)*30) 0 calc(var(--u)*86);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+ font:calc(var(--u)*26)/var(--L) Caveat,cursive;color:#6d5a3d;position:relative;z-index:2}
+.pg-cab .acoes{display:flex;gap:4px}
+.pg-cab .acoes button{border:0;background:none;color:#6d5a3d;font:calc(var(--u)*34)/1 Caveat,cursive;padding:4px 6px}
+.trecho{margin:0 calc(var(--u)*30) 0 calc(var(--u)*86);padding:calc(var(--u)*4) 0 0 calc(var(--u)*16);border-left:3px solid rgba(156,26,42,.65);
+ font:italic calc(var(--u)*25)/calc(var(--L)*.5) "EB Garamond",serif;color:#3c2f1f;position:relative;z-index:2}
+.trecho .q{white-space:pre-wrap;max-height:calc(var(--L)*6);overflow:auto}
+.trecho .de{font:normal calc(var(--u)*25)/var(--L) Caveat,cursive;color:#7a6647}
+.trecho .de a{color:var(--fita);font-weight:600}
+.texto{display:block;width:calc(100% - var(--u)*116);margin-left:calc(var(--u)*86);border:0;outline:0;resize:none;overflow:hidden;background:transparent;
+ font:calc(var(--u)*31)/var(--L) Caveat,cursive;color:#1f2550;padding:0;min-height:calc(var(--L)*6);position:relative;z-index:2;caret-color:var(--fita)}
+.texto::placeholder{color:rgba(60,50,35,.38)}
+.camada{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:auto}
+.desenho .camada{pointer-events:auto;touch-action:none;cursor:crosshair}
+.desenho .texto{pointer-events:none}
+.pg-pe{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--L)*.5) calc(var(--u)*30) calc(var(--L)*.5) calc(var(--u)*86);font:calc(var(--u)*26) Caveat,cursive;color:#7a6647;position:relative;z-index:6}
+.pg-pe button{border:0;background:none;color:#5c4a2f;font:inherit;font-size:calc(var(--u)*30);padding:4px 8px}
+.pg-pe button:disabled{opacity:.25}
+.mais{display:block;margin:0 auto;border:1px dashed rgba(80,60,30,.35);background:transparent;border-radius:8px;font:calc(var(--u)*24) Caveat,cursive;color:#6d5a3d;padding:2px 12px}
+.cheia{font:calc(var(--u)*22) "EB Garamond",serif;color:#8a2a20;text-align:center}
+.realce{animation:realce 1.6s ease}
+@keyframes realce{0%{box-shadow:0 0 0 0 rgba(214,178,94,.0)}30%{box-shadow:0 0 0 6px rgba(214,178,94,.5)}100%{box-shadow:0 0 0 0 rgba(214,178,94,0)}}
+
+/* virar a página */
+.vira-entra{animation:viraEntra .55s cubic-bezier(.3,.6,.3,1) both}
+.vira-sai{animation:viraSai .45s ease-in both}
+.vira-volta{animation:viraVolta .55s cubic-bezier(.3,.6,.3,1) both}
+@keyframes viraEntra{0%{transform:rotateY(-88deg);filter:brightness(.7)}100%{transform:none;filter:none}}
+@keyframes viraVolta{0%{transform:rotateY(70deg);transform-origin:right center;filter:brightness(.75)}100%{transform:none;filter:none}}
+@keyframes viraSai{100%{transform:rotateY(-95deg);filter:brightness(.6);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.vira-entra,.vira-sai,.vira-volta{animation:none!important}}
+
+/* ferramentas */
+.ferr{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20;margin:12px auto 0;width:max-content;max-width:100%;
+ display:flex;gap:2px;flex-wrap:wrap;justify-content:center;align-items:center;padding:6px 8px;border-radius:14px;
+ background:rgba(22,16,11,.92);border:1px solid rgba(214,178,94,.35);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ferr button{min-width:40px;height:40px;border:1px solid transparent;border-radius:10px;background:transparent;color:#e9d9ae;font-size:17px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 7px}
+.ferr button[aria-pressed=true]{background:rgba(214,178,94,.18);border-color:rgba(214,178,94,.6);color:#fff3cf}
+.ferr button:disabled{opacity:.3}
+.ferr .sep{width:1px;height:26px;background:rgba(214,178,94,.25);margin:0 4px}
+.ferr .cor{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+.ferr button.cor-b{min-width:32px;padding:0}
+.ferr button.cor-b[aria-pressed=true] .cor{border-color:#fff3cf;box-shadow:0 0 0 2px rgba(214,178,94,.7)}
+.ferr .esp{display:block;border-radius:9px;background:#e9d9ae}
+.ferr small{font-size:11px;letter-spacing:.3px}
+.sub{display:none}
+.sub.ver{display:flex}
+
+.menu{position:fixed;z-index:60;background:#1a130d;border:1px solid rgba(214,178,94,.45);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.5);min-width:220px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:#efe4c8;padding:9px 12px;border-radius:8px;font-size:16px}
+.menu button:hover{background:rgba(214,178,94,.14)}
+.menu button.perigo{color:#f0b0a8}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:#1a130d;color:#efe4c8;border:1px solid rgba(214,178,94,.5);border-radius:10px;padding:9px 14px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:92vw}
+
+footer{text-align:center;color:#a8946a;font-size:14px;padding:26px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+footer a{color:#cdb98a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="topo">
+ <a class="atlas" href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a>
+ <button type="button" class="nuvem" id="nuvem" data-conta="1">☁ <span>Guardar na conta</span></button>
+</div>
+
+<section id="mesa" aria-label="O caderno sobre a mesa">
+ <div class="livro" id="livro" role="button" tabindex="0" aria-label="Abrir o caderno">
+  <div class="miolo"></div>
+  <div class="fita"></div>
+  <div class="capa"><div class="verso"></div><div class="frente"><div class="selo-capa">CADERNO</div><div class="sub-capa">ATLAS DOS MUNDOS</div></div></div>
+  <div class="elastico"></div>
+ </div>
+ <p class="dica">toque para abrir</p>
+ <p class="conta-notas" id="conta-notas"></p>
+</section>
+
+<section id="aberto" hidden aria-label="O caderno aberto">
+ <div class="spread" id="spread"></div>
+ <div class="ferr" id="ferr" hidden role="toolbar" aria-label="Ferramentas da página"></div>
+</section>
+
+<footer>
+ Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br>
+ <a href="#" data-conta="1">minha conta</a> &middot; <a href="https://oraculo-arvore-vida.vercel.app/privacidade.html">privacidade</a>
+</footer>
+
+<script src="/caderno/caderno.js?v=1"></script>
+<script src="/atlas/rastro.js?v=2" async></script>
+<script src="/arvore/areia.js" defer></script>
+<script src="/conta/conta.js?v=1"></script>
+</body>
+</html>

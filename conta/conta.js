@@ -182,6 +182,7 @@ window.addEventListener("pagehide",despeja);
 /* ---------- aviso de novidade vinda da nuvem ---------- */
 var aberta=Date.now();
 function novidade(){
+ try{if(typeof window.__contaNovidade==="function"&&window.__contaNovidade())return;}catch(e){}
  var foco=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
  var ja=false;try{ja=sessionStorage.getItem("nuvem_recarregou")===location.pathname;}catch(e){}
  if(!foco&&!ja&&Date.now()-aberta<8000){try{sessionStorage.setItem("nuvem_recarregou",location.pathname);}catch(e){}location.reload();return;}

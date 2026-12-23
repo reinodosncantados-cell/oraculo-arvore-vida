@@ -265,6 +265,10 @@
       "destination": "/historia.html"
     },
     {
+      "source": "/caderno",
+      "destination": "/caderno.html"
+    },
+    {
       "source": "/atlas-dos-mundos",
       "destination": "/atlas.html"
     },

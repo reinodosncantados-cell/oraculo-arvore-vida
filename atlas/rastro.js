@@ -16,7 +16,7 @@ var BASE="https://oraculo-arvore-vida.vercel.app";
 
 /* página -> id do rastro (o Atlas sabe a que mundo cada id pertence) */
 var PAG={"historia-em-cenas":"historia","filosofia-em-cenas":"historia","persuasao":"persuasao","diario-do-casal":"diario","casal":"diario",
- "mitologia":"mitos","constelacao":"constelacao","mesa":"mesa","ayahuasca":"circulo","instrumentos":"instrumentos","licao":"licao",
+ "mitologia":"mitos","constelacao":"constelacao","mesa":"mesa","ayahuasca":"circulo","instrumentos":"instrumentos","licao":"licao","caderno":"caderno",
  "hub":"arvore","hub2d":"arvore","jardim":"jardim","sonhos":"sonhos","mensagem":"mensagem","ervas":"ervas","caminho":"caminho",
  "animais":"animais","tapecaria":"tapecaria","cartas":"cartas",
  "umbanda":"umbanda","espiritismo":"espiritismo","xamanismo":"xamanismo","contato":"contato","geometria":"geometria",

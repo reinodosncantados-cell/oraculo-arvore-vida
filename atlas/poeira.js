@@ -16,10 +16,11 @@ var FORMAS={
  persuasao:[["🗣️","a palavra"],["🧠","a mente"],["🗝️","a chave"]],
  circulo:[["🌿","a folha"],["🔥","a fogueira"],["🌙","a lua"]],
  animais:[["🐺","o lobo"],["🦅","a águia"],["🐆","a onça"]],
- licao:[["📚","os livros"],["✏️","o lápis"],["🎈","o balão"]]
+ licao:[["📚","os livros"],["✏️","o lápis"],["🎈","o balão"]],
+ caderno:[["📓","o caderno"],["✒️","a pena"],["🔖","a fita marcadora"]]
 };
 var COR={historia:[255,226,170],mitos:[255,206,150],constelacao:[236,214,255],arvore:[214,232,255],tradicoes:[255,232,186],
- diario:[255,196,208],instrumentos:[255,214,160],persuasao:[224,220,255],circulo:[200,240,200],animais:[255,220,180],licao:[255,236,170]};
+ diario:[255,196,208],instrumentos:[255,214,160],persuasao:[224,220,255],circulo:[200,240,200],animais:[255,220,180],licao:[255,236,170],caderno:[244,228,200]};
 var celular=Math.min(innerWidth,innerHeight)<700;
 var N=celular?760:1300;
 var cache={};

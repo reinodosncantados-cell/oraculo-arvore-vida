@@ -6,7 +6,7 @@ var BASE="https://oraculo-arvore-vida.vercel.app";
 var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
 var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.getItem("atlas_rastro_v1")||"{}")||{};}catch(e){return {};}},grava:function(o){try{localStorage.setItem("atlas_rastro_v1",JSON.stringify(o));}catch(e){}}};
 
-/* os onze mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
+/* os doze mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
 /* o céu desenha o Cão Maior: a Árvore da Vida é Sírius (A), com Sírius B ao lado.
    posição em % do quadro, a partir das estrelas reais; lado do nome: b abaixo, a acima, e à esquerda, d à direita */
 var MUNDOS=[
@@ -20,13 +20,14 @@ var MUNDOS=[
  {id:"instrumentos",x:30,y:71,lado:"e",estrela:"Wezen",curto:"Instrumentos",ids:["instrumentos"]},
  {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
  {id:"circulo",x:12,y:86,lado:"b",estrela:"Aludra",curto:"Círculo",ids:["circulo"]},
- {id:"licao",x:88,y:88,lado:"e",estrela:"Furud",curto:"Lição do dia",ids:["licao"]}
+ {id:"licao",x:88,y:88,lado:"e",estrela:"Furud",curto:"Lição do dia",ids:["licao"]},
+ {id:"caderno",x:63,y:46,lado:"d",estrela:"ν²",curto:"Caderno",ids:["caderno"]}
 ];
 /* Sírius B, a anã branca que acompanha Sírius */
 var SIRIUS_B={x:64.5,y:27};
 /* os traços do Cão Maior; acendem em ouro quando os dois mundos já foram visitados */
 var LACOS=[["tradicoes","arvore"],["arvore","constelacao"],["constelacao","mitos"],["mitos","historia"],["historia","constelacao"],
- ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","persuasao"],["tradicoes","licao"],["diario","animais"]];
+ ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","persuasao"],["tradicoes","licao"],["diario","animais"],["arvore","caderno"]];
 var NOMES={arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sinais",mensagem:"Mensagem do Dia",ervas:"Ervas e Cristais",
  caminho:"Caminho Espiritual",animais:"Animais do Poder",tapecaria:"Tapeçaria Divina",cartas:"Baralho Vivo",oraculo:"Oráculo da Árvore",
  umbanda:"Gira de Luz",espiritismo:"Luz da Razão",xamanismo:"Caminho do Xamã",contato:"Contato Estelar",geometria:"Geometria Sagrada",
@@ -188,6 +189,7 @@ var GUIA=[
  {kw:["tambor","musica","ritmo","djembe","atabaque","maraca","tigela","instrumento","tocar","metronomo"],mundo:"instrumentos",ponto:"Instrumentos do Poder",por:"Instrumentos, lições de ritmo e metrônomo.",href:"/instrumentos.html"},
  {kw:["ayahuasca","cerimonia","daime","medicina","floresta","trabalho espiritual","agenda"],mundo:"circulo",ponto:"Círculo da Floresta",por:"Agenda de trabalhos, relatos e rede de apoio.",href:"/ayahuasca.html"},
  {kw:["crianca","filha","filho","escola","licao","alfabetizacao","primeiro ano","luiza","brincadeira"],mundo:"licao",ponto:"Lição do dia",por:"Uma lição por dia, com um amigo que acompanha.",href:"/licao.html"},
+ {kw:["nota","notas","anotar","anotacao","anotacoes","caderno","trecho","trechos","escrever","desenhar","desenho","rabisco","sublinhar"],mundo:"caderno",ponto:"Caderno",por:"Trechos guardados dos apps, que levam de volta ao texto, e páginas para escrever à mão ou desenhar.",href:"/caderno.html"},
  {kw:["estudar","curso","tradicao","tradicoes","religiao","doutrina","linha espiritual"],mundo:"tradicoes",ponto:"Os onze cursos",por:"Cada linha com o seu curso, as suas fontes e o seu tutor.",href:"/tradicoes.html"},
  {kw:["umbanda","orixa","orixas","guia","caboclo","preto velho","exu","terreiro","gira"],mundo:"tradicoes",ponto:"Gira de Luz",por:"Linhas, orixás e fundamentos de Umbanda.",href:B+"/umbanda.html"},
  {kw:["pemba","ponto riscado","riscar"],mundo:"tradicoes",ponto:"Gira de Luz › Curso de pemba",por:"Como se risca um ponto e o que os sinais querem dizer.",href:B+"/umbanda.html?ir="+encodeURIComponent("Curso de pemba")},
