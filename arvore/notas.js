@@ -21,7 +21,7 @@ try{if(!window.Conta&&!document.querySelector('script[src*="conta/conta.js"]')){
 var css=
 "#notas-btn{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9000;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;"+
 "background:rgba(10,8,26,.78);border:1px solid rgba(217,180,90,.55);box-shadow:0 0 14px rgba(217,180,90,.25);text-decoration:none;transition:opacity .3s,transform .3s,bottom .2s;opacity:.85}"+
-"#notas-btn:hover{opacity:1}#notas-btn.some{opacity:0;transform:translateY(130px);pointer-events:none}#notas-btn.alto{bottom:calc(64px + env(safe-area-inset-bottom,0px))}"+
+"#notas-btn:hover{opacity:1}#notas-btn.some{opacity:0;transform:translateY(130px);pointer-events:none}#notas-btn.alto{bottom:calc(74px + env(safe-area-inset-bottom,0px))}"+
 "#notas-pilula{position:fixed;z-index:2147482000;display:flex;gap:2px;align-items:center;background:#1a130d;border:1px solid rgba(214,178,94,.6);border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.45);padding:3px;font:15px/1 Georgia,'Times New Roman',serif;"+
 "opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}"+
 "#notas-pilula.ver{opacity:1;transform:none;pointer-events:auto}"+
@@ -52,7 +52,7 @@ function botao(){
  document.addEventListener("focusin",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"){foco=true;btn.classList.add("some");}});
  document.addEventListener("focusout",function(){foco=false;setTimeout(upd,200);});
  /* fica acima do botão do caminho da Árvore, quando ele existe */
- function lugar(){btn.classList.toggle("alto",!!document.getElementById("fio-btn"));}
+ function lugar(){btn.classList.toggle("alto",!!document.querySelector("#fio-btn,.som-ambiente"));}
  lugar();setTimeout(lugar,800);setTimeout(lugar,2500);
 }
 
