@@ -180,6 +180,28 @@
       ],
       "destination": "/atlas-dos-mundos",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "escritorio-virtual-juridico.vercel.app"
+        }
+      ],
+      "destination": "/escritorio-virtual/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "meu-escritorio-virtual.vercel.app"
+        }
+      ],
+      "destination": "/escritorio-virtual/",
+      "permanent": false
     }
   ],
   "headers": [
