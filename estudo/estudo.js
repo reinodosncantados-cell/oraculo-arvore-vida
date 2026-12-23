@@ -214,6 +214,14 @@ function renderConversa(){
   }
 }
 
+// ---------- aprofundar das telas de tema (window.ESTUDO_TEMA, por tela) ----------
+function temaBloco(){const T=window.ESTUDO_TEMA,a=document.getElementById("app");if(!T||!a||typeof S==="undefined")return;
+  const v=a.querySelector(".es-aprof[data-tema]");if(v){if(v.dataset.tema===S.tela)return;v.remove();}
+  const M=T[S.tela];if(!M)return;
+  const d=document.createElement("div");d.innerHTML=aprofHTML({id:"",mais:M});const el=d.firstElementChild;el.dataset.tema=S.tela;
+  const sig=[...a.children].reverse().find(x=>x.classList.contains("marca-autor"));if(sig)a.insertBefore(el,sig);else a.appendChild(el);}
+(function(){const a=document.getElementById("app");if(a)new MutationObserver(temaBloco).observe(a,{childList:true});})();
+
 window.ESTUDO_TELAS={fontes:renderFontes,curso:renderCurso,tutor:renderConversa};
 window.ESTUDO_MENU=[
  ["curso","❋","Curso em módulos",E.menuCurso||"Oito módulos em ordem, com progresso guardado no aparelho e quiz opcional."],
