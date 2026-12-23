@@ -137,22 +137,26 @@ function aviso(txt,links){
 
 /* ---------- voltar ao texto: ?nota=<id>&tq=<começo do trecho> ---------- */
 var q;try{q=new URLSearchParams(location.search);}catch(e){q=null;}
-var idVolta=q&&q.get("nota"),tq=q&&q.get("tq");
+var idVolta=q&&q.get("nota"),tq=q&&q.get("tq"),irQ=q&&q.get("ir"),ctx=null;
 if(idVolta||tq){
  var alvo=tq||"";
- try{var nv=JSON.parse(LS.getItem(PREF+idVolta)||"null");if(nv&&nv.trecho&&nv.trecho.txt)alvo=nv.trecho.txt;}catch(e){}
+ try{var nv=JSON.parse(LS.getItem(PREF+idVolta)||"null");if(nv&&nv.trecho&&nv.trecho.txt){alvo=nv.trecho.txt;ctx=[nv.trecho.antes||"",nv.trecho.depois||""];}}catch(e){}
+ /* espera o rastro refazer as telas antes de procurar, para não acender o mesmo texto noutra tela */
+ var espera=irQ?irQ.split("|").filter(Boolean).length*750+1400:500;
  var limpa=function(){try{var u2=new URL(location.href);u2.searchParams.delete("nota");u2.searchParams.delete("tq");history.replaceState(history.state,"",u2.pathname+u2.search+u2.hash);}catch(e){}};
  limpa();setTimeout(limpa,3000);
- if(alvo){var tent=0,comeca=function(){(function busca(){if(acende(alvo))return;if(++tent<40)setTimeout(busca,350);})();};
-  if(document.readyState==="complete")setTimeout(comeca,500);else window.addEventListener("load",function(){setTimeout(comeca,500);});}
+ if(alvo){var tent=0,comeca=function(){(function busca(){if(acende(alvo,ctx))return;if(++tent<40)setTimeout(busca,350);})();};
+  if(document.readyState==="complete")setTimeout(comeca,espera);else window.addEventListener("load",function(){setTimeout(comeca,espera);});}
 }
 function visivel(el,cache){
  if(cache.has(el))return cache.get(el);
  var ok=!!(el.getClientRects().length);if(ok){var cs=getComputedStyle(el);ok=cs.visibility!=="hidden"&&cs.display!=="none"&&cs.opacity!=="0";}
  cache.set(el,ok);return ok;
 }
-function acende(txt){
- var alvo=String(txt).replace(/\s+/g," ").trim().toLowerCase();if(!alvo)return true;
+function acende(txt,ctx){
+ function lim(x){return String(x||"").replace(/\s+/g," ").toLowerCase();}
+ var alvo=lim(txt).trim();if(!alvo)return true;
+ var an=ctx?lim(ctx[0]).replace(/^\S*\s/,""):"",de=ctx?lim(ctx[1]).replace(/\s\S*$/,""):"";
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,S="",mapa=[],cache=new Map(),esp=true;
  while((n=w.nextNode())){
   var p=n.parentElement;if(!p||p.closest("script,style,noscript,textarea,#notas-pilula,#notas-toast,#conta-jan"))continue;
@@ -164,8 +168,12 @@ function acende(txt){
   if(!esp){S+=" ";mapa.push([n,v.length]);esp=true;}
  }
  var achou=-1,len=0;
- var tenta=[alvo,alvo.slice(0,160),alvo.slice(0,60),alvo.slice(0,28)];
- for(var k=0;k<tenta.length&&achou<0;k++){var t=tenta[k].trim();if(t.length<3&&k)continue;achou=S.indexOf(t);len=t.length;}
+ /* primeiro com as palavras em volta, para achar o mesmo lugar quando o trecho se repete */
+ var tenta=[[an,alvo,de],[an,alvo,""],["",alvo,de],["",alvo,""],["",alvo.slice(0,160),""],["",alvo.slice(0,60),""],["",alvo.slice(0,28),""]];
+ for(var k=0;k<tenta.length&&achou<0;k++){var A=tenta[k][0],T=tenta[k][1].trim(),D=tenta[k][2];
+  if(!T||(k>3&&T.length<3))continue;if(k<3&&!A&&!D)continue;
+  var i0=S.indexOf(A+T+D);
+  if(i0>=0){achou=i0+A.length;len=T.length;}}
  if(achou<0)return false;
  var a=mapa[achou],b=mapa[Math.min(achou+len-1,mapa.length-1)];
  var r=document.createRange();
