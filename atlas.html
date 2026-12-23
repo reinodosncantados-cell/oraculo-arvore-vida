@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/atlas/fundo.jpg">
+<link rel="preload" as="image" href="/atlas/fundo.webp" type="image/webp">
 <style>
 :root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.58);--linha:rgba(233,199,123,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,9 +21,9 @@ a{color:inherit}
 
 /* fundo: a arte do Diário de um médium */
 .fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1030 url(/atlas/fundo-mini.jpg) center/cover}
-.fundo .borrado{position:absolute;inset:-40px;background:url(/atlas/fundo.jpg) center/cover;filter:blur(28px) brightness(.55) saturate(1.1);display:none}
+.fundo .borrado{position:absolute;inset:-40px;background:url(/atlas/fundo-borrado.jpg) center/cover;filter:brightness(.55) saturate(1.1);display:none}
 .fundo .arte{position:absolute;left:50%;top:0;height:100%;width:100%;transform:translateX(-50%) translateY(var(--py,0px)) scale(1.06);
-  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;transition:transform .2s linear;will-change:transform}
+  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;background-image:-webkit-image-set(url(/atlas/fundo.webp) 1x);background-image:image-set(url(/atlas/fundo.webp) type("image/webp"),url(/atlas/fundo.jpg) type("image/jpeg"));transition:transform .2s linear;will-change:transform}
 .fundo::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,10,28,.55) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.55) 70%,rgba(7,10,28,.86) 100%),
   radial-gradient(120% 70% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
@@ -39,7 +39,7 @@ body[data-hora="dia"] .fundo .arte::after,body[data-hora="dia"] .fundo .borrado:
   background:radial-gradient(38% 22% at 50% 3%,rgba(255,250,225,.95),rgba(255,240,190,.55) 40%,rgba(255,240,190,0) 100%),
   linear-gradient(180deg,rgba(120,180,240,.92) 0%,rgba(140,195,245,.78) 22%,rgba(160,205,240,.42) 42%,rgba(170,210,235,.12) 60%,rgba(0,0,0,0) 78%)}
 body[data-hora="dia"] .fundo .arte{filter:brightness(1.1) saturate(1.06)}
-body[data-hora="dia"] .fundo .borrado{filter:blur(28px) brightness(.85) saturate(1.1)}
+body[data-hora="dia"] .fundo .borrado{filter:brightness(.85) saturate(1.1)}
 body[data-hora="dia"] .fundo::after{background:linear-gradient(180deg,rgba(7,10,28,.3) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.5) 70%,rgba(7,10,28,.84) 100%)}
 body[data-hora="dia"] .estrelas{display:none}
 body[data-hora="dia"] .eyebrow,body[data-hora="dia"] .guia label,body[data-hora="dia"] .lema,body[data-hora="dia"] .ceu-dica{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.7)}
