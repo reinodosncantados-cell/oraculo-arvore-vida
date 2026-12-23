@@ -240,6 +240,7 @@ function batidas(c){const b=[{h:c.titulo,p:`<span class="pc-r">O texto antigo</s
   {h:"A leitura de Sitchin",p:c.ideia.map(x=>`<p>${esc(x)}</p>`).join("")+`<p class="nota">Em ${esc(c.livro)}.</p>`}];
   if(c.critica&&c.critica.length)b.push({h:"O que dizem os especialistas",p:c.critica.map(x=>`<p>${esc(x)}</p>`).join("")});
   if(!PC.fundo)return b;
+  const ap=(window.APROF||{})[c.id];if(ap)ap.forEach(([t,ps])=>b.push({h:t,p:ps.map(x=>`<p>${esc(x)}</p>`).join("")}));
   const pr=(window.PROF||{})[c.id];
   if(pr&&pr.arg&&pr.arg.length)b.push({h:"O argumento, passo a passo",p:(pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:"")+"<ol>"+pr.arg.map(s=>`<li>${esc(s)}</li>`).join("")+"</ol>"+(pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:"")});
   if(pr&&pr.obj)b.push({h:"A objeção mais forte",p:`<p>${pr.quem?`<span class="pc-r">${esc(pr.quem)}</span>`:""}${esc(pr.obj)}</p>${pr.resp?`<p class="vg-resp"><b>Resposta.</b> ${esc(pr.resp)}</p>`:""}${pr.ler&&pr.ler.length?`<span class="pc-r">Para ir além</span><ul>${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`});
