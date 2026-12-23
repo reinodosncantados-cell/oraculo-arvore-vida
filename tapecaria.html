@@ -249,7 +249,7 @@ async function escolheLinha(pergunta){
 }
 async function pedePassagem(slug,pergunta){
   const linha=LMAP[slug];
-  const p=`Na linha ${linha.nome}, para a pergunta "${pergunta}", indique a passagem específica que fundamenta a resposta: a obra e, quando houver, o capítulo, a questão ou a sessão. Uma ou duas frases, sem travessão. Se não houver passagem exata, escreva: Sem passagem exata [conferir].`;
+  const p=`Na linha ${linha.nome}, para a pergunta "${pergunta}", indique a passagem específica que fundamenta a resposta: a obra e, quando houver, o capítulo, a questão ou a sessão. Uma ou duas frases, sem travessão. Se não houver passagem exata, escreva: Sem passagem exata.`;
   return await chamaProxy(p);
 }
 
