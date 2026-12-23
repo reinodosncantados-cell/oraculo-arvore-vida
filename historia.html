@@ -28,6 +28,11 @@
   .painel{background:var(--painel);border:1px solid rgba(217,180,90,.35);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   .painel+.painel{margin-top:14px}
   .aprof{text-align:center;margin:14px 0}
+  .indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .chip-i{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid rgba(217,180,90,.45);background:rgba(20,14,48,.85);color:var(--perg);cursor:pointer}
+  .bib li{margin-bottom:8px}
+  .bib li b{font-weight:600;color:var(--perg)}
+  #fundo .painel{scroll-margin-top:12px}
   .aprof .btn{width:100%;font-size:14px;padding:13px 16px}
   #fundo>.painel+.painel{margin-top:14px}
   #fundo+.painel,#fundo+.painel.tutor{margin-top:14px}
@@ -186,9 +191,9 @@ if(window.SOLO){document.documentElement.classList.add("solo");document.title="H
 <script src="/historia/cenas.js?v=3"></script>
 <script src="/historia/anim.js?v=2"></script>
 <script src="/historia/lugares.js?v=2"></script>
-<script src="/historia/profundo.js?v=1"></script><script src="/historia/aprofundar.js?v=1"></script>
+<script src="/historia/profundo.js?v=1"></script><script src="/historia/aprofundar.js?v=1"></script><script src="/historia/aprofundar2.js?v=1"></script>
 <script src="/historia/viagem.js?v=9"></script><script src="/historia/escala.js?v=2"></script>
-<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=2"><\/script><script src="/historia/cronicas-profundo.js?v=1"><\/script><script src="/historia/cronicas-mais.js?v=1"><\/script><script src="/historia/cronicas-percurso.js?v=11"><\/script><script src="/historia/cronicas-escala.js?v=3"><\/script>');</script>
+<script>if(window.SOLO)document.write('<script src="/historia/sapiens.js?v=3"><\/script><script src="/historia/sapiens-anim.js?v=2"><\/script><script src="/historia/sapiens-profundo.js?v=1"><\/script><script src="/historia/sapiens-aprofundar.js?v=2"><\/script><script src="/historia/sapiens-aprofundar2.js?v=1"><\/script><script src="/historia/cronicas.js?v=1"><\/script><script src="/historia/cronicas-anim.js?v=2"><\/script><script src="/historia/cronicas-profundo.js?v=1"><\/script><script src="/historia/cronicas-mais.js?v=1"><\/script><script src="/historia/cronicas-percurso.js?v=11"><\/script><script src="/historia/cronicas-escala.js?v=3"><\/script>');</script>
 <script>
 "use strict";
 const CODE="constelacao",CHAVE="historia_filo_v1";
@@ -330,15 +335,19 @@ function ouvir(c,btn){
 
 /* aprofundar: o texto a mais (APROF), o argumento, o debate e as leituras ficam fechados até a pessoa pedir */
 function fundoHTML(c,pr){
-  const ap=(window.APROF||{})[c.id];
-  let h="";
-  if(ap)h+=ap.map(([t,ps])=>`<div class="painel"><div class="rotulo">${esc(t)}</div>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("");
-  if(pr&&pr.arg)h+=`<div class="painel"><div class="rotulo">O argumento, passo a passo</div>${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}</div>`;
-  if(pr&&pr.obj)h+=`<div class="painel"><div class="rotulo">Debate</div><div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}</div>`;
-  if(pr&&pr.ler&&pr.ler.length)h+=`<div class="painel"><div class="rotulo">Para ir além</div><ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
-  if(!h)return "";
+  if(T.cro)return "";
+  const ap=(window.APROF||{})[c.id],a2=(window.APROF2||{})[c.id],sec=[];
+  const pn=(t,corpo)=>sec.push([t,corpo]);
+  if(ap)ap.forEach(([t,ps])=>pn(t,ps.map(p=>`<p>${esc(p)}</p>`).join("")));
+  if(a2&&a2.o)pn(S.tr==="sap"?"No livro e nas fontes":"Para ler no original",a2.o.map(p=>`<p>${esc(p)}</p>`).join(""));
+  if(pr&&pr.arg)pn("O argumento, passo a passo",`${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}`);
+  if(pr&&pr.obj)pn("Debate",`<div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}`);
+  if(a2&&a2.b)pn("Bibliografia comentada",`<ul class="ler bib">${a2.b.map(([r,cm])=>`<li><b>${esc(r)}</b>: ${esc(cm)}</li>`).join("")}</ul><p class="nota">[conferir] marca dado de edição que não foi confirmado.</p>`);
+  else if(pr&&pr.ler&&pr.ler.length)pn("Para ir além",`<ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`);
+  if(!sec.length)return "";
   const ab=!!P.fundo;
-  return `<div class="aprof"><button class="btn" id="bFundo">${ab?"Recolher o aprofundamento ▴":"Aprofundar o tema ▾"}</button></div><div id="fundo" ${ab?"":"hidden"}>${h}</div>`;
+  const ind=sec.length>3?`<div class="indice">${sec.map(([t],k)=>`<button class="chip-i" data-fs="${k}">${esc(t)}</button>`).join("")}</div>`:"";
+  return `<div class="aprof"><button class="btn" id="bFundo">${ab?"Recolher o aprofundamento ▴":"Aprofundar o tema ▾"}</button></div><div id="fundo" ${ab?"":"hidden"}>${ind}${sec.map(([t,corpo],k)=>`<div class="painel" id="fs${k}"><div class="rotulo">${esc(t)}</div>${corpo}</div>`).join("")}</div>`;
 }
 function cena(id){
   const i=IDX[id],c=CENAS[i],e=ERA[c.era],ant=CENAS[i-1],prox=CENAS[i+1];
@@ -390,6 +399,7 @@ function cena(id){
   if(P.resp&&P.resp[id]!=null)mostraResp(P.resp[id]);
   $("bQuiz").onclick=()=>{const q=$("quiz");q.hidden=!q.hidden;$("bQuiz").textContent=q.hidden?(P.resp&&P.resp[id]!=null?"ver o quiz desta cena":"fazer o quiz desta cena (opcional)"):"fechar o quiz";if(!q.hidden)q.scrollIntoView({behavior:"smooth",block:"nearest"});};
   const bF=$("bFundo");if(bF)bF.onclick=()=>{const f=$("fundo");f.hidden=!f.hidden;P.fundo=!f.hidden;grava();bF.textContent=f.hidden?"Aprofundar o tema ▾":"Recolher o aprofundamento ▴";if(!f.hidden)f.scrollIntoView({behavior:"smooth",block:"start"});};
+  document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{const el=$("fs"+b.dataset.fs);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
   document.querySelectorAll(".ligacao").forEach(b=>b.onclick=()=>ir({tela:"cena",c:b.dataset.c}));
   if(ant)$("bAnt").onclick=()=>ir({tela:"cena",c:ant.id});
   if(prox)$("bProx").onclick=()=>ir({tela:"cena",c:prox.id});
