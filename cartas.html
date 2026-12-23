@@ -594,8 +594,7 @@ const SITE="https://atlasdosmundos.vercel.app";
 function limpaNome(x){return String(x||"").replace(/[<>\u0000-\u001f]/g,"").replace(/\s+/g," ").trim().slice(0,40);}
 function deckDe(k){return k==="taro"?TARO:LEN;}
 function linkPresente(p){const q=new URLSearchParams();q.set("presente",(p.deck==="taro"?"t":"c")+p.i);if(p.para)q.set("para",p.para);if(p.de)q.set("de",p.de);return SITE+"/cartas.html?"+q.toString();}
-function textoPresente(p){const c=deckDe(p.deck)[p.i];
-  return (p.para?p.para+", t":"T")+"irei uma carta do Baralho Vivo para você: "+c.n+".\n"+c.c+"\n\nVire a carta e veja o que ela diz: "+linkPresente(p);}
+function textoPresente(p){return (p.para?p.para+", t":"T")+"irei uma carta do Baralho Vivo pensando em você. Vire a carta e veja o que ela diz: "+linkPresente(p);}
 function cartaVirarHTML(p,virada){const ar=p.deck==="taro"?"640/914":"640/910";
   return `<div class="pres-carta${virada?" virada":""}" id="presC"><div class="pres-in" style="aspect-ratio:${ar}"><div class="pres-v"><b>✦</b><span>${virada?"":"TOQUE PARA VIRAR"}</span></div><div class="pres-f"><img src="${artSrc(p.deck==="taro"?"taro":"cigano",p.i)}" alt="${esc(deckDe(p.deck)[p.i].n)}"></div></div></div>`;}
 function imagemPresente(p){if(!window.PartilhaImagem||!PartilhaImagem.desenha)return Promise.resolve(null);const c=deckDe(p.deck)[p.i];
