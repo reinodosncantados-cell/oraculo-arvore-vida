@@ -236,7 +236,7 @@ function ajustaPagina(redesenha){
  if(!pg)return;
  var n=pg.n,ta=pg.ta,lu=L*U;
  /* o trecho ocupa linhas inteiras, para a escrita cair sobre as pautas */
- var tr=$(".trecho",pg.folha);if(tr){tr.style.minHeight="";var th=tr.getBoundingClientRect().height;tr.style.minHeight=(Math.ceil((th+2)/lu)*lu)+"px";}
+ var tr=$(".trecho",pg.folha);if(tr){tr.style.minHeight="";var th=tr.offsetHeight;tr.style.minHeight=(Math.ceil((th+2)/lu)*lu)+"px";}
  ta.style.height="auto";var hh=Math.max(ta.scrollHeight,lu*6);ta.style.height=(Math.ceil(hh/lu)*lu)+"px";
  var alvo=Math.max(n.alt||ALT0,altTracos(n)+60);
  pg.folha.style.minHeight=(alvo*U)+"px";
