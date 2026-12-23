@@ -163,7 +163,7 @@ function appDaPagina(){var p=location.pathname.replace(/^\/+/,"");if(p===""||p==
  for(var i=0;i<TODOS.length;i++)if(TODOS[i].f===p)return TODOS[i].id;return null;}
 
 /* ---------- aprofundar: camada opcional de temas, carregada só nas páginas que a têm ---------- */
-var APROF_COM=["oraculo","jardim","sonhos","mensagem","ervas","caminho","animais","constelacao","tapecaria","cartas"],APROF_V="1";
+var APROF_COM=["oraculo","jardim","sonhos","mensagem","ervas","caminho","animais","constelacao","tapecaria","cartas"],APROF_V="2";
 function carregaAprof(){var ap=appDaPagina();if(!ap||APROF_COM.indexOf(ap)<0||window.__aprofCarregado)return;window.__aprofCarregado=1;
  var s=document.createElement("script");s.src="/aprofundar/"+ap+".js?v="+APROF_V;s.onload=function(){var e=document.createElement("script");e.src="/arvore/aprofundar.js?v="+APROF_V;document.head.appendChild(e);};document.head.appendChild(s);}
 
