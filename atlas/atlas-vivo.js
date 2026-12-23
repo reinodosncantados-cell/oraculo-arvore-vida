@@ -143,7 +143,7 @@ function portal(e,a){
  e.preventDefault();var r=a.getBoundingClientRect();
  p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top+r.height/2)+"px";
  p.classList.remove("abre");void p.offsetWidth;p.classList.add("abre");
- setTimeout(function(){location.href=a.href;},620);
+ setTimeout(function(){location.href=a.href;},300);
 }
 window.ATLAS_PORTAL=portal;
 

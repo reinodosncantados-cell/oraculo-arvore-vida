@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/atlas/fundo.webp" type="image/webp">
 <style>
-:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.58);--linha:rgba(233,199,123,.35)}
+:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.74);--linha:rgba(233,199,123,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--noite);min-height:100%}
 body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -23,7 +23,7 @@ a{color:inherit}
 .fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1030 url(/atlas/fundo-mini.jpg) center/cover}
 .fundo .borrado{position:absolute;inset:-40px;background:url(/atlas/fundo-borrado.jpg) center/cover;filter:brightness(.55) saturate(1.1);display:none}
 .fundo .arte{position:absolute;left:50%;top:0;height:100%;width:100%;transform:translateX(-50%) translateY(var(--py,0px)) scale(1.06);
-  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;background-image:-webkit-image-set(url(/atlas/fundo.webp) 1x);background-image:image-set(url(/atlas/fundo.webp) type("image/webp"),url(/atlas/fundo.jpg) type("image/jpeg"));transition:transform .2s linear;will-change:transform}
+  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;background-image:-webkit-image-set(url(/atlas/fundo.webp) 1x);background-image:image-set(url(/atlas/fundo.webp) type("image/webp"),url(/atlas/fundo.jpg) type("image/jpeg"));}
 .fundo::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,10,28,.55) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.55) 70%,rgba(7,10,28,.86) 100%),
   radial-gradient(120% 70% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
@@ -61,7 +61,7 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 .mundo.visto{opacity:1;transform:none}
 .mundo a{position:relative;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-decoration:none;
   padding:16px 16px 16px 14px;border-radius:16px;background:var(--vidro);border:1px solid var(--linha);
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  
   box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,190,.12);overflow:hidden;transition:transform .25s ease,border-color .25s,box-shadow .25s}
 .mundo a::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 120px at var(--mx,20%) var(--my,50%),rgba(255,220,150,.16),transparent 70%);opacity:0;transition:opacity .3s}
 .mundo a:hover,.mundo a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 26px rgba(233,199,123,.22)}
@@ -93,7 +93,7 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 .livros .fio::before,.livros .fio::after{content:"";height:1px;width:48px;background:linear-gradient(90deg,transparent,rgba(233,199,123,.7),transparent)}
 .livros a{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:11px 22px;border-radius:999px;text-decoration:none;
   font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--pergaminho);background:var(--vidro);border:1px solid var(--linha);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s,transform .25s}
+  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s,transform .25s}
 .livros a:hover,.livros a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 22px rgba(233,199,123,.22)}
 .livros a:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:3px}
 .livros .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
@@ -101,7 +101,7 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 /* passagem: luz dourada ao abrir um mundo */
 #portal{position:fixed;z-index:50;left:0;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(circle,#fffbe9 0%,#ffe3a3 35%,rgba(233,199,123,.6) 60%,rgba(233,199,123,0) 75%);transform:translate(-50%,-50%) scale(0)}
-#portal.abre{opacity:1;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .2s;transform:translate(-50%,-50%) scale(260)}
+#portal.abre{opacity:1;transition:transform .4s cubic-bezier(.6,0,.2,1),opacity .2s;transform:translate(-50%,-50%) scale(260)}
 
 footer{position:relative;z-index:2;margin-top:30px;text-align:center;color:var(--pergaminho-fosco);font-size:14px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 footer a{color:var(--ouro);text-decoration:none}
@@ -249,8 +249,7 @@ if("IntersectionObserver" in window&&!calmo){
 
 /* fundo acompanha a rolagem, devagar */
 var arte=document.querySelector(".fundo .arte"),pend=false;
-if(!calmo)addEventListener("scroll",function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;
-  arte.style.setProperty("--py",(-Math.min(scrollY,1200)*0.06).toFixed(1)+"px");});},{passive:true});
+/* parada ao rolar (escolha dele, 23/12): o fundo não se move mais com a rolagem */
 
 /* luz segue o dedo ou o mouse no cartão */
 document.querySelectorAll(".mundo a").forEach(function(a){
@@ -266,7 +265,7 @@ document.getElementById("mundos").addEventListener("click",function(e){
   var r=(a.querySelector(".selo")||a.querySelector(".sig")||a).getBoundingClientRect();
   portal.style.left=(r.left+r.width/2)+"px";portal.style.top=(r.top+r.height/2)+"px";
   portal.classList.remove("abre");void portal.offsetWidth;portal.classList.add("abre");
-  setTimeout(function(){location.href=a.href;},620);
+  setTimeout(function(){location.href=a.href;},300);
 });
 /* ao voltar pelo celular, a página pode vir da memória com a luz acesa */
 addEventListener("pageshow",function(){portal.classList.remove("abre");});

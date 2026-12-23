@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/atlas/fundo.webp" type="image/webp">
 <style>
-:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.58);--linha:rgba(233,199,123,.35)}
+:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.74);--linha:rgba(233,199,123,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--noite);min-height:100%}
 body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -23,7 +23,7 @@ a{color:inherit}
 .fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1030 url(/atlas/fundo-mini.jpg) center/cover}
 .fundo .borrado{position:absolute;inset:-40px;background:url(/atlas/fundo-borrado.jpg) center/cover;filter:brightness(.55) saturate(1.1);display:none}
 .fundo .arte{position:absolute;left:50%;top:0;height:100%;width:100%;transform:translateX(-50%) translateY(var(--py,0px)) scale(1.06);
-  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;background-image:-webkit-image-set(url(/atlas/fundo.webp) 1x);background-image:image-set(url(/atlas/fundo.webp) type("image/webp"),url(/atlas/fundo.jpg) type("image/jpeg"));transition:transform .2s linear;will-change:transform}
+  background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;background-image:-webkit-image-set(url(/atlas/fundo.webp) 1x);background-image:image-set(url(/atlas/fundo.webp) type("image/webp"),url(/atlas/fundo.jpg) type("image/jpeg"));}
 .fundo::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,10,28,.55) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.55) 70%,rgba(7,10,28,.86) 100%),
   radial-gradient(120% 70% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
@@ -78,7 +78,7 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 .mundo.visto{opacity:1;transform:none}
 .mundo a{position:relative;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-decoration:none;
   padding:16px 16px 16px 14px;border-radius:16px;background:var(--vidro);border:1px solid var(--linha);
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  
   box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,190,.12);overflow:hidden;transition:transform .25s ease,border-color .25s,box-shadow .25s}
 .mundo a::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 120px at var(--mx,20%) var(--my,50%),rgba(255,220,150,.16),transparent 70%);opacity:0;transition:opacity .3s}
 .mundo a:hover,.mundo a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 26px rgba(233,199,123,.22)}
@@ -106,7 +106,7 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 .livros .fio::before,.livros .fio::after{content:"";height:1px;width:48px;background:linear-gradient(90deg,transparent,rgba(233,199,123,.7),transparent)}
 .livros a{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:11px 22px;border-radius:999px;text-decoration:none;
   font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--pergaminho);background:var(--vidro);border:1px solid var(--linha);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s,transform .25s}
+  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s,transform .25s}
 .livros a:hover,.livros a:focus-visible{transform:translateY(-2px);border-color:rgba(255,220,150,.75);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 22px rgba(233,199,123,.22)}
 .livros a:focus-visible{outline:2px solid var(--ouro-vivo);outline-offset:3px}
 .livros .sig{color:var(--ouro-vivo);text-shadow:0 0 10px rgba(255,210,120,.8)}
@@ -114,7 +114,7 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 /* passagem: luz dourada ao abrir um mundo */
 #portal{position:fixed;z-index:50;left:0;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(circle,#fffbe9 0%,#ffe3a3 35%,rgba(233,199,123,.6) 60%,rgba(233,199,123,0) 75%);transform:translate(-50%,-50%) scale(0)}
-#portal.abre{opacity:1;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .2s;transform:translate(-50%,-50%) scale(260)}
+#portal.abre{opacity:1;transition:transform .4s cubic-bezier(.6,0,.2,1),opacity .2s;transform:translate(-50%,-50%) scale(260)}
 
 footer{position:relative;z-index:2;margin-top:30px;text-align:center;color:var(--pergaminho-fosco);font-size:14px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 footer a{color:var(--ouro);text-decoration:none}
@@ -122,7 +122,7 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
 
 /* primeira visita */
 .boas-vindas{position:relative;margin:16px auto 0;max-width:520px;padding:16px 16px 14px;border-radius:18px;background:var(--vidro);border:1px solid rgba(255,220,150,.6);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 24px rgba(233,199,123,.15);animation:surge 1s .6s ease both}
+  box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 24px rgba(233,199,123,.15);animation:surge 1s .6s ease both}
 .boas-vindas[hidden]{display:none}
 .boas-vindas .fecha{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--pergaminho-fosco);font-size:24px;cursor:pointer}
 .bv-titulo{font-family:'Cinzel',serif;font-weight:600;font-size:18px;color:var(--ouro-vivo);padding-right:30px}
@@ -138,20 +138,20 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
 .guia{margin:16px auto 2px;max-width:520px;text-align:center}
 .guia label{display:block;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);margin-bottom:9px;text-shadow:0 1px 6px #000,0 0 14px rgba(0,0,0,.9)}
 .guia .campo{display:flex;gap:8px;align-items:center;background:var(--vidro);border:1px solid var(--linha);border-radius:999px;padding:5px 5px 5px 18px;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .guia .campo:focus-within{border-color:rgba(255,220,150,.8);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 18px rgba(233,199,123,.25)}
 .guia input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--pergaminho);font:18px 'EB Garamond',Georgia,serif;padding:6px 0}
 .guia input::placeholder{color:var(--pergaminho-fosco);opacity:.8}
 .guia input::-webkit-search-cancel-button{display:none}
 .guia .ir{flex:none;border:0;border-radius:999px;padding:9px 18px;background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;font:600 14px 'Cinzel',serif;letter-spacing:1px;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:11px}
-.chip{border:1px solid var(--linha);background:rgba(10,14,34,.5);color:var(--pergaminho);border-radius:999px;padding:6px 13px;font:15.5px 'EB Garamond',Georgia,serif;cursor:pointer;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s}
+.chip{border:1px solid var(--linha);background:rgba(10,14,34,.7);color:var(--pergaminho);border-radius:999px;padding:6px 13px;font:15.5px 'EB Garamond',Georgia,serif;cursor:pointer;
+  transition:border-color .2s}
 .chip:hover,.chip:focus-visible{border-color:rgba(255,220,150,.8)}
 .resposta{margin-top:12px;text-align:left}
 .resposta .dica,.resposta .nada{font-size:14.5px;font-style:italic;color:var(--pergaminho-fosco);text-align:center;margin-bottom:4px;text-shadow:0 1px 6px #000}
 a.indica{position:relative;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;margin-top:8px;padding:12px 36px 12px 12px;border-radius:14px;text-decoration:none;
-  background:var(--vidro);border:1px solid rgba(255,220,150,.65);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(233,199,123,.2)}
+  background:var(--vidro);border:1px solid rgba(255,220,150,.65);box-shadow:0 0 22px rgba(233,199,123,.2)}
 a.indica.segunda{border-color:var(--linha);box-shadow:none}
 a.indica .selo{width:46px;height:46px;font-size:21px}
 a.indica b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:16.5px;color:var(--pergaminho);line-height:1.2;margin:1px 0 2px}
@@ -161,7 +161,7 @@ a.indica .seta{top:50%;transform:translateY(-50%)}
 /* busca única: verbetes dos mundos */
 .achados{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 a.achado{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;text-decoration:none;
-  background:var(--vidro);border:1px solid var(--linha);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  background:var(--vidro);border:1px solid var(--linha);}
 a.achado:hover,a.achado:focus-visible{border-color:rgba(255,220,150,.7);outline:none}
 a.achado .selo{width:36px;height:36px;font-size:16px;margin-top:2px}
 a.achado b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:15px;color:var(--pergaminho);line-height:1.25}
@@ -187,7 +187,7 @@ a.achado small{display:block;font-size:14.5px;line-height:1.3;color:var(--pergam
 
 /* som ambiente, desligado até a pessoa ligar */
 .som-ambiente{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:50px;height:50px;border-radius:50%;
-  border:1px solid var(--linha);background:rgba(10,14,34,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid var(--linha);background:rgba(10,14,34,.72);
   color:var(--pergaminho-fosco);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
 .som-ambiente span{font-size:18px}
 .som-ambiente small{font:600 9px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
@@ -205,8 +205,8 @@ body[data-hora="madrugada"] #ceu::before{opacity:.95}
 .ceu-hora{display:block;margin-top:4px;font-size:13px;opacity:.85;letter-spacing:.3px}
 
 /* céu ou lista */
-.modos{display:flex;margin:22px auto 8px;width:max-content;border:1px solid var(--linha);border-radius:999px;padding:3px;background:rgba(10,14,34,.55);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modos{display:flex;margin:22px auto 8px;width:max-content;border:1px solid var(--linha);border-radius:999px;padding:3px;background:rgba(10,14,34,.72);
+  }
 .modos button{border:0;background:none;color:var(--pergaminho-fosco);font:600 12px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px}
 .modos button[aria-pressed="true"]{background:rgba(233,199,123,.24);color:var(--ouro-vivo)}
 body[data-modo="ceu"] #mundos{display:none}
@@ -474,8 +474,7 @@ if("IntersectionObserver" in window&&!calmo){
 
 /* fundo acompanha a rolagem, devagar */
 var arte=document.querySelector(".fundo .arte"),pend=false;
-if(!calmo)addEventListener("scroll",function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;
-  arte.style.setProperty("--py",(-Math.min(scrollY,1200)*0.06).toFixed(1)+"px");});},{passive:true});
+/* parada ao rolar (escolha dele, 23/12): o fundo não se move mais com a rolagem */
 
 /* luz segue o dedo ou o mouse no cartão */
 document.querySelectorAll(".mundo a").forEach(function(a){
@@ -491,7 +490,7 @@ document.getElementById("mundos").addEventListener("click",function(e){
   var r=(a.querySelector(".selo")||a.querySelector(".sig")||a).getBoundingClientRect();
   portal.style.left=(r.left+r.width/2)+"px";portal.style.top=(r.top+r.height/2)+"px";
   portal.classList.remove("abre");void portal.offsetWidth;portal.classList.add("abre");
-  setTimeout(function(){location.href=a.href;},620);
+  setTimeout(function(){location.href=a.href;},300);
 });
 /* ao voltar pelo celular, a página pode vir da memória com a luz acesa */
 addEventListener("pageshow",function(){portal.classList.remove("abre");});
@@ -499,7 +498,7 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 </script>
 <script src="/atlas/rastro.js?v=2"></script>
 <script src="/atlas/poeira.js?v=7"></script>
-<script src="/atlas/atlas-vivo.js?v=11"></script>
+<script src="/atlas/atlas-vivo.js?v=12"></script>
 <script src="/atlas/ambiente.js?v=4"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
