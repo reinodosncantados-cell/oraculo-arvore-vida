@@ -342,7 +342,7 @@ function fundoHTML(c,pr){
   if(a2&&a2.o)pn(S.tr==="sap"?"No livro e nas fontes":"Para ler no original",a2.o.map(p=>`<p>${esc(p)}</p>`).join(""));
   if(pr&&pr.arg)pn("O argumento, passo a passo",`${pr.tese?`<p><i>${esc(pr.tese)}</i></p>`:""}<ol class="passos">${pr.arg.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${pr.fonte?`<p class="nota">${esc(pr.fonte)}</p>`:""}`);
   if(pr&&pr.obj)pn("Debate",`<div class="debate"><b>Objeção${pr.quem?`: ${esc(pr.quem)}`:""}</b>${esc(pr.obj)}</div>${pr.resp?`<div class="debate r"><b>Resposta</b>${esc(pr.resp)}</div>`:""}`);
-  if(a2&&a2.b)pn("Bibliografia comentada",`<ul class="ler bib">${a2.b.map(([r,cm])=>`<li><b>${esc(r)}</b>: ${esc(cm)}</li>`).join("")}</ul><p class="nota">[conferir] marca dado de edição que não foi confirmado.</p>`);
+  if(a2&&a2.b)pn("Bibliografia comentada",`<ul class="ler bib">${a2.b.map(([r,cm])=>`<li><b>${esc(r)}</b>: ${esc(cm)}</li>`).join("")}</ul>${a2.b.some(x=>/conferir/.test(x.join(" ")))?`<p class="nota">[conferir] marca dado de edição que não foi confirmado.</p>`:""}`);
   else if(pr&&pr.ler&&pr.ler.length)pn("Para ir além",`<ul class="ler">${pr.ler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`);
   if(!sec.length)return "";
   const ab=!!P.fundo;
