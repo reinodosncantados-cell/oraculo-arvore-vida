@@ -89,6 +89,12 @@
   footer a{color:var(--perg-f)}
   .porta{display:block;width:100%;text-align:left;padding:16px;border-radius:14px;border:1px solid rgba(217,180,90,.45);background:rgba(20,14,48,.82);color:var(--perg);cursor:pointer;font:inherit}
   .porta+.porta{margin-top:10px}
+  .lv-aprof{max-width:640px;margin:14px auto;border:1px solid rgba(217,180,90,.42);border-radius:12px;background:rgba(10,8,22,.72)}
+  .lv-aprof>summary{cursor:pointer;list-style:none;padding:12px 16px;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1px;color:var(--ouro-claro)}
+  .lv-aprof>summary::-webkit-details-marker{display:none}.lv-aprof>summary::after{content:" ▾";opacity:.7}.lv-aprof[open]>summary::after{content:" ▴"}
+  .lv-aprof .ap-c{padding:0 16px 14px}.lv-aprof p{font-size:17px;line-height:1.6}
+  .lv-aprof .ap-o{margin-top:8px;padding-top:9px;border-top:1px solid rgba(217,180,90,.25)}.lv-aprof .ap-o b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ouro);margin-bottom:4px}
+  .lv-aprof .ap-o ul{margin:0;padding-left:18px}.lv-aprof .ap-o li{font-size:14.5px;line-height:1.45;color:var(--perg-f);margin:3px 0}
   .lv-hero{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid rgba(240,213,138,.4);margin:0 0 12px;background:rgba(16,12,40,.6)}
   .porta.com-img{display:flex;gap:14px;align-items:center}
   .porta .mini{flex:0 0 96px;width:96px;height:64px;object-fit:cover;border-radius:10px;border:1px solid rgba(240,213,138,.35)}
@@ -245,9 +251,9 @@
   <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
 </div>
 <script src="estudo/mitos-dados.js?v=3"></script>
-<script src="estudo/mitos-livro.js?v=2"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script>
+<script src="estudo/mitos-livro.js?v=2"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script><script src="estudo/mitos-mais.js?v=1"></script>
 <script>
-const VERSAO='2026.12.21-c';document.getElementById('ver').textContent=VERSAO;
+const VERSAO='2026.12.23-a';document.getElementById('ver').textContent=VERSAO;
 const LA='Leitura do app';
 const TIPO={hist:'Fonte histórica',terreiro:'Tradição de terreiro (varia por região e casa)',la:'Leitura comparada do app'};
 const R777=n=>`CROWLEY, Aleister. Liber 777 (1909), Tabela I, chave ${n}, colunas VI (planetas), XIV (tarô) e XXXIV (deuses gregos).`;
@@ -539,6 +545,7 @@ function capitulo(n){
      ${h.mais?`<div class="lv-mais oculto" id="m${j}">${ms.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
      ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
      <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`;}).join('')}
+   ${LIVRO.aprof&&LIVRO.aprof[n]?`<details class="lv-aprof"><summary>✦ Aprofundar: as fontes antigas e a leitura</summary><div class="ap-c">${comGrego(LIVRO.aprof[n].t).map(x=>`<p>${x}</p>`).join('')}<div class="ap-o"><b>Para ir às obras</b><ul>${LIVRO.aprof[n].obras.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></div></details>`:''}
    <div class="painel centro"><div class="botoes">
      <button class="btn${o.lidos[n]?'':' ouro'}" id="cpLido">${o.lidos[n]?'Capítulo lido ✓':'Marcar como lido'}</button>
      ${prox?`<button class="btn" id="cpProx">Próximo: capítulo ${ROM(prox)}</button>`:''}</div>

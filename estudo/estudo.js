@@ -41,6 +41,16 @@ const css=`
 .es-entrada textarea{min-height:64px}
 .es-linha{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
 .es-link{background:none;border:none;color:var(--ouro);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;opacity:.85}
+.es-aprof{max-width:560px;margin:10px auto 6px;border:1px solid rgba(217,180,90,.4);border-radius:12px;background:rgba(10,8,20,.55)}
+.es-aprof>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14px;letter-spacing:.08em;color:var(--ouro);text-transform:uppercase}
+.es-aprof>summary::-webkit-details-marker{display:none}
+.es-aprof>summary::after{content:" ▾";opacity:.7}.es-aprof[open]>summary::after{content:" ▴"}
+.es-aprof .ap-corpo{padding:0 16px 14px;text-align:left}
+.es-aprof .ap-corpo p{font-size:15.5px;line-height:1.6;margin:.2em 0 .8em}
+.es-obras{margin-top:10px;padding-top:10px;border-top:1px solid rgba(217,180,90,.25)}
+.es-obras b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro);margin-bottom:4px}
+.es-obras li{font-size:13.5px;line-height:1.45;color:var(--pergaminho-fosco,#c3b490);margin:3px 0}
+.es-obras ul{margin:0;padding-left:18px}
 `;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -99,12 +109,14 @@ function renderCurso(){
   document.getElementById("esmods").addEventListener("click",e=>{const c=e.target.closest(".es-mod");if(!c||c.classList.contains("fechado"))return;S.modulo=+c.dataset.i;render();});
   const z=document.getElementById("eszera");if(z)z.onclick=()=>{if(!confirm("Apagar o progresso do curso neste aparelho?"))return;P.feitos={};P.resp={};P.refl={};salva();render();};
 }
+function aprofHTML(m){const M=(window.ESTUDO_MAIS||{})[m.id]||m.mais;if(!M)return "";
+  return `<details class="es-aprof"><summary>✦ Aprofundar</summary><div class="ap-corpo">${M.t.map(p=>`<p>${esc(p)}</p>`).join("")}${M.obras&&M.obras.length?`<div class="es-obras"><b>Para ir às obras</b><ul>${M.obras.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`:""}</div></details>`;}
 function renderModulo(i){
   const m=E.curso[i];if(!liberado(i)){S.modulo=null;return renderCurso();}
   const R=P.resp[m.id]=P.resp[m.id]||{};
   const exHTML=m.ex.map((q,k)=>{const r=R[k];return `<div class="item" data-k="${k}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>${q.ops.map((o,j)=>{let c="";if(r!=null){if(j===q.ok)c=" certo";else if(j===r)c=" errado";}return `<button class="es-op${c}" data-k="${k}" data-j="${j}">${esc(o)}</button>`;}).join("")}<div class="es-int" style="display:${r!=null?"block":"none"}">${r!=null?(r===q.ok?"<b style='color:#8fcf8f'>Certo</b>":"<b style='color:#e0a0a0'>Não é essa</b>")+esc(q.ex):""}</div></div>`;}).join("");
   app.innerHTML=cab("Módulo "+(i+1)+" de "+E.curso.length)+barraTopo(`<span class="voltar" id="esmlist">módulos ›</span>`)+
-   `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+   `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${aprofHTML(m)}
     <div class="es-grupo"><h2>Para ler nas fontes</h2><p>Toque para abrir o verbete.</p></div>
     <div class="es-chips" id="esler">${m.ler.map(r=>`<span class="es-chip" data-r="${esc(r)}">${esc(achaFonte(r)?(achaFonte(r).tema+" · "+r):r)}</span>`).join("")}</div>
     <details class="es-quiz"${Object.keys(R).length?" open":""}><summary>fazer o quiz do módulo (opcional)</summary><div id="esex">${exHTML}</div></details>

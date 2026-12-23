@@ -162,6 +162,11 @@ function avaliaMarcos(o){var v=nVisitados(o),s=seq(o),c=nConcluidos(o),now=Date.
 function appDaPagina(){var p=location.pathname.replace(/^\/+/,"");if(p===""||p==="index.html")return "oraculo";
  for(var i=0;i<TODOS.length;i++)if(TODOS[i].f===p)return TODOS[i].id;return null;}
 
+/* ---------- aprofundar: camada opcional de temas, carregada só nas páginas que a têm ---------- */
+var APROF_COM=["oraculo","jardim","sonhos","mensagem","ervas","caminho","animais","constelacao","tapecaria","cartas"],APROF_V="1";
+function carregaAprof(){var ap=appDaPagina();if(!ap||APROF_COM.indexOf(ap)<0||window.__aprofCarregado)return;window.__aprofCarregado=1;
+ var s=document.createElement("script");s.src="/aprofundar/"+ap+".js?v="+APROF_V;s.onload=function(){var e=document.createElement("script");e.src="/arvore/aprofundar.js?v="+APROF_V;document.head.appendChild(e);};document.head.appendChild(s);}
+
 /* ---------- progresso de cada app, lido na própria página ---------- */
 function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function progresso(id){
@@ -310,7 +315,7 @@ var mundo=null;(function(){var p=location.pathname.replace(/^\/+/,"");for(var k=
 var noAtlas=/^atlas-?dos-?mundos\.vercel\.app$/.test(hn);
 if(noAtlas&&(mundo||id)){var ap0=mundo;if(!ap0)for(var q=0;q<TRAD.length;q++)if(TRAD[q].id===id)ap0=TRAD[q];
  if(!ap0)for(q=0;q<APPS.length;q++)if(APPS[q].id===id&&APPS[q].atlas)ap0={id:id,nome:APPS[q].nome,sig:APPS[q].sig,volta:APPS[q].atlas,ir:APPS[q].ir};
- if(ap0){var vai0=function(){try{padrao(ap0.id,ap0);}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vai0);else vai0();}}
+ if(ap0){var vai0=function(){try{padrao(ap0.id,ap0);}catch(e){}try{carregaAprof();}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vai0);else vai0();}}
 else if(!casa){}
 else if(mundo&&!id){
  var vai=function(){try{padrao(mundo.id,mundo);}catch(e){}};
@@ -321,6 +326,7 @@ else if(id&&!pagina){
  var m=/[#&]ir=([a-z0-9]+)/.exec(location.hash||"");
  function inicia(){
   try{padrao(id);}catch(e){}
+  try{carregaAprof();}catch(e){}
   if(m){irPara(decodeURIComponent(m[1]));try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}}
   botao();
   setTimeout(function(){retrata(id);},1200);
