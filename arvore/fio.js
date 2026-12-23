@@ -302,7 +302,7 @@ window.ARVORE={APPS:APPS,TRAD:TRAD,TODOS:TODOS,FORA:FORA,POS:POS,TEMAS:TEMAS,MAR
 /* Rastro do Atlas dos Mundos: o último ponto aberto em cada app, para o Atlas retomar. */
 (function(){try{if(!window.__RASTRO){var me=document.currentScript,src=me&&me.src?me.src.replace(/arvore\/fio\.js(\?.*)?$/,"atlas/rastro.js?v=2"):"/atlas/rastro.js?v=2";var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
 /* Caderno: guardar trechos selecionados e o botão que abre o caderno. */
-(function(){try{var me=document.currentScript,src=me&&me.src?me.src.replace(/fio\.js(\?.*)?$/,"notas.js?v=1"):"/arvore/notas.js?v=1";if(!window.__NOTAS){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
+(function(){try{var me=document.currentScript,src=me&&me.src?me.src.replace(/fio\.js(\?.*)?$/,"notas.js?v=2"):"/arvore/notas.js?v=2";if(!window.__NOTAS){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
 /* Efeito de areia ao voltar: vale em todas as páginas, também nos endereços antigos. */
 (function(){try{var me=document.currentScript,src=me&&me.src?me.src.replace(/fio\.js(\?.*)?$/,"areia.js"):"/arvore/areia.js";if(!window.__AREIA){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
 instalavel();

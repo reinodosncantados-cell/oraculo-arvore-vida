@@ -57,6 +57,8 @@ if(!id)return;
 
 /* ---------- 3. o que se toca e abre uma tela ---------- */
 var pilha=[],pend=null,pendT=0,refazendo=false,doPop=false;
+/* o caminho de telas desta visita (o caderno usa para voltar ao trecho) */
+window.ATLAS_RASTRO.pilha=function(){return pilha.slice();};
 function caminho(){var h=location.hash;return location.pathname+(h&&h.length<60&&!/^#rastro=/.test(h)?h:"");}
 function salva(cresce){
  if(refazendo)return;

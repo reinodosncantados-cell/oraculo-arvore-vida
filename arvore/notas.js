@@ -29,7 +29,7 @@ var css=
 "#notas-pilula button:hover{background:rgba(214,178,94,.18)}"+
 "#notas-toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147482001;background:#1a130d;color:#efe4c8;border:1px solid rgba(214,178,94,.55);border-radius:12px;padding:8px 8px 8px 14px;"+
 "font:15px Georgia,serif;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:94vw}"+
-"#notas-toast a{color:#1a1408;background:#d6b25e;border-radius:8px;padding:6px 10px;text-decoration:none;white-space:nowrap}"+
+"#notas-toast span{white-space:nowrap}#notas-toast a{color:#1a1408;background:#d6b25e;border-radius:8px;padding:6px 10px;text-decoration:none;white-space:nowrap}"+
 "#notas-toast a.leve{background:transparent;color:#efcf86;border:1px solid rgba(214,178,94,.5)}"+
 ".notas-luz{position:absolute;z-index:2147480000;pointer-events:none;border-radius:3px;background:rgba(240,200,110,.42);box-shadow:0 0 0 2px rgba(240,200,110,.35),0 0 18px rgba(240,200,110,.5);transition:opacity 1.2s}"+
 "@media print{#notas-btn,#notas-pilula,#notas-toast{display:none}}";
@@ -106,10 +106,8 @@ function vizinho(r,antes){
   var s=c.toString().replace(/\s+/g," ");return antes?s.slice(-40):s.slice(0,40);}catch(e){return "";}
 }
 function caminhoTelas(){
- try{var R=window.ATLAS_RASTRO;if(!R)return [];var o=R.ler(),melhor=null;
-  Object.keys(o).forEach(function(k){var e=o[k];if(!e||e.h!==location.host)return;var u=String(e.u||"").split("#")[0];
-   if(u!==location.pathname)return;if(!melhor||(e.t||0)>(melhor.t||0))melhor=e;});
-  return melhor&&melhor.s?melhor.s.slice(-6):[];}catch(e){return [];}
+ /* só o caminho desta visita: um rastro guardado de outra visita levaria a outra tela */
+ try{var R=window.ATLAS_RASTRO;return R&&R.pilha?R.pilha().slice(-6):[];}catch(e){return [];}
 }
 function guarda(){
  var t=selTxt;if(!t)return;
