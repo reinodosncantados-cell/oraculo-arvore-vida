@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.thiagocrodrigues.atlasdosmundos",
+    "sha256_cert_fingerprints": [
+      "48:23:69:CD:D6:A6:C9:9C:9A:7C:29:A3:5D:2A:E7:FA:A8:19:ED:DE:38:D5:BF:B5:C1:1D:96:64:95:ED:9F:9E",
+      "4E:1D:AA:E2:96:3F:32:49:F6:8F:00:2A:35:5B:BF:29:E7:F4:73:51:BB:0A:FD:C1:FD:99:0B:AE:23:3B:09:0D"
+    ]
+  }
+}]
