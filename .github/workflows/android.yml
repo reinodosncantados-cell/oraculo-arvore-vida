@@ -1,0 +1,32 @@
+name: App Android do Atlas
+on:
+  push:
+    branches: [android-app]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Plataforma Android 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Pacote para a Play (sem assinatura) e APK de teste
+        working-directory: android
+        run: gradle --no-daemon bundleRelease assembleTeste
+      - name: Guardar no ramo
+        run: |
+          mkdir -p saida
+          cp android/app/build/outputs/bundle/release/app-release.aab saida/atlas-dos-mundos-sem-assinatura.aab
+          cp android/app/build/outputs/apk/teste/app-teste.apk saida/atlas-dos-mundos-teste.apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add saida
+          git commit -m "Pacotes gerados [skip ci]" || echo "sem mudança"
+          git push

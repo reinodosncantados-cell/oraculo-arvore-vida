@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">Atlas dos Mundos</string>
+    <string name="launchUrl">https://atlasdosmundos.vercel.app/?origem=app</string>
+    <string name="providerAuthority">com.thiagocrodrigues.atlasdosmundos.fileprovider</string>
+    <string name="assetStatements" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": { \"namespace\": \"web\", \"site\": \"https://atlasdosmundos.vercel.app\" } },
+         { \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": { \"namespace\": \"web\", \"site\": \"https://oraculo-arvore-vida.vercel.app\" } }]
+    </string>
+    <string-array name="outrasOrigens">
+        <item>https://oraculo-arvore-vida.vercel.app</item>
+    </string-array>
+</resources>
