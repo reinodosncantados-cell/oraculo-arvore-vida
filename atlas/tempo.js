@@ -107,14 +107,14 @@ function astro(lat,lon,quando){
 }
 var RUMOS=["norte","nordeste","leste","sudeste","sul","sudoeste","oeste","noroeste"];
 function pintaCeuReal(p){
- window.ATLAS_ROT=p?p.q:0;if(typeof window.atlasPintaCeu==="function")window.atlasPintaCeu();
+ window.ATLAS_ROT=p&&p.alt>0?p.q:0;if(typeof window.atlasPintaCeu==="function")window.atlasPintaCeu();
  var c=document.getElementById("ceu");if(c)c.classList.toggle("abaixo",!!(p&&p.alt<0));
 }
 function ceuReal(){
  if(!local){pintaCeuReal(null);return;}
  var p=astro(local.lat,local.lon,Date.now());pintaCeuReal(p);
  var s=p.alt>0?"Agora, no céu da sua cidade, Sírius está "+Math.round(p.alt)+"° acima do horizonte, para o "+RUMOS[Math.round(p.az/45)%8]+", e o Cão Maior aparece nesta posição."
-  :"Agora Sírius está abaixo do horizonte da sua cidade; o Cão Maior aparece na posição em que está, do outro lado da Terra.";
+  :"Agora Sírius está abaixo do horizonte da sua cidade; quando subir, o Cão Maior gira aqui para a posição em que aparece no céu.";
  mostra((fraseT?fraseT+" ":"")+s);
 }
 

@@ -99,7 +99,9 @@ function pintaCeu(){
  /* com a cidade da pessoa (atlas/tempo.js), a figura gira para a posição em que o Cão Maior está agora no céu */
  var rot=(window.ATLAS_ROT||0)*Math.PI/180,es=rot?.9:1;
  function gira(p){if(!rot)return p;var dx=p.x-50,dy=p.y-50,c=Math.cos(rot),s=Math.sin(rot),o={};for(var k in p)o[k]=p[k];
-  o.x=+(50+es*(dx*c-dy*s)).toFixed(1);o.y=+(50+es*(dx*s+dy*c)).toFixed(1);return o;}
+  o.x=+(50+es*(dx*c-dy*s)).toFixed(1);o.y=+(50+es*(dx*s+dy*c)).toFixed(1);
+  /* o nome da estrela gira junto: abaixo, à direita, acima ou à esquerda */
+  if(p.lado){var A={d:0,b:90,e:180,a:270},L=["d","b","e","a"];o.lado=L[((Math.round(((A[p.lado]+rot*180/Math.PI)%360+360)%360/90))%4)];}return o;}
  var pos={};MUNDOS.forEach(function(m){pos[m.id]=gira(m);});var SB=gira(SIRIUS_B);
  LACOS.forEach(function(l){var a=pos[l[0]],b=pos[l[1]];var ouro=aceso(l[0])&&aceso(l[1]);
   var d='x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"';
