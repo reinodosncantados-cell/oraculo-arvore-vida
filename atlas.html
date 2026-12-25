@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#070a1c">
 <link rel="icon" href="/atlas/icone-192.png">
 <link rel="apple-touch-icon" href="/atlas/apple-touch-icon.png">
+<link rel="manifest" href="/atlas/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -443,6 +444,7 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
       <span class="seta">↗</span></a></li>
   </ol>
 
+  <div data-instalar data-app="Atlas dos Mundos" data-url="/atlas-dos-mundos" data-titulo="✦ Ter o Atlas no celular"></div>
   <nav class="livros" aria-label="Livros do autor">
     <div class="fio">Livros do autor</div>
     <a href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener"><span class="sig">❂</span> Thiago C Rodrigues no Linktree <span aria-hidden="true">↗</span></a>
@@ -453,6 +455,8 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
     Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><a href="#" data-conta="1">minha conta</a> &middot; <a href="https://oraculo-arvore-vida.vercel.app/privacidade.html">privacidade</a>
   </footer>
 </main>
+<script src="/arvore/instalar.js?v=1"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 <div id="previa" hidden role="dialog" aria-modal="true" aria-labelledby="previa-nome"></div>
 
 <script>

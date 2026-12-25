@@ -296,8 +296,10 @@ function render(){
         <p class="trilha-txt" id="semana-txt"></p>
         <details class="diario"><summary>Diário das mensagens (<span id="diario-n">0</span>)</summary><div id="diario-lista"></div></details></div>
     </div>
+    <div data-instalar data-lembrete data-app="Mensagem do Dia" data-url="/mensagem.html" data-convite="Sua carta de hoje te espera."></div>
     <p class="nota-rodape">Uma mensagem para reflexão e autoconhecimento. Não substitui orientação médica, psicológica ou jurídica.<br>Base: Waite, <i>The Pictorial Key to the Tarot</i> (1910); Robert Wang, <i>The Qabalistic Tarot</i>; Gareth Knight.</p>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
+  if(window.Instalar)Instalar.montarTodos();
   document.getElementById("ant").onclick=()=>{S.n--;render();VOLTAR.marca();};
   document.getElementById("prox").onclick=()=>{if(S.n<HOJE){S.n++;render();VOLTAR.marca();}};
   document.getElementById("sobre").onclick=()=>avisa("Cada dia traz um dos 22 arcanos maiores. Quem volta todo dia percorre, em 22 dias, todos os caminhos da Árvore da Vida.",7000);
@@ -343,7 +345,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
 VOLTAR.liga(()=>({n:S.n}),st=>{S.n=st.n;render();});
 render();VOLTAR.marca();
 </script>
-<script src="/arvore/fio.js"></script>
+<script src="/arvore/instalar.js?v=1"></script><script src="/arvore/fio.js"></script>
 <script src="/arvore/partilha-img.js?v=2"></script>
 </body>
 </html>

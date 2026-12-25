@@ -99,10 +99,11 @@ function gravaTudo(){TUDO.lista[SES.id]=SES;TUDO.atual=SES.id;
       const alvo=ids.find(k=>TUDO.lista[k].imgs&&Object.keys(TUDO.lista[k].imgs).length);if(alvo){TUDO.lista[alvo].imgs={};continue;}
       if(ids.length){delete TUDO.lista[ids[0]];continue;}return false;}}return false;}
 let tSalva=null;
-function salva(){const s=$("salvo");if(s)s.textContent="salvando";clearTimeout(tSalva);tSalva=setTimeout(()=>{const ok=gravaTudo();const s2=$("salvo");if(s2)s2.textContent=ok?"✓ salvo":"sem espaço";},400);}
+function salva(){if(REPLAY)return;guardaPasso();const s=$("salvo");if(s)s.textContent="salvando";clearTimeout(tSalva);tSalva=setTimeout(()=>{const ok=gravaTudo();const s2=$("salvo");if(s2)s2.textContent=ok?"✓ salvo":"sem espaço";},400);}
 
 /* ---------- desfazer ---------- */
 let PASSADO=[],FUTURO=[];
+let OLHO=null,REPLAY=null;   // ver daqui e repetir os movimentos
 const foto=()=>JSON.stringify({pecas:SES.pecas,lig:SES.lig});
 function marca(){PASSADO.push(foto());if(PASSADO.length>80)PASSADO.shift();FUTURO=[];botoesHist();}
 function aplica(j){const o=JSON.parse(j);SES.pecas=o.pecas;SES.lig=o.lig;if(!SES.pecas.find(p=>p.id===SEL))SEL=null;sincroniza();painel();salva();}
@@ -112,12 +113,13 @@ function botoesHist(){const a=$("bUndo");if(a)a.disabled=!PASSADO.length;}
 function menu(){const m=modal(`<div class="cab"><h2>Menu</h2><button class="btn ghost min" data-x>Fechar</button></div>
   <div class="menu">
     <button data-a="refaz"${FUTURO.length?"":" disabled"}>↷ Refazer</button>
+    <button data-a="repete"${SES&&(SES.passos||[]).length>1?"":" disabled"}>▶ Repetir os movimentos da sessão</button>
     <button data-a="grava">${rec?"■ Parar a gravação":"● Gravar a sessão em vídeo"}</button>
     <button data-a="sess">☰ Sessões salvas e nova sessão</button>
     <button data-a="guia">? Passo a passo</button>
     <button data-a="ajuda">Tudo o que a mesa faz</button></div>`);
   m.querySelector(".menu").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;m.remove();
-    ({refaz,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
+    ({refaz,repete:repetir,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
 /* passo a passo do primeiro uso: três telas curtas */
 const GUIA=[["Monte a cena","Toque em Pessoas ou Elementos e escolha uma peça: ela entra na mesa. Arraste com o dedo para o lugar e use Girar ou Olhar para mostrar para onde olha. Para começar mais rápido, use um modelo pronto. Quando o cliente disser \"é assim\", registre a imagem inicial."],
   ["Conduza","Toque numa peça para ver o nome e as ações. Energia mostra como ela está (calma, brava, triste...). Sente e Fala guardam o que o representante diz; Ligar mostra vínculos e tensões; Carta oferece uma imagem ou um recurso."],
@@ -271,14 +273,14 @@ function painelFim(box){const im=SES.imgs;
 function barra(){const b=$("barra");if(!b)return;const p=peca(SEL);if(!p){b.style.display="none";return;}
   const bt=(id,i,t,cl)=>`<button id="${id}" class="${cl||""}"><i>${i}</i>${t}</button>`;
   b.innerHTML=bt("tMo","✥","Mover",MODO==="mover"?"on":"")+bt("tGi","⟳","Girar")+bt("tOl","◉","Olhar para",MODO==="olhar"?"on":"")+bt("tLi","⌇","Ligar",MODO==="ligar"?"on":"")
-    +(SES.etapa>=1?bt("tEn","☺","Energia"):"")+bt("tSe","♡","Sente")+bt("tFa","❝","Fala")+bt("tCa","▭","Carta")+bt("tMa","⋯","Mais");
+    +(SES.etapa>=1?bt("tEn","☺","Energia"):"")+bt("tVd","◎","Ver daqui")+bt("tSe","♡","Sente")+bt("tFa","❝","Fala")+bt("tCa","▭","Carta")+bt("tMa","⋯","Mais");
   b.style.display="flex";
   $("tMo").onclick=()=>{MODO=MODO==="mover"?null:"mover";aviso(MODO?"Toque no lugar da mesa para onde a peça vai. Você também pode arrastá-la com o dedo.":"");barra();};
   $("tGi").onclick=()=>muda(q=>{q.rot-=Math.PI/4;});
   $("tOl").onclick=()=>{MODO=MODO==="olhar"?null:"olhar";aviso(MODO?"Toque na peça ou no ponto para onde ela olha":"");barra();};
   $("tLi").onclick=()=>{if(MODO==="ligar"){MODO=null;aviso("");barra();return;}escolheLig();};
   if($("tEn"))$("tEn").onclick=energia;
-  $("tSe").onclick=sente;$("tFa").onclick=fala;$("tCa").onclick=()=>cartas(SEL);
+  $("tVd").onclick=()=>olharDa(SEL);$("tSe").onclick=sente;$("tFa").onclick=fala;$("tCa").onclick=()=>cartas(SEL);
   $("tMa").onclick=()=>{const m=modal(`<div class="cab"><h2>${esc(nomePeca(p))}</h2><button class="btn ghost min" data-x>Fechar</button></div><div class="menu"><button data-a="gl">⟲ Girar para o outro lado</button><button data-a="du">⧉ Duplicar a peça</button><button data-a="ap" class="del">✕ Tirar da mesa</button></div>`);
     m.querySelector(".menu").onclick=e=>{const k=e.target.closest("[data-a]");if(!k)return;m.remove();if(k.dataset.a==="gl")muda(q=>{q.rot+=Math.PI/4;});else if(k.dataset.a==="du")duplica(SEL);else if(confirm("Tirar "+nomePeca(p)+" da mesa?"))remove(p.id);};};}
 function energia(){const p=peca(SEL);if(!p)return;
@@ -578,7 +580,7 @@ function montaObj(p){const o=OBJ.get(p.id);if(o){scene.remove(o.g);o.g.traverse(
   if(p.fala){const [tx,pr]=balao(p.fala);const b=sprite(tx,2.1,pr);b.position.y=topo+2.1*pr/2+.05;g.add(b);det.push(b);}
   if(p.carta){const cs=sprite(cartaSprite(p.carta),.5,220/160);cs.position.set(.62,.5,0);g.add(cs);det.push(cs);}
   g.position.set(p.x,0,p.z);piv.rotation.y=p.rot;
-  scene.add(g);OBJ.set(p.id,{g,piv,sel,det,tipo:p.tipo});}
+  scene.add(g);OBJ.set(p.id,{g,piv,sel,det,tipo:p.tipo,h});}
 function atualizaPeca(p){montaObj(p);destaca();ligacoes();}
 function sincroniza(){if(!scene)return;for(const [id,o] of OBJ){if(!peca(id)){scene.remove(o.g);OBJ.delete(id);}}SES.pecas.forEach(montaObj);destaca();ligacoes();etapaUI();}
 let TUDOVIS=false;
@@ -591,7 +593,47 @@ function ligacoes(){if(!grupoLig)return;while(grupoLig.children.length){const o=
 
 /* vistas */
 let tween=null;
-function vista(v,ja){VISTA=v;document.querySelectorAll(".vb").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(!camera)return;
+/* ver daqui: a câmera fica no lugar da figura e mostra o que ela vê (dez/2026) */
+function olhoUI(){const pal=$("palco");if(!pal)return;let d=$("olhoUi");
+  if(!OLHO){if(d)d.remove();return;}
+  if(!d){d=document.createElement("div");d.id="olhoUi";d.className="olho-ui";pal.appendChild(d);}
+  d.innerHTML=`<span>Pelo olhar de <b>${esc(nomePeca(peca(OLHO.id)))}</b></span><button data-g="-1" aria-label="Olhar mais para a esquerda">◀</button><button data-g="1" aria-label="Olhar mais para a direita">▶</button><button data-s>Sair</button>`;
+  d.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-s"))vista(VISTA);else{OLHO.giro-=(+b.dataset.g)*Math.PI/8;poeOlho();}};}
+function poeOlho(ja){if(!OLHO||!camera)return;const p=peca(OLHO.id);if(!p){vista(VISTA);return;}const o=OBJ.get(p.id);
+  for(const [id,x] of OBJ)x.g.visible=id!==p.id;
+  const a=p.rot+OLHO.giro,sx=Math.sin(a),cz=Math.cos(a),y=.06+((o&&o.h)||1)*.86;
+  const pos=new THREE.Vector3(p.x+sx*.06,y,p.z+cz*.06),alvo=new THREE.Vector3(p.x+sx*6,y*.5,p.z+cz*6);
+  controls.enableRotate=false;controls.enableZoom=false;controls.minDistance=1;controls.maxPolarAngle=1.7;
+  if(ja){camera.position.copy(pos);controls.target.copy(alvo);controls.update();}
+  else tween={de:camera.position.clone(),dt:controls.target.clone(),para:pos,pt:alvo,t0:performance.now()};}
+function olharDa(id){if(!peca(id))return;OLHO={id,giro:0};SEL=null;MODO=null;aviso("");destaca();painel();poeOlho();olhoUI();}
+
+/* repetir os movimentos: cada mudança da mesa vira um passo, e a sessão pode ser revista do começo (dez/2026) */
+function guardaPasso(){if(REPLAY||!SES)return;const f=foto();if(!SES.passos)SES.passos=[];const ps=SES.passos;
+  if(ps[ps.length-1]===f)return;ps.push(f);if(ps.length>120)ps.splice(1,1);}
+function mostraPasso(j){const o=JSON.parse(j);SES.pecas=o.pecas;SES.lig=o.lig;SEL=null;sincroniza();}
+function replayUI(){let d=$("replayUi");if(!REPLAY){if(d)d.remove();return;}
+  if(!d){d=document.createElement("div");d.id="replayUi";d.className="replay";d.innerHTML=`<div class="replay-caixa" role="group" aria-label="Repetir os movimentos"><span id="rpTxt"></span><div class="replay-bt"><button data-r="ant" aria-label="Passo anterior">◀</button><button data-r="play" id="rpPlay"></button><button data-r="prox" aria-label="Próximo passo">▶</button><button data-r="sair" class="sair">Voltar à mesa</button></div></div>`;document.body.appendChild(d);
+    d.onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!REPLAY)return;const k=b.dataset.r;
+      if(k==="sair")fimReplay();else if(k==="play"){REPLAY.play=!REPLAY.play;if(REPLAY.play){if(REPLAY.i>=REPLAY.ps.length-1){REPLAY.i=0;mostraPasso(REPLAY.ps[0]);}agenda(400);}else clearTimeout(REPLAY.t);replayUI();}
+      else{REPLAY.play=false;clearTimeout(REPLAY.t);const i=Math.max(0,Math.min(REPLAY.ps.length-1,REPLAY.i+(k==="prox"?1:-1)));if(i!==REPLAY.i){const de=REPLAY.i;REPLAY.i=i;if(i>de)anima(REPLAY.ps[de],REPLAY.ps[i]);else mostraPasso(REPLAY.ps[i]);}replayUI();}};}
+  const n=REPLAY.ps.length,i=REPLAY.i;$("rpTxt").textContent=i>=n-1&&!REPLAY.play?`Passo ${i+1} de ${n}: a mesa como ficou`:`Passo ${i+1} de ${n}`;
+  $("rpPlay").textContent=REPLAY.play?"❚❚ Pausar":"▶ Tocar";}
+function anima(a,b){const A=JSON.parse(a).pecas,B=JSON.parse(b).pecas,t0=performance.now(),D=850;const pares=[];
+  B.forEach(q=>{const p=A.find(x=>x.id===q.id),o=OBJ.get(q.id);if(p&&o&&(p.x!==q.x||p.z!==q.z||p.rot!==q.rot)){let dr=q.rot-p.rot;dr=Math.atan2(Math.sin(dr),Math.cos(dr));pares.push({o,p,q,dr});}});
+  const tok=REPLAY.tok=(REPLAY.tok||0)+1;
+  (function f(){if(!REPLAY||REPLAY.tok!==tok)return;const k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    pares.forEach(({o,p,q,dr})=>{o.g.position.set(p.x+(q.x-p.x)*e,0,p.z+(q.z-p.z)*e);o.piv.rotation.y=p.rot+dr*e;});
+    if(k<1)requestAnimationFrame(f);else{mostraPasso(b);replayUI();}})();}
+function agenda(ms){clearTimeout(REPLAY.t);REPLAY.t=setTimeout(function passo(){if(!REPLAY||!REPLAY.play)return;
+  if(REPLAY.i>=REPLAY.ps.length-1){REPLAY.play=false;replayUI();return;}
+  const de=REPLAY.i;REPLAY.i++;anima(REPLAY.ps[de],REPLAY.ps[REPLAY.i]);replayUI();REPLAY.t=setTimeout(passo,1700);},ms==null?1700:ms);}
+function repetir(){const ps=(SES.passos||[]).slice();if(ps.length<2){aviso("Ainda não há movimentos para repetir",2500);return;}
+  if(OLHO)vista(VISTA);clearTimeout(tSalva);gravaTudo();
+  REPLAY={ps,i:0,orig:foto(),play:true,t:null};MODO=null;aviso("");mostraPasso(ps[0]);painel();replayUI();agenda(1200);}
+function fimReplay(){if(!REPLAY)return;clearTimeout(REPLAY.t);const o=JSON.parse(REPLAY.orig);REPLAY=null;SES.pecas=o.pecas;SES.lig=o.lig;SEL=null;sincroniza();painel();replayUI();}
+
+function vista(v,ja){if(OLHO){OLHO=null;for(const x of OBJ.values())x.g.visible=true;if(controls){controls.minDistance=5;controls.enableZoom=true;}olhoUI();}VISTA=v;document.querySelectorAll(".vb").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(!camera)return;
   const asp=camera.aspect||1,d=12.8*Math.max(1,1.25/asp);
   const alvo={mesa:[new THREE.Vector3(0,d*.5,d*.88),new THREE.Vector3(0,.2,-.6)],cima:[new THREE.Vector3(0,d*1.12,.01),new THREE.Vector3(0,0,0)],lateral:[new THREE.Vector3(0,1.7,d*.92),new THREE.Vector3(0,.9,0)]}[v];
   controls.enableRotate=v==="mesa";controls.maxPolarAngle=v==="lateral"?1.55:1.42;
@@ -617,7 +659,7 @@ function solta(e){if(arrasto){if(arrasto.moveu){PASSADO.push(arrasto.antes);if(P
   toque=null;setTimeout(()=>{if(controls)controls.enabled=true;},0);}
 
 /* quadro a quadro */
-function quadro(){const t=performance.now();
+function quadro(){const t=performance.now();if(OLHO){const oo=OBJ.get(OLHO.id);if(oo)oo.g.visible=false;}
   if(tween){const k=Math.min(1,(t-tween.t0)/650),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(tween.de,tween.para,e);controls.target.lerpVectors(tween.dt,tween.pt,e);if(k>=1)tween=null;}
   controls.update();
   if(vagalumes){const a=vagalumes.geometry.attributes.position;for(let i=0;i<a.count;i++){a.setY(i,a.getY(i)+Math.sin(t*.001+i)*.002);a.setX(i,a.getX(i)+Math.cos(t*.0007+i*1.3)*.002);}a.needsUpdate=true;vagalumes.material.opacity=.6+.3*Math.sin(t*.002);}

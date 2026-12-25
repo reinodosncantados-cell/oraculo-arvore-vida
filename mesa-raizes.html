@@ -112,12 +112,18 @@ textarea.campo{min-height:60px;resize:vertical}
 .porta h1{font-weight:normal;color:var(--gold2);margin:0 0 6px;font-size:1.5rem}
 .err{color:#ffb4b4;font-size:.84rem;margin-top:8px}
 @media(max-width:979px){.lado.dir{order:3}.lado.esq{order:1}.centro{order:2}}
+.olho-ui{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;align-items:center;background:rgba(10,8,18,.9);border:1px solid var(--gold);border-radius:999px;padding:5px 6px 5px 14px;font-size:.84rem;color:var(--ink);max-width:calc(100% - 16px)}
+.olho-ui b{color:var(--gold2);font-weight:normal}.olho-ui button{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 11px;color:var(--gold2);font-size:.82rem}
+.replay{position:fixed;inset:0;z-index:45;background:rgba(3,2,10,.18);display:flex;align-items:flex-end;justify-content:center;padding:0 10px 46px}
+.replay-caixa{background:rgba(10,8,18,.94);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;align-items:center;max-width:520px;width:100%}
+.replay-caixa span{color:var(--gold2);font-size:.9rem}.replay-bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.replay-bt button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;padding:9px 14px;color:var(--ink);font-size:.86rem}.replay-bt .sair{color:var(--gold2)}
 </style>
 </head>
 <body>
 <div class="mr" id="app"><div class="porta"><p class="mut">carregando a mesa...</p></div></div>
 <div class="credito">Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com</div>
-<script type="module" src="/mesa/raizes.js?v=8"></script>
+<script type="module" src="/mesa/raizes.js?v=9"></script>
 <script src="/arvore/fio.js"></script><script src="/arvore/ensinamentos.js?v=1" defer></script>
 </body>
 </html>

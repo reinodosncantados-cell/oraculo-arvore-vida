@@ -7,6 +7,8 @@
 "use strict";
 if(window.__NOTAS)return;window.__NOTAS=1;
 if(/\/caderno(\.html)?\/?$/.test(location.pathname))return;
+/* o Lição do dia é das crianças: sem botão do caderno nem pílula de guardar trecho (dez/2026) */
+if(/\/licao(\.html)?\/?$/.test(location.pathname)||document.documentElement.hasAttribute("data-sem-caderno"))return;
 var LS=null;try{LS=window.localStorage;}catch(e){}
 if(!LS)return;
 var PREF="caderno_n_";
