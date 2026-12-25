@@ -17,6 +17,7 @@ window.CONTOS={
  textos:[
  {
   "id": "tempo-e-morte",
+  "imagem": "/contos/arte/tempo-e-morte.jpg",
   "titulo": "O Tempo e a Morte",
   "livro": "jardim-alma",
   "paragrafos": [
@@ -30,6 +31,7 @@ window.CONTOS={
  },
  {
   "id": "caverna-de-platao",
+  "imagem": "/contos/arte/caverna-de-platao.jpg",
   "titulo": "A Caverna de Platão",
   "livro": "jardim-filosofia",
   "paragrafos": [
@@ -43,6 +45,7 @@ window.CONTOS={
  },
  {
   "id": "diocleciano",
+  "imagem": "/contos/arte/diocleciano.jpg",
   "titulo": "Diocleciano e a renúncia",
   "livro": "jardim-historia",
   "paragrafos": [
@@ -55,6 +58,7 @@ window.CONTOS={
  },
  {
   "id": "efesto-pedra-sobre-pedra",
+  "imagem": "/contos/arte/efesto-pedra-sobre-pedra.jpg",
   "titulo": "Pedra Sobre Pedra",
   "livro": "efesto",
   "paragrafos": [
@@ -67,6 +71,7 @@ window.CONTOS={
  },
  {
   "id": "icaro",
+  "imagem": "/contos/arte/icaro.jpg",
   "titulo": "Ícaro e o Pertencimento",
   "livro": "jardim-alma",
   "paragrafos": [
@@ -79,6 +84,7 @@ window.CONTOS={
  },
  {
   "id": "rio-de-heraclito",
+  "imagem": "/contos/arte/rio-de-heraclito.jpg",
   "titulo": "O Rio de Heráclito",
   "livro": "jardim-filosofia",
   "paragrafos": [
@@ -90,6 +96,7 @@ window.CONTOS={
  },
  {
   "id": "cavalo-de-nietzsche",
+  "imagem": "/contos/arte/cavalo-de-nietzsche.jpg",
   "titulo": "O cavalo de Nietzsche",
   "livro": "jardim-historia",
   "paragrafos": [
@@ -102,6 +109,7 @@ window.CONTOS={
  },
  {
   "id": "guerra-corpo-sem-alma",
+  "imagem": "/contos/arte/guerra-corpo-sem-alma.jpg",
   "titulo": "O Corpo sem Alma",
   "livro": "guerra",
   "paragrafos": [
