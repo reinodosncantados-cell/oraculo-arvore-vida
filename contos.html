@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Conto do Dia · Thiago C Rodrigues</title>
+<meta name="claude:search" content="App de leitura com um conto por dia: cada dia mostra um trecho curto de um livro de Thiago C Rodrigues, com o livro de onde vem e um botão para continuar a leitura na Amazon. Tem os dias anteriores, ajuste de letra e leitura em voz alta. Céu noturno com letras douradas.">
+<meta name="description" content="Conto do Dia: todo dia um conto ou um texto de Thiago C Rodrigues, para ler em poucos minutos. Quando a história pede mais, ela continua no livro.">
+<meta name="theme-color" content="#0a0820">
+<link rel="icon" href="/atlas/icone-192.png">
+<link rel="apple-touch-icon" href="/atlas/apple-touch-icon.png">
+<link rel="manifest" href="/atlas/manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas dos Mundos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Conto do Dia">
+<meta property="og:description" content="Todo dia um conto ou um texto de Thiago C Rodrigues.">
+<meta property="og:image" content="https://atlasdosmundos.vercel.app/compartilhar/atlas.jpg">
+<style>
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
+  @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/400-italic.css');
+  :root{--ouro:#d9b45a;--ouro-claro:#f0d58a;--ouro-fosco:#8a6d2f;--pergaminho:#ece0c8;--pergaminho-fosco:#c3b490;--tam:19px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'EB Garamond',Garamond,Georgia,serif;background:#07061a;color:var(--pergaminho);overflow-x:hidden}
+  .cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+     radial-gradient(1100px 650px at 50% -10%,#2a1a4d 0%,transparent 60%),
+     radial-gradient(900px 560px at 10% 110%,#123a4a 0%,transparent 55%),
+     radial-gradient(900px 560px at 90% 115%,#3a1330 0%,transparent 55%),
+     linear-gradient(180deg,#0a0820,#140b2b)}
+  .arte{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/atlas/fundo-borrado.jpg) center/cover no-repeat;opacity:.28}
+  .estrelas{position:fixed;inset:-60px;z-index:0;pointer-events:none;background-repeat:no-repeat;background-image:radial-gradient(1.4px 1.4px at 14% 20%,#fff,transparent),radial-gradient(1.1px 1.1px at 34% 66%,#fff,transparent),radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 46% 86%,#fff,transparent),radial-gradient(1px 1px at 22% 46%,#fff,transparent),radial-gradient(1.3px 1.3px at 68% 78%,#ffe9b8,transparent);opacity:.5;animation:cintila 5s ease-in-out infinite}
+  @keyframes cintila{0%,100%{opacity:.25}50%{opacity:.6}}
+  @media (prefers-reduced-motion:reduce){.estrelas{animation:none}}
+  .wrap{position:relative;z-index:2;max-width:700px;margin:0 auto;padding:18px 18px 46px}
+  .topbar{display:flex;justify-content:flex-end;gap:10px;font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:1px}
+  .crista{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:4px;color:var(--ouro);text-align:center;text-transform:uppercase;margin-top:6px;opacity:.85}
+  h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:400;text-align:center;font-size:clamp(30px,7.5vw,46px);letter-spacing:2px;color:var(--ouro-claro);line-height:1.08;margin-top:6px;text-shadow:0 0 22px rgba(217,180,90,.55),0 2px 6px rgba(0,0,0,.9)}
+  .sub{font-style:italic;text-align:center;font-size:16px;margin-top:8px;opacity:.9;text-shadow:0 1px 6px #000}
+  .divisor{width:150px;height:14px;margin:18px auto 14px;position:relative}
+  .divisor::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fosco),var(--ouro),var(--ouro-fosco),transparent)}
+  .divisor::after{content:"❧";position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);color:var(--ouro-claro);font-size:15px;background:#0d0a25;padding:0 6px}
+  .dia{display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1px;color:var(--ouro)}
+  .dia button{background:none;border:1px solid rgba(217,180,90,.35);color:var(--ouro-claro);border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer}
+  .dia button:disabled{opacity:.2;cursor:default}
+  .folha{margin-top:18px;border-radius:16px;border:1px solid rgba(217,180,90,.35);background:linear-gradient(180deg,rgba(16,12,40,.88),rgba(10,8,26,.92));box-shadow:0 14px 40px rgba(0,0,0,.55);padding:30px 26px 26px}
+  .folha .tipo{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:var(--ouro);text-transform:uppercase;text-align:center}
+  .folha h2{font-family:'Cinzel',Georgia,serif;font-weight:400;font-size:clamp(22px,5.4vw,30px);text-align:center;color:var(--ouro-claro);margin:8px 0 4px;line-height:1.2}
+  .folha .meta{text-align:center;font-style:italic;font-size:15px;opacity:.75}
+  .quadro{margin:-30px -26px 22px;border-radius:16px 16px 0 0;overflow:hidden;aspect-ratio:16/10;background:#0c0824;border-bottom:1px solid rgba(217,180,90,.3)}
+  .quadro img,.quadro video{width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:480px){.quadro{margin:-24px -18px 18px}}
+  @media (prefers-reduced-motion:reduce){.quadro video{display:none}}
+  .texto{margin-top:22px;font-size:var(--tam);line-height:1.68;color:var(--pergaminho);hyphens:auto;-webkit-hyphens:auto}
+  .texto p{margin:0 0 .9em;text-align:justify}
+  .texto p:first-child::first-letter{font-family:'Cinzel',Georgia,serif;float:left;font-size:3.3em;line-height:.85;padding:.06em .1em 0 0;color:var(--ouro-claro)}
+  .fim{text-align:center;color:var(--ouro);margin:8px 0 2px;letter-spacing:6px}
+  .livro{margin-top:22px;border-top:1px solid rgba(217,180,90,.25);padding-top:20px;text-align:center}
+  .livro p{font-size:16px;font-style:italic;opacity:.9;line-height:1.5}
+  .livro .nome{font-family:'Cinzel',Georgia,serif;font-style:normal;color:var(--ouro-claro);letter-spacing:1px}
+  .btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:1px solid rgba(240,213,138,.7);background:linear-gradient(180deg,rgba(217,180,90,.28),rgba(217,180,90,.12));color:var(--ouro-claro);border-radius:999px;padding:11px 20px;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:1px;text-decoration:none;box-shadow:0 0 18px rgba(217,180,90,.25)}
+  .btn:hover{background:rgba(217,180,90,.32)}
+  .discreto{display:inline-block;margin-top:12px;color:var(--ouro-claro);opacity:.8;font-size:15px;text-decoration:none;border-bottom:1px dotted rgba(240,213,138,.5)}
+  .ferr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+  .ferr button{background:rgba(217,180,90,.08);border:1px solid rgba(217,180,90,.3);color:var(--ouro-claro);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+  .vazio{text-align:center;padding:30px 10px;font-style:italic;font-size:18px;opacity:.85;line-height:1.6}
+  details.arquivo{margin-top:22px;border:1px solid rgba(217,180,90,.25);border-radius:14px;background:rgba(10,8,22,.7)}
+  details.arquivo summary{cursor:pointer;list-style:none;padding:12px 16px;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1px;color:var(--ouro-claro)}
+  details.arquivo summary::-webkit-details-marker{display:none}
+  details.arquivo summary:after{content:' ▾';opacity:.7}details.arquivo[open] summary:after{content:' ▴'}
+  .lista{list-style:none;padding:0 10px 10px}
+  .lista button{width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(217,180,90,.12);color:var(--pergaminho);font:inherit;font-size:16px;padding:10px 8px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  .lista button small{opacity:.6;font-style:italic;white-space:nowrap}
+  .livros{margin-top:26px;text-align:center}
+  .livros .fio{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:var(--ouro);text-transform:uppercase;margin-bottom:6px}
+  .livros a{color:var(--ouro-claro);text-decoration:none;font-size:15px;opacity:.85}
+  footer{margin-top:28px;text-align:center;font-size:13px;opacity:.75;line-height:1.7}
+  footer a{color:var(--ouro-claro)}
+  .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(12,9,30,.95);border:1px solid rgba(217,180,90,.5);color:var(--ouro-claro);border-radius:999px;padding:9px 16px;font-size:14px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+  .aviso.on{opacity:1}
+  @media (max-width:480px){.folha{padding:24px 18px 20px}.texto p{text-align:left}}
+</style>
+</head>
+<body>
+<div class="cosmos" aria-hidden="true"></div><div class="arte" aria-hidden="true"></div><div class="estrelas" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="crista">Thiago C Rodrigues</div>
+    <h1>Conto do Dia</h1>
+    <p class="sub">Um texto por dia, para ler em poucos minutos.</p>
+    <div class="divisor" aria-hidden="true"></div>
+    <div class="dia"><button type="button" id="ant" aria-label="Texto do dia anterior">‹</button><span id="data"></span><button type="button" id="prox" aria-label="Próximo dia">›</button></div>
+  </header>
+
+  <main id="leitura" aria-live="polite"></main>
+
+  <details class="arquivo" id="arquivo" hidden>
+    <summary>Textos dos dias anteriores</summary>
+    <ul class="lista" id="lista"></ul>
+  </details>
+
+  <div data-instalar data-lembrete data-app="Conto do Dia" data-url="/contos.html" data-convite="O conto de hoje te espera."></div>
+
+  <nav class="livros" aria-label="Livros do autor">
+    <div class="fio">Livros do autor</div>
+    <a href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">❂ Todos os livros de Thiago C Rodrigues ↗</a>
+  </nav>
+
+  <footer>
+    Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a>
+  </footer>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="/contos/textos.js?v=1"></script>
+<script src="/arvore/ouvir.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CONTOS||{textos:[],livros:{}},T=C.textos||[],L=C.livros||{};
+var LS=null;try{LS=localStorage;}catch(e){}
+function hojeBR(){var d=new Date(Date.now()-3*3600e3);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());}
+function parse(s){var p=(s||"").split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+var DIA=864e5,HOJE=hojeBR(),INI=parse(C.inicio||"2026-12-27");
+var nHoje=Math.floor((HOJE-INI)/DIA);          /* quantos dias desde o primeiro texto */
+function idx(n){return T.length?((n%T.length)+T.length)%T.length:-1;}
+var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function rotulo(n){var d=new Date(INI+n*DIA);var s=d.getUTCDate()+" de "+MESES[d.getUTCMonth()];return n===nHoje?"Hoje, "+s:s;}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var $=function(id){return document.getElementById(id);};
+var atual=nHoje;
+/* ?t=<id> abre um texto partilhado, desde que já tenha sido o texto de algum dia */
+(function(){var m=/[?&]t=([a-z0-9-]+)/i.exec(location.search);if(!m)return;
+  for(var n=Math.min(nHoje,T.length*50);n>=0;n--){var i=idx(n);if(i>=0&&T[i].id===m[1]){atual=n;return;}}})();
+var tam=+(LS&&LS.getItem("contos_tam"))||19;document.documentElement.style.setProperty("--tam",tam+"px");
+function aviso(t){var a=$("aviso");a.textContent=t;a.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove("on");},2200);}
+function minutos(t){var w=0;(t.paragrafos||[]).forEach(function(p){w+=String(p).split(/\s+/).length;});return Math.max(1,Math.round(w/200));}
+function lidos(){try{return JSON.parse(LS.getItem("contos_lidos")||"{}");}catch(e){return {};}}
+function marcaLido(id){try{var l=lidos();if(!l[id]){l[id]=Date.now();LS.setItem("contos_lidos",JSON.stringify(l));}}catch(e){}}
+function mostra(n,rolar){
+  atual=n;$("data").textContent=rotulo(n);
+  $("ant").disabled=(n<=0||!T.length);$("prox").disabled=(n>=nHoje);
+  var el=$("leitura"),i=idx(n);
+  if(nHoje<0||i<0){el.innerHTML='<div class="folha"><p class="vazio">O primeiro conto chega '+(nHoje<0?"em "+rotulo(0).toLowerCase():"em breve")+'.<br>Enquanto isso, os livros estão logo abaixo.</p></div>';return;}
+  var t=T[i],lv=t.livro&&L[t.livro];
+  var q="";
+  /* o vídeo curto (sem som, em volta) só no texto do dia; nos outros dias, a imagem */
+  if(n===nHoje&&t.video)q='<div class="quadro"><video src="'+esc(t.video)+'" autoplay muted loop playsinline preload="metadata"'+(t.imagem?' poster="'+esc(t.imagem)+'"':'')+' aria-hidden="true"></video></div>';
+  else if(t.imagem)q='<div class="quadro"><img src="'+esc(t.imagem)+'" alt="" loading="lazy"></div>';
+  var h='<article class="folha">'+q+'<div class="tipo">'+(lv?"Trecho do livro":"Texto do autor")+'</div>'
+   +'<h2>'+esc(t.titulo)+'</h2><p class="meta">'+(lv?esc(lv.titulo)+" · ":"")+minutos(t)+' min de leitura</p>'
+   +'<div class="texto">'+(t.paragrafos||[]).map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'</div>';
+  if(lv){h+='<div class="fim" aria-hidden="true">· · ·</div><div class="livro"><p>'+esc(t.chamada||"A história continua no livro")+'</p>'
+     +'<p class="nome">'+esc(lv.titulo)+'</p>'
+     +'<a class="btn" href="'+lv.url+'" target="_blank" rel="noopener" data-leia>Leia mais na Amazon <span aria-hidden="true">↗</span></a></div>';}
+  else h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><a class="discreto" href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">Conheça os livros do autor ↗</a></div>';
+  h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button></div></article>';
+  if(window.Ouvir)Ouvir.parar();
+  el.innerHTML=h;marcaLido(t.id);
+  if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return t.titulo+". "+(t.paragrafos||[]).join(" ");});else $("ouvir").hidden=true;
+  try{var u=new URL(location.href);if(n===nHoje)u.searchParams.delete("t");else u.searchParams.set("t",t.id);history.replaceState(history.state,"",u);}catch(e){}
+  if(rolar)el.scrollIntoView({behavior:"smooth",block:"start"});
+  lista();
+}
+function lista(){
+  if(!T.length||nHoje<1){$("arquivo").hidden=true;return;}
+  var h="",vistos={};
+  for(var n=nHoje;n>=0&&n>nHoje-T.length;n--){var i=idx(n);if(vistos[i])continue;vistos[i]=1;
+    if(n===atual)continue;h+='<li><button type="button" data-n="'+n+'"><span>'+esc(T[i].titulo)+'</span><small>'+rotulo(n).replace("Hoje, ","hoje, ")+'</small></button></li>';}
+  $("lista").innerHTML=h;$("arquivo").hidden=!h;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-tam],[data-partilhar],[data-n]");if(!b)return;
+  if(b.hasAttribute("data-tam")){tam=Math.min(26,Math.max(15,tam+(+b.getAttribute("data-tam"))));document.documentElement.style.setProperty("--tam",tam+"px");try{LS.setItem("contos_tam",tam);}catch(x){}}
+  else if(b.hasAttribute("data-partilhar")){var t=T[idx(atual)];if(!t)return;var url=location.origin+location.pathname+"?t="+encodeURIComponent(t.id);
+    var dados={title:t.titulo+" · Conto do Dia",text:"\u201C"+t.titulo+"\u201D, de Thiago C Rodrigues.",url:url};
+    if(navigator.share)navigator.share(dados).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(dados.text+" "+url).then(function(){aviso("Link copiado");});}
+  else if(b.hasAttribute("data-n")){$("arquivo").open=false;mostra(+b.getAttribute("data-n"),true);}
+});
+$("ant").addEventListener("click",function(){if(atual>0)mostra(atual-1);});
+$("prox").addEventListener("click",function(){if(atual<nHoje)mostra(atual+1);});
+mostra(atual);
+})();
+</script>
+<script src="/arvore/instalar.js?v=2"></script>
+<script src="/arvore/fio.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+</body>
+</html>
