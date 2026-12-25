@@ -480,7 +480,7 @@ function abreAula(id){
    <div class="painel"><div class="rotulo">${esc(INSTR.find(x=>x.id===curso).nome)} · lição ${i+1} de ${AS.length}</div><h2>${esc(a.t)}</h2>${a.html}
    ${a.toque?`<div class="toques">${['G','T','P'].map(k=>`<div class="toque" style="${k===a.toque?'border-color:#f0d58a':'opacity:.55'}">${SVGTOQUE[k]}<b>${nomes[k]}</b><button class="btn" data-ouve="${k}">ouvir</button></div>`).join('')}</div>`:''}
    ${a.ouvir?`<div class="ouves">${a.ouvir.map(k=>`<button class="btn" data-ouve="${k}">ouvir ${esc(NOTAS[k].n.toLowerCase())}</button>`).join('')}</div>`:''}
-   ${a.sust?`<h3>Medidor de som contínuo</h3><div class="aviso">O som do microfone é analisado só no seu aparelho. O teste de 3 segundos toca de volta e é apagado na hora; nada é guardado nem enviado para fora.</div>
+   ${a.sust?`<h3>Medidor de som contínuo</h3><div class="aviso">O som do microfone é analisado só no seu aparelho. Nada é gravado nem enviado para fora.</div>
     <p class="nota">Ao começar, fique um segundo em silêncio para o app medir o barulho da sala.</p>
     <div class="botoes"><button class="btn ouro" id="sustBtn">Medir</button></div><div class="medidor"><i id="sustNivel"></i></div>
     <div class="placar" style="grid-template-columns:repeat(3,1fr)"><div><b id="sAgora">0,0</b><small>agora (s)</small></div><div><b id="sMelhor" style="color:var(--verde)">${mb?fmtS(mb):'0,0'}</b><small>melhor (s)</small></div><div><b>${a.sust.alvo}</b><small>meta (s)</small></div></div>
