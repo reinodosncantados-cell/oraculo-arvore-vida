@@ -1,7 +1,7 @@
 /* Service worker da Árvore da Vida: guarda os apps deste endereço para abrirem sem internet.
    Páginas: rede primeiro, guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado. */
-const VERSAO="81d8fc92bf";
+const VERSAO="c6fefd254b";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const LISTA=[
@@ -35,10 +35,6 @@ const LISTA=[
 "/filosofia.html",
 "/historia.html",
 "/mitologia.html",
-"/caderno.html",
-"/caderno/caderno.js?v=6",
-"/caderno/capa.webp",
-"/arvore/notas.js?v=6",
 "/estudo/mitos-dados.js?v=3",
 "/estudo/mitos-livro.js?v=2",
 "/estudo/mitos-livro-2.js?v=1",
@@ -91,6 +87,7 @@ const LISTA=[
 "/constelacao.html",
 "/cartas-sistemicas.js",
 "/mesa-raizes.html",
+"/arvore/ensinamentos.js?v=1",
 "/mesa.html",
 "/ervas.html",
 "/tapecaria.html",
