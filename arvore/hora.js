@@ -16,8 +16,8 @@ css.textContent=
  ".hora-luz{position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity 2s ease,background 2s ease}"+
  "html.hora-calma .hora-luz{transition:none}"+
  "html[data-hora=madrugada] .hora-luz{opacity:1;mix-blend-mode:multiply;background:linear-gradient(180deg,rgba(40,50,110,.34),rgba(30,36,80,.26))}"+
- "html[data-hora=amanhecer] .hora-luz{opacity:1;mix-blend-mode:soft-light;background:linear-gradient(180deg,rgba(255,170,200,.42) 0%,rgba(255,200,160,.32) 55%,rgba(255,220,170,.2) 100%)}"+
- "html[data-hora=dia] .hora-luz{opacity:1;mix-blend-mode:soft-light;background:radial-gradient(120% 70% at 50% 0%,rgba(255,248,225,.5),rgba(200,225,255,.28) 60%,rgba(255,255,255,.12) 100%)}"+
+ "html[data-hora=amanhecer] .hora-luz{opacity:1;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(230,140,175,.2) 0%,rgba(240,170,130,.12) 55%,rgba(240,190,150,.06) 100%)}"+
+ "html[data-hora=dia] .hora-luz{opacity:1;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(140,185,240,.24) 0%,rgba(150,190,235,.14) 50%,rgba(170,195,225,.08) 100%)}"+
  "html[data-hora=entardecer] .hora-luz{opacity:1;mix-blend-mode:soft-light;background:linear-gradient(180deg,rgba(255,140,70,.4) 0%,rgba(220,90,120,.3) 60%,rgba(120,60,140,.24) 100%)}"+
  "html[data-hora=noite] .hora-luz{opacity:0}"+
  "@media print{.hora-luz{display:none}}";
