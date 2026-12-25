@@ -244,7 +244,7 @@ function viewSeguranca(){app.innerHTML=`
 
 function viewSistema(){app.innerHTML=`
   <div class="kicker">o campo</div><h2>Como você quer trabalhar o campo?</h2>
-  <p class="sub">dois caminhos para o mesmo campo; escolha o que combina com o seu momento</p>
+  <p class="sub">caminhos para o mesmo campo; escolha o que combina com o seu momento</p>
   <div id="sysbox"></div>${foot()}`;
   const box=document.getElementById("sysbox");
   const c1=el(`<div class="card" style="cursor:pointer">
@@ -254,7 +254,11 @@ function viewSistema(){app.innerHTML=`
   const c2=el(`<div class="card" style="cursor:pointer">
     <div style="color:var(--gold);font-size:1.05rem">As cartas</div>
     <p class="small" style="margin:.35em 0 0">Um baralho de cartas sistêmicas: folheie por categoria e deixe a frase que ressoa abrir a reflexão, com a leitura no verso.</p></div>`);
-  c2.onclick=()=>{S.fase="cartas";render();};box.appendChild(c2);}
+  c2.onclick=()=>{S.fase="cartas";render();};box.appendChild(c2);
+  const c3=el(`<div class="card" style="cursor:pointer;border-color:rgba(201,168,106,.6)">
+    <div style="color:var(--gold);font-size:1.05rem">A mesa das raízes (3D) <span class="small" style="color:var(--gold);opacity:.8">· nova</span></div>
+    <p class="small" style="margin:.35em 0 0">Para quem conduz: uma mesa em 3D sobre as raízes da árvore, com as gerações marcadas no chão. Vistas, ligações, falas, sentimentos, cartas, registro da imagem e gravação da sessão.</p></div>`);
+  c3.onclick=()=>{location.href="/mesa-raizes.html";};box.appendChild(c3);}
 
 function viewCartas(){app.innerHTML=`<div id="cshost"></div>${foot()}`;
   abrirCartas(document.getElementById("cshost"),{titulo:"Cartas sistêmicas",subtitulo:"Folheie por categoria e deixe a carta que ressoa falar. A frente traz a frase; o verso, como lê-la.",onSair:()=>{S.fase="sistema";render();}});}
