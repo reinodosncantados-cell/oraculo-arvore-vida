@@ -380,13 +380,13 @@ function texRaizes(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;
     for(let i=0;i<60&&lw>.6;i++){const nx=x+Math.cos(a)*18,ny=y+Math.sin(a)*18;g.lineWidth=lw;g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();x=nx;y=ny;a+=(Math.random()-.5)*.5;lw*=.955;}}});}
 function texEstrelas(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;const gr=g.createRadialGradient(c,c,20,c,c,c);gr.addColorStop(0,"#1e2a6a");gr.addColorStop(.7,"#0f1640");gr.addColorStop(1,"#080b24");g.fillStyle=gr;g.fillRect(0,0,w,h);
   for(let i=0;i<1400;i++){const a=Math.random()*.9+.1;g.fillStyle=`rgba(255,250,235,${a})`;const s=Math.random()<.04?2.6:Math.random()*1.6+.4;g.beginPath();g.arc(Math.random()*w,Math.random()*h,s,0,7);g.fill();}});}
-function texFogo(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;const gr=g.createRadialGradient(c,c,30,c,c,c);gr.addColorStop(0,"#3a2418");gr.addColorStop(.18,"#7a5134");gr.addColorStop(.7,"#5e3e27");gr.addColorStop(1,"#33221a");g.fillStyle=gr;g.fillRect(0,0,w,h);
+function texFogo(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;const gr=g.createRadialGradient(c,c,30,c,c,c);gr.addColorStop(0,"#7a5134");gr.addColorStop(.7,"#5e3e27");gr.addColorStop(1,"#33221a");g.fillStyle=gr;g.fillRect(0,0,w,h);
   ruido(g,w,h,7000,()=>Math.random()<.5?`rgba(30,18,10,${Math.random()*.3})`:`rgba(190,150,100,${Math.random()*.18})`);
   for(let i=0;i<140;i++){const a=Math.random()*7,r=c*(.2+Math.random()*.75);g.fillStyle=`rgba(${110+Math.random()*50|0},${95+Math.random()*40|0},80,.55)`;g.beginPath();g.ellipse(c+r*Math.cos(a),c+r*Math.sin(a),3+Math.random()*7,2+Math.random()*5,Math.random()*3,0,7);g.fill();}
-  const cz=g.createRadialGradient(c,c,0,c,c,c*.2);cz.addColorStop(0,"rgba(20,14,12,.9)");cz.addColorStop(1,"rgba(20,14,12,0)");g.fillStyle=cz;g.fillRect(0,0,w,h);});}
+});}
 function texTear(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;g.fillStyle="#7a2f24";g.fillRect(0,0,w,h);
   const faixas=[["#7a2f24",0],["#c98a3a",.12],["#2e3f63",.2],["#e8d7b0",.32],["#7a2f24",.38],["#c98a3a",.52],["#2e3f63",.6],["#e8d7b0",.74],["#7a2f24",.8],["#2e3f63",.92]];
-  for(let i=faixas.length-1;i>=0;i--){g.fillStyle=faixas[i][0];g.beginPath();g.arc(c,c,c*(1-faixas[i][1]),0,7);g.fill();}
+  for(let i=0;i<faixas.length;i++){g.fillStyle=faixas[i][0];g.beginPath();g.arc(c,c,c*(1-faixas[i][1]),0,7);g.fill();}
   // losangos e ziguezagues em três faixas
   [[.27,"#e8d7b0",28],[.56,"#2e3f63",36],[.86,"#c98a3a",44]].forEach(([fr,cor,n])=>{const r=c*(1-fr);g.fillStyle=cor;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=c+r*Math.cos(a),y=c+r*Math.sin(a);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-9,0);g.lineTo(0,-9);g.lineTo(9,0);g.lineTo(0,9);g.closePath();g.fill();g.restore();}});
   // trama: fios cruzados
@@ -521,7 +521,7 @@ function ligacoes(){if(!grupoLig)return;while(grupoLig.children.length){const o=
 /* vistas */
 let tween=null;
 function vista(v,ja){VISTA=v;document.querySelectorAll(".vb").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(!camera)return;
-  const asp=camera.aspect||1,d=11.8*Math.max(1,1.25/asp);
+  const asp=camera.aspect||1,d=12.8*Math.max(1,1.25/asp);
   const alvo={mesa:[new THREE.Vector3(0,d*.5,d*.88),new THREE.Vector3(0,.2,-.6)],cima:[new THREE.Vector3(0,d*1.12,.01),new THREE.Vector3(0,0,0)],lateral:[new THREE.Vector3(0,1.7,d*.92),new THREE.Vector3(0,.9,0)]}[v];
   controls.enableRotate=v==="mesa";controls.maxPolarAngle=v==="lateral"?1.55:1.42;
   if(ja){camera.position.copy(alvo[0]);controls.target.copy(alvo[1]);controls.update();return;}
