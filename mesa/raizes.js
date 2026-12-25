@@ -524,7 +524,7 @@ function montaFundo(f){if(arvore)arvore.visible=f==="raizes";fogo=null;
     grupoFundo.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(fios),new THREE.LineBasicMaterial({color:0xe8d7b0,transparent:true,opacity:.6})));
     grupoFundo.children.slice(g0).forEach(o=>{o.userData.pinta=1;});
     const luz=new THREE.PointLight(0xffd9a0,1.2,14,1.6);luz.position.set(0,3,z+2);grupoFundo.add(luz);}}
-function superficie(){if(!grupoMesa)return;while(grupoMesa.children.length){const o=grupoMesa.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map)x.material.map.dispose();});}
+function superficie(){try{if(window.SomMundo)SomMundo.tipo({raizes:"floresta",fogo:"fogo",tear:"fogo",estrelas:"sinos",agua:"agua"}[SES.fundo]||"floresta");}catch(e){}if(!grupoMesa)return;while(grupoMesa.children.length){const o=grupoMesa.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map)x.material.map.dispose();});}
   agua=null;const f=SES.fundo;const gota=$("gota");if(gota)gota.style.display=f==="agua"?"inline-block":"none";
   const madeira=f==="raizes"||f==="fogo";
   const base=new THREE.Mesh(new THREE.CylinderGeometry(R+.25,R+.55,.5,96),new THREE.MeshStandardMaterial({color:madeira?0x2c1d12:f==="tear"?0x3a2418:0xd9d6cf,roughness:.9}));base.position.y=-.27;base.receiveShadow=true;grupoMesa.add(base);

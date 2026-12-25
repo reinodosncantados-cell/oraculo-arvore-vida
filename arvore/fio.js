@@ -199,7 +199,7 @@ function registraVisita(id){var o=ler(),now=Date.now(),a=o.apps[id]||(o.apps[id]
  avaliaMarcos(o);grava(o);}
 function registraDia(){var o=ler();o.dias[diaStr()]=1;avaliaMarcos(o);grava(o);}
 /* vibração curta: ao abrir um fruto e ao concluir uma lição. Desliga em Meu caminho. */
-function vibra(ms){try{if(localStorage.getItem("arvore_vibra")==="0")return false;if(navigator.vibrate)return navigator.vibrate(ms||20);}catch(e){}return false;}
+function vibra(ms){try{if(localStorage.getItem("arvore_vibra")==="0"||localStorage.getItem("atlas_calma")==="1"||document.documentElement.classList.contains("calma")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return false;if(navigator.vibrate)return navigator.vibrate(ms||20);}catch(e){}return false;}
 function retrata(id){var pr=progresso(id);if(!pr)return;var o=ler(),a=o.apps[id];if(!a)return;
  var antes=JSON.stringify(a.prog||null),fAntes=a.prog?a.prog.f:null;a.prog=pr;
  if(JSON.stringify(pr)!==antes){avaliaMarcos(o);grava(o);if(fAntes!=null&&pr.t&&pr.f>fAntes&&!document.hidden)vibra(pr.f>=pr.t?[30,60,30]:25);}}

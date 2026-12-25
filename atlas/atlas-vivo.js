@@ -96,21 +96,26 @@ var ceu=document.getElementById("ceu");
 function pintaCeu(){
  if(!ceu)return;
  var svg='<svg class="lacos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
- var pos={};MUNDOS.forEach(function(m){pos[m.id]=m;});
+ /* com a cidade da pessoa (atlas/tempo.js), a figura gira para a posição em que o Cão Maior está agora no céu */
+ var rot=(window.ATLAS_ROT||0)*Math.PI/180,es=rot?.9:1;
+ function gira(p){if(!rot)return p;var dx=p.x-50,dy=p.y-50,c=Math.cos(rot),s=Math.sin(rot),o={};for(var k in p)o[k]=p[k];
+  o.x=+(50+es*(dx*c-dy*s)).toFixed(1);o.y=+(50+es*(dx*s+dy*c)).toFixed(1);return o;}
+ var pos={};MUNDOS.forEach(function(m){pos[m.id]=gira(m);});var SB=gira(SIRIUS_B);
  LACOS.forEach(function(l){var a=pos[l[0]],b=pos[l[1]];var ouro=aceso(l[0])&&aceso(l[1]);
   var d='x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"';
   if(ouro)svg+='<line class="brilho" '+d+' vector-effect="non-scaling-stroke"/><line class="ouro" pathLength="1" '+d+' vector-effect="non-scaling-stroke"/>';
   else svg+='<line class="fraco" '+d+' vector-effect="non-scaling-stroke"/>';});
  svg+='</svg>';
  var rec=maisRecente(),html=svg;
- MUNDOS.forEach(function(m){var e=estado[m.id],inf=info(m.id);if(!inf)return;
+ MUNDOS.forEach(function(m0){var m=pos[m0.id],e=estado[m.id],inf=info(m.id);if(!inf)return;
   html+='<button type="button" class="astro l-'+(m.lado||"b")+(e?" aceso":"")+(m.id==="arvore"?" mae":"")+(m.id===rec?" recente":"")+'" data-id="'+m.id+'" style="left:'+m.x+'%;top:'+m.y+'%"'+
    ' aria-label="'+esc(inf.nome+(m.tambem?", também na Árvore da Vida":"")+(e?", visitado "+quando(e.t):""))+'"><i></i><span>'+esc(m.curto).replace(/\n/g,"<br>")+(m.tambem?'<b class="marca" aria-hidden="true">⟡</b>':'')+'</span></button>';});
  var ar=pos.arvore;
- html+='<svg class="lacos par" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="'+ar.x+'" y1="'+ar.y+'" x2="'+SIRIUS_B.x+'" y2="'+SIRIUS_B.y+'" vector-effect="non-scaling-stroke"/></svg>'+
-  '<span class="sirius-b" style="left:'+SIRIUS_B.x+'%;top:'+SIRIUS_B.y+'%" aria-hidden="true"><i></i><span>Sírius B</span></span>';
+ html+='<svg class="lacos par" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="'+ar.x+'" y1="'+ar.y+'" x2="'+SB.x+'" y2="'+SB.y+'" vector-effect="non-scaling-stroke"/></svg>'+
+  '<span class="sirius-b" style="left:'+SB.x+'%;top:'+SB.y+'%" aria-hidden="true"><i></i><span>Sírius B</span></span>';
  ceu.innerHTML=html;
 }
+window.atlasPintaCeu=pintaCeu;
 
 /* ---------- prévia de um mundo ---------- */
 var previa=document.getElementById("previa"),antesFoco=null;

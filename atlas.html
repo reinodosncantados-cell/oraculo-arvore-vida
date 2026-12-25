@@ -13,48 +13,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/atlas/fundo.webp" type="image/webp">
+<script>(function(){var f;try{f=new URLSearchParams(location.search).get("hora");}catch(e){}var N={madrugada:1,amanhecer:1,dia:1,entardecer:1,noite:1};if(!N[f]){var h=new Date().getHours();f=h<5?"madrugada":h<7?"amanhecer":h<17?"dia":h<19?"entardecer":"noite";}document.documentElement.setAttribute("data-hora",f);var l=document.createElement("link");l.rel="preload";l.as="image";l.href="/atlas/ceu/"+f+".webp";document.head.appendChild(l);})();</script>
 <style>
-:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgba(10,14,34,.74);--linha:rgba(233,199,123,.35)}
+:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--pergaminho:#f4ead2;--pergaminho-fosco:#cdbf9f;--noite:#070a1c;--vidro:rgb(var(--vidro-rgb) / .74);--linha:rgba(233,199,123,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--noite);min-height:100%}
 body{font-family:'EB Garamond',Garamond,Georgia,serif;color:var(--pergaminho);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 
 /* fundo: a arte do Diário de um médium */
-.fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1030 url(/atlas/fundo-mini.jpg) center/cover}
+.fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--noite)}
 .fundo .borrado{position:absolute;inset:-40px;background:url(/atlas/fundo-borrado.jpg) center/cover;filter:brightness(.55) saturate(1.1);display:none}
 .fundo .arte{position:absolute;left:50%;top:0;height:100%;width:100%;transform:translateX(-50%) translateY(var(--py,0px)) scale(1.06);
   background:url(/atlas/fundo.jpg) center 30%/cover no-repeat;background-image:-webkit-image-set(url(/atlas/fundo.webp) 1x);background-image:image-set(url(/atlas/fundo.webp) type("image/webp"),url(/atlas/fundo.jpg) type("image/jpeg"));}
 .fundo::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(7,10,28,.55) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.55) 70%,rgba(7,10,28,.86) 100%),
+  background:linear-gradient(180deg,rgb(var(--tinta) / .55) 0%,rgb(var(--tinta) / 0) 26%,rgb(var(--tinta) / 0) 46%,rgb(var(--tinta) / .55) 70%,rgb(var(--tinta) / .86) 100%),
   radial-gradient(120% 70% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
 @media (min-aspect-ratio:3/4){
   .fundo .borrado{display:block}
   .fundo .arte{width:calc(100vh * 784 / 1348);background-size:cover;background-position:center top;
     box-shadow:0 0 120px 40px rgba(0,0,0,.55)}
 }
-/* a pintura segue a hora de quem visita (atlas/ambiente.js põe data-hora no body) */
-.fundo .arte::after,.fundo .borrado::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-body[data-hora] .fundo .arte::after,body[data-hora] .fundo .borrado::after{opacity:1}
-body[data-hora="dia"] .fundo .arte::after,body[data-hora="dia"] .fundo .borrado::after{mix-blend-mode:screen;
-  background:radial-gradient(38% 22% at 50% 3%,rgba(255,250,225,.95),rgba(255,240,190,.55) 40%,rgba(255,240,190,0) 100%),
-  linear-gradient(180deg,rgba(120,180,240,.92) 0%,rgba(140,195,245,.78) 22%,rgba(160,205,240,.42) 42%,rgba(170,210,235,.12) 60%,rgba(0,0,0,0) 78%)}
-body[data-hora="dia"] .fundo .arte{filter:brightness(1.1) saturate(1.06)}
-body[data-hora="dia"] .fundo .borrado{filter:brightness(.85) saturate(1.1)}
-body[data-hora="dia"] .fundo::after{background:linear-gradient(180deg,rgba(7,10,28,.3) 0%,rgba(7,10,28,0) 26%,rgba(7,10,28,0) 46%,rgba(7,10,28,.5) 70%,rgba(7,10,28,.84) 100%)}
-body[data-hora="dia"] .estrelas{display:none}
-body[data-hora="dia"] .eyebrow,body[data-hora="dia"] .guia label,body[data-hora="dia"] .lema,body[data-hora="dia"] .ceu-dica{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.7)}
-body[data-hora] .fundo .borrado::after{opacity:.55}
-body[data-hora="entardecer"] .fundo .arte::after,body[data-hora="entardecer"] .fundo .borrado::after{mix-blend-mode:screen;
-  background:radial-gradient(45% 20% at 50% 36%,rgba(255,170,90,.55),rgba(255,170,90,0) 100%),
-  linear-gradient(180deg,rgba(70,40,110,.75) 0%,rgba(170,70,110,.7) 20%,rgba(240,120,70,.65) 36%,rgba(240,140,80,.25) 54%,rgba(0,0,0,0) 72%)}
-body[data-hora="entardecer"] .estrelas i{animation-duration:9s}
-body[data-hora="amanhecer"] .fundo .arte::after,body[data-hora="amanhecer"] .fundo .borrado::after{mix-blend-mode:screen;
-  background:radial-gradient(40% 18% at 50% 38%,rgba(255,215,150,.6),rgba(255,215,150,0) 100%),
-  linear-gradient(180deg,rgba(60,70,140,.6) 0%,rgba(190,120,170,.6) 22%,rgba(250,180,140,.55) 38%,rgba(250,200,150,.2) 56%,rgba(0,0,0,0) 72%)}
-body[data-hora="madrugada"] .fundo .arte::after,body[data-hora="madrugada"] .fundo .borrado::after{mix-blend-mode:multiply;
-  background:linear-gradient(180deg,rgba(20,26,70,.55) 0%,rgba(20,26,70,.5) 50%,rgba(10,12,40,.6) 100%)}
+/* a pintura de cada hora: a mesma arte recriada no Gemini dele para madrugada, amanhecer, dia, entardecer e noite (dez/2026).
+   O head põe data-hora no <html> antes de pintar; as cores das telas acompanham a hora. */
+:root{--tinta:7 10 28;--vidro-rgb:10 14 34;--arte:url(/atlas/ceu/noite.webp);--arte-borrado:url(/atlas/ceu/noite-borrado.jpg)}
+:root[data-hora="madrugada"]{--noite:#03051a;--tinta:3 5 22;--vidro-rgb:5 8 26;--arte:url(/atlas/ceu/madrugada.webp);--arte-borrado:url(/atlas/ceu/madrugada-borrado.jpg)}
+:root[data-hora="amanhecer"]{--noite:#1a1230;--tinta:30 18 48;--vidro-rgb:36 22 54;--linha:rgba(250,200,170,.38);--arte:url(/atlas/ceu/amanhecer.webp);--arte-borrado:url(/atlas/ceu/amanhecer-borrado.jpg)}
+:root[data-hora="dia"]{--noite:#0c2440;--tinta:8 30 58;--vidro-rgb:12 38 68;--linha:rgba(240,220,160,.42);--arte:url(/atlas/ceu/dia.webp);--arte-borrado:url(/atlas/ceu/dia-borrado.jpg)}
+:root[data-hora="entardecer"]{--noite:#22101e;--tinta:34 14 28;--vidro-rgb:44 18 34;--linha:rgba(255,190,130,.4);--arte:url(/atlas/ceu/entardecer.webp);--arte-borrado:url(/atlas/ceu/entardecer-borrado.jpg)}
+:root{--vidro:rgb(var(--vidro-rgb) / .74)}
+.fundo{background-color:var(--noite)}
+.fundo .arte{background-image:url(/atlas/fundo.jpg);background-image:var(--arte);transition:background-image 1.6s ease}
+.fundo .borrado{background-image:var(--arte-borrado)}
+body,.fundo{transition:background-color 1.6s ease}
+:root[data-hora="dia"] .estrelas{display:none}
+:root[data-hora="amanhecer"] .estrelas{opacity:.45}
+:root[data-hora="entardecer"] .estrelas{opacity:.6}
+:root[data-hora="dia"] .eyebrow,:root[data-hora="dia"] .guia label,:root[data-hora="dia"] .lema,:root[data-hora="dia"] .ceu-dica{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.7)}
 /* estrelas que piscam no céu da arte */
 .estrelas{position:fixed;inset:0;z-index:1;pointer-events:none}
 .estrelas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff8e2;box-shadow:0 0 6px 1px rgba(255,240,200,.8);opacity:0;animation:pisca var(--d,5s) ease-in-out var(--t,0s) infinite}
@@ -69,7 +64,7 @@ h1{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size:clam
   background:linear-gradient(180deg,#fff5d6 0%,#f3d27f 45%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 rgba(60,30,0,.65)) drop-shadow(0 0 22px rgba(255,214,130,.45));opacity:0;animation:surge 1.6s .5s ease forwards}
 h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-family:'Cinzel',serif;font-weight:600}
-.lema{font-style:italic;font-size:19px;color:var(--pergaminho);margin-top:12px;max-width:340px;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 14px rgba(0,0,0,.95),0 0 28px rgba(7,10,28,.9);opacity:0;animation:surge 1.6s .9s ease forwards}
+.lema{font-style:italic;font-size:19px;color:var(--pergaminho);margin-top:12px;max-width:340px;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 14px rgba(0,0,0,.95),0 0 28px rgb(var(--tinta) / .9);opacity:0;animation:surge 1.6s .9s ease forwards}
 @keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes gira{to{rotate:360deg}}
 @keyframes respira{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(5px);opacity:1}}
@@ -147,7 +142,7 @@ footer .sobre{font-style:italic;font-size:13px;opacity:.85;margin-bottom:6px}
 .guia input::-webkit-search-cancel-button{display:none}
 .guia .ir{flex:none;border:0;border-radius:999px;padding:9px 18px;background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;font:600 14px 'Cinzel',serif;letter-spacing:1px;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:11px}
-.chip{border:1px solid var(--linha);background:rgba(10,14,34,.7);color:var(--pergaminho);border-radius:999px;padding:6px 13px;font:15.5px 'EB Garamond',Georgia,serif;cursor:pointer;
+.chip{border:1px solid var(--linha);background:rgb(var(--vidro-rgb) / .7);color:var(--pergaminho);border-radius:999px;padding:6px 13px;font:15.5px 'EB Garamond',Georgia,serif;cursor:pointer;
   transition:border-color .2s}
 .chip:hover,.chip:focus-visible{border-color:rgba(255,220,150,.8)}
 .resposta{margin-top:12px;text-align:left}
@@ -169,7 +164,7 @@ a.achado .selo{width:36px;height:36px;font-size:16px;margin-top:2px}
 a.achado b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:15px;color:var(--pergaminho);line-height:1.25}
 a.achado .onde{display:block;font-size:12.5px;letter-spacing:.4px;color:var(--ouro);margin:1px 0 2px}
 a.achado small{display:block;font-size:14.5px;line-height:1.3;color:var(--pergaminho-fosco)}
-.mais-achados{display:block;margin:8px auto 0;border:1px solid var(--linha);background:rgba(10,14,34,.55);color:var(--ouro-vivo);border-radius:999px;
+.mais-achados{display:block;margin:8px auto 0;border:1px solid var(--linha);background:rgb(var(--vidro-rgb) / .55);color:var(--ouro-vivo);border-radius:999px;
   padding:8px 18px;font:600 12px 'Cinzel',serif;letter-spacing:1.6px;cursor:pointer;min-height:38px}
 
 /* poeira de estrelas na prévia */
@@ -189,7 +184,7 @@ a.achado small{display:block;font-size:14.5px;line-height:1.3;color:var(--pergam
 
 /* som ambiente, desligado até a pessoa ligar */
 .som-ambiente{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:50px;height:50px;border-radius:50%;
-  border:1px solid var(--linha);background:rgba(10,14,34,.72);
+  border:1px solid var(--linha);background:rgb(var(--vidro-rgb) / .72);
   color:var(--pergaminho-fosco);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
 .som-ambiente span{font-size:18px}
 .som-ambiente small{font:600 9px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
@@ -207,7 +202,7 @@ body[data-hora="madrugada"] #ceu::before{opacity:.95}
 .ceu-hora{display:block;margin-top:4px;font-size:13px;opacity:.85;letter-spacing:.3px}
 
 /* céu ou lista */
-.modos{display:flex;margin:22px auto 8px;width:max-content;border:1px solid var(--linha);border-radius:999px;padding:3px;background:rgba(10,14,34,.72);
+.modos{display:flex;margin:22px auto 8px;width:max-content;border:1px solid var(--linha);border-radius:999px;padding:3px;background:rgb(var(--vidro-rgb) / .72);
   }
 .modos button{border:0;background:none;color:var(--pergaminho-fosco);font:600 12px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px}
 .modos button[aria-pressed="true"]{background:rgba(233,199,123,.24);color:var(--ouro-vivo)}
@@ -230,8 +225,12 @@ details.rota a{color:var(--pergaminho);text-decoration:underline;text-underline-
 .pouso-bt{display:flex;gap:14px;margin-top:6px}
 .ceu-sugere{text-align:center;font-style:italic;font-size:14px;color:var(--pergaminho);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9);margin:6px 0 0}
 .ceu-sugere button{background:none;border:0;padding:0 2px;font:inherit;color:var(--pergaminho);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.calma-bt{display:block;margin:2px auto 8px;border:0;background:rgba(10,14,34,.55);border-radius:999px;padding:5px 12px;color:var(--pergaminho-fosco);font:italic 13.5px 'EB Garamond',Georgia,serif;cursor:pointer}
+.calma-bt{display:block;margin:2px auto 8px;border:0;background:rgb(var(--vidro-rgb) / .55);border-radius:999px;padding:5px 12px;color:var(--pergaminho-fosco);font:italic 13.5px 'EB Garamond',Georgia,serif;cursor:pointer}
 .calma-bt[aria-pressed="true"]{color:var(--ouro-vivo)}
+.tempo-bt{display:block;margin:0 auto 8px;border:0;background:rgb(var(--vidro-rgb) / .55);border-radius:999px;padding:5px 12px;color:var(--pergaminho-fosco);font:italic 13.5px 'EB Garamond',Georgia,serif;cursor:pointer}
+.tempo-linha{text-align:center;font-style:italic;font-size:14px;color:var(--pergaminho-fosco);margin:6px auto 0;max-width:420px;padding:6px 12px;border-radius:12px;background:rgb(var(--vidro-rgb) / .55)}
+.tempo-tela{position:fixed;inset:0;z-index:1;pointer-events:none}
+#ceu.abaixo .astro i,#ceu.abaixo .sirius-b i{opacity:.55}
 html.calma *,html.calma *::before,html.calma *::after{animation:none!important;transition:none!important}
 html.calma .poeira,html.calma canvas.poeira{display:none!important}
 .ceu-tempo{margin:4px 0 6px}.ceu-tempo a{color:var(--pergaminho);text-decoration:underline;text-underline-offset:3px}
@@ -259,7 +258,7 @@ html.calma .poeira,html.calma canvas.poeira{display:none!important}
   display:grid;place-items:center;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 .astro i{display:block;width:8px;height:8px;border-radius:50%;background:#e9e3d0;opacity:.8;box-shadow:0 0 8px 2px rgba(240,230,200,.45);transition:transform .3s}
 .astro span{position:absolute;top:calc(50% + 11px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Cinzel',serif;letter-spacing:1.6px;
-  text-transform:uppercase;color:var(--pergaminho-fosco);text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px rgba(7,10,28,.9);pointer-events:none;text-align:center;line-height:1.35}
+  text-transform:uppercase;color:var(--pergaminho-fosco);text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px rgb(var(--tinta) / .9);pointer-events:none;text-align:center;line-height:1.35}
 .astro.mae i{width:15px;height:15px;opacity:1;background:#f4f8ff;box-shadow:0 0 12px 4px rgba(200,225,255,.9),0 0 34px 12px rgba(160,200,255,.4)}
 .astro.l-a span{top:auto;bottom:calc(50% + 11px)}
 .astro.l-e span{top:50%;left:auto;right:calc(50% + 12px);transform:translateY(-50%)}
@@ -322,9 +321,8 @@ html.calma .poeira,html.calma canvas.poeira{display:none!important}
   .fundo .arte{left:29%}
   main{margin:0 5vw 0 auto;max-width:min(540px,42vw);padding-top:4vh}
   .abertura{min-height:0;padding-bottom:28px}
-  .fundo::after{background:linear-gradient(90deg,rgba(7,10,28,0) 40%,rgba(7,10,28,.55) 62%,rgba(7,10,28,.75) 100%),
+  .fundo::after{background:linear-gradient(90deg,rgb(var(--tinta) / 0) 40%,rgb(var(--tinta) / .55) 62%,rgb(var(--tinta) / .75) 100%),
     radial-gradient(120% 70% at 29% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
-  body[data-hora="dia"] .fundo::after{background:linear-gradient(90deg,rgba(7,10,28,0) 40%,rgba(7,10,28,.6) 60%,rgba(7,10,28,.8) 100%)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -531,8 +529,9 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 </script>
 <script src="/atlas/rastro.js?v=2"></script>
 <script src="/atlas/poeira.js?v=7"></script>
-<script src="/atlas/atlas-vivo.js?v=16"></script>
-<script src="/atlas/ambiente.js?v=4"></script>
+<script src="/atlas/atlas-vivo.js?v=17"></script>
+<script src="/atlas/ambiente.js?v=5"></script>
+<script src="/atlas/tempo.js?v=1"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 <script src="/arvore/notas.js?v=6" defer></script>

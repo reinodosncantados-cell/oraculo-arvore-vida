@@ -166,7 +166,8 @@ function blocoPratica(a){
     <div class="medit"><div class="respira" id="respira"></div><div class="fase" id="fase">${esc(fasesDe(a)[0])}</div>
       <div class="barra"><i id="barra"></i></div>
       <button class="btn ghost" id="bMed">Começar (3 min)</button>
-      <label class="voz-op" id="vozOp"><input type="checkbox" id="cVoz"> com voz guiando os três tempos</label></div>
+      <label class="voz-op" id="vozOp"><input type="checkbox" id="cVoz"> com voz guiando os três tempos</label>
+      <label class="voz-op"><input type="checkbox" id="cVela"> no modo vela (tela escura, só uma vela acesa)</label></div>
     <label for="cTexto">O que este animal trouxe para você?</label>
     <textarea id="cTexto" maxlength="2000" placeholder="Uma imagem, uma palavra, um sentimento..."></textarea>
     <label for="cInt">Uma intenção para os próximos dias (opcional)</label>
@@ -182,11 +183,11 @@ function ligaPratica(a){
   const fases=fasesDe(a),bMed=document.getElementById("bMed"),fase=document.getElementById("fase"),barra=document.getElementById("barra"),resp=document.getElementById("respira");
   const TOT=180;
   bMed.onclick=()=>{
-    if(medTimer){paraMeditacao();if(window.Ouvir)Ouvir.parar();bMed.textContent="Começar de novo (3 min)";resp.textContent="";return;}
-    let t=0;fase.textContent=fases[0];barra.style.width="0";bMed.textContent="Pausar";const comVoz=()=>{const c=document.getElementById("cVoz");return c&&c.checked&&window.Ouvir&&Ouvir.ok;};if(comVoz())Ouvir.ler(fases[0]);
-    medTimer=setInterval(()=>{t++;barra.style.width=(t/TOT*100)+"%";resp.textContent=(Math.floor(t/4)%2?"expire":"inspire");
-      const f=Math.min(2,Math.floor(t/60));if(fase.textContent!==fases[f]){fase.textContent=fases[f];if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(20);if(comVoz())Ouvir.ler(fases[f]);}
-      if(t>=TOT){paraMeditacao();resp.textContent="";fase.textContent="Prática concluída. Anote abaixo o que veio.";if(comVoz())Ouvir.ler("Prática concluída. Quando quiser, anote o que veio.");bMed.textContent="Fazer de novo (3 min)";if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra([30,60,30]);document.getElementById("cTexto").focus({preventScroll:true});}},1000);
+    if(medTimer){paraMeditacao();Vela.fecha();if(window.Ouvir)Ouvir.parar();bMed.textContent="Começar de novo (3 min)";resp.textContent="";return;}
+    let t=0;fase.textContent=fases[0];barra.style.width="0";bMed.textContent="Pausar";if(document.getElementById("cVela").checked)Vela.abre(fases[0],()=>bMed.click());const comVoz=()=>{const c=document.getElementById("cVoz");return c&&c.checked&&window.Ouvir&&Ouvir.ok;};if(comVoz())Ouvir.ler(fases[0]);
+    medTimer=setInterval(()=>{t++;barra.style.width=(t/TOT*100)+"%";resp.textContent=(Math.floor(t/4)%2?"expire":"inspire");Vela.passo(resp.textContent,t/TOT);
+      const f=Math.min(2,Math.floor(t/60));if(fase.textContent!==fases[f]){fase.textContent=fases[f];Vela.fase(fases[f]);if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(20);if(comVoz())Ouvir.ler(fases[f]);}
+      if(t>=TOT){paraMeditacao();resp.textContent="";Vela.fim();fase.textContent="Prática concluída. Anote abaixo o que veio.";if(comVoz())Ouvir.ler("Prática concluída. Quando quiser, anote o que veio.");bMed.textContent="Fazer de novo (3 min)";if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra([30,60,30]);document.getElementById("cTexto").focus({preventScroll:true});}},1000);
   };
   document.getElementById("bGuarda").onclick=()=>{
     const r=document.getElementById("cTexto").value.trim(),i=document.getElementById("cInt").value.trim(),ok=document.getElementById("cOk");
@@ -320,5 +321,38 @@ render();
 <script src="/arvore/ouvir.js?v=1"></script><script src="/arvore/fio.js"></script>
 <script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/partilha-img.js?v=2"></script>
+<script>
+/* Modo vela (dez/2026): durante a prática de três minutos, a tela escurece e fica só uma vela acesa, com o tempo e a respiração.
+   A tela não apaga enquanto a prática corre (quando o aparelho permite). No modo calma ou com "reduzir movimento", a chama fica parada. */
+window.Vela=(function(){
+ var el=null,trava=null,aoSair=null;
+ function calmo(){try{if(localStorage.getItem("atlas_calma")==="1")return true;}catch(e){}return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;}
+ function abre(txt,sair){fecha();aoSair=sair;el=document.createElement("div");el.className="vela-tela"+(calmo()?" parada":"");el.setAttribute("role","dialog");el.setAttribute("aria-label","Prática no modo vela");
+  el.innerHTML='<div class="vela"><i class="chama"></i><i class="pavio"></i><b class="cera"></b></div><p class="vela-fase"></p><p class="vela-resp" aria-live="off"></p><div class="vela-barra"><i></i></div><button type="button" class="vela-sai">Sair do modo vela</button>';
+  el.querySelector(".vela-fase").textContent=txt;document.body.appendChild(el);
+  el.querySelector(".vela-sai").onclick=function(){var f=aoSair;fecha();if(f)f();};
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){trava=w;}).catch(function(){});}catch(e){}}
+ function fase(t){if(el)el.querySelector(".vela-fase").textContent=t;}
+ function passo(r,p){if(!el)return;el.querySelector(".vela-resp").textContent=r;el.querySelector(".vela-barra i").style.width=(p*100)+"%";}
+ function fim(){if(!el)return;fase("Prática concluída.");passo("",1);var b=el.querySelector(".vela-sai");b.textContent="Voltar e anotar o que veio";b.onclick=function(){fecha();var c=document.getElementById("cTexto");if(c)c.focus();};}
+ function fecha(){if(el){el.remove();el=null;}aoSair=null;if(trava){try{trava.release();}catch(e){}trava=null;}}
+ return{abre:abre,fase:fase,passo:passo,fim:fim,fecha:fecha};
+})();
+</script>
+<style>
+.vela-tela{position:fixed;inset:0;z-index:9999;background:#050407;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#d9c9a3;text-align:center;padding:24px}
+.vela{position:relative;width:60px;height:190px}
+.vela .cera{position:absolute;left:12px;bottom:0;width:36px;height:110px;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#c9b48a,#f1e4c3 45%,#bda77c)}
+.vela .pavio{position:absolute;left:29px;bottom:108px;width:2px;height:10px;background:#2a1f14}
+.vela .chama{position:absolute;left:18px;bottom:114px;width:24px;height:54px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+ background:radial-gradient(ellipse at 50% 75%,#fff7d6 0,#ffd87a 30%,#ff9d2e 60%,rgba(255,120,20,0) 75%);box-shadow:0 0 60px 26px rgba(255,170,60,.22);
+ transform-origin:50% 90%;animation:chama 2.4s ease-in-out infinite}
+.vela-tela.parada .chama{animation:none}
+@keyframes chama{0%,100%{transform:scale(1,1) rotate(-1deg)}30%{transform:scale(.96,1.05) rotate(1.5deg)}60%{transform:scale(1.03,.97) rotate(-.5deg)}}
+.vela-fase{max-width:440px;font-size:18px;line-height:1.5}
+.vela-resp{font-style:italic;opacity:.7;min-height:1.4em;margin:0}
+.vela-barra{width:200px;height:2px;background:rgba(217,201,163,.18)}.vela-barra i{display:block;height:100%;width:0;background:rgba(255,200,120,.6)}
+.vela-sai{margin-top:18px;background:none;border:1px solid rgba(217,201,163,.35);color:#d9c9a3;border-radius:20px;padding:8px 16px;font:15px Georgia,serif;cursor:pointer}
+</style>
 </body>
 </html>

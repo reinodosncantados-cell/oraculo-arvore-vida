@@ -6,9 +6,15 @@
 var NOMES={madrugada:"Céu da madrugada",amanhecer:"Céu do amanhecer",dia:"Céu do dia",entardecer:"Céu do entardecer",noite:"Céu da noite"};
 function fase(h){return h<5?"madrugada":h<7?"amanhecer":h<17?"dia":h<19?"entardecer":"noite";}
 var FORCA=null;try{FORCA=new URLSearchParams(location.search).get("hora");}catch(e){}
-function poeHora(){var f=NOMES[FORCA]?FORCA:fase(new Date().getHours());document.body.setAttribute("data-hora",f);
+var COR={madrugada:"#03051a",amanhecer:"#1a1230",dia:"#0c2440",entardecer:"#22101e",noite:"#070a1c"},atual=null;
+function aplica(f){document.documentElement.setAttribute("data-hora",f);document.body.setAttribute("data-hora",f);
+ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",COR[f]);
  var el=document.getElementById("ceu-hora");if(el)el.textContent=NOMES[f]+", pela sua hora.";}
-poeHora();setInterval(poeHora,5*60*1000);
+function poeHora(){var f=NOMES[FORCA]?FORCA:fase(new Date().getHours());if(f===atual)return;
+ /* na primeira vez o head já pôs a hora; nas trocas, a pintura nova carrega antes de aparecer */
+ if(atual===null){atual=f;aplica(f);return;}
+ atual=f;var im=new Image();im.onload=im.onerror=function(){aplica(f);};im.src="/atlas/ceu/"+f+".webp";}
+poeHora();setInterval(poeHora,60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)poeHora();});
 
 /* ---------- som ambiente ---------- */
 var K="atlas_som",ctx=null,mestre=null,ligado=false,sinoT=0;
@@ -26,8 +32,17 @@ function monta(){
   var o=ctx.createOscillator(),g=ctx.createGain();o.type=v[1];o.frequency.value=v[0];g.gain.value=v[2];
   var tr=ctx.createOscillator(),trg=ctx.createGain();tr.frequency.value=.07+Math.random()*.08;trg.gain.value=v[2]*.45;tr.connect(trg);trg.connect(g.gain);tr.start();
   o.connect(g);g.connect(filtro);o.start();});
+ /* chuva: ruído filtrado, só soa quando chove na cidade da pessoa (atlas/tempo.js) e o som está ligado */
+ var buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),dd=buf.getChannelData(0);for(var i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;
+ var ru=ctx.createBufferSource();ru.buffer=buf;ru.loop=true;var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=900;
+ var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6500;chuvaG=ctx.createGain();chuvaG.gain.value=0;
+ ru.connect(hp);hp.connect(lp);lp.connect(chuvaG);chuvaG.connect(ctx.destination);ru.start();somChuva();
  return true;
 }
+var chuvaG=null,chove=false;
+function somChuva(){if(!chuvaG||!ctx)return;var t=ctx.currentTime;chuvaG.gain.cancelScheduledValues(t);chuvaG.gain.setValueAtTime(chuvaG.gain.value,t);
+ chuvaG.gain.linearRampToValueAtTime(ligado&&chove?.09:0,t+2);}
+document.addEventListener("atlas-tempo",function(e){var tp=e.detail&&e.detail.tipo;chove=tp==="chuva"||tp==="trovoada";somChuva();});
 var ESCALA=[587.33,659.25,739.99,880,987.77,1174.66,1318.51];
 function sino(){
  if(!ligado||!ctx)return;var t=ctx.currentTime,f=ESCALA[(Math.random()*ESCALA.length)|0];
@@ -41,7 +56,7 @@ function liga(on,salvar){
  ligado=on;bt.setAttribute("aria-pressed",on?"true":"false");bt.classList.toggle("on",on);
  bt.setAttribute("aria-label","Som ambiente: "+(on?"ligado. Toque para desligar.":"desligado. Toque para ligar."));
  if(salvar)try{localStorage.setItem(K,on?"1":"0");}catch(e){}
- if(!ctx)return;var t=ctx.currentTime;mestre.gain.cancelScheduledValues(t);mestre.gain.setValueAtTime(mestre.gain.value,t);
+ if(!ctx)return;somChuva();var t=ctx.currentTime;mestre.gain.cancelScheduledValues(t);mestre.gain.setValueAtTime(mestre.gain.value,t);
  if(on){if(ctx.state==="suspended")ctx.resume();mestre.gain.linearRampToValueAtTime(.32,t+2.5);clearTimeout(sinoT);sinoT=setTimeout(sino,1800);}
  else{mestre.gain.linearRampToValueAtTime(0,t+.8);clearTimeout(sinoT);setTimeout(function(){if(!ligado&&ctx)ctx.suspend();},900);}
 }
