@@ -66,6 +66,16 @@ var U=medidas();
 /* dentro de um app, o caderno abre numa janela (?pop=1): quem cuida do voltar do celular é o app */
 var POP=/[?&]pop=1\b/.test(location.search)&&window.parent!==window;
 function avisaPai(msg){try{window.parent.postMessage(msg,location.origin);}catch(e){}}
+/* na janela, os links não podem abrir dentro dela: o voltar ao texto avisa o app, e os demais abrem na página de cima.
+   Fica em captura e antes da areia (que leva o link adiante sozinha). */
+if(POP)window.addEventListener("click",function(e){
+ if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.hasAttribute("data-conta"))return;
+ var h=a.getAttribute("href")||"";if(h.charAt(0)==="#"||/^mailto:/i.test(h))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(a.closest(".trecho .de")){var n=nota();saiDaNota();if(n)avisaPai(dadosVolta(n));return;}
+ try{window.top.location.href=a.href;}catch(x){location.href=a.href;}
+},true);
 function vai(estado,modo){ /* modo: push | replace */
  if(POP)modo="replace";
  var st={t:estado.tela,id:estado.id||null};
@@ -211,7 +221,6 @@ function folhaNota(n){
  pg={n:n,folha:f,base:$(".base",f),viva:$(".viva",f),ta:ta,desf:[],ref:[],lista:lista,i:i};
  ta.addEventListener("input",function(){n.texto=ta.value;n.__mudou=true;salva(n);ajustaPagina();});
  f.addEventListener("click",function(e){
-  if(POP&&e.target.closest(".trecho .de a")){e.preventDefault();saiDaNota();avisaPai(dadosVolta(n));return;}
   var b=e.target.closest("button[data-a]");if(!b)return;var a=b.getAttribute("data-a");
   if(a==="sumario")paraSumario();
   else if(a==="menu")menu(b);
