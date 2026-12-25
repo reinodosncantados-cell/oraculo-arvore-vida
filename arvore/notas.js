@@ -32,7 +32,13 @@ var css=
 "#notas-toast span{white-space:nowrap}#notas-toast a{color:#1a1408;background:#d6b25e;border-radius:8px;padding:6px 10px;text-decoration:none;white-space:nowrap}"+
 "#notas-toast a.leve{background:transparent;color:#efcf86;border:1px solid rgba(214,178,94,.5)}"+
 ".notas-luz{position:absolute;z-index:2147480000;pointer-events:none;border-radius:3px;background:rgba(240,200,110,.42);box-shadow:0 0 0 2px rgba(240,200,110,.35),0 0 18px rgba(240,200,110,.5);transition:opacity 1.2s}"+
-"@media print{#notas-btn,#notas-pilula,#notas-toast{display:none}}";
+"#notas-pop{position:fixed;inset:0;z-index:2147481000;background:rgba(4,6,20,.62);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}"+
+"#notas-pop.ver{opacity:1}"+
+"#notas-pop .moldura{position:relative;width:100%;height:100%;background:#070a1c;overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .3s cubic-bezier(.2,.7,.2,1)}"+
+"#notas-pop.ver .moldura{transform:none}"+
+"#notas-pop iframe{display:block;width:100%;height:100%;border:0;background:#070a1c}"+
+"@media (min-width:900px){#notas-pop .moldura{width:min(1180px,94vw);height:min(92vh,980px);border-radius:16px;border:1px solid rgba(233,199,123,.55);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 40px rgba(233,199,123,.15)}}"+
+"@media print{#notas-btn,#notas-pilula,#notas-toast,#notas-pop{display:none}}";
 function estilo(){if(document.getElementById("notas-css"))return;var s=document.createElement("style");s.id="notas-css";s.textContent=css;document.head.appendChild(s);}
 /* um caderninho preto com a fita vermelha */
 var ICONE='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><rect x="2.5" y="1.5" width="14" height="19" rx="2" fill="#151417" stroke="#d9b45a" stroke-width="1.1"/><rect x="13" y="1" width="1.8" height="20" fill="#3a3a3e"/><path d="M7 20.5v-.5l0 0v1.6l1.3-1.1 1.3 1.1v-1.6" fill="#b3263a"/><path d="M5 8h6M5 11h5" stroke="#d9b45a" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>';
@@ -44,6 +50,7 @@ function botao(){
  estilo();
  btn=document.createElement("a");btn.id="notas-btn";btn.href=CADERNO;btn.innerHTML=ICONE;
  btn.setAttribute("aria-label","Abrir o caderno");btn.title="Caderno";
+ btn.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();abrePop("");});
  document.body.appendChild(btn);
  var y0=window.scrollY||0,foco=false;
  function upd(){var y=window.scrollY||0,desce=y>y0+4,sobe=y<y0-4;
@@ -131,7 +138,8 @@ function aviso(txt,links){
  estilo();var t=document.getElementById("notas-toast");if(t)t.remove();
  t=document.createElement("div");t.id="notas-toast";t.setAttribute("role","status");
  var sp=document.createElement("span");sp.textContent=txt;t.appendChild(sp);
- (links||[]).forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0];if(l[2])a.className=l[2];t.appendChild(a);});
+ (links||[]).forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0];if(l[2])a.className=l[2];
+  a.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();t.remove();var i=l[1].indexOf("#");abrePop(i<0?"":l[1].slice(i));});t.appendChild(a);});
  document.body.appendChild(t);clearTimeout(tAv);tAv=setTimeout(function(){if(t.parentNode)t.remove();},6000);
 }
 
@@ -195,6 +203,52 @@ function luz(r){
  setTimeout(function(){els.forEach(function(d){d.remove();});},4600);
 }
 
+/* ---------- o caderno em janela sobre o app, sem sair dele ---------- */
+var pop=null,popHist=false,esperaVolta=null,ovAntes="";
+function abrePop(hash){
+ if(pop)return;estilo();
+ pop=document.createElement("div");pop.id="notas-pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label","Caderno");
+ var m=document.createElement("div");m.className="moldura";
+ var f=document.createElement("iframe");f.title="Caderno";f.src=CADERNO+"?pop=1"+(hash||"");f.setAttribute("allow","clipboard-write");
+ m.appendChild(f);pop.appendChild(m);document.body.appendChild(pop);
+ pop.addEventListener("click",function(e){if(e.target===pop)fechaPop(true);});
+ ovAntes=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
+ requestAnimationFrame(function(){pop.classList.add("ver");});
+ try{history.pushState({notasPop:1},"");popHist=true;}catch(e){popHist=false;}
+ if(btn)btn.classList.add("some");
+}
+function fechaPop(doUsuario){
+ if(!pop)return;var p=pop;pop=null;
+ p.classList.remove("ver");setTimeout(function(){if(p.parentNode)p.remove();},260);
+ document.documentElement.style.overflow=ovAntes;
+ if(btn)btn.classList.remove("some");
+ if(doUsuario&&popHist&&history.state&&history.state.notasPop){popHist=false;try{history.back();}catch(e){}}
+ popHist=false;
+}
+function quadro(){var f=pop&&pop.querySelector("iframe");return f&&f.contentWindow;}
+/* o voltar do celular: primeiro volta dentro do caderno (da página ao sumário); do sumário, fecha a janela */
+window.addEventListener("popstate",function(){
+ if(!pop||!popHist)return;popHist=false;
+ var w=quadro();if(!w){fechaPop(false);return;}
+ try{w.postMessage({notas:"volta"},location.origin);}catch(e){fechaPop(false);return;}
+ clearTimeout(esperaVolta);esperaVolta=setTimeout(function(){fechaPop(false);},500);
+});
+window.addEventListener("message",function(e){
+ if(e.origin!==location.origin||!e.data||!e.data.notas||!pop)return;
+ var d=e.data;
+ if(d.notas==="ficou"){clearTimeout(esperaVolta);try{history.pushState({notasPop:1},"");popHist=true;}catch(x){}}
+ else if(d.notas==="fecha"){clearTimeout(esperaVolta);fechaPop(popHist);}
+ else if(d.notas==="texto"){voltaAoTexto(d);}
+});
+/* voltar ao texto de dentro da janela: na mesma tela, só fecha e acende o trecho; noutra, abre o endereço */
+function voltaAoTexto(d){
+ var u;try{u=new URL(d.url,location.href);}catch(x){u=null;}
+ var aqui=u&&u.host===location.host&&u.pathname===location.pathname;
+ fechaPop(true);
+ if(!aqui){if(u)setTimeout(function(){location.href=u.toString();},220);return;}
+ var tent=0;setTimeout(function busca(){if(acende(d.txt||"",d.ctx||null))return;if(++tent<6)setTimeout(busca,250);else location.href=u.toString();},220);
+}
+
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",botao);else botao();
-window.NOTAS={guarda:guarda,acende:acende};
+window.NOTAS={guarda:guarda,acende:acende,abre:abrePop,fecha:fechaPop};
 })();

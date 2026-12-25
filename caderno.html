@@ -268,6 +268,12 @@ footer a{color:var(--ouro);text-decoration:none}
 .capa .frente{justify-content:flex-end;padding-bottom:17%}
 .selo-capa{filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 8px rgba(0,0,0,.6))}
 .sub-capa{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* dentro de um app, em janela */
+html.pop .cab-mundo,html.pop #mesa{display:none}
+html.pop footer{padding-top:14px}
+.fechar-pop{border:1px solid var(--linha);background:var(--vidro);color:var(--pergaminho);border-radius:999px;padding:6px 14px;font:15px "EB Garamond",serif;cursor:pointer}
+.fechar-pop:hover{border-color:rgba(255,220,150,.8);color:var(--ouro-vivo)}
 </style>
 </head>
 <body>
@@ -304,7 +310,7 @@ footer a{color:var(--ouro);text-decoration:none}
  <a href="#" data-conta="1">minha conta</a> &middot; <a href="https://oraculo-arvore-vida.vercel.app/privacidade.html">privacidade</a>
 </footer>
 
-<script src="/caderno/caderno.js?v=4"></script>
+<script src="/caderno/caderno.js?v=5"></script>
 <script src="/atlas/rastro.js?v=2" async></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
