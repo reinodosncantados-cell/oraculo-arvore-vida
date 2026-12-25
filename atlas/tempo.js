@@ -83,7 +83,7 @@ function desenha(){
 function quadro(incl,t,ventoso,dt){
  cx.clearRect(0,0,W,H);var k=dt/16;
  if(t==="neblina"){nevoa.forEach(function(nv){nv.x+=nv.v*k*(1+estado.vento/20);if(nv.x-nv.r>W)nv.x=-nv.r;
-  var g=cx.createRadialGradient(nv.x,nv.y,0,nv.x,nv.y,nv.r);g.addColorStop(0,"rgba(220,226,235,.16)");g.addColorStop(1,"rgba(220,226,235,0)");cx.fillStyle=g;cx.fillRect(0,0,W,H);});}
+  var g=cx.createRadialGradient(nv.x,nv.y,0,nv.x,nv.y,nv.r);g.addColorStop(0,"rgba(220,226,235,.08)");g.addColorStop(1,"rgba(220,226,235,0)");cx.fillStyle=g;cx.fillRect(0,0,W,H);});}
  if(t==="chuva"||t==="trovoada"){cx.strokeStyle="rgba(200,215,240,.32)";cx.lineWidth=1;cx.beginPath();
   gotas.forEach(function(g){var vy=g.v*14*k;g.y+=vy;g.x+=vy*incl;if(g.y>H){g.y=-g.l;g.x=Math.random()*W;}if(g.x>W)g.x-=W;if(g.x<0)g.x+=W;
    cx.moveTo(g.x,g.y);cx.lineTo(g.x-g.l*incl*.9,g.y-g.l);});cx.stroke();}
