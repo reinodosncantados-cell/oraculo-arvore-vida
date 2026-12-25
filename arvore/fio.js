@@ -41,6 +41,7 @@ var FORA=[
 /* Apps que saíram da árvore e são mundos do Atlas: barra própria, sem o fio. */
 var MUNDOS=[
  {id:"mesa",f:"mesa.html",nome:"Mesa para Constelador",sig:"◈",volta:["/constelacao.html","← Constelação Familiar"]},
+ {id:"mesa-raizes",f:"mesa-raizes.html",nome:"Mesa das Raízes",sig:"◈",volta:["/mesa.html","← Mesa do Constelador"]},
  {id:"circulo",f:"ayahuasca.html",nome:"Círculo da Floresta",sig:"🜂",volta:[ATLAS,"← Atlas dos Mundos"]}
 ];
 /* Cursos das tradições: saíram da árvore e moram no Atlas dos Mundos (mundo Tradições).

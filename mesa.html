@@ -285,7 +285,11 @@ function viewSistema(){app.innerHTML=`
   const c2=el(`<div class="card" style="cursor:pointer">
     <div style="color:var(--gold);font-size:1.05rem">As cartas sistêmicas</div>
     <p class="small mut" style="margin:.35em 0 0">Um baralho de apoio: a frente traz a frase para o cliente; o verso traz intenção, condução, pergunta e alerta, só para você.</p></div>`);
-  c2.onclick=()=>{S.fase="cartas";render();};box.appendChild(c2);}
+  c2.onclick=()=>{S.fase="cartas";render();};box.appendChild(c2);
+  const c3=el(`<div class="card" style="cursor:pointer;border-color:rgba(201,168,106,.55)">
+    <div style="color:var(--gold);font-size:1.05rem">A mesa das raízes (3D)</div>
+    <p class="small mut" style="margin:.35em 0 0">Você conduz numa mesa em 3D sobre as raízes da árvore, com as gerações marcadas: vistas, ligações, falas, sentimentos, cartas, registro da imagem e gravação da sessão.</p></div>`);
+  c3.onclick=()=>{location.href="/mesa-raizes.html";};box.appendChild(c3);}
 
 function viewCartas(){app.innerHTML=`<div id="cshost"></div>
   <div class="foot">Baralho de apoio à condução. O verso (intenção, como conduzir, pergunta, alerta) é material seu, não do cliente.</div>`;
