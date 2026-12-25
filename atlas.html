@@ -217,13 +217,14 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 /* o céu dos mundos */
 .ceu-dica,.ceu-legenda{text-align:center;font-style:italic;font-size:14.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
 .ceu-legenda{font-size:13.5px;margin-top:2px;opacity:.9}
-details.rota{margin:10px 2px 0;font-size:14.5px;color:var(--pergaminho-fosco)}
-details.rota summary{cursor:pointer;list-style:none;font-style:italic;opacity:.85;display:inline-block;padding:4px 2px}
+details.rota{margin:10px 2px 0;font-size:14.5px;color:var(--pergaminho)}
+details.rota summary{cursor:pointer;list-style:none;font-style:italic;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(7,8,20,.62)}
+details.rota[open]{background:rgba(7,8,20,.78);border:1px solid var(--linha);border-radius:14px;padding:6px 12px 10px}
 details.rota summary::-webkit-details-marker{display:none}details.rota summary:after{content:" ▾";opacity:.7}details.rota[open] summary:after{content:" ▴"}
 details.rota ol{margin:6px 0 4px;padding-left:22px}details.rota li{margin:5px 0}
 details.rota a{color:var(--pergaminho);text-decoration:underline;text-underline-offset:3px}details.rota small{opacity:.8}
 .rota-nota{margin:4px 0 0;font-size:13px;opacity:.75;font-style:italic}
-.ceu-sugere{text-align:center;font-style:italic;font-size:13.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9);margin:6px 0 0}
+.ceu-sugere{text-align:center;font-style:italic;font-size:14px;color:var(--pergaminho);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9);margin:6px 0 0}
 .ceu-sugere button{background:none;border:0;padding:0 2px;font:inherit;color:var(--pergaminho);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ceu-sugere .sug-fora{text-decoration:none;opacity:.6;font-style:normal;margin-left:4px}
 #ceu{position:relative;width:100%;aspect-ratio:1/1.06;margin:4px 0 0;
@@ -464,7 +465,7 @@ details.rota a{color:var(--pergaminho);text-decoration:underline;text-underline-
     Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a><br><a href="#" data-conta="1">minha conta</a> &middot; <a href="https://oraculo-arvore-vida.vercel.app/privacidade.html">privacidade</a>
   </footer>
 </main>
-<script src="/arvore/instalar.js?v=1"></script>
+<script src="/arvore/instalar.js?v=2"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 <div id="previa" hidden role="dialog" aria-modal="true" aria-labelledby="previa-nome"></div>
 

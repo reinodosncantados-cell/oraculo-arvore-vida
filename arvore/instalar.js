@@ -14,7 +14,7 @@ window.addEventListener("appinstalled",function(){pedido=null;atualiza();});
 function standalone(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}}
 var ua=navigator.userAgent||"";
 var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-var css=".inst{margin:18px auto 6px;max-width:560px;border:1px solid rgba(217,180,90,.3);border-radius:14px;background:rgba(10,8,22,.55);color:inherit;font-size:.92rem;text-align:left}"
+var css=".inst{margin:18px auto 6px;max-width:560px;border:1px solid rgba(217,180,90,.3);border-radius:14px;background:rgba(10,8,22,.86);color:inherit;font-size:.92rem;text-align:left}"
 +".inst summary{cursor:pointer;padding:11px 14px;color:#e8cf8a;list-style:none;font-size:.9rem}"
 +".inst summary::-webkit-details-marker{display:none}"
 +".inst summary:after{content:' ▾';opacity:.7}.inst[open] summary:after{content:' ▴'}"

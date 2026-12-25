@@ -611,9 +611,9 @@ function olharDa(id){if(!peca(id))return;OLHO={id,giro:0};SEL=null;MODO=null;avi
 /* repetir os movimentos: cada mudança da mesa vira um passo, e a sessão pode ser revista do começo (dez/2026) */
 function guardaPasso(){if(REPLAY||!SES)return;const f=foto();if(!SES.passos)SES.passos=[];const ps=SES.passos;
   if(ps[ps.length-1]===f)return;ps.push(f);if(ps.length>120)ps.splice(1,1);}
-function mostraPasso(j){const o=JSON.parse(j);SES.pecas=o.pecas;SES.lig=o.lig;SEL=null;sincroniza();}
+function mostraPasso(j){const o=JSON.parse(j);SES.pecas=o.pecas;SES.lig=o.lig;SEL=null;sincroniza();painel();}
 function replayUI(){let d=$("replayUi");if(!REPLAY){if(d)d.remove();return;}
-  if(!d){d=document.createElement("div");d.id="replayUi";d.className="replay";d.innerHTML=`<div class="replay-caixa" role="group" aria-label="Repetir os movimentos"><span id="rpTxt"></span><div class="replay-bt"><button data-r="ant" aria-label="Passo anterior">◀</button><button data-r="play" id="rpPlay"></button><button data-r="prox" aria-label="Próximo passo">▶</button><button data-r="sair" class="sair">Voltar à mesa</button></div></div>`;document.body.appendChild(d);
+  if(!d){d=document.createElement("div");d.id="replayUi";d.className="replay";d.innerHTML=`<div class="replay-caixa" role="group" aria-label="Repetir os movimentos"><span id="rpTxt"></span><div class="replay-bt"><button data-r="ant" aria-label="Passo anterior">◀</button><button data-r="play" id="rpPlay"></button><button data-r="prox" aria-label="Próximo passo">▶</button><button data-r="sair" class="sair">Sair da repetição</button></div></div>`;document.body.appendChild(d);
     d.onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!REPLAY)return;const k=b.dataset.r;
       if(k==="sair")fimReplay();else if(k==="play"){REPLAY.play=!REPLAY.play;if(REPLAY.play){if(REPLAY.i>=REPLAY.ps.length-1){REPLAY.i=0;mostraPasso(REPLAY.ps[0]);}agenda(400);}else clearTimeout(REPLAY.t);replayUI();}
       else{REPLAY.play=false;clearTimeout(REPLAY.t);const i=Math.max(0,Math.min(REPLAY.ps.length-1,REPLAY.i+(k==="prox"?1:-1)));if(i!==REPLAY.i){const de=REPLAY.i;REPLAY.i=i;if(i>de)anima(REPLAY.ps[de],REPLAY.ps[i]);else mostraPasso(REPLAY.ps[i]);}replayUI();}};}
