@@ -337,7 +337,7 @@ function cena(){
   $("carregando").remove();
   renderer.setAnimationLoop(quadro);
 }
-function redimensiona(){const p=$("palco");if(!p||!renderer)return;const w=p.clientWidth,h=p.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function redimensiona(){const p=$("palco");if(!p||!renderer)return;const w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 function ceu(){const n=900,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,y=Math.random()*.9+.08,r=70;pos[i*3]=r*Math.cos(a)*Math.sqrt(1-y*y);pos[i*3+1]=r*y;pos[i*3+2]=r*Math.sin(a)*Math.sqrt(1-y*y);}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
   scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xfff1d6,size:.35,sizeAttenuation:true,transparent:true,opacity:.85,fog:false})));}
