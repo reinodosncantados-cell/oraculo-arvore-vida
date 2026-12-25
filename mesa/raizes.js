@@ -16,6 +16,8 @@ const ANEIS=[{k:"cliente",r:0,n:"você"},{k:"pais",r:2.2,n:"pais"},{k:"avos",r:3
 const GERACOES=[["bisavos","Bisavós"],["avos","Avós"],["pais","Pais e tios"],["cliente","Geração do cliente"],["filhos","Filhos"],["netos","Netos"]];
 const RAIO_GER={bisavos:4.35,avos:3.3,pais:2.2,cliente:0.95,filhos:1.5,netos:1.9};
 const PAPEIS=[["","sem papel"],["paciente","Paciente"],["representante","Representante"],["foco","Foco da questão"]];
+const CENARIOS=[["raizes","raízes da árvore"],["fogo","roda do fogo"],["tear","tapete de tear"],["estrelas","céu estrelado"],["agua","água"]];
+const PARES={homem:["homem","mulher"],mulher:["homem","mulher"],menino:["menino","menina"],menina:["menino","menina"],idoso:["idoso","idosa"],idosa:["idoso","idosa"]};
 const PALETA=["#7fa3b0","#c98a7a","#c9a86a","#8fae8a","#9a8fc0","#c07a5a","#e0c9a0","#5d8fae","#d98aa8","#6f6a7d"];
 const MARCAS=["falecido","excluído","esquecido","perda gestacional","adotado","segredo","doença grave","migrou","morte precoce","injustiça"];
 const SENTIMENTOS=["medo","raiva","tristeza","culpa","vergonha","alívio","amor","saudade","gratidão","solidão","abandono","rejeição","peso","leveza","paz","confusão","ciúme","desprezo","compaixão","esperança","cansaço","pertencimento","respeito","força"];
@@ -150,7 +152,7 @@ function layout(){
     <div class="centro"><div class="palco" id="palco">
       <div class="carregando" id="carregando">preparando a mesa...</div>
       <div class="vistas">${[["mesa","Mesa"],["cima","De cima"],["lateral","Lateral"]].map(v=>`<button class="vb" data-v="${v[0]}">${v[1]}</button>`).join("")}</div>
-      <div class="fundo"><select id="fundo" aria-label="Superfície da mesa"><option value="raizes">Mesa: raízes</option><option value="estrelas">Mesa: céu estrelado</option><option value="agua">Mesa: água</option></select><button class="gota" id="gota" style="display:none">Soltar na água</button></div>
+      <div class="fundo"><select id="fundo" aria-label="Cenário">${CENARIOS.map(c=>`<option value="${c[0]}">Cenário: ${c[1]}</option>`).join("")}</select><button class="tg" id="bAneis" aria-pressed="false">Gerações</button><button class="tg" id="bNomes" aria-pressed="false">Nomes</button><button class="gota" id="gota" style="display:none">Soltar na água</button></div>
       <div class="rec-ind" id="recInd">● gravando</div>
       <div class="vazio" id="vazio">Toque numa peça ao lado para colocá-la sobre as raízes, ou comece por um modelo pronto.</div>
       <div class="aviso" id="aviso"></div>
@@ -160,17 +162,20 @@ function layout(){
   </div>`;
   $("dataCaso").textContent="Constelação · "+new Date(SES.data).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});
   $("caso").oninput=e=>{SES.caso=e.target.value.slice(0,80);salva();};
-  $("etapas").onclick=e=>{const b=e.target.closest(".etapa");if(!b)return;SES.etapa=+b.dataset.e;salva();etapaUI();painel();};
+  $("etapas").onclick=e=>{const b=e.target.closest(".etapa");if(!b)return;SES.etapa=+b.dataset.e;salva();etapaUI();painel();destaca();};
   $("bUndo").onclick=desfaz;$("bRedo").onclick=refaz;$("bGrava").onclick=gravar;$("bSess").onclick=sessoes;$("bAjuda").onclick=ajuda;
   $("busca").oninput=e=>{BUSCA=e.target.value.toLowerCase();biblioteca();};
   $("bModelo").onclick=modelos;$("bCartas").onclick=()=>cartas(SEL);
   document.querySelector(".vistas").onclick=e=>{const b=e.target.closest(".vb");if(b)vista(b.dataset.v);};
   $("fundo").value=SES.fundo;$("fundo").onchange=e=>{SES.fundo=e.target.value;salva();superficie();};
   $("gota").onclick=()=>gota();
+  $("bAneis").onclick=()=>{SES.aneis=!SES.aneis;salva();aneisVis();};$("bNomes").onclick=()=>{SES.nomes=!SES.nomes;salva();destaca();};togglesUI();
   biblioteca();etapaUI();
 }
 function biblioteca(){const box=$("pecas");if(!box)return;
-  box.innerHTML=Object.keys(TIPOS).filter(k=>!BUSCA||TIPOS[k].n.toLowerCase().includes(BUSCA)).map(k=>`<button class="peca" data-t="${k}">${iconeTipo(k)}<span>${esc(TIPOS[k].n)}</span></button>`).join("")||`<p class="mut small">Nada com esse nome.</p>`;
+  const bt=k=>`<button class="peca${TIPOS[k].p?" pess":""}" data-t="${k}">${iconeTipo(k)}<span>${esc(TIPOS[k].n)}</span></button>`;
+  const ks=Object.keys(TIPOS).filter(k=>!BUSCA||TIPOS[k].n.toLowerCase().includes(BUSCA));
+  box.innerHTML=ks.length?ks.filter(k=>TIPOS[k].p).map(bt).join("")+(ks.some(k=>TIPOS[k].p)&&ks.some(k=>!TIPOS[k].p)?'<span class="sep" aria-hidden="true"></span>':"")+ks.filter(k=>!TIPOS[k].p).map(bt).join(""):`<p class="mut small">Nada com esse nome.</p>`;
   box.onclick=e=>{const b=e.target.closest(".peca");if(b)adiciona(b.dataset.t);};}
 function etapaUI(){document.querySelectorAll(".etapa").forEach(b=>b.classList.toggle("on",+b.dataset.e===SES.etapa));
   const n=SES.pecas.length,d=$("dica");
@@ -184,7 +189,7 @@ function aviso(t,ms){const a=$("aviso");if(!a)return;a.textContent=t;a.style.dis
 /* ---------- peças ---------- */
 function lugarLivre(ger){const r=RAIO_GER[ger]||2.2;const ocup=SES.pecas;const a0=(ger==="filhos"||ger==="netos")?0:Math.PI;
   const ok=(x,z)=>ocup.every(p=>Math.hypot(p.x-x,p.z-z)>0.95);
-  if(r<1.2){for(const [x,z] of [[0,0],[0,1.1],[-1,0.6],[1,0.6],[-1,-0.6],[1,-0.6]])if(ok(x,z))return [x,z];}
+  if(r<1.2){for(const [x,z] of (SES.fundo==="fogo"?[]:[[0,0]]).concat([[0,1.1],[-1,0.6],[1,0.6],[-1,-0.6],[1,-0.6]]))if(ok(x,z))return [x,z];}
   for(let k=0;k<40;k++){const a=a0+(k%2?1:-1)*Math.ceil(k/2)*0.34;const x=r*Math.sin(a),z=r*Math.cos(a);if(ok(x,z))return [x,z];}
   return [(Math.random()-.5)*2,(Math.random()-.5)*2];}
 function cria(tipo,nome,ger,papel){const t=TIPOS[tipo];const g=ger||(t.p?(tipo==="idoso"||tipo==="idosa"?"avos":(t.h<1.1?"filhos":"pais")):"cliente");
@@ -208,6 +213,7 @@ function painel(){const box=$("painel");if(!box)return;barra();
   box.innerHTML=`<h3>${esc(t.n)}</h3>
     <label class="lab">Nome</label><input class="campo" id="pNome" value="${esc(p.nome)}" placeholder="ex.: Marina, o pai, o sintoma" maxlength="40">
     <label class="lab">Papel</label><select class="campo" id="pPapel">${PAPEIS.map(o=>`<option value="${o[0]}"${p.papel===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>
+    ${PARES[p.tipo]?`<label class="lab">Sexo</label><div class="chips" id="pSexo">${PARES[p.tipo].map((k,i)=>`<button class="chip${p.tipo===k?" on":""}" data-k="${k}">${i?"Feminino":"Masculino"}</button>`).join("")}</div>`:""}
     <label class="lab">Forma</label><select class="campo" id="pTipo">${Object.keys(TIPOS).map(k=>`<option value="${k}"${p.tipo===k?" selected":""}>${esc(TIPOS[k].n)}</option>`).join("")}</select>
     <label class="lab">Geração</label><div class="chips" id="pGer">${GERACOES.map(g=>`<button class="chip${p.ger===g[0]?" on":""}" data-g="${g[0]}">${g[1]}</button>`).join("")}</div>
     <button class="btn ghost" id="pAnel" style="margin-top:8px">Levar para o anel da geração</button>
@@ -222,8 +228,9 @@ function painel(){const box=$("painel");if(!box)return;barra();
   $("pNome").onfocus=()=>marca();
   $("pPapel").onchange=e=>muda(q=>{q.papel=e.target.value;});
   $("pTipo").onchange=e=>muda(q=>{q.tipo=e.target.value;});
+  const ps=$("pSexo");if(ps)ps.onclick=e=>{const b=e.target.closest("[data-k]");if(b&&b.dataset.k!==p.tipo)muda(q=>{q.tipo=b.dataset.k;});};
   $("pGer").onclick=e=>{const b=e.target.closest("[data-g]");if(b)muda(q=>{q.ger=b.dataset.g;});};
-  $("pAnel").onclick=()=>muda(q=>{const r=RAIO_GER[q.ger]||2.2;let a=Math.atan2(q.x,q.z);if(!isFinite(a)||(q.x===0&&q.z===0))a=0;q.x=r*Math.sin(a);q.z=r*Math.cos(a);ligacoes();});
+  $("pAnel").onclick=()=>{piscaAneis();muda(q=>{const r=RAIO_GER[q.ger]||2.2;let a=Math.atan2(q.x,q.z);if(!isFinite(a)||(q.x===0&&q.z===0))a=0;q.x=r*Math.sin(a);q.z=r*Math.cos(a);ligacoes();});};
   $("pCor").onclick=e=>{const b=e.target.closest("[data-c]");if(b)muda(q=>{q.cor=+b.dataset.c;});};
   $("pMar").onclick=e=>{const b=e.target.closest("[data-m]");if(b)muda(q=>{const m=b.dataset.m;q.marcas=q.marcas.includes(m)?q.marcas.filter(x=>x!==m):q.marcas.concat([m]);});};
   $("pNota").oninput=e=>{p.nota=e.target.value;salva();};
@@ -299,12 +306,14 @@ function sessoes(){gravaTudo();const ids=Object.keys(TUDO.lista).sort((a,b)=>TUD
     const it=e.target.closest("[data-id]");if(!it||it.dataset.id===SES.id)return;SES=TUDO.lista[it.dataset.id];abreSessao();m.remove();};
   $("sNova").onclick=()=>{SES=novaSessao();abreSessao();m.remove();};}
 function abreSessao(){PASSADO=[];FUTURO=[];SEL=null;MODO=null;topoSessao();superficie();sincroniza();painel();botoesHist();salva();vista("mesa");}
-function topoSessao(){$("caso").value=SES.caso;$("dataCaso").textContent="Constelação · "+new Date(SES.data).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});$("fundo").value=SES.fundo;etapaUI();}
+function topoSessao(){togglesUI();$("caso").value=SES.caso;$("dataCaso").textContent="Constelação · "+new Date(SES.data).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});$("fundo").value=SES.fundo;etapaUI();}
 function ajuda(){modal(`<div class="cab"><h2>Como usar a Mesa das Raízes</h2><button class="btn ghost min" data-x>Fechar</button></div>
-  <div class="resumo"><p><b style="color:var(--gold2);font-weight:normal">1. Montar a cena.</b> Toque numa peça ao lado, ou comece por um modelo pronto. As raízes marcam as gerações: no centro o cliente, depois pais, avós e bisavós. Arraste as peças e use girar e olhar para mostrar para onde cada uma se volta. Quando o cliente disser "é assim", registre a imagem inicial.</p>
+  <div class="resumo"><p><b style="color:var(--gold2);font-weight:normal">1. Montar a cena.</b> Toque numa peça ao lado, ou comece por um modelo pronto. Os anéis marcam as gerações: no centro o cliente, depois pais, avós e bisavós. Arraste as peças e use girar e olhar para mostrar para onde cada uma se volta. Quando o cliente disser "é assim", registre a imagem inicial.</p>
   <p><b style="color:var(--gold2);font-weight:normal">2. Conduzir.</b> Na peça tocada, registre o que ela sente e o que fala, ligue relações (vínculo, tensão, distância, olhar) e ofereça uma carta. Desfazer e refazer ficam no alto.</p>
   <p><b style="color:var(--gold2);font-weight:normal">3. Encerrar.</b> Registre a imagem final, anote o que fica e baixe o resumo em PDF.</p>
-  <p><b style="color:var(--gold2);font-weight:normal">Vistas e superfícies.</b> Mesa, de cima e lateral. A superfície pode ser raízes, céu estrelado ou água; na água, "soltar na água" faz ondas a partir da peça tocada.</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Vistas e cenários.</b> Mesa, de cima e lateral. O cenário pode ser raízes da árvore, roda do fogo, tapete de tear, céu estrelado ou água; na água, "soltar na água" faz ondas a partir da peça tocada.</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Campo limpo.</b> Nome, papel, marcas, fala e carta de cada peça aparecem quando você toca nela. O botão Nomes mostra os de todas, e no encerramento e nas imagens registradas eles aparecem sozinhos. Os anéis das gerações surgem ao arrastar uma peça; o botão Gerações os deixa à vista.</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Homem e mulher.</b> As figuras masculinas têm ombros retos; as femininas, vestido e cabelo. Na peça tocada, o campo Sexo troca uma pela outra.</p>
   <p><b style="color:var(--gold2);font-weight:normal">Gravar.</b> O botão ● grava a mesa em vídeo, só neste aparelho; toque de novo para parar e baixar.</p>
   <p class="mut small">Tudo fica salvo neste aparelho. A Mesa é um apoio à sua condução e não substitui o seu trabalho nem atendimento de saúde.</p></div>`);}
 
@@ -328,7 +337,7 @@ function cena(){
   Object.assign(sol.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});scene.add(sol);
   const brilho=new THREE.PointLight(0xffc870,1.4,16,1.6);brilho.position.set(0,3.5,-6.5);scene.add(brilho);
   ceu();arvore3d();
-  grupoMesa=new THREE.Group();scene.add(grupoMesa);grupoPecas=new THREE.Group();scene.add(grupoPecas);grupoLig=new THREE.Group();scene.add(grupoLig);
+  grupoMesa=new THREE.Group();scene.add(grupoMesa);grupoAneis=new THREE.Group();scene.add(grupoAneis);grupoFundo=new THREE.Group();scene.add(grupoFundo);grupoPecas=new THREE.Group();scene.add(grupoPecas);grupoLig=new THREE.Group();scene.add(grupoLig);
   superficie();
   // eventos de toque antes dos controles, para que arrastar uma peça não gire a mesa
   const cv=renderer.domElement;cv.addEventListener("pointerdown",abaixa);cv.addEventListener("pointermove",move);cv.addEventListener("pointerup",solta);cv.addEventListener("pointercancel",solta);
@@ -361,31 +370,73 @@ function arvore3d(){arvore=new THREE.Group();arvore.position.set(0,0,-7.6);
   const vn=70,vp=new Float32Array(vn*3);for(let i=0;i<vn;i++){vp[i*3]=(Math.random()-.5)*14;vp[i*3+1]=.6+Math.random()*4;vp[i*3+2]=(Math.random()-.5)*14;}
   const vg=new THREE.BufferGeometry();vg.setAttribute("position",new THREE.BufferAttribute(vp,3));
   vagalumes=new THREE.Points(vg,new THREE.PointsMaterial({color:0xffd27a,size:.09,transparent:true,opacity:.9}));scene.add(vagalumes);}
+function ruido(g,w,h,n,cor){for(let i=0;i<n;i++){g.fillStyle=cor();g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3);}}
 function texRaizes(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;
   const gr=g.createRadialGradient(c,c,40,c,c,c);gr.addColorStop(0,"#6a4a2c");gr.addColorStop(.6,"#4a3220");gr.addColorStop(1,"#2a1c12");g.fillStyle=gr;g.fillRect(0,0,w,h);
-  for(let i=0;i<5000;i++){g.fillStyle=`rgba(${20+Math.random()*60|0},${12+Math.random()*30|0},6,${Math.random()*.35})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3);}
-  const k=c/R;ANEIS.slice(1).forEach((an,j)=>{g.strokeStyle="rgba(230,190,110,.22)";g.lineWidth=14-3*j;g.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.02){const r=(an.r+.06*Math.sin(a*7+j)+.04*Math.sin(a*13))*k;const x=c+r*Math.sin(a),y=c+r*Math.cos(a);a?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
-    g.fillStyle="rgba(240,213,138,.55)";g.font="italic 26px Georgia";g.textAlign="center";g.fillText(an.n,c,c+an.r*k+38);});
-  g.strokeStyle="rgba(240,213,138,.18)";g.lineWidth=2;g.beginPath();g.arc(c,c,.95*k,0,Math.PI*2);g.stroke();
-  g.fillStyle="rgba(240,213,138,.5)";g.font="italic 24px Georgia";g.textAlign="center";g.fillText("você",c,c+.95*k+30);});}
+  ruido(g,w,h,5000,()=>`rgba(${20+Math.random()*60|0},${12+Math.random()*30|0},6,${Math.random()*.35})`);
+  // raízes finas que vêm do fundo, onde fica a árvore, e se espalham pela mesa
+  for(let k=0;k<26;k++){let x=c+(Math.random()-.5)*w*.5,y=-10,a=Math.PI/2+(Math.random()-.5)*.9,lw=7+Math.random()*6;
+    g.strokeStyle=`rgba(${120+Math.random()*40|0},${80+Math.random()*30|0},45,${.25+Math.random()*.2})`;
+    for(let i=0;i<60&&lw>.6;i++){const nx=x+Math.cos(a)*18,ny=y+Math.sin(a)*18;g.lineWidth=lw;g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();x=nx;y=ny;a+=(Math.random()-.5)*.5;lw*=.955;}}});}
 function texEstrelas(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;const gr=g.createRadialGradient(c,c,20,c,c,c);gr.addColorStop(0,"#1e2a6a");gr.addColorStop(.7,"#0f1640");gr.addColorStop(1,"#080b24");g.fillStyle=gr;g.fillRect(0,0,w,h);
-  for(let i=0;i<1400;i++){const a=Math.random()*.9+.1;g.fillStyle=`rgba(255,250,235,${a})`;const s=Math.random()<.04?2.6:Math.random()*1.6+.4;g.beginPath();g.arc(Math.random()*w,Math.random()*h,s,0,7);g.fill();}
-  const k=c/R;g.strokeStyle="rgba(220,230,255,.45)";g.lineWidth=2;ANEIS.slice(1).forEach(an=>{g.beginPath();g.arc(c,c,an.r*k,0,7);g.stroke();});g.beginPath();g.arc(c,c,.95*k,0,7);g.stroke();});}
-function superficie(){if(!grupoMesa)return;while(grupoMesa.children.length){const o=grupoMesa.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();});}
+  for(let i=0;i<1400;i++){const a=Math.random()*.9+.1;g.fillStyle=`rgba(255,250,235,${a})`;const s=Math.random()<.04?2.6:Math.random()*1.6+.4;g.beginPath();g.arc(Math.random()*w,Math.random()*h,s,0,7);g.fill();}});}
+function texFogo(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;const gr=g.createRadialGradient(c,c,30,c,c,c);gr.addColorStop(0,"#3a2418");gr.addColorStop(.18,"#7a5134");gr.addColorStop(.7,"#5e3e27");gr.addColorStop(1,"#33221a");g.fillStyle=gr;g.fillRect(0,0,w,h);
+  ruido(g,w,h,7000,()=>Math.random()<.5?`rgba(30,18,10,${Math.random()*.3})`:`rgba(190,150,100,${Math.random()*.18})`);
+  for(let i=0;i<140;i++){const a=Math.random()*7,r=c*(.2+Math.random()*.75);g.fillStyle=`rgba(${110+Math.random()*50|0},${95+Math.random()*40|0},80,.55)`;g.beginPath();g.ellipse(c+r*Math.cos(a),c+r*Math.sin(a),3+Math.random()*7,2+Math.random()*5,Math.random()*3,0,7);g.fill();}
+  const cz=g.createRadialGradient(c,c,0,c,c,c*.2);cz.addColorStop(0,"rgba(20,14,12,.9)");cz.addColorStop(1,"rgba(20,14,12,0)");g.fillStyle=cz;g.fillRect(0,0,w,h);});}
+function texTear(){return texCanvas(1024,1024,(g,w,h)=>{const c=w/2;g.fillStyle="#7a2f24";g.fillRect(0,0,w,h);
+  const faixas=[["#7a2f24",0],["#c98a3a",.12],["#2e3f63",.2],["#e8d7b0",.32],["#7a2f24",.38],["#c98a3a",.52],["#2e3f63",.6],["#e8d7b0",.74],["#7a2f24",.8],["#2e3f63",.92]];
+  for(let i=faixas.length-1;i>=0;i--){g.fillStyle=faixas[i][0];g.beginPath();g.arc(c,c,c*(1-faixas[i][1]),0,7);g.fill();}
+  // losangos e ziguezagues em três faixas
+  [[.27,"#e8d7b0",28],[.56,"#2e3f63",36],[.86,"#c98a3a",44]].forEach(([fr,cor,n])=>{const r=c*(1-fr);g.fillStyle=cor;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=c+r*Math.cos(a),y=c+r*Math.sin(a);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-9,0);g.lineTo(0,-9);g.lineTo(9,0);g.lineTo(0,9);g.closePath();g.fill();g.restore();}});
+  // trama: fios cruzados
+  g.globalAlpha=.16;for(let y=0;y<h;y+=4){g.fillStyle=y%8?"#000":"#fff";g.fillRect(0,y,w,1);}for(let x=0;x<w;x+=4){g.fillStyle=x%8?"#000":"#fff";g.fillRect(x,0,1,h);}g.globalAlpha=1;
+  ruido(g,w,h,4000,()=>`rgba(0,0,0,${Math.random()*.12})`);});}
+function texto3d(t,tam){return texCanvas(256,64,(g,w,h)=>{g.font=`italic ${tam||30}px Georgia`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="rgba(10,8,20,.55)";const tw=g.measureText(t).width+28;g.beginPath();g.roundRect((w-tw)/2,10,tw,44,20);g.fill();g.fillStyle="#f0d58a";g.fillText(t,w/2,33);});}
+/* os anéis das gerações ficam num grupo à parte: aparecem quando se liga "Gerações", ao arrastar uma peça ou ao levar uma peça para o anel */
+let grupoAneis=null,grupoFundo=null,fogo=null,piscaT=0;
+function aneisVis(){if(!grupoAneis)return;grupoAneis.visible=!!(SES.aneis||arrasto||performance.now()<piscaT);togglesUI();}
+function piscaAneis(){piscaT=performance.now()+2600;aneisVis();setTimeout(aneisVis,2700);}
+function togglesUI(){const a=$("bAneis"),n=$("bNomes");if(a){a.classList.toggle("on",!!SES.aneis);a.setAttribute("aria-pressed",!!SES.aneis);}if(n){n.classList.toggle("on",!!SES.nomes);n.setAttribute("aria-pressed",!!SES.nomes);}}
+function montaAneis(f){while(grupoAneis.children.length){const o=grupoAneis.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map)x.material.map.dispose();});}
+  const lista=ANEIS.slice(1).concat([{r:.95,n:"você"}]);
+  if(f==="raizes"){const mat=new THREE.MeshStandardMaterial({color:0x8a6238,roughness:.85,emissive:0x2a1806,emissiveIntensity:.5});
+    ANEIS.slice(1).forEach((an,j)=>{const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;const r=an.r+.06*Math.sin(a*7+j)+.04*Math.sin(a*13);pts.push(new THREE.Vector3(r*Math.sin(a),.03+.025*Math.sin(a*5+j),r*Math.cos(a)));}
+      grupoAneis.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),240,.07-.012*j,6,true),mat));});
+    const c=new THREE.EllipseCurve(0,0,.95,.95);const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.getPoints(96)),new THREE.LineBasicMaterial({color:0xf0d58a,transparent:true,opacity:.5}));l.rotation.x=-Math.PI/2;l.position.y=.05;grupoAneis.add(l);}
+  else{const cor={fogo:0xffc070,tear:0xf3e2b8,estrelas:0xdce6ff,agua:0xffffff}[f]||0xffffff;
+    lista.forEach(an=>{const m=new THREE.Mesh(new THREE.RingGeometry(an.r-.025,an.r+.025,128),new THREE.MeshBasicMaterial({color:cor,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=f==="agua"?.1:.015;grupoAneis.add(m);});}
+  lista.forEach(an=>{const s=sprite(texto3d(an.n),1.1,.25);s.position.set(0,.18,an.r+.22);s.renderOrder=5;grupoAneis.add(s);});
+  aneisVis();}
+/* o que fica em volta da mesa em cada cenário */
+function montaFundo(f){if(arvore)arvore.visible=f==="raizes";fogo=null;
+  while(grupoFundo.children.length){const o=grupoFundo.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();});}
+  if(f==="fogo"){const pedra=new THREE.MeshStandardMaterial({color:0x6d665e,roughness:.95,flatShading:true});
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2+.13,r=R+1.35;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.55,0),pedra);m.scale.set(.7,1.6+(i%3)*.35,.55);m.position.set(r*Math.sin(a),.75,r*Math.cos(a));m.rotation.y=-a;m.castShadow=true;grupoFundo.add(m);}
+    const luz=new THREE.PointLight(0xff9a40,2.2,9,1.6);luz.position.set(0,1.1,0);grupoFundo.add(luz);
+    const lenha=new THREE.MeshStandardMaterial({color:0x3a2416,roughness:.9});
+    for(let i=0;i<5;i++){const t=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.62,7),lenha);t.rotation.z=Math.PI/2;t.rotation.y=i/5*Math.PI;t.position.y=.07;grupoFundo.add(t);}
+    for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const p=new THREE.Mesh(new THREE.DodecahedronGeometry(.07,0),pedra);p.position.set(.36*Math.sin(a),.05,.36*Math.cos(a));grupoFundo.add(p);}
+    const chamas=[];[[0,.5,0xffb347,.17],[.07,.38,0xff7a2e,.13],[-.07,.36,0xff6a1e,.12],[0,.28,0xffe7a0,.09]].forEach(([x,hh,cor,r])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,hh,10),new THREE.MeshBasicMaterial({color:cor,transparent:true,opacity:.85,depthWrite:false}));m.position.set(x,.12+hh/2,0);m.userData.h=hh;grupoFundo.add(m);chamas.push(m);});
+    fogo={luz,chamas};}
+  else if(f==="tear"){const mad=new THREE.MeshStandardMaterial({color:0x5a3a22,roughness:.8});const z=-R-1.6;
+    [[-2.6],[2.6]].forEach(([x])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.22,4.2,.22),mad);p.position.set(x,2.1,z);p.castShadow=true;grupoFundo.add(p);});
+    [3.9,.55].forEach(y=>{const v=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,5.6,10),mad);v.rotation.z=Math.PI/2;v.position.set(0,y,z);grupoFundo.add(v);});
+    const pano=new THREE.Mesh(new THREE.PlaneGeometry(4.9,1.7),new THREE.MeshStandardMaterial({map:texTear(),roughness:.9,side:THREE.DoubleSide}));pano.position.set(0,1.45,z+.02);grupoFundo.add(pano);
+    const fios=[];for(let i=0;i<=48;i++){const x=-2.4+i*.1;fios.push(new THREE.Vector3(x,2.3,z),new THREE.Vector3(x,3.85,z));}
+    grupoFundo.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(fios),new THREE.LineBasicMaterial({color:0xe8d7b0,transparent:true,opacity:.6})));
+    const luz=new THREE.PointLight(0xffd9a0,1.2,14,1.6);luz.position.set(0,3,z+2);grupoFundo.add(luz);}}
+function superficie(){if(!grupoMesa)return;while(grupoMesa.children.length){const o=grupoMesa.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map)x.material.map.dispose();});}
   agua=null;const f=SES.fundo;const gota=$("gota");if(gota)gota.style.display=f==="agua"?"inline-block":"none";
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(R+.25,R+.55,.5,96),new THREE.MeshStandardMaterial({color:f==="raizes"?0x2c1d12:0xd9d6cf,roughness:.9}));base.position.y=-.27;base.receiveShadow=true;grupoMesa.add(base);
-  const borda=new THREE.Mesh(new THREE.TorusGeometry(R+.12,.16,10,120),new THREE.MeshStandardMaterial({color:f==="raizes"?0x5a3a22:0xf2efe8,roughness:.8}));borda.rotation.x=Math.PI/2;borda.position.y=.02;grupoMesa.add(borda);
+  const madeira=f==="raizes"||f==="fogo";
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(R+.25,R+.55,.5,96),new THREE.MeshStandardMaterial({color:madeira?0x2c1d12:f==="tear"?0x3a2418:0xd9d6cf,roughness:.9}));base.position.y=-.27;base.receiveShadow=true;grupoMesa.add(base);
+  const borda=new THREE.Mesh(new THREE.TorusGeometry(R+.12,.16,10,120),new THREE.MeshStandardMaterial({color:f==="fogo"?0x6d665e:madeira?0x5a3a22:f==="tear"?0xc98a3a:0xf2efe8,roughness:.8}));borda.rotation.x=Math.PI/2;borda.position.y=.02;grupoMesa.add(borda);
   if(f==="agua"){const g=new THREE.RingGeometry(.001,R,128,40);aguaBase=g.attributes.position.array.slice();
     agua=new THREE.Mesh(g,new THREE.MeshPhongMaterial({color:0x34c3d6,specular:0xeaffff,shininess:90,transparent:true,opacity:.92,side:THREE.DoubleSide}));agua.rotation.x=-Math.PI/2;agua.position.y=.0;agua.receiveShadow=true;grupoMesa.add(agua);
-    const fundo=new THREE.Mesh(new THREE.CircleGeometry(R,64),new THREE.MeshStandardMaterial({color:0x0e5c78}));fundo.rotation.x=-Math.PI/2;fundo.position.y=-.12;grupoMesa.add(fundo);
-    const k=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35});ANEIS.slice(1).concat([{r:.95}]).forEach(an=>{const c=new THREE.EllipseCurve(0,0,an.r,an.r);const geo=new THREE.BufferGeometry().setFromPoints(c.getPoints(96));const l=new THREE.LineLoop(geo,k);l.rotation.x=-Math.PI/2;l.position.y=.09;grupoMesa.add(l);});}
-  else{const chao=new THREE.Mesh(new THREE.CircleGeometry(R,128),new THREE.MeshStandardMaterial({map:f==="raizes"?texRaizes():texEstrelas(),roughness:f==="raizes"?.95:.6,emissive:f==="estrelas"?0x0a1030:0,emissiveIntensity:.6}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;grupoMesa.add(chao);
-    if(f==="raizes"){const mat=new THREE.MeshStandardMaterial({color:0x6b4a2c,roughness:.9});
-      ANEIS.slice(1).forEach((an,j)=>{const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;const r=an.r+.06*Math.sin(a*7+j)+.04*Math.sin(a*13);pts.push(new THREE.Vector3(r*Math.sin(a),.03+.025*Math.sin(a*5+j),r*Math.cos(a)));}
-        const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),240,.07-.012*j,6,true),mat);t.castShadow=true;t.receiveShadow=true;grupoMesa.add(t);
-        for(let b=0;b<10;b++){const a=b/10*Math.PI*2+j;const r0=an.r,r1=an.r+(b%2?.55:-.5);if(r1>R-.15||r1<.6)continue;
-          const c=new THREE.CatmullRomCurve3([new THREE.Vector3(r0*Math.sin(a),.03,r0*Math.cos(a)),new THREE.Vector3((r0+r1)/2*Math.sin(a+.08),.05,(r0+r1)/2*Math.cos(a+.08)),new THREE.Vector3(r1*Math.sin(a+.05),.02,r1*Math.cos(a+.05))]);
-          grupoMesa.add(new THREE.Mesh(new THREE.TubeGeometry(c,8,.03,5),mat));}});}}}
+    const fundo=new THREE.Mesh(new THREE.CircleGeometry(R,64),new THREE.MeshStandardMaterial({color:0x0e5c78}));fundo.rotation.x=-Math.PI/2;fundo.position.y=-.12;grupoMesa.add(fundo);}
+  else{const tex={raizes:texRaizes,estrelas:texEstrelas,fogo:texFogo,tear:texTear}[f]||texRaizes;
+    const chao=new THREE.Mesh(new THREE.CircleGeometry(R,128),new THREE.MeshStandardMaterial({map:tex(),roughness:f==="estrelas"?.6:.95,emissive:f==="estrelas"?0x0a1030:0,emissiveIntensity:.6}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;grupoMesa.add(chao);}
+  montaAneis(f);montaFundo(f);}
 function gota(){if(SES.fundo!=="agua")return;const p=peca(SEL);gotas.push({x:p?p.x:0,z:p?p.z:0,t:performance.now()});if(gotas.length>6)gotas.shift();}
 
 /* figura de cada peça */
@@ -393,10 +444,12 @@ function matCor(c,extra){return new THREE.MeshStandardMaterial(Object.assign({co
 function corpo(p){const t=TIPOS[p.tipo],cor=new THREE.Color(PALETA[p.cor]||PALETA[0]),g=new THREE.Group();const add=(m,x,y,z)=>{m.position.set(x||0,y||0,z||0);m.castShadow=true;g.add(m);return m;};
   if(t.p){const h=t.h,r=h*.17,bh=h*.6;const m=matCor(cor);
     if(t.f)add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(r*1.25,0),new THREE.Vector2(r*1.05,bh*.45),new THREE.Vector2(r*.62,bh*.82),new THREE.Vector2(r*.5,bh),new THREE.Vector2(0,bh)],24),m));
-    else{add(new THREE.Mesh(new THREE.CylinderGeometry(r*.62,r*.82,bh,22),m),0,bh/2);add(new THREE.Mesh(new THREE.SphereGeometry(r*.7,18,12),m),0,bh-r*.15).scale.set(1.25,.55,.9);}
+    else{add(new THREE.Mesh(new THREE.CylinderGeometry(r*.62,r*.82,bh,22),m),0,bh/2);add(new THREE.Mesh(new THREE.BoxGeometry(r*2.05,r*.42,r*1.1),m),0,bh-r*.18);}
     const pele=matCor(t.v?0xd8d0c4:0xead7bd);const hr=r*.78,hy=bh+hr*1.15;
     const cab=add(new THREE.Mesh(new THREE.SphereGeometry(hr,22,16),pele),0,hy,t.v?.06:0);
     if(t.v)cab.material=matCor(0xcfc6b8);
+    if(t.f){const cab2=matCor(t.v?0xbdb5a8:0x3a2a20,{roughness:.8,side:THREE.DoubleSide});add(new THREE.Mesh(new THREE.SphereGeometry(hr*1.07,20,14,0,Math.PI*2,0,Math.PI*.55),cab2),0,hy+hr*.05,-hr*.08);
+      add(new THREE.Mesh(new THREE.CylinderGeometry(hr*.78,hr*.98,hr*1.7,16,1,true,Math.PI*.55,Math.PI*.9),cab2),0,hy-hr*.75,-hr*.12).rotation.y=Math.PI;}
     add(new THREE.Mesh(new THREE.ConeGeometry(hr*.22,hr*.5,10),matCor(0xd9b45a,{emissive:0x553a10})),0,hy,hr*1.05).rotation.x=Math.PI/2;
     g.userData.h=hy+hr;return g;}
   const k=p.tipo;let h=t.h;
@@ -435,15 +488,16 @@ function montaObj(p){const o=OBJ.get(p.id);if(o){scene.remove(o.g);o.g.traverse(
   const h=c.userData.h+.06;
   const papel=(PAPEIS.find(x=>x[0]===p.papel)||[0,""])[1];
   const linha2=p.marcas.concat(p.sente.slice(0,2)).join(" · ");
-  const lb=sprite(rotulo(nomePeca(p),linha2,p.papel==="paciente"?papel:""),1.9,150/512);lb.position.y=h+.42;g.add(lb);
+  const det=[];const lb=sprite(rotulo(nomePeca(p),linha2,p.papel==="paciente"?papel:""),1.9,150/512);lb.position.y=h+.42;g.add(lb);det.push(lb);
   let topo=h+.42+(linha2?.28:.2);
-  if(p.fala){const [tx,pr]=balao(p.fala);const b=sprite(tx,2.1,pr);b.position.y=topo+2.1*pr/2+.05;g.add(b);}
-  if(p.carta){const cs=sprite(cartaSprite(p.carta),.5,220/160);cs.position.set(.62,.5,0);g.add(cs);}
+  if(p.fala){const [tx,pr]=balao(p.fala);const b=sprite(tx,2.1,pr);b.position.y=topo+2.1*pr/2+.05;g.add(b);det.push(b);}
+  if(p.carta){const cs=sprite(cartaSprite(p.carta),.5,220/160);cs.position.set(.62,.5,0);g.add(cs);det.push(cs);}
   g.position.set(p.x,0,p.z);piv.rotation.y=p.rot;
-  scene.add(g);OBJ.set(p.id,{g,piv,sel,tipo:p.tipo});}
+  scene.add(g);OBJ.set(p.id,{g,piv,sel,det,tipo:p.tipo});}
 function atualizaPeca(p){montaObj(p);destaca();ligacoes();}
 function sincroniza(){if(!scene)return;for(const [id,o] of OBJ){if(!peca(id)){scene.remove(o.g);OBJ.delete(id);}}SES.pecas.forEach(montaObj);destaca();ligacoes();etapaUI();}
-function destaca(){for(const [id,o] of OBJ){o.sel.material.opacity=id===SEL?.9:0;}barra();}
+let TUDOVIS=false;
+function destaca(){const todos=TUDOVIS||SES.nomes||SES.etapa===2;for(const [id,o] of OBJ){o.sel.material.opacity=id===SEL?.9:0;o.det.forEach(d=>{d.visible=todos||id===SEL;});}togglesUI();barra();}
 function ligacoes(){if(!grupoLig)return;while(grupoLig.children.length){const o=grupoLig.children.pop();o.geometry.dispose();}
   SES.lig.forEach(l=>{const a=peca(l.a),b=peca(l.b);if(!a||!b)return;const A=new THREE.Vector3(a.x,.35,a.z),B=new THREE.Vector3(b.x,.35,b.z);const M=A.clone().add(B).multiplyScalar(.5);M.y=.35+A.distanceTo(B)*.18;
     const curva=new THREE.QuadraticBezierCurve3(A,M,B);const cor=LIGTIPOS[l.t][1];
@@ -463,15 +517,16 @@ function vista(v,ja){VISTA=v;document.querySelectorAll(".vb").forEach(b=>b.class
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),chao=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 let arrasto=null,toque=null;
 function aponta(e){const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);}
-function pecaNoToque(){const hs=ray.intersectObjects([...OBJ.values()].map(o=>o.g),true);for(const h of hs){let o=h.object;while(o&&o.userData.id==null)o=o.parent;if(o&&!(h.object.isSprite&&h.object.position.y>3))return o.userData.id;}return null;}
+function pecaNoToque(){const hs=ray.intersectObjects([...OBJ.values()].map(o=>o.g),true);for(const h of hs){if(!vis(h.object))continue;let o=h.object;while(o&&o.userData.id==null)o=o.parent;if(o&&!(h.object.isSprite&&h.object.position.y>3))return o.userData.id;}return null;}
+function vis(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
 function pontoChao(){const v=new THREE.Vector3();return ray.ray.intersectPlane(chao,v)?v:null;}
 function abaixa(e){if(e.button>0)return;aponta(e);const id=pecaNoToque();toque={x:e.clientX,y:e.clientY,id};
   if(MODO==="olhar"&&SEL){const p=peca(SEL),q=id&&id!==SEL?peca(id):null,pt=q?{x:q.x,z:q.z}:pontoChao();if(pt){marca();p.rot=Math.atan2(pt.x-p.x,pt.z-p.z);atualizaPeca(p);salva();}MODO=null;aviso("");barra();controls.enabled=false;return;}
   if(MODO==="ligar"&&SEL){if(id&&id!==SEL){marca();SES.lig.push({a:SEL,b:id,t:LIGTIPO});ligacoes();painel();salva();MODO=null;aviso("");barra();}else aviso("Toque em outra peça para ligar",2000);controls.enabled=false;return;}
-  if(id){SEL=id;destaca();painel();const p=peca(id),pt=pontoChao();if(pt){arrasto={id,dx:p.x-pt.x,dz:p.z-pt.z,antes:foto(),moveu:false};controls.enabled=false;renderer.domElement.setPointerCapture(e.pointerId);}}}
+  if(id){SEL=id;destaca();painel();const p=peca(id),pt=pontoChao();if(pt){arrasto={id,dx:p.x-pt.x,dz:p.z-pt.z,antes:foto(),moveu:false};aneisVis();controls.enabled=false;renderer.domElement.setPointerCapture(e.pointerId);}}}
 function move(e){if(!arrasto)return;aponta(e);const pt=pontoChao();if(!pt)return;const p=peca(arrasto.id);if(!p)return;let x=pt.x+arrasto.dx,z=pt.z+arrasto.dz;const r=Math.hypot(x,z);if(r>R-.35){x*=(R-.35)/r;z*=(R-.35)/r;}
   p.x=x;p.z=z;arrasto.moveu=true;const o=OBJ.get(p.id);if(o)o.g.position.set(x,0,z);ligacoes();}
-function solta(e){if(arrasto){if(arrasto.moveu){PASSADO.push(arrasto.antes);if(PASSADO.length>80)PASSADO.shift();FUTURO=[];botoesHist();salva();}arrasto=null;}
+function solta(e){if(arrasto){if(arrasto.moveu){PASSADO.push(arrasto.antes);if(PASSADO.length>80)PASSADO.shift();FUTURO=[];botoesHist();salva();}arrasto=null;aneisVis();}
   if(toque&&!toque.id&&Math.hypot(e.clientX-toque.x,e.clientY-toque.y)<6&&!MODO&&SEL){SEL=null;destaca();painel();}
   toque=null;setTimeout(()=>{if(controls)controls.enabled=true;},0);}
 
@@ -482,6 +537,7 @@ function quadro(){const t=performance.now();
   if(vagalumes){const a=vagalumes.geometry.attributes.position;for(let i=0;i<a.count;i++){a.setY(i,a.getY(i)+Math.sin(t*.001+i)*.002);a.setX(i,a.getX(i)+Math.cos(t*.0007+i*1.3)*.002);}a.needsUpdate=true;vagalumes.material.opacity=.6+.3*Math.sin(t*.002);}
   if(folhas)folhas.material.opacity=.7+.25*Math.sin(t*.0013);
   for(const o of OBJ.values())o.g.traverse(x=>{if(x.userData.gira)x.rotation.y=t*.001;});
+  if(fogo){fogo.luz.intensity=2+.5*Math.sin(t*.013)+.3*Math.sin(t*.031);fogo.chamas.forEach((m,i)=>{const k=1+.18*Math.sin(t*.011+i*1.7)+.1*Math.sin(t*.027+i);m.scale.set(1/k*1.05,k,1/k*1.05);m.position.y=.12+m.userData.h*k/2;m.rotation.y=t*.002*(i%2?1:-1);});}
   if(agua&&aguaBase){const pos=agua.geometry.attributes.position;gotas=gotas.filter(gg=>t-gg.t<6000);
     for(let i=0;i<pos.count;i++){const x=aguaBase[i*3],y=aguaBase[i*3+1];let z=.035*Math.sin(x*1.6+t*.0011)+.03*Math.cos(y*1.9+t*.0009);
       for(const gg of gotas){const dt=(t-gg.t)/1000,d=Math.hypot(x-gg.x,y+gg.z),fr=d-dt*2.2;if(fr<0&&fr>-2.4)z+=.16*Math.exp(-dt*.7)*Math.sin(fr*5)*Math.exp(fr*.6);}
@@ -490,7 +546,7 @@ function quadro(){const t=performance.now();
 
 /* registro da imagem */
 function captura(){renderer.render(scene,camera);const src=renderer.domElement;const w=Math.min(1100,src.width),h=Math.round(src.height*w/src.width);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(src,0,0,w,h);return c.toDataURL("image/jpeg",.8);}
-function registra(k){const sel=SEL;SEL=null;destaca();const u=captura();SEL=sel;destaca();SES.imgs[k]={u,t:Date.now()};salva();etapaUI();painel();
+function registra(k){const sel=SEL;SEL=null;TUDOVIS=true;destaca();const u=captura();TUDOVIS=false;SEL=sel;destaca();SES.imgs[k]={u,t:Date.now()};salva();etapaUI();painel();
   aviso(k==="inicial"?"Imagem inicial registrada":"Imagem final registrada",2200);if(k==="inicial"&&SES.etapa===0){SES.etapa=1;etapaUI();}}
 
 /* gravação */

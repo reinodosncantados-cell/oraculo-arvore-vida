@@ -47,7 +47,7 @@ button{cursor:pointer}
 .lado h3{margin:2px 0 8px;font-weight:normal;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .busca{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.35);margin-bottom:8px}
 .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;max-height:none}
-@media(max-width:979px){.pecas{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:76px;overflow-x:auto;padding-bottom:4px}}
+@media(max-width:979px){.pecas{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:76px;overflow-x:auto;padding-bottom:4px}.pecas .sep{grid-column:auto;width:1px;height:auto;margin:0 4px}}
 .peca{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);padding:6px 4px;text-align:center;font-size:.74rem;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:3px}
 .peca svg{width:34px;height:40px}
 .peca:hover,.peca:active{border-color:var(--gold)}
@@ -59,7 +59,7 @@ button{cursor:pointer}
 .vb.on{color:#1a1430;background:var(--gold);border-color:var(--gold)}
 .fundo{position:absolute;left:10px;top:48px;z-index:3;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .fundo select{background:rgba(7,6,14,.78);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.82rem}
-.gota{border:1px solid rgba(120,210,230,.6);background:rgba(20,60,80,.7);color:#bdf0ff;border-radius:999px;padding:6px 12px;font-size:.8rem}
+.tg{border:1px solid var(--line);background:rgba(7,6,14,.72);color:var(--mut);border-radius:999px;padding:6px 12px;font-size:.8rem}.tg.on{color:#1a1430;background:var(--gold);border-color:var(--gold)}.pecas .sep{grid-column:1/-1;height:1px;background:var(--line);margin:2px 0}.gota{border:1px solid rgba(120,210,230,.6);background:rgba(20,60,80,.7);color:#bdf0ff;border-radius:999px;padding:6px 12px;font-size:.8rem}
 .rec-ind{position:absolute;right:10px;top:10px;z-index:3;background:rgba(80,10,10,.8);color:#ffd0d0;border-radius:999px;padding:5px 10px;font-size:.78rem;display:none}
 .aviso{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);z-index:4;background:rgba(7,6,14,.85);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:.82rem;display:none;white-space:nowrap}
 .barra{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:none;gap:2px;background:rgba(10,8,18,.9);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:calc(100% - 16px);overflow-x:auto}
@@ -111,7 +111,7 @@ textarea.campo{min-height:60px;resize:vertical}
 <body>
 <div class="mr" id="app"><div class="porta"><p class="mut">carregando a mesa...</p></div></div>
 <div class="credito">Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com</div>
-<script type="module" src="/mesa/raizes.js?v=3"></script>
+<script type="module" src="/mesa/raizes.js?v=4"></script>
 <script src="/arvore/fio.js"></script><script src="/arvore/ensinamentos.js?v=1" defer></script>
 </body>
 </html>
