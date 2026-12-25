@@ -1,7 +1,7 @@
 /* Mesa das Raízes: mesa sistêmica em 3D para o constelador.
    As peças ficam sobre as raízes de uma grande árvore; os anéis das raízes marcam as gerações.
    Vistas (mesa, de cima, lateral), superfícies (raízes, céu estrelado, água), etapas da sessão,
-   registro da imagem inicial e final, peças com nome, papel, forma, geração, cor e marcas,
+   registro da imagem inicial e final, bonecos neutros com energias, nome, papel, geração, cor e marcas,
    ligações, sentimentos, falas, cartas, modelos prontos e gravação da sessão.
    Tudo fica no aparelho de quem usa. Elaborado por Thiago Cabral Rodrigues. */
 import * as THREE from "three";
@@ -17,15 +17,19 @@ const GERACOES=[["bisavos","Bisavós"],["avos","Avós"],["pais","Pais e tios"],[
 const RAIO_GER={bisavos:4.35,avos:3.3,pais:2.2,cliente:0.95,filhos:1.5,netos:1.9};
 const PAPEIS=[["","sem papel"],["paciente","Paciente"],["representante","Representante"],["foco","Foco da questão"]];
 const CENARIOS=[["raizes","raízes da árvore"],["fogo","roda do fogo"],["tear","tapete de tear"],["estrelas","céu estrelado"],["agua","água"]];
-const PARES={homem:["homem","mulher"],mulher:["homem","mulher"],menino:["menino","menina"],menina:["menino","menina"],idoso:["idoso","idosa"],idosa:["idoso","idosa"]};
+/* bonecos neutros: sem sexo; quem é fica no nome e no papel. Sessões antigas são convertidas. */
+const ALIAS={homem:"adulto",mulher:"adulto",idoso:"adulto",idosa:"adulto",menino:"crianca",menina:"crianca"};
+const PESSOAS=["adulto","crianca","bebe","naonascido","ancestrais"];
+/* energia do boneco: expressão e postura, escolhida na condução */
+const ENERGIAS=[["neutra","Neutra"],["calma","Calma"],["alegre","Sorrindo"],["triste","Triste"],["brava","Brava"],["medo","Com medo"],["cabisbaixa","Cabisbaixa"],["peso","Com peso"],["fechada","Fechada"],["aberta","Aberta"]];
+const nomeEnergia=k=>(ENERGIAS.find(e=>e[0]===k)||["","Neutra"])[1];
+function normaliza(p){if(ALIAS[p.tipo])p.tipo=ALIAS[p.tipo];if(!TIPOS[p.tipo])p.tipo="adulto";if(!p.energia)p.energia="neutra";return p;}
 const PALETA=["#7fa3b0","#c98a7a","#c9a86a","#8fae8a","#9a8fc0","#c07a5a","#e0c9a0","#5d8fae","#d98aa8","#6f6a7d"];
 const MARCAS=["falecido","excluído","esquecido","perda gestacional","adotado","segredo","doença grave","migrou","morte precoce","injustiça"];
 const SENTIMENTOS=["medo","raiva","tristeza","culpa","vergonha","alívio","amor","saudade","gratidão","solidão","abandono","rejeição","peso","leveza","paz","confusão","ciúme","desprezo","compaixão","esperança","cansaço","pertencimento","respeito","força"];
 const RECURSOS=["um lugar seguro","um ancestral que apoia","a força dos pais","a fé","o corpo","a natureza","um mestre","a criança interior","o humor","a coragem","a família escolhida","o trabalho que honra","o limite","o perdão","o tempo","a terra"];
 const TIPOS={
-  homem:{n:"Homem",h:1.55,c:0,p:1},mulher:{n:"Mulher",h:1.45,c:1,p:1,f:1},
-  menino:{n:"Menino",h:1.0,c:7,p:1},menina:{n:"Menina",h:0.95,c:8,p:1,f:1},
-  bebe:{n:"Bebê",h:0.62,c:6,p:1},idoso:{n:"Idoso",h:1.45,c:9,p:1,v:1},idosa:{n:"Idosa",h:1.38,c:4,p:1,f:1,v:1},
+  adulto:{n:"Adulto",h:1.5,c:0,p:1},crianca:{n:"Criança",h:1.0,c:7,p:1},bebe:{n:"Bebê",h:0.62,c:6,p:1},
   naonascido:{n:"Não nascido",h:0.7,c:6},ancestrais:{n:"Ancestrais",h:1.2,c:2},
   morte:{n:"Morte",h:1.6,c:9},dinheiro:{n:"Dinheiro",h:0.6,c:2},casa:{n:"Casa",h:0.9,c:5},
   trabalho:{n:"Trabalho",h:0.6,c:5},doenca:{n:"Doença ou sintoma",h:0.8,c:5},segredo:{n:"Segredo",h:0.6,c:9},
@@ -85,7 +89,8 @@ function porta(){
 
 /* ---------- sessões no aparelho ---------- */
 const CHAVE="mesa_raizes_v1";
-function lerTudo(){try{return JSON.parse(localStorage.getItem(CHAVE)||"null")||{atual:null,lista:{}};}catch(e){return {atual:null,lista:{}};}}
+function lerTudo(){let t;try{t=JSON.parse(localStorage.getItem(CHAVE)||"null")||{atual:null,lista:{}};}catch(e){t={atual:null,lista:{}};}
+  Object.values(t.lista||{}).forEach(x=>(x.pecas||[]).forEach(normaliza));return t;}
 function novaSessao(){const d=new Date();return {id:"s"+Date.now().toString(36),caso:"Novo caso",data:d.toISOString(),etapa:0,fundo:"raizes",pecas:[],lig:[],imgs:{},notas:"",seq:0};}
 let TUDO=lerTudo(),SES=null;
 function gravaTudo(){TUDO.lista[SES.id]=SES;TUDO.atual=SES.id;
@@ -103,7 +108,26 @@ function marca(){PASSADO.push(foto());if(PASSADO.length>80)PASSADO.shift();FUTUR
 function aplica(j){const o=JSON.parse(j);SES.pecas=o.pecas;SES.lig=o.lig;if(!SES.pecas.find(p=>p.id===SEL))SEL=null;sincroniza();painel();salva();}
 function desfaz(){if(!PASSADO.length)return;FUTURO.push(foto());aplica(PASSADO.pop());botoesHist();}
 function refaz(){if(!FUTURO.length)return;PASSADO.push(foto());aplica(FUTURO.pop());botoesHist();}
-function botoesHist(){const a=$("bUndo"),b=$("bRedo");if(a)a.disabled=!PASSADO.length;if(b)b.disabled=!FUTURO.length;}
+function botoesHist(){const a=$("bUndo");if(a)a.disabled=!PASSADO.length;}
+function menu(){const m=modal(`<div class="cab"><h2>Menu</h2><button class="btn ghost min" data-x>Fechar</button></div>
+  <div class="menu">
+    <button data-a="refaz"${FUTURO.length?"":" disabled"}>↷ Refazer</button>
+    <button data-a="grava">${rec?"■ Parar a gravação":"● Gravar a sessão em vídeo"}</button>
+    <button data-a="sess">☰ Sessões salvas e nova sessão</button>
+    <button data-a="guia">? Passo a passo</button>
+    <button data-a="ajuda">Tudo o que a mesa faz</button></div>`);
+  m.querySelector(".menu").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;m.remove();
+    ({refaz,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
+/* passo a passo do primeiro uso: três telas curtas */
+const GUIA=[["Monte a cena","Toque em Pessoas ou Elementos e escolha uma peça: ela entra na mesa. Arraste com o dedo para o lugar e use Girar ou Olhar para mostrar para onde olha. Para começar mais rápido, use um modelo pronto. Quando o cliente disser \"é assim\", registre a imagem inicial."],
+  ["Conduza","Toque numa peça para ver o nome e as ações. Energia mostra como ela está (calma, brava, triste...). Sente e Fala guardam o que o representante diz; Ligar mostra vínculos e tensões; Carta oferece uma imagem ou um recurso."],
+  ["Encerre","Registre a imagem final, anote o que fica e baixe o resumo em PDF. O botão Ver troca o cenário e mostra os nomes de todos ou os anéis das gerações. Tudo fica salvo neste aparelho."]];
+function guia(i){document.querySelectorAll(".modal.guia").forEach(x=>x.remove());const g=GUIA[i];
+  const m=modal(`<div class="passo"><span class="num">${i+1} de 3</span><h2>${g[0]}</h2><p>${g[1]}</p>
+    <div class="pontos">${GUIA.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div>
+    <div class="botoes"><button class="btn ghost min" data-x>${i<2?"Pular":"Fechar"}</button>${i<2?`<button class="btn min" id="gProx">Próximo</button>`:`<button class="btn min" data-x>Começar</button>`}</div></div>`);
+  m.classList.add("guia");try{localStorage.setItem("mesa_raizes_guia","1");}catch(e){}
+  const p=m.querySelector("#gProx");if(p)p.onclick=()=>guia(i+1);}
 
 /* ---------- ícones da biblioteca ---------- */
 function iconeTipo(k){const t=TIPOS[k],c=PALETA[t.c],s=t.h/1.55;
@@ -124,13 +148,14 @@ function iconeTipo(k){const t=TIPOS[k],c=PALETA[t.c],s=t.h/1.55;
 function svgCarta(k){return `<svg viewBox="0 0 64 64" fill="none" stroke="#8a5a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><style>.f{fill:#e7b3a3}.l{fill:#f6d98e}.a{stroke:#6fa0b8}.f2{stroke:#c9a86a;opacity:.4}</style>${IMAGENS[k][1]}</svg>`;}
 
 /* ---------- estado da tela ---------- */
-let SEL=null,MODO=null,LIGTIPO="vinculo",VISTA="mesa",BUSCA="";
+let SEL=null,MODO=null,LIGTIPO="vinculo",VISTA="mesa",ABA="p";
 const peca=id=>SES.pecas.find(p=>p.id===id);
 const nomePeca=p=>p?(p.nome||TIPOS[p.tipo].n):"";
 
 function inicia(){
   const t=lerTudo();TUDO=t;SES=(t.atual&&t.lista[t.atual])||novaSessao();
   layout();cena();sincroniza();painel();botoesHist();
+  let visto=null;try{visto=localStorage.getItem("mesa_raizes_guia");}catch(e){}if(!visto)setTimeout(()=>guia(0),600);
 }
 function layout(){
   app.innerHTML=`
@@ -138,21 +163,20 @@ function layout(){
     <div class="caso"><input id="caso" value="${esc(SES.caso)}" aria-label="Nome do caso"><small id="dataCaso"></small></div>
     <div class="etapas" id="etapas">${ETAPAS.map((e,i)=>`<button class="etapa" data-e="${i}"><b>${i+1}</b>${e}</button>`).join("")}</div>
     <div class="acoes"><span class="salvo" id="salvo">✓ salvo</span>
-      <button class="ib" id="bUndo" title="Desfazer" aria-label="Desfazer">↶</button><button class="ib" id="bRedo" title="Refazer" aria-label="Refazer">↷</button>
-      <button class="ib" id="bGrava" title="Gravar a sessão" aria-label="Gravar a sessão">●</button>
-      <button class="ib" id="bSess" title="Sessões salvas" aria-label="Sessões salvas">☰</button>
-      <button class="ib" id="bAjuda" title="Como usar" aria-label="Como usar">?</button></div>
+      <button class="tx" id="bUndo">↶ Desfazer</button>
+      <button class="ib" id="bAjuda" title="Passo a passo" aria-label="Passo a passo">?</button>
+      <button class="tx" id="bMenu" aria-haspopup="true">☰ Menu</button></div>
   </div>
   <div class="dica" id="dica"></div>
   <div class="grade">
-    <div class="lado esq"><h3>Peças</h3><input class="busca" id="busca" placeholder="buscar peça">
+    <div class="lado esq"><div class="abas" id="abasPecas"><button class="aba on" data-a="p">Pessoas</button><button class="aba" data-a="e">Elementos</button></div>
       <div class="pecas" id="pecas"></div>
       <button class="btn ghost" id="bModelo">Começar por um modelo pronto</button>
       <button class="btn ghost" id="bCartas">Cartas</button></div>
     <div class="centro"><div class="palco" id="palco">
       <div class="carregando" id="carregando">preparando a mesa...</div>
       <div class="vistas">${[["mesa","Mesa"],["cima","De cima"],["lateral","Lateral"]].map(v=>`<button class="vb" data-v="${v[0]}">${v[1]}</button>`).join("")}</div>
-      <div class="fundo"><select id="fundo" aria-label="Cenário">${CENARIOS.map(c=>`<option value="${c[0]}">Cenário: ${c[1]}</option>`).join("")}</select><button class="tg" id="bAneis" aria-pressed="false">Gerações</button><button class="tg" id="bNomes" aria-pressed="false">Nomes</button><button class="gota" id="gota" style="display:none">Soltar na água</button></div>
+      <div class="fundo"><button class="tg" id="bVer">◐ Ver</button><button class="gota" id="gota" style="display:none">Soltar na água</button></div>
       <div class="rec-ind" id="recInd">● gravando</div>
       <div class="vazio" id="vazio">Toque numa peça ao lado para colocá-la sobre as raízes, ou comece por um modelo pronto.</div>
       <div class="aviso" id="aviso"></div>
@@ -162,20 +186,19 @@ function layout(){
   </div>`;
   $("dataCaso").textContent="Constelação · "+new Date(SES.data).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});
   $("caso").oninput=e=>{SES.caso=e.target.value.slice(0,80);salva();};
-  $("etapas").onclick=e=>{const b=e.target.closest(".etapa");if(!b)return;SES.etapa=+b.dataset.e;salva();etapaUI();painel();destaca();};
-  $("bUndo").onclick=desfaz;$("bRedo").onclick=refaz;$("bGrava").onclick=gravar;$("bSess").onclick=sessoes;$("bAjuda").onclick=ajuda;
-  $("busca").oninput=e=>{BUSCA=e.target.value.toLowerCase();biblioteca();};
+  $("etapas").onclick=e=>{const b=e.target.closest(".etapa");if(!b)return;SES.etapa=+b.dataset.e;salva();etapaUI();painel();destaca();barra();};
+  $("bUndo").onclick=desfaz;$("bAjuda").onclick=()=>guia(0);$("bMenu").onclick=menu;$("recInd").onclick=()=>{if(rec)rec.stop();};
+  $("abasPecas").onclick=e=>{const b=e.target.closest(".aba");if(!b)return;ABA=b.dataset.a;document.querySelectorAll("#abasPecas .aba").forEach(x=>x.classList.toggle("on",x===b));biblioteca();};
   $("bModelo").onclick=modelos;$("bCartas").onclick=()=>cartas(SEL);
   document.querySelector(".vistas").onclick=e=>{const b=e.target.closest(".vb");if(b)vista(b.dataset.v);};
-  $("fundo").value=SES.fundo;$("fundo").onchange=e=>{SES.fundo=e.target.value;salva();superficie();};
+  $("bVer").onclick=ver;
   $("gota").onclick=()=>gota();
-  $("bAneis").onclick=()=>{SES.aneis=!SES.aneis;salva();aneisVis();};$("bNomes").onclick=()=>{SES.nomes=!SES.nomes;salva();destaca();};togglesUI();
+
   biblioteca();etapaUI();
 }
 function biblioteca(){const box=$("pecas");if(!box)return;
-  const bt=k=>`<button class="peca${TIPOS[k].p?" pess":""}" data-t="${k}">${iconeTipo(k)}<span>${esc(TIPOS[k].n)}</span></button>`;
-  const ks=Object.keys(TIPOS).filter(k=>!BUSCA||TIPOS[k].n.toLowerCase().includes(BUSCA));
-  box.innerHTML=ks.length?ks.filter(k=>TIPOS[k].p).map(bt).join("")+(ks.some(k=>TIPOS[k].p)&&ks.some(k=>!TIPOS[k].p)?'<span class="sep" aria-hidden="true"></span>':"")+ks.filter(k=>!TIPOS[k].p).map(bt).join(""):`<p class="mut small">Nada com esse nome.</p>`;
+  const ks=Object.keys(TIPOS).filter(k=>ABA==="p"?PESSOAS.includes(k):!PESSOAS.includes(k));
+  box.innerHTML=ks.map(k=>`<button class="peca" data-t="${k}">${iconeTipo(k)}<span>${esc(TIPOS[k].n)}</span></button>`).join("");
   box.onclick=e=>{const b=e.target.closest(".peca");if(b)adiciona(b.dataset.t);};}
 function etapaUI(){document.querySelectorAll(".etapa").forEach(b=>b.classList.toggle("on",+b.dataset.e===SES.etapa));
   const n=SES.pecas.length,d=$("dica");
@@ -192,9 +215,9 @@ function lugarLivre(ger){const r=RAIO_GER[ger]||2.2;const ocup=SES.pecas;const a
   if(r<1.2){for(const [x,z] of [[0,0],[0,1.1],[-1,0.6],[1,0.6],[-1,-0.6],[1,-0.6]])if(ok(x,z))return [x,z];}
   for(let k=0;k<40;k++){const a=a0+(k%2?1:-1)*Math.ceil(k/2)*0.34;const x=r*Math.sin(a),z=r*Math.cos(a);if(ok(x,z))return [x,z];}
   return [(Math.random()-.5)*2,(Math.random()-.5)*2];}
-function cria(tipo,nome,ger,papel){const t=TIPOS[tipo];const g=ger||(t.p?(tipo==="idoso"||tipo==="idosa"?"avos":(t.h<1.1?"filhos":"pais")):"cliente");
+function cria(tipo,nome,ger,papel){tipo=ALIAS[tipo]||tipo;const t=TIPOS[tipo];const g=ger||(t.p?(t.h<1.1?"filhos":"pais"):"cliente");
   const [x,z]=lugarLivre(g);
-  return {id:++SES.seq,tipo,nome:nome||"",papel:papel||"",ger:g,cor:t.c,marcas:[],x,z,rot:Math.hypot(x,z)>1.2?Math.atan2(-x,-z):0,sente:[],senteTxt:"",fala:"",carta:null,nota:""};}
+  return {id:++SES.seq,tipo,nome:nome||"",papel:papel||"",ger:g,cor:t.p&&tipo!=="bebe"?(SES.seq+1)%PALETA.length:t.c,energia:"neutra",marcas:[],x,z,rot:Math.hypot(x,z)>1.2?Math.atan2(-x,-z):0,sente:[],senteTxt:"",fala:"",carta:null,nota:""};}
 function adiciona(tipo){marca();const p=cria(tipo);SES.pecas.push(p);SEL=p.id;sincroniza();painel();salva();etapaUI();}
 function remove(id){marca();SES.pecas=SES.pecas.filter(p=>p.id!==id);SES.lig=SES.lig.filter(l=>l.a!==id&&l.b!==id);if(SEL===id)SEL=null;sincroniza();painel();salva();etapaUI();}
 function duplica(id){const o=peca(id);if(!o)return;marca();const p=JSON.parse(JSON.stringify(o));p.id=++SES.seq;p.x=clamp(o.x+0.9,-R+.4,R-.4);p.z=clamp(o.z+0.3,-R+.4,R-.4);SES.pecas.push(p);SEL=p.id;sincroniza();painel();salva();etapaUI();}
@@ -210,25 +233,24 @@ function painel(){const box=$("painel");if(!box)return;barra();
     box.querySelectorAll("[data-s]").forEach(n=>n.onclick=()=>{SEL=+n.dataset.s;destaca();painel();});
     box.querySelectorAll("[data-l]").forEach(n=>n.onclick=()=>{marca();SES.lig.splice(+n.dataset.l,1);ligacoes();painel();salva();});return;}
   const t=TIPOS[p.tipo];
+  const reg=[p.energia&&p.energia!=="neutra"?"energia: "+nomeEnergia(p.energia).toLowerCase():"",p.sente.length||p.senteTxt?"sente "+p.sente.concat(p.senteTxt?[p.senteTxt]:[]).join(", "):"",p.fala?"fala “"+p.fala+"”":"",p.carta?"carta: "+nomeCarta(p.carta):""].filter(Boolean);
   box.innerHTML=`<h3>${esc(t.n)}</h3>
     <label class="lab">Nome</label><input class="campo" id="pNome" value="${esc(p.nome)}" placeholder="ex.: Marina, o pai, o sintoma" maxlength="40">
     <label class="lab">Papel</label><select class="campo" id="pPapel">${PAPEIS.map(o=>`<option value="${o[0]}"${p.papel===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>
-    ${PARES[p.tipo]?`<label class="lab">Sexo</label><div class="chips" id="pSexo">${PARES[p.tipo].map((k,i)=>`<button class="chip${p.tipo===k?" on":""}" data-k="${k}">${i?"Feminino":"Masculino"}</button>`).join("")}</div>`:""}
-    <label class="lab">Forma</label><select class="campo" id="pTipo">${Object.keys(TIPOS).map(k=>`<option value="${k}"${p.tipo===k?" selected":""}>${esc(TIPOS[k].n)}</option>`).join("")}</select>
+    ${reg.length?`<p class="small" style="margin:10px 0 0">${esc(reg.join("; "))}</p>`:""}
+    <details class="mais"${painel.aberto?" open":""}><summary>Mais detalhes</summary>
     <label class="lab">Geração</label><div class="chips" id="pGer">${GERACOES.map(g=>`<button class="chip${p.ger===g[0]?" on":""}" data-g="${g[0]}">${g[1]}</button>`).join("")}</div>
     <button class="btn ghost" id="pAnel" style="margin-top:8px">Levar para o anel da geração</button>
+    <label class="lab">Forma</label><select class="campo" id="pTipo">${Object.keys(TIPOS).map(k=>`<option value="${k}"${p.tipo===k?" selected":""}>${esc(TIPOS[k].n)}</option>`).join("")}</select>
     <label class="lab">Cor</label><div class="cores" id="pCor">${PALETA.map((c,i)=>`<button class="cor${p.cor===i?" on":""}" data-c="${i}" style="background:${c}" aria-label="cor ${i+1}"></button>`).join("")}</div>
     <label class="lab">Marcas</label><div class="chips" id="pMar">${MARCAS.map(m=>`<button class="chip${p.marcas.includes(m)?" on":""}" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>
-    <label class="lab">Sente</label><p class="small" style="margin:0">${p.sente.length||p.senteTxt?esc(p.sente.concat(p.senteTxt?[p.senteTxt]:[]).join(", ")):'<span class="mut">nada registrado</span>'}</p>
-    <label class="lab">Fala</label><p class="small" style="margin:0">${p.fala?"“"+esc(p.fala)+"”":'<span class="mut">nada registrado</span>'}</p>
-    <label class="lab">Carta</label><p class="small" style="margin:0">${p.carta?esc(nomeCarta(p.carta)):'<span class="mut">nenhuma</span>'}</p>
-    <label class="lab">Nota sua</label><textarea class="campo" id="pNota" placeholder="só para você">${esc(p.nota)}</textarea>
+    <label class="lab">Nota sua</label><textarea class="campo" id="pNota" placeholder="só para você">${esc(p.nota)}</textarea></details>
     <button class="btn ghost" id="pFecha">Fechar</button>`;
+  box.querySelector("details.mais").ontoggle=e=>{painel.aberto=e.target.open;};
   $("pNome").oninput=e=>{p.nome=e.target.value.slice(0,40);atualizaPeca(p);salva();};
   $("pNome").onfocus=()=>marca();
   $("pPapel").onchange=e=>muda(q=>{q.papel=e.target.value;});
   $("pTipo").onchange=e=>muda(q=>{q.tipo=e.target.value;});
-  const ps=$("pSexo");if(ps)ps.onclick=e=>{const b=e.target.closest("[data-k]");if(b&&b.dataset.k!==p.tipo)muda(q=>{q.tipo=b.dataset.k;});};
   $("pGer").onclick=e=>{const b=e.target.closest("[data-g]");if(b)muda(q=>{q.ger=b.dataset.g;});};
   $("pAnel").onclick=()=>{piscaAneis();muda(q=>{const r=RAIO_GER[q.ger]||2.2;let a=Math.atan2(q.x,q.z);if(!isFinite(a)||(q.x===0&&q.z===0))a=0;q.x=r*Math.sin(a);q.z=r*Math.cos(a);ligacoes();});};
   $("pCor").onclick=e=>{const b=e.target.closest("[data-c]");if(b)muda(q=>{q.cor=+b.dataset.c;});};
@@ -236,7 +258,7 @@ function painel(){const box=$("painel");if(!box)return;barra();
   $("pNota").oninput=e=>{p.nota=e.target.value;salva();};
   $("pFecha").onclick=()=>{SEL=null;destaca();painel();};}
 function painelFim(box){const im=SES.imgs;
-  const linhas=SES.pecas.map(p=>{const partes=[];if(p.sente.length||p.senteTxt)partes.push("sente "+p.sente.concat(p.senteTxt?[p.senteTxt]:[]).join(", "));if(p.fala)partes.push("fala “"+p.fala+"”");if(p.carta)partes.push("carta: "+nomeCarta(p.carta));
+  const linhas=SES.pecas.map(p=>{const partes=[];if(p.energia&&p.energia!=="neutra")partes.push("energia "+nomeEnergia(p.energia).toLowerCase());if(p.sente.length||p.senteTxt)partes.push("sente "+p.sente.concat(p.senteTxt?[p.senteTxt]:[]).join(", "));if(p.fala)partes.push("fala “"+p.fala+"”");if(p.carta)partes.push("carta: "+nomeCarta(p.carta));
     return `<p><b style="color:var(--gold2);font-weight:normal">${esc(nomePeca(p))}</b>${partes.length?": "+esc(partes.join("; ")):""}</p>`;}).join("");
   box.innerHTML=`<h3>Encerramento</h3><div class="fotos">${["inicial","final"].map(k=>`<figure>${im[k]?`<img src="${im[k].u}" alt="imagem ${k}">`:'<div class="mut small" style="padding:20px 6px;text-align:center">ainda não registrada</div>'}<figcaption>Imagem ${k}${im[k]?" · "+new Date(im[k].t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):""}</figcaption></figure>`).join("")}</div>
     <div class="resumo" style="margin-top:10px">${linhas||'<p class="mut small">Nenhuma peça na mesa.</p>'}${SES.lig.length?`<p class="mut small" style="margin-top:6px">Ligações: ${esc(SES.lig.map(l=>nomePeca(peca(l.a))+" e "+nomePeca(peca(l.b))+" ("+LIGTIPOS[l.t][0]+")").join("; "))}</p>`:""}</div>
@@ -248,13 +270,22 @@ function painelFim(box){const im=SES.imgs;
 /* ---------- barra da peça selecionada ---------- */
 function barra(){const b=$("barra");if(!b)return;const p=peca(SEL);if(!p){b.style.display="none";return;}
   const bt=(id,i,t,cl)=>`<button id="${id}" class="${cl||""}"><i>${i}</i>${t}</button>`;
-  b.innerHTML=bt("tGe","⟲","girar")+bt("tGd","⟳","girar")+bt("tOl","◉","olhar",MODO==="olhar"?"on":"")+bt("tLi","⌇","ligar",MODO==="ligar"?"on":"")+bt("tSe","♡","sente")+bt("tFa","❝","fala")+bt("tCa","▭","carta")+bt("tDu","⧉","duplicar")+bt("tAp","✕","apagar","del");
+  b.innerHTML=bt("tMo","✥","Mover",MODO==="mover"?"on":"")+bt("tGi","⟳","Girar")+bt("tOl","◉","Olhar para",MODO==="olhar"?"on":"")+bt("tLi","⌇","Ligar",MODO==="ligar"?"on":"")
+    +(SES.etapa>=1?bt("tEn","☺","Energia"):"")+bt("tSe","♡","Sente")+bt("tFa","❝","Fala")+bt("tCa","▭","Carta")+bt("tMa","⋯","Mais");
   b.style.display="flex";
-  $("tGe").onclick=()=>muda(q=>{q.rot+=Math.PI/6;});$("tGd").onclick=()=>muda(q=>{q.rot-=Math.PI/6;});
+  $("tMo").onclick=()=>{MODO=MODO==="mover"?null:"mover";aviso(MODO?"Toque no lugar da mesa para onde a peça vai. Você também pode arrastá-la com o dedo.":"");barra();};
+  $("tGi").onclick=()=>muda(q=>{q.rot-=Math.PI/4;});
   $("tOl").onclick=()=>{MODO=MODO==="olhar"?null:"olhar";aviso(MODO?"Toque na peça ou no ponto para onde ela olha":"");barra();};
   $("tLi").onclick=()=>{if(MODO==="ligar"){MODO=null;aviso("");barra();return;}escolheLig();};
-  $("tSe").onclick=sente;$("tFa").onclick=fala;$("tCa").onclick=()=>cartas(SEL);$("tDu").onclick=()=>duplica(SEL);
-  $("tAp").onclick=()=>{if(confirm("Apagar "+nomePeca(p)+" da mesa?"))remove(p.id);};}
+  if($("tEn"))$("tEn").onclick=energia;
+  $("tSe").onclick=sente;$("tFa").onclick=fala;$("tCa").onclick=()=>cartas(SEL);
+  $("tMa").onclick=()=>{const m=modal(`<div class="cab"><h2>${esc(nomePeca(p))}</h2><button class="btn ghost min" data-x>Fechar</button></div><div class="menu"><button data-a="gl">⟲ Girar para o outro lado</button><button data-a="du">⧉ Duplicar a peça</button><button data-a="ap" class="del">✕ Tirar da mesa</button></div>`);
+    m.querySelector(".menu").onclick=e=>{const k=e.target.closest("[data-a]");if(!k)return;m.remove();if(k.dataset.a==="gl")muda(q=>{q.rot+=Math.PI/4;});else if(k.dataset.a==="du")duplica(SEL);else if(confirm("Tirar "+nomePeca(p)+" da mesa?"))remove(p.id);};};}
+function energia(){const p=peca(SEL);if(!p)return;
+  const m=modal(`<div class="cab"><h2>Como ${esc(nomePeca(p))} está</h2><button class="btn ghost min" data-x>Fechar</button></div>
+    <p class="mut small">A energia muda o rosto e a postura do boneco. Escolha o que o representante mostra.</p>
+    <div class="energias" id="eGrade">${ENERGIAS.map(e=>`<button class="en${(p.energia||"neutra")===e[0]?" on":""}" data-e="${e[0]}"><img alt="" src="${rostoCanvas(e[0]).toDataURL()}"><span>${e[1]}</span></button>`).join("")}</div>`);
+  m.querySelector("#eGrade").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;muda(q=>{q.energia=b.dataset.e;});m.remove();};}
 function escolheLig(){const m=modal(`<div class="cab"><h2>Ligar ${esc(nomePeca(peca(SEL)))}</h2><button class="btn ghost min" data-x>Fechar</button></div>
   <p class="mut small">Escolha o tipo de ligação e depois toque na outra peça na mesa.</p><div class="chips">${Object.keys(LIGTIPOS).map(k=>`<button class="chip" data-k="${k}" style="border-color:${LIGTIPOS[k][1]}">${LIGTIPOS[k][0]}</button>`).join("")}</div>`);
   m.querySelector(".chips").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;LIGTIPO=b.dataset.k;MODO="ligar";m.remove();aviso("Toque na outra peça para ligar ("+LIGTIPOS[LIGTIPO][0]+")");barra();};}
@@ -306,15 +337,15 @@ function sessoes(){gravaTudo();const ids=Object.keys(TUDO.lista).sort((a,b)=>TUD
     const it=e.target.closest("[data-id]");if(!it||it.dataset.id===SES.id)return;SES=TUDO.lista[it.dataset.id];abreSessao();m.remove();};
   $("sNova").onclick=()=>{SES=novaSessao();abreSessao();m.remove();};}
 function abreSessao(){PASSADO=[];FUTURO=[];SEL=null;MODO=null;topoSessao();superficie();sincroniza();painel();botoesHist();salva();vista("mesa");}
-function topoSessao(){togglesUI();$("caso").value=SES.caso;$("dataCaso").textContent="Constelação · "+new Date(SES.data).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});$("fundo").value=SES.fundo;etapaUI();}
+function topoSessao(){$("caso").value=SES.caso;$("dataCaso").textContent="Constelação · "+new Date(SES.data).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"});etapaUI();}
 function ajuda(){modal(`<div class="cab"><h2>Como usar a Mesa das Raízes</h2><button class="btn ghost min" data-x>Fechar</button></div>
   <div class="resumo"><p><b style="color:var(--gold2);font-weight:normal">1. Montar a cena.</b> Toque numa peça ao lado, ou comece por um modelo pronto. Os anéis marcam as gerações: no centro o cliente, depois pais, avós e bisavós. Arraste as peças e use girar e olhar para mostrar para onde cada uma se volta. Quando o cliente disser "é assim", registre a imagem inicial.</p>
   <p><b style="color:var(--gold2);font-weight:normal">2. Conduzir.</b> Na peça tocada, registre o que ela sente e o que fala, ligue relações (vínculo, tensão, distância, olhar) e ofereça uma carta. Desfazer e refazer ficam no alto.</p>
   <p><b style="color:var(--gold2);font-weight:normal">3. Encerrar.</b> Registre a imagem final, anote o que fica e baixe o resumo em PDF.</p>
-  <p><b style="color:var(--gold2);font-weight:normal">Vistas e cenários.</b> Mesa, de cima e lateral. O cenário pode ser raízes da árvore, roda do fogo, tapete de tear, céu estrelado ou água; na água, "soltar na água" faz ondas a partir da peça tocada.</p>
-  <p><b style="color:var(--gold2);font-weight:normal">Campo limpo.</b> Nome, papel, marcas, fala e carta de cada peça aparecem quando você toca nela. O botão Nomes mostra os de todas, e no encerramento e nas imagens registradas eles aparecem sozinhos. Os anéis das gerações surgem ao arrastar uma peça; o botão Gerações os deixa à vista.</p>
-  <p><b style="color:var(--gold2);font-weight:normal">Homem e mulher.</b> As figuras masculinas têm ombros retos; as femininas, vestido e cabelo. Na peça tocada, o campo Sexo troca uma pela outra.</p>
-  <p><b style="color:var(--gold2);font-weight:normal">Gravar.</b> O botão ● grava a mesa em vídeo, só neste aparelho; toque de novo para parar e baixar.</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Vistas e cenários.</b> Mesa, de cima e lateral. Em Ver, o cenário pode ser raízes da árvore, roda do fogo, tapete de tear, céu estrelado ou água; na água, "soltar na água" faz ondas a partir da peça tocada.</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Campo limpo.</b> Nome, papel, energia, marcas, fala e carta de cada peça aparecem quando você toca nela. Em Ver, você mostra os nomes de todas e os anéis das gerações; no encerramento e nas imagens registradas os nomes aparecem sozinhos. Os anéis também surgem ao arrastar uma peça.</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Bonecos e energias.</b> Os bonecos são neutros, sem sexo: quem é cada um fica no nome e no papel. Na condução, Energia muda o rosto e a postura (calma, sorrindo, triste, brava, com medo, cabisbaixa, com peso, fechada, aberta).</p>
+  <p><b style="color:var(--gold2);font-weight:normal">Gravar.</b> No Menu, "Gravar a sessão" grava a mesa em vídeo, só neste aparelho; toque de novo para parar e baixar.</p>
   <p class="mut small">Tudo fica salvo neste aparelho. A Mesa é um apoio à sua condução e não substitui o seu trabalho nem atendimento de saúde.</p></div>`);}
 
 /* ---------- 3D ---------- */
@@ -408,7 +439,13 @@ function capa(){const t=scene&&scene.background;if(!t||!t.userData||!t.userData.
   if(ca>ia){t.repeat.set(1,ia/ca);t.offset.set(0,1-ia/ca);}else{t.repeat.set(ca/ia,1);t.offset.set((1-ca/ia)/2,0);}}
 function aneisVis(){if(!grupoAneis)return;grupoAneis.visible=!!(SES.aneis||arrasto||performance.now()<piscaT);togglesUI();}
 function piscaAneis(){piscaT=performance.now()+2600;aneisVis();setTimeout(aneisVis,2700);}
-function togglesUI(){const a=$("bAneis"),n=$("bNomes");if(a){a.classList.toggle("on",!!SES.aneis);a.setAttribute("aria-pressed",!!SES.aneis);}if(n){n.classList.toggle("on",!!SES.nomes);n.setAttribute("aria-pressed",!!SES.nomes);}}
+function togglesUI(){}
+function ver(){const m=modal(`<div class="cab"><h2>Ver</h2><button class="btn ghost min" data-x>Fechar</button></div>
+  <label class="lab">Cenário</label><div class="chips" id="vCen">${CENARIOS.map(c=>`<button class="chip${SES.fundo===c[0]?" on":""}" data-c="${c[0]}">${c[1]}</button>`).join("")}</div>
+  <label class="lab">Na mesa</label><div class="chips" id="vTg"><button class="chip${SES.nomes?" on":""}" data-t="nomes">Nomes de todas as peças</button><button class="chip${SES.aneis?" on":""}" data-t="aneis">Anéis das gerações</button></div>
+  <p class="mut small" style="margin-top:10px">Sem esses dois, o nome aparece só na peça tocada e os anéis surgem ao arrastar uma peça.</p>`);
+  m.querySelector("#vCen").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;SES.fundo=b.dataset.c;salva();superficie();m.querySelectorAll("#vCen .chip").forEach(x=>x.classList.toggle("on",x===b));};
+  m.querySelector("#vTg").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const k=b.dataset.t;SES[k]=!SES[k];salva();b.classList.toggle("on",!!SES[k]);k==="aneis"?aneisVis():destaca();};}
 function montaAneis(f){while(grupoAneis.children.length){const o=grupoAneis.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map)x.material.map.dispose();});}
   const lista=ANEIS.slice(1).concat([{r:.95,n:"você"}]);
   if(f==="raizes"){const mat=new THREE.MeshStandardMaterial({color:0x8a6238,roughness:.85,emissive:0x2a1806,emissiveIntensity:.5});
@@ -453,19 +490,53 @@ function superficie(){if(!grupoMesa)return;while(grupoMesa.children.length){cons
   montaAneis(f);montaFundo(f);pintura(f);}
 function gota(){if(SES.fundo!=="agua")return;const p=peca(SEL);gotas.push({x:p?p.x:0,z:p?p.z:0,t:performance.now()});if(gotas.length>6)gotas.shift();}
 
+/* rosto do boneco conforme a energia: olhos, sobrancelhas e boca num disco claro */
+const ROSTOS={};
+function rostoCanvas(en){const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
+  g.fillStyle="#ead7bd";g.beginPath();g.arc(64,64,62,0,7);g.fill();
+  g.strokeStyle="#3a2418";g.fillStyle="#3a2418";g.lineWidth=6;g.lineCap="round";
+  const olho=(x,y,rr)=>{g.beginPath();g.arc(x,y,rr||6,0,7);g.fill();};
+  const arco=(x,y,w,cima)=>{g.beginPath();g.arc(x,y+(cima?6:-6),w,cima?Math.PI*1.15:Math.PI*.15,cima?Math.PI*1.85:Math.PI*.85);g.stroke();};
+  const linha=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
+  const boca=(tipo)=>{if(tipo==="sorri"){g.beginPath();g.arc(64,74,22,.2*Math.PI,.8*Math.PI);g.stroke();}
+    else if(tipo==="leve"){g.beginPath();g.arc(64,70,16,.3*Math.PI,.7*Math.PI);g.stroke();}
+    else if(tipo==="triste"){g.beginPath();g.arc(64,104,20,1.2*Math.PI,1.8*Math.PI);g.stroke();}
+    else if(tipo==="reta")linha(50,92,78,92);else if(tipo==="o"){g.beginPath();g.arc(64,94,8,0,7);g.stroke();}};
+  switch(en){
+    case "calma":arco(44,54,11,false);arco(84,54,11,false);boca("leve");break;
+    case "alegre":arco(44,58,11,true);arco(84,58,11,true);boca("sorri");break;
+    case "triste":olho(44,58);olho(84,58);linha(32,44,54,38);linha(96,44,74,38);boca("triste");break;
+    case "brava":olho(44,60);olho(84,60);g.lineWidth=7;linha(30,40,56,52);linha(98,40,72,52);g.lineWidth=6;boca("triste");break;
+    case "medo":g.lineWidth=4;[44,84].forEach(x=>{g.beginPath();g.arc(x,56,11,0,7);g.stroke();olho(x,56,4);});g.lineWidth=6;boca("o");break;
+    case "cabisbaixa":linha(34,60,54,62);linha(74,62,94,60);boca("reta");break;
+    case "peso":linha(34,58,54,62);linha(74,62,94,58);boca("triste");break;
+    case "fechada":olho(44,58);olho(84,58);linha(34,44,54,46);linha(74,46,94,44);boca("reta");break;
+    case "aberta":olho(44,56);olho(84,56);boca("sorri");break;
+    default:olho(44,58);olho(84,58);}
+  return c;}
+function rostoTex(en){if(ROSTOS[en])return ROSTOS[en];const t=new THREE.CanvasTexture(rostoCanvas(en));t.colorSpace=THREE.SRGBColorSpace;t.userData.cache=1;ROSTOS[en]=t;return t;}
 /* figura de cada peça */
 function matCor(c,extra){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.04},extra||{}));}
 function corpo(p){const t=TIPOS[p.tipo],cor=new THREE.Color(PALETA[p.cor]||PALETA[0]),g=new THREE.Group();const add=(m,x,y,z)=>{m.position.set(x||0,y||0,z||0);m.castShadow=true;g.add(m);return m;};
-  if(t.p){const h=t.h,r=h*.17,bh=h*.6;const m=matCor(cor);
-    if(t.f)add(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(r*1.25,0),new THREE.Vector2(r*1.05,bh*.45),new THREE.Vector2(r*.62,bh*.82),new THREE.Vector2(r*.5,bh),new THREE.Vector2(0,bh)],24),m));
-    else{add(new THREE.Mesh(new THREE.CylinderGeometry(r*.62,r*.82,bh,22),m),0,bh/2);add(new THREE.Mesh(new THREE.BoxGeometry(r*2.05,r*.42,r*1.1),m),0,bh-r*.18);}
-    const pele=matCor(t.v?0xd8d0c4:0xead7bd);const hr=r*.78,hy=bh+hr*1.15;
-    const cab=add(new THREE.Mesh(new THREE.SphereGeometry(hr,22,16),pele),0,hy,t.v?.06:0);
-    if(t.v)cab.material=matCor(0xcfc6b8);
-    if(t.f){const cab2=matCor(t.v?0xbdb5a8:0x3a2a20,{roughness:.8,side:THREE.DoubleSide});add(new THREE.Mesh(new THREE.SphereGeometry(hr*1.07,20,14,0,Math.PI*2,0,Math.PI*.55),cab2),0,hy+hr*.05,-hr*.08);
-      add(new THREE.Mesh(new THREE.CylinderGeometry(hr*.78,hr*.98,hr*1.7,16,1,true,Math.PI*.55,Math.PI*.9),cab2),0,hy-hr*.75,-hr*.12).rotation.y=Math.PI;}
-    add(new THREE.Mesh(new THREE.ConeGeometry(hr*.22,hr*.5,10),matCor(0xd9b45a,{emissive:0x553a10})),0,hy,hr*1.05).rotation.x=Math.PI/2;
-    g.userData.h=hy+hr;return g;}
+  if(t.p){const h=t.h,r=h*.17,bh=h*.6,en=p.energia||"neutra";const m=matCor(cor,en==="brava"?{emissive:0x8a1a10,emissiveIntensity:.35}:en==="alegre"?{emissive:0x6a4a10,emissiveIntensity:.3}:{});
+    const tronco=new THREE.Group();g.add(tronco);const addT=(mm,x,y,z)=>{mm.position.set(x||0,y||0,z||0);mm.castShadow=true;tronco.add(mm);return mm;};
+    addT(new THREE.Mesh(new THREE.CylinderGeometry(r*.6,r*.86,bh,24),m),0,bh/2);
+    addT(new THREE.Mesh(new THREE.SphereGeometry(r*.66,20,12),m),0,bh-r*.12).scale.set(1.18,.6,1);
+    // braços: fechada cruza diante do peito, aberta abre para os lados
+    if(en==="fechada"){const b=addT(new THREE.Mesh(new THREE.CapsuleGeometry(r*.2,r*1.1,4,10),m),0,bh*.66,r*.62);b.rotation.z=Math.PI/2;}
+    if(en==="aberta"){[-1,1].forEach(sx=>{const b=addT(new THREE.Mesh(new THREE.CapsuleGeometry(r*.17,r*1.05,4,10),m),sx*r*1.05,bh*.78,0);b.rotation.z=sx*1.05;});}
+    const hr=r*.8,hy=bh+hr*1.12;const cabeca=new THREE.Group();cabeca.position.set(0,hy,0);tronco.add(cabeca);
+    const cab=new THREE.Mesh(new THREE.SphereGeometry(hr,24,18),matCor(0xead7bd));cab.castShadow=true;cabeca.add(cab);
+    const face=new THREE.Mesh(new THREE.CircleGeometry(hr*.78,28),new THREE.MeshBasicMaterial({map:rostoTex(en),transparent:true,alphaTest:.05}));face.position.z=hr*1.005;cabeca.add(face);
+    // postura
+    if(en==="cabisbaixa"){cabeca.rotation.x=.62;cabeca.position.z=hr*.28;cabeca.position.y-=hr*.18;tronco.rotation.x=.12;}
+    else if(en==="triste"){cabeca.rotation.x=.28;tronco.rotation.x=.06;}
+    else if(en==="medo"){tronco.scale.setScalar(.9);tronco.rotation.x=-.12;cabeca.rotation.x=-.12;}
+    else if(en==="peso"){tronco.scale.set(1.04,.86,1.04);tronco.rotation.x=.14;const pd=new THREE.Mesh(new THREE.DodecahedronGeometry(hr*.95,0),matCor(0x4a4450,{flatShading:true,roughness:.95}));pd.position.set(0,hy+hr*1.45,-hr*.1);pd.castShadow=true;tronco.add(pd);}
+    else if(en==="alegre"){cabeca.rotation.x=-.1;}
+    else if(en==="calma"){const halo=new THREE.Mesh(new THREE.TorusGeometry(hr*1.25,hr*.06,8,36),new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:.6}));halo.rotation.x=Math.PI/2;halo.position.y=hr*1.15;cabeca.add(halo);}
+    add(new THREE.Mesh(new THREE.ConeGeometry(.07,.2,8),matCor(0xd9b45a,{emissive:0x553a10})),0,.06,.5).rotation.x=Math.PI/2;
+    g.userData.h=(hy+hr)*(en==="peso"?1.12:en==="medo"?.9:1)+(en==="peso"?hr*1.4:0);return g;}
   const k=p.tipo;let h=t.h;
   if(k==="naonascido"){const m=new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),matCor(cor,{transparent:true,opacity:.55,emissive:cor,emissiveIntensity:.5}));add(m,0,.55);add(new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),matCor(0xffe9c4,{emissive:0xffd89a,emissiveIntensity:.7})),0,.55);h=.9;}
   else if(k==="ancestrais"){[[-.32,0,.1,.9],[.32,0,.1,.9],[0,0,-.18,1.05]].forEach(([x,y,z,s])=>{add(new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.17*s,.7*s,14),matCor(cor)),x,.35*s,z);add(new THREE.Mesh(new THREE.SphereGeometry(.13*s,14,10),matCor(0xcfc6b8)),x,.82*s,z);});h=1.1;}
@@ -493,7 +564,7 @@ function cartaSprite(c){return texCanvas(160,220,(g,w,h)=>{g.fillStyle="#f6ead0"
   g.fillStyle="#8a5a32";g.font="bold 22px Georgia";g.textAlign="center";g.textBaseline="middle";const n=nomeCarta(c);const ws=n.split(" ");let y=h/2-(ws.length-1)*14;ws.forEach(x=>{g.fillText(x,w/2,y);y+=28;});
   g.fillStyle="#c9a86a";g.font="20px Georgia";g.fillText(c.g==="img"?"imagem":c.g==="sent"?"sentimento":"recurso",w/2,h-26);});}
 function sprite(tex,larg,prop){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));s.scale.set(larg,larg*prop,1);s.renderOrder=10;return s;}
-function montaObj(p){const o=OBJ.get(p.id);if(o){scene.remove(o.g);o.g.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map)x.material.map.dispose();});}
+function montaObj(p){const o=OBJ.get(p.id);if(o){scene.remove(o.g);o.g.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material.map&&!x.material.map.userData.cache)x.material.map.dispose();});}
   const g=new THREE.Group();g.userData.id=p.id;
   const sel=new THREE.Mesh(new THREE.RingGeometry(.46,.56,40),new THREE.MeshBasicMaterial({color:0xf0d58a,transparent:true,opacity:0,side:THREE.DoubleSide}));sel.rotation.x=-Math.PI/2;sel.position.y=.03;g.add(sel);
   const base=new THREE.Mesh(new THREE.CylinderGeometry(.42,.46,.06,32),matCor(0x1a1a24,{roughness:.4}));base.position.y=.03;base.receiveShadow=true;g.add(base);
@@ -501,7 +572,7 @@ function montaObj(p){const o=OBJ.get(p.id);if(o){scene.remove(o.g);o.g.traverse(
   const c=corpo(p);c.position.y=.06;const piv=new THREE.Group();piv.add(c);g.add(piv);
   const h=c.userData.h+.06;
   const papel=(PAPEIS.find(x=>x[0]===p.papel)||[0,""])[1];
-  const linha2=p.marcas.concat(p.sente.slice(0,2)).join(" · ");
+  const linha2=(p.energia&&p.energia!=="neutra"?[nomeEnergia(p.energia).toLowerCase()]:[]).concat(p.marcas,p.sente.slice(0,2)).join(" · ");
   const det=[];const lb=sprite(rotulo(nomePeca(p),linha2,p.papel==="paciente"?papel:""),1.9,150/512);lb.position.y=h+.42;g.add(lb);det.push(lb);
   let topo=h+.42+(linha2?.28:.2);
   if(p.fala){const [tx,pr]=balao(p.fala);const b=sprite(tx,2.1,pr);b.position.y=topo+2.1*pr/2+.05;g.add(b);det.push(b);}
@@ -536,6 +607,7 @@ function vis(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
 function pontoChao(){const v=new THREE.Vector3();return ray.ray.intersectPlane(chao,v)?v:null;}
 function abaixa(e){if(e.button>0)return;aponta(e);const id=pecaNoToque();toque={x:e.clientX,y:e.clientY,id};
   if(MODO==="olhar"&&SEL){const p=peca(SEL),q=id&&id!==SEL?peca(id):null,pt=q?{x:q.x,z:q.z}:pontoChao();if(pt){marca();p.rot=Math.atan2(pt.x-p.x,pt.z-p.z);atualizaPeca(p);salva();}MODO=null;aviso("");barra();controls.enabled=false;return;}
+  if(MODO==="mover"&&SEL){const pt=pontoChao();if(pt&&!(id&&id!==SEL)){const p=peca(SEL);let x=pt.x,z=pt.z;const r=Math.hypot(x,z);if(r>R-.35){x*=(R-.35)/r;z*=(R-.35)/r;}marca();p.x=x;p.z=z;atualizaPeca(p);salva();MODO=null;aviso("");barra();controls.enabled=false;return;}MODO=null;aviso("");barra();}
   if(MODO==="ligar"&&SEL){if(id&&id!==SEL){marca();SES.lig.push({a:SEL,b:id,t:LIGTIPO});ligacoes();painel();salva();MODO=null;aviso("");barra();}else aviso("Toque em outra peça para ligar",2000);controls.enabled=false;return;}
   if(id){SEL=id;destaca();painel();const p=peca(id),pt=pontoChao();if(pt){arrasto={id,dx:p.x-pt.x,dz:p.z-pt.z,antes:foto(),moveu:false};aneisVis();controls.enabled=false;renderer.domElement.setPointerCapture(e.pointerId);}}}
 function move(e){if(!arrasto)return;aponta(e);const pt=pontoChao();if(!pt)return;const p=peca(arrasto.id);if(!p)return;let x=pt.x+arrasto.dx,z=pt.z+arrasto.dz;const r=Math.hypot(x,z);if(r>R-.35){x*=(R-.35)/r;z*=(R-.35)/r;}
@@ -565,7 +637,7 @@ function registra(k){const sel=SEL;SEL=null;TUDOVIS=true;destaca();const u=captu
 
 /* gravação */
 let rec=null,pedacos=[],recT0=0,recTimer=null;
-function gravar(){const b=$("bGrava");
+function gravar(){const b=$("bMenu")||document.createElement("i");
   if(rec){rec.stop();return;}
   if(!renderer||!renderer.domElement.captureStream||typeof MediaRecorder==="undefined"){aviso("Este navegador não grava a tela da mesa",3000);return;}
   const tipos=["video/mp4;codecs=avc1","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm","video/mp4"];const mime=tipos.find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||"";
@@ -587,7 +659,7 @@ function pdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){aviso("O gerador 
   linha("Peças",13,[138,106,47],"bold");
   SES.pecas.forEach(p=>{const g=(GERACOES.find(x=>x[0]===p.ger)||[0,""])[1],pa=(PAPEIS.find(x=>x[0]===p.papel)||[0,""])[1];
     const partes=[TIPOS[p.tipo].n,g,p.papel?pa:"",p.marcas.join(", ")].filter(Boolean).join("; ");
-    linha(nomePeca(p)+" ("+partes+")",11,[40,30,20],"bold");
+    linha(nomePeca(p)+" ("+partes+")",11,[40,30,20],"bold");if(p.energia&&p.energia!=="neutra")linha("Energia: "+nomeEnergia(p.energia),10.5);
     if(p.sente.length||p.senteTxt)linha("Sente: "+p.sente.concat(p.senteTxt?[p.senteTxt]:[]).join(", "),10.5);
     if(p.fala)linha("Fala: “"+p.fala+"”",10.5);if(p.carta)linha("Carta: "+nomeCarta(p.carta),10.5);if(p.nota)linha("Nota: "+p.nota,10.5,[90,80,70],"italic");});
   if(SES.lig.length){y+=2;linha("Ligações",13,[138,106,47],"bold");SES.lig.forEach(l=>linha(nomePeca(peca(l.a))+" e "+nomePeca(peca(l.b))+": "+LIGTIPOS[l.t][0],10.5));}
