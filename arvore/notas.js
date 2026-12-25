@@ -244,6 +244,9 @@ window.addEventListener("message",function(e){
 function voltaAoTexto(d){
  var u;try{u=new URL(d.url,location.href);}catch(x){u=null;}
  var aqui=u&&u.host===location.host&&u.pathname===location.pathname;
+ /* mesma página mas noutra tela (o trecho veio de telas tocadas): só é aqui se o caminho de agora for o mesmo */
+ if(aqui){var ir=u.searchParams.get("ir")||"",agora="";try{agora=(window.ATLAS_RASTRO&&ATLAS_RASTRO.pilha?ATLAS_RASTRO.pilha():[]).join("|");}catch(x){}
+  var hashIgual=(u.hash||"")===(location.hash||"");if((ir&&ir!==agora)||!hashIgual)aqui=false;}
  fechaPop(true);
  if(!aqui){if(u)setTimeout(function(){location.href=u.toString();},220);return;}
  var tent=0;setTimeout(function busca(){if(acende(d.txt||"",d.ctx||null))return;if(++tent<6)setTimeout(busca,250);else location.href=u.toString();},220);
