@@ -181,7 +181,7 @@
       <p>O app escuta as suas batidas e mostra se caíram no tempo de cada nota do ritmo. Ele julga o tempo, não a qualidade do toque: um grave e um tapa no mesmo instante contam igual.</p>
       <div class="aviso">O som do microfone é analisado só no seu aparelho. Nada é gravado nem enviado para fora.</div>
       <p class="nota">Funciona melhor com fone de ouvido. Sem fone, o ajuste inicial mede o som que sai do próprio celular para não confundir com as suas batidas.</p>
-      <div class="botoes"><button class="btn ouro" id="micAtivar">Ativar microfone e ajustar</button><button class="btn" id="micTreinar" disabled>Treinar este ritmo</button><button class="btn oculto" id="micParar">Parar o microfone</button></div>
+      <div class="botoes"><button class="btn" id="micTeste">Testar o microfone (3 s)</button><button class="btn ouro" id="micAtivar">Ativar microfone e ajustar</button><button class="btn" id="micTreinar" disabled>Treinar este ritmo</button><button class="btn oculto" id="micParar">Parar o microfone</button></div>
       <div class="medidor"><i id="nivel"></i></div>
       <div class="msg" id="micMsg"></div>
       <div class="placar oculto" id="placar">
@@ -527,6 +527,21 @@ async function sustLiga(id){
 function sustDesliga(){cancelAnimationFrame(sust.raf);if(sust.st)sust.st.getTracks().forEach(t=>t.stop());if(sust.src)try{sust.src.disconnect();}catch(e){}
   sust.st=sust.src=sust.an=null;sust.ini=null;sust.limiar=0;if($('sustBtn'))$('sustBtn').textContent='Medir';}
 
+
+/* teste rápido do microfone (dez/2026): grava 3 segundos só na memória, toca de volta e descarta. Nada fica salvo. */
+document.addEventListener('click',async e=>{const b=e.target.closest('#micTeste');if(!b||b.disabled)return;
+  const msg=t=>{const m=document.getElementById('micMsg');if(m)m.textContent=t;},niv=document.getElementById('nivel');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){msg('Este navegador não deixa testar o microfone.');return;}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});}catch(x){msg('Não consegui usar o microfone. Confira a permissão do navegador para este site.');return;}
+  b.disabled=true;const AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);
+  const buf=new Float32Array(an.fftSize);let raf=0,pico=0;const loop=()=>{an.getFloatTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++)q+=buf[i]*buf[i];const v=Math.sqrt(q/buf.length);pico=Math.max(pico,v);if(niv)niv.style.width=Math.min(100,v*400)+'%';raf=requestAnimationFrame(loop);};loop();
+  const partes=[],rec=new MediaRecorder(st);rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)partes.push(ev.data);};
+  rec.onstop=()=>{cancelAnimationFrame(raf);if(niv)niv.style.width='0';st.getTracks().forEach(t=>t.stop());try{ac.close();}catch(x){}
+    const blob=new Blob(partes,{type:rec.mimeType||'audio/webm'}),url=URL.createObjectURL(blob),au=new Audio(url);
+    msg(pico<.01?'Quase não chegou som. Confira se o microfone certo está ligado e tente de novo.':'Ouvindo de volta o que o microfone captou...');
+    au.onended=()=>{URL.revokeObjectURL(url);b.disabled=false;if(pico>=.01)msg('O microfone está funcionando. A gravação de teste foi descartada.');};
+    au.play().catch(()=>{URL.revokeObjectURL(url);b.disabled=false;msg(pico<.01?'Quase não chegou som.':'O microfone captou som. A gravação de teste foi descartada.');});};
+  msg('Fale ou bata no instrumento por 3 segundos...');rec.start();setTimeout(()=>{try{rec.stop();}catch(x){}},3000);});
 /* ───────── Grade ───────── */
 function desenhaGrade(el,r){
   const n=r.notas.length;el.style.gridTemplateColumns=`repeat(${n},1fr)`;

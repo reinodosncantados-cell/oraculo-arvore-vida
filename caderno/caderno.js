@@ -104,6 +104,18 @@ function cartaDoMes(){
  ov.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===ov||(b&&b.hasAttribute("data-x"))){ov.remove();return;}
   if(b&&b.hasAttribute("data-g")){var n=nova("pautada");n.texto=titulo+"\n\n"+linhas.join("\n");n.criada=n.atual=Date.now();salva(n,true);ov.remove();carregaTodas();rerenderSumario();toast("A carta do mês virou uma página do caderno.");}});
 }
+/* releitura (dez/2026): o que a pessoa escreveu antes sobre o mesmo símbolo, juntando Mensagem do Dia e Sonhos */
+function releituraHTML(){try{
+ var d=new Date(),hoje=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+ var H=lerJ("mensagem_do_dia_v1",{}),P=lerJ("mensagem_pratica_v1",{}),sai=null;
+ var a=H&&H[hoje];
+ if(a!=null){var ks=Object.keys(P||{}).map(Number).filter(function(k){return k<hoje&&P[k]&&P[k].r&&(P[k].a===a||H[k]===a);}).sort(function(x,y){return y-x;});
+  if(ks.length)sai=ARC[a]+" voltou hoje. Em "+dm(ks[0]*864e5+432e5)+" você escreveu: “"+P[ks[0]].r.slice(0,220)+"”";}
+ if(!sai){var S=lerJ("diario_sonhos",[]);if(Array.isArray(S)&&S.length){var rec=S.filter(function(x){return x&&x.ts>Date.now()-2*864e5&&x.tags&&x.tags.length;});
+  rec.some(function(r){return r.tags.some(function(tg){var ant=S.filter(function(x){return x&&x.ts<r.ts-864e5&&(x.tags||[]).indexOf(tg)>=0;}).sort(function(p,q){return q.ts-p.ts;})[0];
+   if(ant){sai="“"+tg+"” voltou nos seus sonhos. Em "+dm(ant.ts)+" você anotou: “"+String(ant.texto||ant.titulo||"").slice(0,220)+"”";return true;}return false;});});}}
+ if(!sai){var alvo=[hoje-7,hoje-6,hoje-8];for(var i=0;i<alvo.length&&!sai;i++){var x=P&&P[alvo[i]];if(x&&x.r)sai="Há uma semana, com "+(ARC[x.a]||"a carta do dia")+", você escreveu: “"+x.r.slice(0,220)+"”";}}
+ return sai?'<div class="aviso-nuvem releitura"><b>↺ Releitura.</b> '+esc(sai)+'</div>':"";}catch(e){return "";}}
 function vazia(n){return !n.trecho&&!(n.texto||"").trim()&&!(n.tracos&&n.tracos.length);}
 function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function nova(folha){return {v:1,id:novoId(),criada:Date.now(),atual:Date.now(),tipo:"livre",folha:folha||"pautada",trecho:null,texto:"",tracos:[],alt:ALT0};}
@@ -247,6 +259,7 @@ function folhaSumario(lado){
   '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button><button type="button" data-carta="1">✦ carta do mês</button></div>';
  var logado=window.Conta&&Conta.info&&Conta.info().usuario;
  if(!logado)h+='<div class="aviso-nuvem">As notas ficam neste aparelho. Entre na sua conta para levá-las ao celular e ao computador.<br><button type="button" data-conta="1">Entrar</button></div>';
+ if(!S.busca)h+=releituraHTML();
  var q=norm(S.busca).trim(),lista=notas.filter(function(n){
   if(S.filtro==="trechos"&&!n.trecho)return false;
   if(S.filtro==="minhas"&&n.trecho)return false;

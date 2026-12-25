@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 var BASE="https://oraculo-arvore-vida.vercel.app";
-var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("atlas_calma")==="1";}catch(e){}
 var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.getItem("atlas_rastro_v1")||"{}")||{};}catch(e){return {};}},grava:function(o){try{localStorage.setItem("atlas_rastro_v1",JSON.stringify(o));}catch(e){}}};
 
 /* os doze mundos no céu: posição em % do quadro, e o que cada um junta do rastro */
@@ -71,7 +71,7 @@ function aceso(id){return !!estado[id];}
 function maisRecente(){var r=null;MUNDOS.forEach(function(m){var e=estado[m.id];if(e&&(!r||e.t>estado[r].t))r=m.id;});return r;}
 
 /* marca a visita ao tocar num mundo (vale também sem o rastro da página do mundo) */
-function marcaVisita(id){var o=R.ler(),e=o[id]||{};if(!e.u){var inf=info(id);if(inf)e.u=inf.href;}e.t=Date.now();if(!e.h)e.h=location.host;o[id]=e;R.grava(o);}
+function marcaVisita(id){try{history.replaceState(history.state,"",location.pathname+location.search+"#estrela="+encodeURIComponent(id));sessionStorage.setItem("atlas_volta",JSON.stringify({id:id,y:scrollY,t:Date.now()}));}catch(x){}var o=R.ler(),e=o[id]||{};if(!e.u){var inf=info(id);if(inf)e.u=inf.href;}e.t=Date.now();if(!e.h)e.h=location.host;o[id]=e;R.grava(o);}
 
 /* ---------- lista: acesos e "continuar" ---------- */
 function pintaLista(){
@@ -115,7 +115,7 @@ function pintaCeu(){
 var previa=document.getElementById("previa"),antesFoco=null;
 function abrePrevia(id){
  var inf=info(id);if(!inf||!previa)return;var e=estado[id];
- var h='<div class="cartao" role="document"><button type="button" class="fecha" aria-label="Fechar">×</button>'+(window.ATLAS_POEIRA?'<div class="poeira"></div>':'')+
+ var h='<div class="cartao" role="document"><button type="button" class="fecha" aria-label="Fechar">×</button>'+(window.ATLAS_POEIRA&&!calmo?'<div class="poeira"></div>':'')+
   '<div class="topo"><span class="selo">'+esc(inf.sig)+'</span><div><span class="num">'+esc(inf.num)+'</span><span class="nome" id="previa-nome">'+esc(inf.nome)+'</span></div></div>'+
   '<p class="texto">'+esc(inf.texto)+'</p>'+(inf.tambem?'<p class="tambem-previa">⟡ Também na Árvore da Vida, como fruto de '+esc(inf.tambem.getAttribute("data-fruto"))+'.</p>':'');
  if(e)h+='<p class="visto">Visitado '+esc(quando(e.t))+'</p>';
@@ -228,7 +228,18 @@ var ROTAS={
 function rotaHTML(q){var r=ROTAS[norm(q)];if(!r)return "";
  return '<details class="rota"><summary>Se quiser, um caminho em '+r.length+' passos</summary><ol>'+r.map(function(p){
   return '<li><a class="rota-passo" href="'+esc(p[2])+'" data-mundo="'+esc(p[0])+'">'+esc(p[1])+'</a> <small>'+esc(p[3])+'</small></li>';}).join("")+
-  '</ol><p class="rota-nota">É só uma sugestão. Cada mundo também se abre sozinho.</p></details>';}
+  '</ol><p class="rota-nota">É só uma sugestão. Cada mundo também se abre sozinho.</p>'+
+  '<div class="pouso"><button type="button" class="pouso-abre" data-rota="'+esc(q)+'">Fechar o caminho</button>'+
+  '<div class="pouso-q" hidden><label>Uma linha sobre o que fica, se quiser<input type="text" maxlength="200" placeholder="O que você leva desta travessia?"></label>'+
+  '<div class="pouso-bt"><button type="button" class="pouso-sim">Guardar no Caderno</button><button type="button" class="pouso-nao">Agora não</button></div></div></div></details>';}
+function pouso(e){var b=e.target.closest(".pouso-abre,.pouso-sim,.pouso-nao");if(!b)return false;var box=b.closest(".pouso"),q=box.querySelector(".pouso-q");
+ if(b.classList.contains("pouso-abre")){q.hidden=false;b.hidden=true;var i=q.querySelector("input");if(i)i.focus();return true;}
+ if(b.classList.contains("pouso-nao")){box.innerHTML='<p class="rota-nota">Caminho fechado. Até a próxima travessia.</p>';return true;}
+ var t=(q.querySelector("input").value||"").trim();if(!t){q.querySelector("input").focus();return true;}
+ var chip=box.querySelector(".pouso-abre").getAttribute("data-rota"),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),ag=Date.now();
+ try{localStorage.setItem("caderno_n_"+id,JSON.stringify({v:1,id:id,criada:ag,atual:ag,tipo:"livre",folha:"pautada",trecho:null,texto:"Pouso do caminho \""+chip+"\"\n"+t,tracos:[],alt:900}));
+  box.innerHTML='<p class="rota-nota">Guardado no Caderno.</p>';}catch(x){box.innerHTML='<p class="rota-nota">Não coube no aparelho agora.</p>';}
+ return true;}
 
 
 /* ---------- o céu acompanha a lua e as estações (hemisfério sul) e sugere, de leve, a prática do momento (dez/2026) ---------- */
@@ -245,6 +256,20 @@ function ceuDoTempo(){var leg=document.querySelector(".ceu-legenda");if(!leg)ret
   alvo.addEventListener("click",function(e){var a=e.target.closest("a");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});}
  var d=new Date(),l=luaHoje(d),es=estacaoHoje(d),p=PRATICA_LUA[l.g];
  alvo.innerHTML='☾ '+esc(l.nome)+' · '+esc(es.marco?es.marco:es.nome)+'. Se quiser, a prática do momento: <a href="'+esc(p[1])+'" data-mundo="'+esc(p[2])+'">'+esc(p[0])+'</a>, '+esc(p[3])+'.';}
+
+/* ---------- voltar à estrela tocada: ao sair de um mundo, o Atlas reabre no mesmo ponto (dez/2026) ---------- */
+function voltaEstrela(){var m=/#estrela=([a-z]+)/.exec(location.hash||"");if(!m)return;var id=m[1];
+ var el=document.body.getAttribute("data-modo")==="lista"?lis[id]:(ceu&&ceu.querySelector('.astro[data-id="'+id+'"]'));if(!el)return;
+ var v=null;try{v=JSON.parse(sessionStorage.getItem("atlas_volta")||"null");}catch(x){}
+ setTimeout(function(){if(v&&v.id===id&&typeof v.y==="number")scrollTo(0,v.y);else el.scrollIntoView({block:"center"});
+  el.classList.add("indicado");setTimeout(function(){el.classList.remove("indicado");},2600);},60);}
+/* ---------- modo calma: menos animação e leitura estável (dez/2026) ---------- */
+function calmaUI(){var g=document.querySelector(".modos");if(!g||document.getElementById("bCalma"))return;
+ var b=document.createElement("button");b.type="button";b.id="bCalma";b.className="calma-bt";
+ function pinta(){var on=document.documentElement.classList.contains("calma");b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"◌ Modo calma ligado":"◌ Modo calma";b.title="Menos animação no céu, para quem chega cansado";}
+ b.addEventListener("click",function(){var on=!document.documentElement.classList.contains("calma");document.documentElement.classList.toggle("calma",on);calmo=on||(function(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}})();
+  try{localStorage.setItem("atlas_calma",on?"1":"0");}catch(x){}pinta();});
+ pinta();g.parentNode.insertBefore(b,g.nextSibling);}
 /* ---------- um mundo por conhecer, conforme o uso, só neste aparelho (dez/2026) ---------- */
 var SUG="atlas_sugestao_dispensada";
 function sugereMundo(){
@@ -321,6 +346,7 @@ if(form){
  campo.addEventListener("input",function(){clearTimeout(tmr);todos=false;tmr=setTimeout(function(){var v=campo.value;if(norm(v).length>=2||!norm(v))responde(v,true);},200);});
  [].forEach.call(form.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){campo.value=c.textContent;todos=false;responde(c.getAttribute("data-q")||c.textContent);});});
  resp.addEventListener("click",function(e){
+  if(pouso(e))return;
   if(e.target.closest(".mais-achados")){todos=true;responde(ultimaQ);return;}
   var a=e.target.closest("a.indica,a.achado,a.rota-passo");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
 }
@@ -337,7 +363,7 @@ if(bv){
 }
 
 function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}try{ceuDoTempo();}catch(e){}}
-tudo();
+tudo();try{calmaUI();voltaEstrela();}catch(e){}
 /* a conta pode trazer o rastro de outro aparelho depois de entrar */
 addEventListener("storage",function(e){if(e.key==="atlas_rastro_v1")tudo();});
 addEventListener("pageshow",function(e){if(e.persisted)tudo();});

@@ -113,6 +113,7 @@ function botoesHist(){const a=$("bUndo");if(a)a.disabled=!PASSADO.length;}
 function menu(){const m=modal(`<div class="cab"><h2>Menu</h2><button class="btn ghost min" data-x>Fechar</button></div>
   <div class="menu">
     <button data-a="refaz"${FUTURO.length?"":" disabled"}>↷ Refazer</button>
+    <button data-a="marco">⚑ Marcar este momento</button>
     <button data-a="repete"${SES&&(SES.passos||[]).length>1?"":" disabled"}>▶ Repetir os movimentos da sessão</button>
     <button data-a="grava">${rec?"■ Parar a gravação":"● Gravar a sessão em vídeo"}</button>
     <button data-a="ficha">✎ Ficha do cliente</button>
@@ -121,7 +122,7 @@ function menu(){const m=modal(`<div class="cab"><h2>Menu</h2><button class="btn 
     <button data-a="guia">? Passo a passo</button>
     <button data-a="ajuda">Tudo o que a mesa faz</button></div>`);
   m.querySelector(".menu").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;m.remove();
-    ({refaz,repete:repetir,ficha,timbre,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
+    ({refaz,marco:marcaMomento,repete:repetir,ficha,timbre,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
 /* passo a passo do primeiro uso: três telas curtas */
 const GUIA=[["Monte a cena","Toque em Pessoas ou Elementos e escolha uma peça: ela entra na mesa. Arraste com o dedo para o lugar e use Girar ou Olhar para mostrar para onde olha. Para começar mais rápido, use um modelo pronto. Quando o cliente disser \"é assim\", registre a imagem inicial."],
   ["Conduza","Toque numa peça para ver o nome e as ações. Energia mostra como ela está (calma, brava, triste...). Sente e Fala guardam o que o representante diz; Ligar mostra vínculos e tensões; Carta oferece uma imagem ou um recurso."],
@@ -334,6 +335,24 @@ function modelos(){const m=modal(`<div class="cab"><h2>Começar por um modelo pr
     // as peças de fora olham para o centro
     sincroniza();painel();salva();etapaUI();m.remove();};}
 
+
+/* marcos (dez/2026): nomear momentos da sessão; aparecem na repetição e no PDF */
+function marcaMomento(){guardaPasso();const n=(SES.passos||[]).length-1;
+  const m=modal(`<div class="cab"><h2>Marcar este momento</h2><button class="btn ghost min" data-x>Fechar</button></div>
+    <p class="mut small">Dê um nome ao que acabou de acontecer. O marco aparece ao repetir os movimentos e no PDF.</p>
+    <input class="campo" id="mNome" maxlength="80" placeholder="ex.: a avó entra no campo"><button class="btn" id="mOk">Guardar o marco</button>`);
+  setTimeout(()=>{const i=$("mNome");if(i)i.focus();},50);
+  $("mOk").onclick=()=>{const nm=$("mNome").value.trim();if(!nm){$("mNome").focus();return;}SES.marcos=(SES.marcos||[]).concat([{i:Math.max(0,n),nome:nm,t:Date.now()}]);salva();m.remove();aviso("Marco guardado: "+nm,2200);};}
+function marcoNo(i){const ms=(SES.marcos||[]).filter(x=>x.i===i);return ms.length?ms.map(x=>x.nome).join(" · "):"";}
+/* o que mudou entre a imagem inicial (ou o primeiro passo) e a mesa de agora */
+function mudancas(){const base=SES.fotoIni||(SES.passos&&SES.passos[0]);if(!base)return [];let A;try{A=JSON.parse(base).pecas;}catch(e){return [];}
+  const B=SES.pecas,out=[];
+  B.forEach(q=>{const p=A.find(x=>x.id===q.id);if(!p){out.push(nomePeca(q)+" entrou no campo.");return;}
+    const d=Math.hypot(q.x-p.x,q.z-p.z),r0=Math.hypot(p.x,p.z),r1=Math.hypot(q.x,q.z);let dr=Math.abs(Math.atan2(Math.sin(q.rot-p.rot),Math.cos(q.rot-p.rot)));
+    const partes=[];if(d>.6)partes.push(r1<r0-.4?"aproximou-se do centro":r1>r0+.4?"afastou-se do centro":"mudou de lugar");if(dr>.5)partes.push("virou para outro lado");
+    out.push(nomePeca(q)+(partes.length?" "+partes.join(" e ")+".":" ficou onde estava."));});
+  A.forEach(p=>{if(!B.find(x=>x.id===p.id))out.push(nomePeca(p)+" saiu do campo.");});
+  return out;}
 /* modo atendimento (dez/2026): ficha do cliente em cada sessão e o timbre do constelador no PDF. Tudo fica neste aparelho. */
 const TIMBRE="mesa_timbre_v1";
 function lerTimbre(){try{return JSON.parse(localStorage.getItem(TIMBRE)||"{}")||{};}catch(e){return {};}}
@@ -643,7 +662,7 @@ function replayUI(){let d=$("replayUi");if(!REPLAY){if(d)d.remove();return;}
     d.onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!REPLAY)return;const k=b.dataset.r;
       if(k==="sair")fimReplay();else if(k==="play"){REPLAY.play=!REPLAY.play;if(REPLAY.play){if(REPLAY.i>=REPLAY.ps.length-1){REPLAY.i=0;mostraPasso(REPLAY.ps[0]);}agenda(400);}else clearTimeout(REPLAY.t);replayUI();}
       else{REPLAY.play=false;clearTimeout(REPLAY.t);const i=Math.max(0,Math.min(REPLAY.ps.length-1,REPLAY.i+(k==="prox"?1:-1)));if(i!==REPLAY.i){const de=REPLAY.i;REPLAY.i=i;if(i>de)anima(REPLAY.ps[de],REPLAY.ps[i]);else mostraPasso(REPLAY.ps[i]);}replayUI();}};}
-  const n=REPLAY.ps.length,i=REPLAY.i;$("rpTxt").textContent=i>=n-1&&!REPLAY.play?`Passo ${i+1} de ${n}: a mesa como ficou`:`Passo ${i+1} de ${n}`;
+  const n=REPLAY.ps.length,i=REPLAY.i;const mk=marcoNo(i);$("rpTxt").textContent=(i>=n-1&&!REPLAY.play?`Passo ${i+1} de ${n}: a mesa como ficou`:`Passo ${i+1} de ${n}`)+(mk?` · ⚑ ${mk}`:"");
   $("rpPlay").textContent=REPLAY.play?"❚❚ Pausar":"▶ Tocar";}
 function anima(a,b){const A=JSON.parse(a).pecas,B=JSON.parse(b).pecas,t0=performance.now(),D=850;const pares=[];
   B.forEach(q=>{const p=A.find(x=>x.id===q.id),o=OBJ.get(q.id);if(p&&o&&(p.x!==q.x||p.z!==q.z||p.rot!==q.rot)){let dr=q.rot-p.rot;dr=Math.atan2(Math.sin(dr),Math.cos(dr));pares.push({o,p,q,dr});}});
@@ -700,7 +719,7 @@ function quadro(){const t=performance.now();if(OLHO){const oo=OBJ.get(OLHO.id);i
 
 /* registro da imagem */
 function captura(){renderer.render(scene,camera);const src=renderer.domElement;const w=Math.min(1100,src.width),h=Math.round(src.height*w/src.width);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(src,0,0,w,h);return c.toDataURL("image/jpeg",.8);}
-function registra(k){const sel=SEL;SEL=null;TUDOVIS=true;destaca();const u=captura();TUDOVIS=false;SEL=sel;destaca();SES.imgs[k]={u,t:Date.now()};salva();etapaUI();painel();
+function registra(k){if(k==="inicial")SES.fotoIni=foto();const sel=SEL;SEL=null;TUDOVIS=true;destaca();const u=captura();TUDOVIS=false;SEL=sel;destaca();SES.imgs[k]={u,t:Date.now()};salva();etapaUI();painel();
   aviso(k==="inicial"?"Imagem inicial registrada":"Imagem final registrada",2200);if(k==="inicial"&&SES.etapa===0){SES.etapa=1;etapaUI();}}
 
 /* gravação */
@@ -735,6 +754,8 @@ function pdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){aviso("O gerador 
     if(p.sente.length||p.senteTxt)linha("Sente: "+p.sente.concat(p.senteTxt?[p.senteTxt]:[]).join(", "),10.5);
     if(p.fala)linha("Fala: “"+p.fala+"”",10.5);if(p.carta)linha("Carta: "+nomeCarta(p.carta),10.5);if(p.nota)linha("Nota: "+p.nota,10.5,[90,80,70],"italic");});
   if(SES.lig.length){y+=2;linha("Ligações",13,[138,106,47],"bold");SES.lig.forEach(l=>linha(nomePeca(peca(l.a))+" e "+nomePeca(peca(l.b))+": "+LIGTIPOS[l.t][0],10.5));}
+  {const mu=mudancas();if(mu.length){y+=2;linha(SES.fotoIni?"O que mudou desde a imagem inicial":"O que mudou desde o começo",13,[138,106,47],"bold");mu.forEach(t=>linha(t,10.5));}}
+  if((SES.marcos||[]).length){y+=2;linha("Marcos da sessão",13,[138,106,47],"bold");SES.marcos.forEach(mk=>linha(new Date(mk.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+mk.nome,10.5));}
   if(SES.notas){y+=2;linha("O que fica desta sessão",13,[138,106,47],"bold");linha(SES.notas,10.5);}
   y+=4;linha("Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com · Mesa das Raízes, Atlas dos Mundos",8.5,[130,120,100],"italic");
   doc.save(("mesa-raizes-"+(SES.caso||"sessao")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".pdf");}
