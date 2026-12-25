@@ -422,7 +422,7 @@ function montaAneis(f){while(grupoAneis.children.length){const o=grupoAneis.chil
 /* o que fica em volta da mesa em cada cenário */
 function montaFundo(f){if(arvore)arvore.visible=f==="raizes";fogo=null;
   while(grupoFundo.children.length){const o=grupoFundo.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose();});}
-  const solo=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:{raizes:0x1c130c,fogo:0x22170f,tear:0x2a1a14,estrelas:0x0b0e24,agua:0x0b2430}[f]||0x14101c,roughness:1}));solo.rotation.x=-Math.PI/2;solo.position.y=-.52;solo.receiveShadow=true;grupoFundo.add(solo);
+  const solo=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:{raizes:0x1c130c,fogo:0x22170f,tear:0x2a1a14,estrelas:0x0b0e24,agua:0x0b2430}[f]||0x14101c,roughness:1}));solo.rotation.x=-Math.PI/2;solo.position.y=-.52;solo.receiveShadow=true;solo.userData.pinta=1;grupoFundo.add(solo);
   if(f==="fogo"){const pedra=new THREE.MeshStandardMaterial({color:0x6d665e,roughness:.95,flatShading:true});
     for(let i=0;i<12;i++){const a=i/12*Math.PI*2+.13,r=R+1.35;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.55,0),pedra);const sy=1.6+(i%3)*.35;m.scale.set(.7,sy,.55);m.position.set(r*Math.sin(a),-.6+.5*sy,r*Math.cos(a));m.rotation.y=-a;m.castShadow=true;m.userData.pinta=1;grupoFundo.add(m);}
     const fz=-R-2.2,fg=new THREE.Group();fg.position.set(0,-.5,fz);fg.userData.pinta=1;grupoFundo.add(fg);
@@ -521,8 +521,8 @@ function ligacoes(){if(!grupoLig)return;while(grupoLig.children.length){const o=
 /* vistas */
 let tween=null;
 function vista(v,ja){VISTA=v;document.querySelectorAll(".vb").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(!camera)return;
-  const asp=camera.aspect||1,d=10.8*Math.max(1,1.25/asp);
-  const alvo={mesa:[new THREE.Vector3(0,d*.62,d*.8),new THREE.Vector3(0,.4,0)],cima:[new THREE.Vector3(0,d*1.12,.01),new THREE.Vector3(0,0,0)],lateral:[new THREE.Vector3(0,1.7,d*.92),new THREE.Vector3(0,.9,0)]}[v];
+  const asp=camera.aspect||1,d=11.8*Math.max(1,1.25/asp);
+  const alvo={mesa:[new THREE.Vector3(0,d*.5,d*.88),new THREE.Vector3(0,.2,-.6)],cima:[new THREE.Vector3(0,d*1.12,.01),new THREE.Vector3(0,0,0)],lateral:[new THREE.Vector3(0,1.7,d*.92),new THREE.Vector3(0,.9,0)]}[v];
   controls.enableRotate=v==="mesa";controls.maxPolarAngle=v==="lateral"?1.55:1.42;
   if(ja){camera.position.copy(alvo[0]);controls.target.copy(alvo[1]);controls.update();return;}
   tween={de:camera.position.clone(),dt:controls.target.clone(),para:alvo[0],pt:alvo[1],t0:performance.now()};}
