@@ -189,7 +189,7 @@ function ligaPratica(a){
   document.getElementById("bGuarda").onclick=()=>{
     const r=document.getElementById("cTexto").value.trim(),i=document.getElementById("cInt").value.trim(),ok=document.getElementById("cOk");
     if(!r&&!i){ok.textContent="Escreva algo antes de guardar.";return;}
-    const c=caderno();c.push({s:a.s,t:Date.now(),r:r,i:i,via:S.volta==="sorteio"?"sorteio":"indice"});gravaCaderno(c);
+    const c=caderno();c.push({s:a.s,n:a.n,t:Date.now(),r:r,i:i,via:S.volta==="sorteio"?"sorteio":"indice"});gravaCaderno(c);
     document.getElementById("cTexto").value="";document.getElementById("cInt").value="";
     ok.innerHTML='Guardado. <a href="#" id="vCad" style="color:var(--ouro-claro)">Ver o meu caderno</a>';
     document.getElementById("vCad").onclick=ev=>{ev.preventDefault();S.tela="caderno";render();};

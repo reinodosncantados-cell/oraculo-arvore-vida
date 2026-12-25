@@ -217,6 +217,15 @@ body[data-modo="ceu"] .abertura{min-height:0;padding-bottom:4px}
 /* o céu dos mundos */
 .ceu-dica,.ceu-legenda{text-align:center;font-style:italic;font-size:14.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
 .ceu-legenda{font-size:13.5px;margin-top:2px;opacity:.9}
+details.rota{margin:10px 2px 0;font-size:14.5px;color:var(--pergaminho-fosco)}
+details.rota summary{cursor:pointer;list-style:none;font-style:italic;opacity:.85;display:inline-block;padding:4px 2px}
+details.rota summary::-webkit-details-marker{display:none}details.rota summary:after{content:" ▾";opacity:.7}details.rota[open] summary:after{content:" ▴"}
+details.rota ol{margin:6px 0 4px;padding-left:22px}details.rota li{margin:5px 0}
+details.rota a{color:var(--pergaminho);text-decoration:underline;text-underline-offset:3px}details.rota small{opacity:.8}
+.rota-nota{margin:4px 0 0;font-size:13px;opacity:.75;font-style:italic}
+.ceu-sugere{text-align:center;font-style:italic;font-size:13.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9);margin:6px 0 0}
+.ceu-sugere button{background:none;border:0;padding:0 2px;font:inherit;color:var(--pergaminho);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ceu-sugere .sug-fora{text-decoration:none;opacity:.6;font-style:normal;margin-left:4px}
 #ceu{position:relative;width:100%;aspect-ratio:1/1.06;margin:4px 0 0;
   background:radial-gradient(closest-side,rgba(4,6,20,.95),rgba(4,6,20,.9) 62%,rgba(4,6,20,.62) 84%,rgba(4,6,20,0) 100%)}
 #ceu::before{content:"";position:absolute;inset:8%;pointer-events:none;opacity:.7;
@@ -507,7 +516,7 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 </script>
 <script src="/atlas/rastro.js?v=2"></script>
 <script src="/atlas/poeira.js?v=7"></script>
-<script src="/atlas/atlas-vivo.js?v=12"></script>
+<script src="/atlas/atlas-vivo.js?v=13"></script>
 <script src="/atlas/ambiente.js?v=4"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>

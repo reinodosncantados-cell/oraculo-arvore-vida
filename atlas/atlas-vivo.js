@@ -215,6 +215,36 @@ function procura(q){
  var vistos={},out=[];r.forEach(function(x){var k=x.g.ponto;if(!vistos[k]&&out.length<2){vistos[k]=1;out.push(x.g);}});
  return out;
 }
+
+/* ---------- caminhos de dois ou três mundos: só um convite fechado, para quem quiser (dez/2026) ---------- */
+var ROTAS={
+ "acalmar a mente":[["mensagem","Mensagem do Dia","/mensagem.html","tire a carta e respire"],["animais","Animais do Poder","/animais.html","a prática guiada de 3 minutos"],["caderno","Caderno","/caderno.html","uma linha sobre o que ficou"]],
+ "entender um sonho":[["arvore","Diário de Sonhos e Sinais","/sonhos.html","registre o sonho"],["arvore","Baralho Vivo","/cartas.html","uma carta para o sonho"],["caderno","Caderno","/caderno.html","o que você entendeu"]],
+ "uma leitura para hoje":[["mensagem","Mensagem do Dia","/mensagem.html","o arcano de hoje"],["arvore","Baralho Vivo","/cartas.html","uma tiragem para a pergunta"],["caderno","Caderno","/caderno.html","guarde o que fez sentido"]],
+ "atravessar uma dor":[["arvore","Plante sua Dor","/jardim.html","escreva e plante"],["animais","Animais do Poder","/animais.html","a prática de 3 minutos"],["caderno","Caderno","/caderno.html","o que mudou depois"]],
+ "questoes de familia":[["constelacao","Constelação Familiar","/constelacao.html","monte a imagem do campo"],["arvore","Plante sua Dor","/jardim.html","se algo doer, plante"],["caderno","Caderno","/caderno.html","a frase que ficou"]],
+ "estudar uma tradicao":[["tradicoes","Tradições espirituais","/tradicoes.html","escolha um curso"],["mitos","Mitologia grega","/mitologia.html","compare com os mitos"],["caderno","Caderno","/caderno.html","guarde os trechos"]]
+};
+function rotaHTML(q){var r=ROTAS[norm(q)];if(!r)return "";
+ return '<details class="rota"><summary>Se quiser, um caminho em '+r.length+' passos</summary><ol>'+r.map(function(p){
+  return '<li><a class="rota-passo" href="'+esc(p[2])+'" data-mundo="'+esc(p[0])+'">'+esc(p[1])+'</a> <small>'+esc(p[3])+'</small></li>';}).join("")+
+  '</ol><p class="rota-nota">É só uma sugestão. Cada mundo também se abre sozinho.</p></details>';}
+
+/* ---------- um mundo por conhecer, conforme o uso, só neste aparelho (dez/2026) ---------- */
+var SUG="atlas_sugestao_dispensada";
+function sugereMundo(){
+ var alvo=document.getElementById("ceu-sugere");if(!alvo){var leg=document.querySelector(".ceu-legenda");if(!leg)return;alvo=document.createElement("p");alvo.id="ceu-sugere";alvo.className="ceu-sugere";leg.parentNode.insertBefore(alvo,leg.nextSibling);
+  alvo.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+   if(b.hasAttribute("data-ver")){abrePrevia(b.getAttribute("data-ver"));return;}
+   if(b.hasAttribute("data-fora")){var d={};try{d=JSON.parse(localStorage.getItem(SUG)||"{}")||{};}catch(x){}d[b.getAttribute("data-fora")]=Date.now()+30*864e5;try{localStorage.setItem(SUG,JSON.stringify(d));}catch(x){}sugereMundo();}});}
+ var vis=MUNDOS.filter(function(m){return aceso(m.id);}).map(function(m){return m.id;});
+ var fora={};try{fora=JSON.parse(localStorage.getItem(SUG)||"{}")||{};}catch(x){}
+ var cands=MUNDOS.filter(function(m){return !aceso(m.id)&&m.id!=="licao"&&!(fora[m.id]>Date.now())&&info(m.id);});
+ if(vis.length<2||!cands.length){alvo.hidden=true;alvo.innerHTML="";return;}
+ var viz=cands.filter(function(m){return LACOS.some(function(l){return (l[0]===m.id&&vis.indexOf(l[1])>=0)||(l[1]===m.id&&vis.indexOf(l[0])>=0);});});
+ var pool=viz.length?viz:cands,dia=Math.floor(Date.now()/864e5),m=pool[dia%pool.length],inf=info(m.id);
+ alvo.innerHTML='Pelo que você já visitou, talvez goste de conhecer <button type="button" class="sug-ver" data-ver="'+m.id+'">'+esc(inf.nome)+'</button>. <button type="button" class="sug-fora" data-fora="'+m.id+'" aria-label="Não sugerir este mundo">✕</button>';
+ alvo.hidden=false;}
 /* ---------- busca única: verbetes de todos os mundos ---------- */
 var IDX=null,idxPedido=false,idxEspera=[];
 function carregaIdx(cb){
@@ -255,7 +285,8 @@ function responde(q,vivo){
  if(achou.length){h+=(achou.length>1?'<p class="dica">Indico estes:</p>':'<p class="dica">Indico este:</p>');
   achou.forEach(function(g,k){var inf=info(g.mundo);
   h+='<a class="indica'+(k?" segunda":"")+'" href="'+esc(g.href)+'" data-mundo="'+g.mundo+'"><span class="selo">'+esc(inf?inf.sig:"✦")+'</span>'+
-   '<span><span class="num">'+esc(inf?inf.nome:"")+'</span><b>'+esc(g.ponto)+'</b><small>'+esc(g.por)+'</small></span><span class="seta">↗</span></a>';});}
+   '<span><span class="num">'+esc(inf?inf.nome:"")+'</span><b>'+esc(g.ponto)+'</b><small>'+esc(g.por)+'</small></span><span class="seta">↗</span></a>';});
+  h+=rotaHTML(q);}
  if(itens.length){
   var mostra=todos?itens:itens.slice(0,achou.length?4:6);
   h+='<p class="dica">'+(achou.length?"E nos mundos:":"Achei nos mundos:")+'</p><div class="achados">';
@@ -276,7 +307,7 @@ if(form){
  [].forEach.call(form.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){campo.value=c.textContent;todos=false;responde(c.getAttribute("data-q")||c.textContent);});});
  resp.addEventListener("click",function(e){
   if(e.target.closest(".mais-achados")){todos=true;responde(ultimaQ);return;}
-  var a=e.target.closest("a.indica,a.achado");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
+  var a=e.target.closest("a.indica,a.achado,a.rota-passo");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});
 }
 
 /* ---------- primeira visita ---------- */
@@ -290,7 +321,7 @@ if(bv){
  });
 }
 
-function tudo(){calcula();pintaLista();pintaCeu();}
+function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}}
 tudo();
 /* a conta pode trazer o rastro de outro aparelho depois de entrar */
 addEventListener("storage",function(e){if(e.key==="atlas_rastro_v1")tudo();});

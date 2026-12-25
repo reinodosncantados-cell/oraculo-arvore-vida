@@ -19,11 +19,60 @@ var notas=[],rascunho=null;
 function ler(id){try{var v=JSON.parse(LS.getItem(PREF+id));return v&&v.id?v:null;}catch(e){return null;}}
 function carregaTodas(){
  var r=[];if(!LS){notas=r;return;}
+ importaDosApps();
  var aberta=pg&&pg.n&&pg.n.__mudou?pg.n:null;
  for(var i=0;i<LS.length;i++){var k=LS.key(i);if(k&&k.indexOf(PREF)===0){var n=ler(k.slice(PREF.length));if(n)r.push(aberta&&aberta.id===n.id?aberta:n);}}
  r.sort(function(a,b){return (b.atual||0)-(a.atual||0);});
  notas=r;
 }
+/* um caderno só (dez/2026): o que se registra nos Animais, nas Ervas, na Mensagem do Dia e no Diário de Sonhos
+   aparece aqui também, como página do caderno com o nome do app e o caminho de volta.
+   A cópia vai uma vez para cada registro; se a pessoa apagar a página aqui, ela não volta.
+   Se o registro mudar no app e a página não tiver sido escrita aqui, a página acompanha. */
+var IMPK="caderno_importados_v1",ARC=["O Louco","O Mago","A Sacerdotisa","A Imperatriz","O Imperador","O Hierofante","Os Enamorados","O Carro","A Força","O Eremita","A Roda da Fortuna","A Justiça","O Enforcado","A Morte","A Temperança","O Diabo","A Torre","A Estrela","A Lua","O Sol","O Julgamento","O Mundo"];
+var importou=false;
+function lerJ(k,pad){try{var v=JSON.parse(LS.getItem(k)||"null");return v==null?pad:v;}catch(e){return pad;}}
+function dm(t){var d=new Date(t);return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2);}
+function bonito(slug){return String(slug||"").replace(/-/g," ").replace(/^./,function(c){return c.toUpperCase();});}
+function registrosDosApps(){var r=[];
+ var an=lerJ("animais_caderno_v1",[]);if(Array.isArray(an))an.forEach(function(x){if(!x||!x.t)return;r.push({id:"an"+x.t,t:x.t,app:"Animais do Poder",url:"/animais.html",txt:"Encontro com "+(x.n||bonito(x.s)),texto:[x.r||"",x.i?"Intenção: "+x.i:""].filter(Boolean).join("\n")});});
+ var er=lerJ("ervas_caderno_v1",[]);if(Array.isArray(er))er.forEach(function(x){if(!x||!x.id)return;r.push({id:"er"+x.id,t:x.t||x.id,app:"Ervas e Cristais",url:"/ervas.html",txt:(x.nome||"")+(x.det?": "+x.det:""),
+   texto:[x.int?"Intenção: "+x.int:""].concat((x.usos||[]).filter(function(u){return u&&u.n;}).map(function(u){return dm(u.t)+": "+u.n;})).filter(Boolean).join("\n")});});
+ var P=lerJ("mensagem_pratica_v1",{}),PR={sim:"pratiquei",parte:"pratiquei em parte",nao:"ainda não pratiquei"};
+ if(P&&typeof P==="object")Object.keys(P).forEach(function(k){var x=P[k];if(!x||(!x.r&&!x.pr))return;var n=+k,t=n*86400000+43200000;if(!isFinite(t))return;
+   r.push({id:"me"+k,t:t,app:"Mensagem do Dia",url:"/mensagem.html",txt:"Mensagem do Dia de "+dm(t)+": "+(ARC[x.a]||"um arcano")+(x.pr?" · "+PR[x.pr]:""),texto:x.r||""});});
+ var so=lerJ("diario_sonhos",[]);if(Array.isArray(so))so.forEach(function(x){if(!x||!x.id)return;r.push({id:"so"+String(x.id).replace(/[^a-z0-9]/gi,""),t:x.ts||Date.now(),app:"Diário de Sonhos e Sinais",url:"/sonhos.html",
+   txt:(x.tipo==="sinal"?"Sinal: ":"Sonho: ")+(x.titulo||"sem título"),texto:[x.texto||"",(x.tags&&x.tags.length)?"Marcas: "+x.tags.join(", "):""].filter(Boolean).join("\n")});});
+ return r;}
+function importaDosApps(){if(importou||!LS)return;importou=true;
+ var feitos=lerJ(IMPK,{});if(!feitos||typeof feitos!=="object")feitos={};var mudou=false;
+ registrosDosApps().forEach(function(x){if(!x.txt)return;var id="ap"+x.id,sig=x.txt+"|"+x.texto,n=ler(id);
+  if(feitos[id]&&!n)return;
+  if(n){if(feitos[id]===sig)return;
+   if(n.trecho)n.trecho.txt=x.txt;if(n.texto===n.imp)n.texto=x.texto;n.imp=x.texto;}
+  else n={v:1,id:id,criada:x.t,atual:x.t,tipo:"trecho",folha:"pautada",trecho:{txt:x.txt,app:x.app,url:x.url,antes:"",depois:""},texto:x.texto,imp:x.texto,tracos:[],alt:ALT0};
+  try{LS.setItem(PREF+id,JSON.stringify(n));feitos[id]=sig;mudou=true;}catch(e){}});
+ if(mudou)try{LS.setItem(IMPK,JSON.stringify(feitos));}catch(e){}}
+
+/* baixar em PDF: as páginas que estão no sumário (com o filtro e a busca de agora), só o texto */
+function baixaPdf(lista){
+ function gera(){var J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast("Não consegui preparar o PDF agora. Tente de novo.");return;}
+  var d=new J({unit:"mm",format:"a4"}),y=20,M=18,LW=174;
+  function lat(t){return String(t||"").normalize("NFC").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF]/g,"");}
+  function linha(t,tam,cor,est){d.setFont("helvetica",est||"normal");d.setFontSize(tam);d.setTextColor(cor||40);
+   d.splitTextToSize(lat(t),LW).forEach(function(l){if(y>280){d.addPage();y=20;}d.text(l,M,y);y+=tam*.45;});}
+  linha("Caderno",20,30,"bold");linha("Atlas dos Mundos · "+lista.length+(lista.length===1?" página":" páginas")+" · "+dataLonga(Date.now()),10,110);y+=4;
+  lista.slice().sort(function(a,b){return (a.criada||0)-(b.criada||0);}).forEach(function(n){
+   if(y>265){d.addPage();y=20;}d.setDrawColor(200);d.line(M,y-2,M+LW,y-2);y+=3;
+   linha(dataLonga(n.criada||n.atual)+(n.trecho?" · de "+(n.trecho.app||"um app"):""),9,120);
+   if(n.trecho)linha(n.trecho.txt,11,40,"italic");
+   if((n.texto||"").trim())linha(n.texto,11,25);
+   if(n.tracos&&n.tracos.length)linha("(esta página tem um desenho, que fica só no app)",9,140);
+   y+=4;});
+  linha("Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com",8,140);
+  d.save("caderno-atlas-dos-mundos.pdf");}
+ if(window.jspdf)return gera();
+ var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";sc.onload=gera;sc.onerror=function(){toast("Não consegui preparar o PDF agora. Confira a internet e tente de novo.");};document.head.appendChild(sc);}
 function vazia(n){return !n.trecho&&!(n.texto||"").trim()&&!(n.tracos&&n.tracos.length);}
 function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function nova(folha){return {v:1,id:novoId(),criada:Date.now(),atual:Date.now(),tipo:"livre",folha:folha||"pautada",trecho:null,texto:"",tracos:[],alt:ALT0};}
@@ -164,7 +213,7 @@ function folhaSumario(lado){
   '<div class="busca"><span aria-hidden="true">⌕</span><input type="search" id="busca" placeholder="procurar nas notas" value="'+esc(S.busca)+'" aria-label="Procurar nas notas"></div>'+
   '<div class="filtros" role="group" aria-label="Mostrar">'+
    [["todas","Todas"],["trechos","Trechos"],["minhas","Minhas páginas"]].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(S.filtro===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+
-  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button></div>';
+  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button></div>';
  var logado=window.Conta&&Conta.info&&Conta.info().usuario;
  if(!logado)h+='<div class="aviso-nuvem">As notas ficam neste aparelho. Entre na sua conta para levá-las ao celular e ao computador.<br><button type="button" data-conta="1">Entrar</button></div>';
  var q=norm(S.busca).trim(),lista=notas.filter(function(n){
@@ -172,6 +221,7 @@ function folhaSumario(lado){
   if(S.filtro==="minhas"&&n.trecho)return false;
   if(q){var t=norm((n.trecho?n.trecho.txt+" "+(n.trecho.app||""):"")+" "+(n.texto||""));return t.indexOf(q)>=0;}
   return true;});
+ f.__lista=lista;
  if(!lista.length){
   h+='<p class="vazio">'+(notas.length?"Nada encontrado com esse filtro.":"O caderno ainda está em branco. Selecione um trecho em qualquer app e toque em Guardar no caderno, ou comece uma folha nova.")+'</p>';
  }else{
@@ -184,6 +234,7 @@ function folhaSumario(lado){
  b.addEventListener("input",function(){S.busca=b.value;clearTimeout(tb);tb=setTimeout(function(){var pos=b.selectionStart;rerenderSumario();var nb=$("#busca");if(nb){nb.focus();try{nb.setSelectionRange(pos,pos);}catch(e){}}},220);});
  f.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-pdf")){if(!(f.__lista||[]).length){toast("Não há páginas para baixar com esse filtro.");return;}baixaPdf(f.__lista);return;}
   if(t.hasAttribute("data-f")){S.filtro=t.getAttribute("data-f");rerenderSumario();return;}
   if(t.hasAttribute("data-nova")){saiDaNota();rascunho=nova(t.getAttribute("data-nova"));abreNota(rascunho.id,S.tela==="nota"?"replace":"");return;}
   if(t.hasAttribute("data-id")){var id=t.getAttribute("data-id");if(id===S.id)return;abreNota(id,S.tela==="nota"?"replace":"");}
