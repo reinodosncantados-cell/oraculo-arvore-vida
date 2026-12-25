@@ -115,11 +115,13 @@ function menu(){const m=modal(`<div class="cab"><h2>Menu</h2><button class="btn 
     <button data-a="refaz"${FUTURO.length?"":" disabled"}>↷ Refazer</button>
     <button data-a="repete"${SES&&(SES.passos||[]).length>1?"":" disabled"}>▶ Repetir os movimentos da sessão</button>
     <button data-a="grava">${rec?"■ Parar a gravação":"● Gravar a sessão em vídeo"}</button>
+    <button data-a="ficha">✎ Ficha do cliente</button>
+    <button data-a="timbre">❖ Meu timbre (cabeçalho do PDF)</button>
     <button data-a="sess">☰ Sessões salvas e nova sessão</button>
     <button data-a="guia">? Passo a passo</button>
     <button data-a="ajuda">Tudo o que a mesa faz</button></div>`);
   m.querySelector(".menu").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;m.remove();
-    ({refaz,repete:repetir,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
+    ({refaz,repete:repetir,ficha,timbre,grava:gravar,sess:sessoes,guia:()=>guia(0),ajuda})[b.dataset.a]();};}
 /* passo a passo do primeiro uso: três telas curtas */
 const GUIA=[["Monte a cena","Toque em Pessoas ou Elementos e escolha uma peça: ela entra na mesa. Arraste com o dedo para o lugar e use Girar ou Olhar para mostrar para onde olha. Para começar mais rápido, use um modelo pronto. Quando o cliente disser \"é assim\", registre a imagem inicial."],
   ["Conduza","Toque numa peça para ver o nome e as ações. Energia mostra como ela está (calma, brava, triste...). Sente e Fala guardam o que o representante diz; Ligar mostra vínculos e tensões; Carta oferece uma imagem ou um recurso."],
@@ -331,9 +333,33 @@ function modelos(){const m=modal(`<div class="cab"><h2>Começar por um modelo pr
     marca();SES.pecas=[];SES.lig=[];SEL=null;o.p.forEach(([t,n,g,pp])=>SES.pecas.push(cria(t,n,g,pp)));
     // as peças de fora olham para o centro
     sincroniza();painel();salva();etapaUI();m.remove();};}
+
+/* modo atendimento (dez/2026): ficha do cliente em cada sessão e o timbre do constelador no PDF. Tudo fica neste aparelho. */
+const TIMBRE="mesa_timbre_v1";
+function lerTimbre(){try{return JSON.parse(localStorage.getItem(TIMBRE)||"{}")||{};}catch(e){return {};}}
+function ficha(){const c=SES.cliente||{};
+  const m=modal(`<div class="cab"><h2>Ficha do cliente</h2><button class="btn ghost min" data-x>Fechar</button></div>
+    <p class="mut small">Fica só neste aparelho, junto desta sessão. No PDF entram o nome e o tema; o contato e as observações, só se você marcar.</p>
+    <label class="lab">Nome do cliente</label><input class="campo" id="fNome" maxlength="80" value="${esc(c.nome)}">
+    <label class="lab">Contato (telefone ou e-mail)</label><input class="campo" id="fCont" maxlength="120" value="${esc(c.contato)}">
+    <label class="lab">Tema que trouxe</label><textarea class="campo" id="fTema" maxlength="400">${esc(c.tema)}</textarea>
+    <label class="lab">Observações do constelador</label><textarea class="campo" id="fObs" maxlength="1200">${esc(c.obs)}</textarea>
+    <label class="mut small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fPdf"${c.noPdf?" checked":""}> Pôr contato e observações no PDF</label>
+    <button class="btn" id="fOk">Guardar a ficha</button>`);
+  $("fOk").onclick=()=>{SES.cliente={nome:$("fNome").value.trim(),contato:$("fCont").value.trim(),tema:$("fTema").value.trim(),obs:$("fObs").value.trim(),noPdf:$("fPdf").checked};
+    if(SES.cliente.nome&&(!SES.caso||SES.caso==="Novo caso")){SES.caso=SES.cliente.nome;topoSessao();}salva();m.remove();aviso("Ficha guardada",2000);};}
+function timbre(){const t=lerTimbre();
+  const m=modal(`<div class="cab"><h2>Meu timbre</h2><button class="btn ghost min" data-x>Fechar</button></div>
+    <p class="mut small">Aparece no alto do PDF de cada sessão. Fica só neste aparelho.</p>
+    <label class="lab">Seu nome</label><input class="campo" id="tNome" maxlength="80" value="${esc(t.nome)}">
+    <label class="lab">Formação ou registro</label><input class="campo" id="tForm" maxlength="120" value="${esc(t.form)}" placeholder="ex.: Consteladora familiar sistêmica">
+    <label class="lab">Contato</label><input class="campo" id="tCont" maxlength="120" value="${esc(t.cont)}" placeholder="telefone, e-mail ou site">
+    <label class="lab">Cidade</label><input class="campo" id="tCid" maxlength="60" value="${esc(t.cid)}">
+    <button class="btn" id="tOk">Guardar o timbre</button>`);
+  $("tOk").onclick=()=>{try{localStorage.setItem(TIMBRE,JSON.stringify({nome:$("tNome").value.trim(),form:$("tForm").value.trim(),cont:$("tCont").value.trim(),cid:$("tCid").value.trim()}));}catch(e){}m.remove();aviso("Timbre guardado",2000);};}
 function sessoes(){gravaTudo();const ids=Object.keys(TUDO.lista).sort((a,b)=>TUDO.lista[a].data<TUDO.lista[b].data?1:-1);
   const m=modal(`<div class="cab"><h2>Sessões salvas</h2><button class="btn ghost min" data-x>Fechar</button></div>
-    <p class="mut small">Ficam só neste aparelho.</p><div class="modelos">${ids.map(id=>{const s=TUDO.lista[id];return `<div class="item" data-id="${id}"><b>${esc(s.caso)}</b>${id===SES.id?' <span class="mut small">aberta</span>':""}<div class="mut small">${new Date(s.data).toLocaleDateString("pt-BR")} · ${s.pecas.length} peças · ${ETAPAS[s.etapa]}</div>${id!==SES.id?`<button class="chip" data-del="${id}" style="margin-top:6px">apagar</button>`:""}</div>`;}).join("")}</div>
+    <p class="mut small">Ficam só neste aparelho.</p><div class="modelos">${ids.map(id=>{const s=TUDO.lista[id];return `<div class="item" data-id="${id}"><b>${esc(s.caso)}</b>${s.cliente&&s.cliente.nome&&s.cliente.nome!==s.caso?` <span class="mut small">· ${esc(s.cliente.nome)}</span>`:""}${id===SES.id?' <span class="mut small">aberta</span>':""}<div class="mut small">${new Date(s.data).toLocaleDateString("pt-BR")} · ${s.pecas.length} peças · ${ETAPAS[s.etapa]}</div>${id!==SES.id?`<button class="chip" data-del="${id}" style="margin-top:6px">apagar</button>`:""}</div>`;}).join("")}</div>
     <button class="btn" id="sNova">Nova sessão</button>`);
   m.querySelector(".modelos").onclick=e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();if(confirm("Apagar esta sessão do aparelho?")){delete TUDO.lista[d.dataset.del];gravaTudo();m.remove();sessoes();}return;}
     const it=e.target.closest("[data-id]");if(!it||it.dataset.id===SES.id)return;SES=TUDO.lista[it.dataset.id];abreSessao();m.remove();};
@@ -695,7 +721,11 @@ function gravar(){const b=$("bMenu")||document.createElement("i");
 function pdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){aviso("O gerador de PDF ainda está carregando; tente de novo em instantes",3000);return;}
   const doc=new J({unit:"mm",format:"a4"});let y=18;const W=210,M=16,L=W-2*M;
   const linha=(t,tam,cor,est)=>{doc.setFont("times",est||"normal");doc.setFontSize(tam);doc.setTextColor(...(cor||[40,30,20]));doc.splitTextToSize(t,L).forEach(s=>{if(y>282){doc.addPage();y=18;}doc.text(s,M,y);y+=tam*.45;});y+=1.5;};
-  linha("Mesa das Raízes",18,[138,106,47],"bold");linha(SES.caso+" · "+new Date(SES.data).toLocaleDateString("pt-BR"),12,[90,80,70]);y+=2;
+  const tb=lerTimbre(),cl=SES.cliente||{};
+  if(tb.nome){linha(tb.nome,15,[138,106,47],"bold");const sub=[tb.form,tb.cont,tb.cid].filter(Boolean).join(" · ");if(sub)linha(sub,9.5,[110,100,90]);doc.setDrawColor(200,180,140);doc.line(M,y,W-M,y);y+=6;}
+  linha("Mesa das Raízes",tb.nome?14:18,[138,106,47],"bold");linha(SES.caso+" · "+new Date(SES.data).toLocaleDateString("pt-BR"),12,[90,80,70]);y+=2;
+  if(cl.nome||cl.tema){linha("Cliente",13,[138,106,47],"bold");if(cl.nome)linha(cl.nome,11);if(cl.tema)linha("Tema: "+cl.tema,10.5);
+    if(cl.noPdf){if(cl.contato)linha("Contato: "+cl.contato,10.5);if(cl.obs)linha("Observações: "+cl.obs,10.5,[90,80,70],"italic");}y+=2;}
   ["inicial","final"].forEach(k=>{const im=SES.imgs[k];if(!im)return;const p=doc.getImageProperties(im.u);const h=Math.min(95,L*p.height/p.width),w=h*p.width/p.height;if(y+h+10>285){doc.addPage();y=18;}
     linha("Imagem "+k+" ("+new Date(im.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+")",11,[120,100,70],"italic");doc.addImage(im.u,"JPEG",M+(L-w)/2,y,w,h);y+=h+6;});
   linha("Peças",13,[138,106,47],"bold");

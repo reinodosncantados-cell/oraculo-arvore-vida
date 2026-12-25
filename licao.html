@@ -1011,6 +1011,7 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
   <header class="top"><button id="bPaiBack" class="round" aria-label="Voltar">‹</button><h2>Lições e ajustes</h2></header>
   <div class="figs" id="pFigs"></div>
   <div class="box"><h3>Esta semana</h3><div id="pSemana"></div></div>
+  <div class="box"><h3>Resumo da semana</h3><div id="pResumo"></div></div>
   <div class="box"><h3>Acertos de primeira</h3><div id="pAreas"></div><p class="small">Conta só a primeira tentativa de cada rodada. Errar e tentar de novo faz parte.</p></div>
   <div class="box"><h3>Leitura em dupla</h3><div id="pLeitura"></div></div>
   <div class="box"><h3>Pai e mãe</h3>
@@ -2253,6 +2254,20 @@ function renderPai(){
  $('#pFigs').innerHTML=[[ds.length,'lições feitas'],[strk,'dias seguidos'],[ds.reduce((s,x)=>s+(x[1].stars||0),0),'estrelas'],[st.words,'palavras lidas'],[nP,'com o pai'],[nM,'com a mãe']].map(f=>'<div class="fig"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
  const p=plan(Math.floor((S.cur-1)/5));
  $('#pSemana').innerHTML='<p style="margin:0">Semana '+(p.w+1)+' de 40, próxima lição: '+S.cur+'.</p><p style="margin:4px 0 0">'+esc(planText(p))+'.</p><p class="small">Cada lição tem de sete a nove brincadeiras: duas de Português, duas de Matemática, duas de Mundo (ciências, história e geografia), Artes ou movimento e, quando houver, uma revisão do que foi difícil. A dificuldade sobe um pouco a cada dia, as brincadeiras de cada dia da semana mudam de uma semana para outra, e nas salas do Prédio do Saber, quanto mais a criança treina uma sala, mais ela desafia. As salas abrem conforme as semanas avançam.</p>';
+
+ /* resumo da semana para o pai e a mãe (dez/2026): os últimos 7 dias, sem sair do aparelho a não ser que alguém envie */
+ {const lim=dstr(new Date(Date.now()-6*864e5)),sem=ds.filter(([,v])=>v.d>=lim),nm=S.nome?S.nome.trim():'';
+  let txt;if(!sem.length)txt=(nm||'A criança')+' não fez lição nos últimos 7 dias.';
+  else{const at={},af={},pior=[];let est=0,cp=0,cm=0;sem.forEach(([,v])=>{est+=v.stars||0;if(v.w==='pai')cp++;if(v.w==='mae')cm++;
+     v.res.forEach(x=>{at[x.a]=(at[x.a]||0)+x.t;af[x.a]=(af[x.a]||0)+x.f;if(x.t>=2&&x.f/x.t<.6)pior.push(x.k);});});
+   const areas=Object.keys(at).map(a=>a+' '+Math.round(100*af[a]/at[a])+'%').join(', ');
+   const trav=[...new Set(pior)].slice(0,4);
+   txt=(nm||'A criança')+' fez '+sem.length+(sem.length===1?' lição':' lições')+' nos últimos 7 dias e ganhou '+est+(est===1?' estrela':' estrelas')+'.'
+    +(areas?' Acertos de primeira: '+areas+'.':'')
+    +(trav.length?' Onde travou um pouco: '+trav.join(', ')+'.':' Não travou em nenhuma brincadeira.')
+    +((cp||cm)?' Acompanhou'+(cp?' o pai em '+cp:'')+(cp&&cm?' e':'')+(cm?' a mãe em '+cm:'')+'.':'');}
+  $('#pResumo').innerHTML='<p style="margin:0">'+esc(txt)+'</p><div class="btns" style="margin-top:8px"><button class="btn sm" id="pResWa">Enviar pelo WhatsApp</button></div>';
+  $('#pResWa').onclick=()=>{const u='https://wa.me/?text='+encodeURIComponent('Resumo da semana no Lição do dia: '+txt);try{window.open(u,'_blank','noopener')}catch(x){location.href=u}};}
  const AR=[['Português','alfabetização: letras, sons, sílabas, rimas, traçado'],['Matemática','contagem, números, juntar e tirar, formas, sequências, localização'],['Mundo','corpo, saúde, rotina, tempo, seres vivos, lugares, materiais'],['Artes','cores, pintura, música e memória']];
  $('#pAreas').innerHTML=AR.map(a=>{const t=tot[a[0]]||0,f=fir[a[0]]||0,pc=t?Math.round(100*f/t):0;return'<div class="bar"><span>'+a[0]+'</span><div><i style="width:'+pc+'%"></i></div><b>'+(t?pc+'%':'–')+'</b></div><p class="small" style="margin:-4px 0 6px">'+a[1]+'</p>'}).join('');
  const rw=Object.entries(S.read).sort((a,b)=>(b[1].s+b[1].h)-(a[1].s+a[1].h));

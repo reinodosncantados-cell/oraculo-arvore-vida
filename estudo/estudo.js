@@ -3,6 +3,7 @@
 // Telas: fontes (estudo nas fontes), curso (módulos em ordem, progresso no aparelho) e conversa (tutor e consulta).
 (function(){
 const E=window.ESTUDO;if(!E)return;
+if(!window.Ouvir&&!document.querySelector('script[src*="ouvir.js"]')){const so=document.createElement("script");so.src="/arvore/ouvir.js?v=1";document.head.appendChild(so);}
 const css=`
 .es-ref{font-size:12px;letter-spacing:.04em;color:var(--ouro);opacity:.9;margin-bottom:4px}
 .es-cit{font-style:italic;color:var(--ouro-claro,#f0d58a);margin:.35em 0 .5em;padding-left:10px;border-left:2px solid rgba(217,180,90,.5)}
@@ -112,11 +113,12 @@ function renderCurso(){
 function aprofHTML(m){const M=(window.ESTUDO_MAIS||{})[m.id]||m.mais;if(!M)return "";
   return `<details class="es-aprof"><summary>✦ Aprofundar</summary><div class="ap-corpo">${M.t.map(p=>`<p>${esc(p)}</p>`).join("")}${M.obras&&M.obras.length?`<div class="es-obras"><b>Para ir às obras</b><ul>${M.obras.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`:""}</div></details>`;}
 function renderModulo(i){
+  if(window.Ouvir)Ouvir.parar();
   const m=E.curso[i];if(!liberado(i)){S.modulo=null;return renderCurso();}
   const R=P.resp[m.id]=P.resp[m.id]||{};
   const exHTML=m.ex.map((q,k)=>{const r=R[k];return `<div class="item" data-k="${k}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>${q.ops.map((o,j)=>{let c="";if(r!=null){if(j===q.ok)c=" certo";else if(j===r)c=" errado";}return `<button class="es-op${c}" data-k="${k}" data-j="${j}">${esc(o)}</button>`;}).join("")}<div class="es-int" style="display:${r!=null?"block":"none"}">${r!=null?(r===q.ok?"<b style='color:#8fcf8f'>Certo</b>":"<b style='color:#e0a0a0'>Não é essa</b>")+esc(q.ex):""}</div></div>`;}).join("");
   app.innerHTML=cab("Módulo "+(i+1)+" de "+E.curso.length)+barraTopo(`<span class="voltar" id="esmlist">módulos ›</span>`)+
-   `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${aprofHTML(m)}
+   `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p><p><button class="btn ghost" id="esOuvir" style="padding:6px 14px;font-size:.88rem">▶ Ouvir o módulo</button></p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${aprofHTML(m)}
     <div class="es-grupo"><h2>Para ler nas fontes</h2><p>Toque para abrir o verbete.</p></div>
     <div class="es-chips" id="esler">${m.ler.map(r=>`<span class="es-chip" data-r="${esc(r)}">${esc(achaFonte(r)?(achaFonte(r).tema+" · "+r):r)}</span>`).join("")}</div>
     <details class="es-quiz"${Object.keys(R).length?" open":""}><summary>fazer o quiz do módulo (opcional)</summary><div id="esex">${exHTML}</div></details>
@@ -125,6 +127,7 @@ function renderModulo(i){
     <div class="centrado" id="esfim"></div>`+assina();
   liga();
   document.getElementById("esmlist").onclick=()=>{S.modulo=null;render();};
+  {const bo=document.getElementById("esOuvir");if(bo){if(window.Ouvir)Ouvir.botao(bo,()=>m.t+". "+m.texto.join(" "));else bo.onclick=()=>{if(window.Ouvir){bo.onclick=null;Ouvir.botao(bo,()=>m.t+". "+m.texto.join(" "));bo.click();}};}}
   document.getElementById("esler").addEventListener("click",e=>{const c=e.target.closest(".es-chip");if(!c)return;S.fonteRef=c.dataset.r;S.fonteG=null;S.tela="fontes";render();});
   const rf=document.getElementById("esrefl");rf.addEventListener("input",()=>{P.refl[m.id]=rf.value;salva();});
   const fim=document.getElementById("esfim");

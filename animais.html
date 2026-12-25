@@ -76,6 +76,7 @@
   .ent .apaga.confirma{color:#f2b7a5}
   .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.5);line-height:1.5}
   .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.32;margin-top:16px}
+.voz-op{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:.9rem;opacity:.85;cursor:pointer}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <!-- prévia de link e busca -->
@@ -164,7 +165,8 @@ function blocoPratica(a){
     <p>Uma prática de três minutos, em três tempos. Se preferir, só leia os passos e siga no seu ritmo.</p>
     <div class="medit"><div class="respira" id="respira"></div><div class="fase" id="fase">${esc(fasesDe(a)[0])}</div>
       <div class="barra"><i id="barra"></i></div>
-      <button class="btn ghost" id="bMed">Começar (3 min)</button></div>
+      <button class="btn ghost" id="bMed">Começar (3 min)</button>
+      <label class="voz-op" id="vozOp"><input type="checkbox" id="cVoz"> com voz guiando os três tempos</label></div>
     <label for="cTexto">O que este animal trouxe para você?</label>
     <textarea id="cTexto" maxlength="2000" placeholder="Uma imagem, uma palavra, um sentimento..."></textarea>
     <label for="cInt">Uma intenção para os próximos dias (opcional)</label>
@@ -180,11 +182,11 @@ function ligaPratica(a){
   const fases=fasesDe(a),bMed=document.getElementById("bMed"),fase=document.getElementById("fase"),barra=document.getElementById("barra"),resp=document.getElementById("respira");
   const TOT=180;
   bMed.onclick=()=>{
-    if(medTimer){paraMeditacao();bMed.textContent="Começar de novo (3 min)";resp.textContent="";return;}
-    let t=0;fase.textContent=fases[0];barra.style.width="0";bMed.textContent="Pausar";
+    if(medTimer){paraMeditacao();if(window.Ouvir)Ouvir.parar();bMed.textContent="Começar de novo (3 min)";resp.textContent="";return;}
+    let t=0;fase.textContent=fases[0];barra.style.width="0";bMed.textContent="Pausar";const comVoz=()=>{const c=document.getElementById("cVoz");return c&&c.checked&&window.Ouvir&&Ouvir.ok;};if(comVoz())Ouvir.ler(fases[0]);
     medTimer=setInterval(()=>{t++;barra.style.width=(t/TOT*100)+"%";resp.textContent=(Math.floor(t/4)%2?"expire":"inspire");
-      const f=Math.min(2,Math.floor(t/60));if(fase.textContent!==fases[f]){fase.textContent=fases[f];if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(20);}
-      if(t>=TOT){paraMeditacao();resp.textContent="";fase.textContent="Prática concluída. Anote abaixo o que veio.";bMed.textContent="Fazer de novo (3 min)";if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra([30,60,30]);document.getElementById("cTexto").focus({preventScroll:true});}},1000);
+      const f=Math.min(2,Math.floor(t/60));if(fase.textContent!==fases[f]){fase.textContent=fases[f];if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra(20);if(comVoz())Ouvir.ler(fases[f]);}
+      if(t>=TOT){paraMeditacao();resp.textContent="";fase.textContent="Prática concluída. Anote abaixo o que veio.";if(comVoz())Ouvir.ler("Prática concluída. Quando quiser, anote o que veio.");bMed.textContent="Fazer de novo (3 min)";if(window.ARVORE&&ARVORE.vibra)ARVORE.vibra([30,60,30]);document.getElementById("cTexto").focus({preventScroll:true});}},1000);
   };
   document.getElementById("bGuarda").onclick=()=>{
     const r=document.getElementById("cTexto").value.trim(),i=document.getElementById("cInt").value.trim(),ok=document.getElementById("cOk");
@@ -315,7 +317,7 @@ function renderSorteio(){
 }
 render();
 </script>
-<script src="/arvore/fio.js"></script>
+<script src="/arvore/ouvir.js?v=1"></script><script src="/arvore/fio.js"></script>
 <script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/partilha-img.js?v=2"></script>
 </body>

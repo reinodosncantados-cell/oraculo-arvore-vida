@@ -230,6 +230,21 @@ function rotaHTML(q){var r=ROTAS[norm(q)];if(!r)return "";
   return '<li><a class="rota-passo" href="'+esc(p[2])+'" data-mundo="'+esc(p[0])+'">'+esc(p[1])+'</a> <small>'+esc(p[3])+'</small></li>';}).join("")+
   '</ol><p class="rota-nota">É só uma sugestão. Cada mundo também se abre sozinho.</p></details>';}
 
+
+/* ---------- o céu acompanha a lua e as estações (hemisfério sul) e sugere, de leve, a prática do momento (dez/2026) ---------- */
+function luaHoje(d){var idade=((d.getTime()-Date.UTC(2000,0,6,18,14))/864e5)%29.530588853;if(idade<0)idade+=29.530588853;
+ var F=[[1.85,"Lua nova","nova"],[5.54,"Lua crescente","cresce"],[9.23,"Quarto crescente","cresce"],[12.92,"Crescente gibosa","cresce"],[16.61,"Lua cheia","cheia"],[20.30,"Minguante gibosa","mingua"],[23.99,"Quarto minguante","mingua"],[27.68,"Lua minguante","mingua"],[30,"Lua nova","nova"]];
+ for(var i=0;i<F.length;i++)if(idade<F[i][0])return {nome:F[i][1],g:F[i][2]};return {nome:"Lua nova",g:"nova"};}
+function estacaoHoje(d){var a=d.getFullYear(),t=d.getTime(),M=[[a,2,20,"outono","equinócio de outono"],[a,5,21,"inverno","solstício de inverno"],[a,8,23,"primavera","equinócio de primavera"],[a,11,21,"verão","solstício de verão"]];
+ var est="verão",marco="";M.forEach(function(m){var dm=new Date(m[0],m[1],m[2]).getTime();if(t>=dm)est=m[3];if(Math.abs(t-dm)<=3*864e5)marco=m[4];});
+ return {nome:est,marco:marco};}
+var PRATICA_LUA={nova:["Mensagem do Dia","/mensagem.html","mensagem","comece o ciclo com uma pergunta"],cresce:["Animais do Poder","/animais.html","animais","a prática de 3 minutos, para o que está crescendo"],
+ cheia:["Baralho Vivo","/cartas.html","arvore","uma tiragem na lua cheia"],mingua:["Plante sua Dor","/jardim.html","arvore","soltar o que pesa"]};
+function ceuDoTempo(){var leg=document.querySelector(".ceu-legenda");if(!leg)return;var alvo=document.getElementById("ceu-tempo");
+ if(!alvo){alvo=document.createElement("p");alvo.id="ceu-tempo";alvo.className="ceu-sugere ceu-tempo";leg.parentNode.insertBefore(alvo,leg);
+  alvo.addEventListener("click",function(e){var a=e.target.closest("a");if(a){marcaVisita(a.getAttribute("data-mundo"));portal(e,a);}});}
+ var d=new Date(),l=luaHoje(d),es=estacaoHoje(d),p=PRATICA_LUA[l.g];
+ alvo.innerHTML='☾ '+esc(l.nome)+' · '+esc(es.marco?es.marco:es.nome)+'. Se quiser, a prática do momento: <a href="'+esc(p[1])+'" data-mundo="'+esc(p[2])+'">'+esc(p[0])+'</a>, '+esc(p[3])+'.';}
 /* ---------- um mundo por conhecer, conforme o uso, só neste aparelho (dez/2026) ---------- */
 var SUG="atlas_sugestao_dispensada";
 function sugereMundo(){
@@ -321,7 +336,7 @@ if(bv){
  });
 }
 
-function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}}
+function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}try{ceuDoTempo();}catch(e){}}
 tudo();
 /* a conta pode trazer o rastro de outro aparelho depois de entrar */
 addEventListener("storage",function(e){if(e.key==="atlas_rastro_v1")tudo();});

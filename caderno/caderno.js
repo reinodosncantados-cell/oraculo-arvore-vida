@@ -73,6 +73,37 @@ function baixaPdf(lista){
   d.save("caderno-atlas-dos-mundos.pdf");}
  if(window.jspdf)return gera();
  var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";sc.onload=gera;sc.onerror=function(){toast("Não consegui preparar o PDF agora. Confira a internet e tente de novo.");};document.head.appendChild(sc);}
+/* carta do mês (dez/2026): um resumo feito aqui mesmo, só com o que a pessoa registrou neste aparelho */
+var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var PARADA=" a o e é de da do das dos em no na nos nas um uma uns umas que se por para com sem como mais mas eu me meu minha meus minhas você voce ele ela eles elas isso isto aquilo esse essa este esta foi ser ter tem estou está esta sou era muito pouco já ja não nao sim também tambem ao aos à às ou quando onde porque pra pro hoje dia lhe nos nós seu sua seus suas tudo todo toda nada algo ainda só so ";
+function cartaDoMes(){
+ var d=new Date(),ini=new Date(d.getFullYear(),d.getMonth(),1).getTime(),fim=new Date(d.getFullYear(),d.getMonth()+1,1).getTime();
+ function noMes(t){return t>=ini&&t<fim;}
+ carregaTodas();
+ var pags=notas.filter(function(n){return noMes(n.criada||n.atual||0);});
+ var porApp={};pags.forEach(function(n){var a=n.trecho?(n.trecho.app||"um app"):"suas páginas";porApp[a]=(porApp[a]||0)+1;});
+ var H=lerJ("mensagem_do_dia_v1",{}),arc={};Object.keys(H||{}).forEach(function(k){var t=(+k)*864e5+432e5;if(noMes(t)&&ARC[H[k]])arc[ARC[H[k]]]=(arc[ARC[H[k]]]||0)+1;});
+ var P=lerJ("mensagem_pratica_v1",{}),dias=0;Object.keys(P||{}).forEach(function(k){var x=P[k],t=(+k)*864e5+432e5;if(x&&noMes(t)&&(x.pr==="sim"||x.pr==="parte"))dias++;});
+ var an={},AN=lerJ("animais_caderno_v1",[]);if(Array.isArray(AN))AN.forEach(function(x){if(x&&noMes(x.t||0)){var nm=x.n||bonito(x.s);an[nm]=(an[nm]||0)+1;}});
+ var pal={};pags.forEach(function(n){norm(n.texto||"").split(/[^a-z0-9]+/).forEach(function(w){if(w.length<4||PARADA.indexOf(" "+w+" ")>=0)return;pal[w]=(pal[w]||0)+1;});});
+ function top(o,k,min){return Object.keys(o).filter(function(x){return o[x]>=(min||1);}).sort(function(a,b){return o[b]-o[a];}).slice(0,k);}
+ var linhas=[],titulo="Carta de "+MESES[d.getMonth()]+" de "+d.getFullYear();
+ if(!pags.length&&!Object.keys(arc).length&&!dias&&!Object.keys(an).length)linhas.push("Este mês ainda não tem registros neste aparelho. A carta se escreve sozinha conforme você usa os apps.");
+ else{
+  linhas.push(pags.length+(pags.length===1?" página guardada":" páginas guardadas")+" no caderno este mês"+(pags.length?": "+Object.keys(porApp).map(function(a){return porApp[a]+" de "+a;}).join(", "):"")+".");
+  var ta=top(arc,3);if(ta.length)linhas.push("As cartas que mais voltaram: "+ta.map(function(x){return x+(arc[x]>1?" ("+arc[x]+" vezes)":"");}).join(", ")+".");
+  if(dias)linhas.push("Você viveu a prática da Mensagem do Dia em "+dias+(dias===1?" dia.":" dias."));
+  var tn=top(an,3);if(tn.length)linhas.push("Animais que caminharam com você: "+tn.join(", ")+".");
+  var tp=top(pal,5,2);if(tp.length)linhas.push("Palavras que se repetiram no que você escreveu: "+tp.join(", ")+".");
+  linhas.push("O que esse mês quis te mostrar?");}
+ var ov=el("div","carta-mes");ov.setAttribute("role","dialog");ov.setAttribute("aria-label",titulo);
+ ov.innerHTML='<div class="cm-caixa"><h3>'+esc(titulo)+'</h3>'+linhas.map(function(l){return "<p>"+esc(l)+"</p>";}).join("")+
+  '<div class="cm-bt"><button type="button" data-g="1">Guardar como página</button><button type="button" data-x="1">Fechar</button></div><small>Feita só com o que está neste aparelho.</small></div>';
+ if(!document.getElementById("cm-css")){var st=document.createElement("style");st.id="cm-css";st.textContent=".carta-mes{position:fixed;inset:0;z-index:80;background:rgba(5,4,12,.7);display:flex;align-items:center;justify-content:center;padding:16px}.cm-caixa{background:#f6ecd4;color:#3b2a14;border-radius:14px;max-width:460px;width:100%;max-height:86vh;overflow:auto;padding:20px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5);font:17px/1.55 'EB Garamond',Georgia,serif}.cm-caixa h3{margin:0 0 10px;font:600 20px Cinzel,serif;color:#6b4513}.cm-caixa p{margin:0 0 9px}.cm-bt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.cm-bt button{border:1px solid #8a5a14;background:#8a5a14;color:#fff6e0;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}.cm-bt button[data-x]{background:none;color:#8a5a14}.cm-caixa small{opacity:.7;font-size:13px}";document.head.appendChild(st);}
+ document.body.appendChild(ov);
+ ov.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===ov||(b&&b.hasAttribute("data-x"))){ov.remove();return;}
+  if(b&&b.hasAttribute("data-g")){var n=nova("pautada");n.texto=titulo+"\n\n"+linhas.join("\n");n.criada=n.atual=Date.now();salva(n,true);ov.remove();carregaTodas();rerenderSumario();toast("A carta do mês virou uma página do caderno.");}});
+}
 function vazia(n){return !n.trecho&&!(n.texto||"").trim()&&!(n.tracos&&n.tracos.length);}
 function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function nova(folha){return {v:1,id:novoId(),criada:Date.now(),atual:Date.now(),tipo:"livre",folha:folha||"pautada",trecho:null,texto:"",tracos:[],alt:ALT0};}
@@ -213,7 +244,7 @@ function folhaSumario(lado){
   '<div class="busca"><span aria-hidden="true">⌕</span><input type="search" id="busca" placeholder="procurar nas notas" value="'+esc(S.busca)+'" aria-label="Procurar nas notas"></div>'+
   '<div class="filtros" role="group" aria-label="Mostrar">'+
    [["todas","Todas"],["trechos","Trechos"],["minhas","Minhas páginas"]].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(S.filtro===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+
-  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button></div>';
+  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button><button type="button" data-carta="1">✦ carta do mês</button></div>';
  var logado=window.Conta&&Conta.info&&Conta.info().usuario;
  if(!logado)h+='<div class="aviso-nuvem">As notas ficam neste aparelho. Entre na sua conta para levá-las ao celular e ao computador.<br><button type="button" data-conta="1">Entrar</button></div>';
  var q=norm(S.busca).trim(),lista=notas.filter(function(n){
@@ -234,6 +265,7 @@ function folhaSumario(lado){
  b.addEventListener("input",function(){S.busca=b.value;clearTimeout(tb);tb=setTimeout(function(){var pos=b.selectionStart;rerenderSumario();var nb=$("#busca");if(nb){nb.focus();try{nb.setSelectionRange(pos,pos);}catch(e){}}},220);});
  f.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-carta")){cartaDoMes();return;}
   if(t.hasAttribute("data-pdf")){if(!(f.__lista||[]).length){toast("Não há páginas para baixar com esse filtro.");return;}baixaPdf(f.__lista);return;}
   if(t.hasAttribute("data-f")){S.filtro=t.getAttribute("data-f");rerenderSumario();return;}
   if(t.hasAttribute("data-nova")){saiDaNota();rascunho=nova(t.getAttribute("data-nova"));abreNota(rascunho.id,S.tela==="nota"?"replace":"");return;}
