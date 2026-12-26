@@ -113,7 +113,7 @@
   </footer>
 </div>
 <div class="aviso" id="aviso" role="status"></div>
-<script src="/contos/textos.js?v=2"></script>
+<script src="/contos/textos.js?v=3"></script>
 <script src="/arvore/ouvir.js?v=1"></script>
 <script>
 (function(){
@@ -127,6 +127,7 @@ var nHoje=Math.floor((HOJE-INI)/DIA);          /* quantos dias desde o primeiro 
 function idx(n){return T.length?((n%T.length)+T.length)%T.length:-1;}
 var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function rotulo(n){var d=new Date(INI+n*DIA);var s=d.getUTCDate()+" de "+MESES[d.getUTCMonth()];return n===nHoje?"Hoje, "+s:s;}
+function ital(s){return s.replace(/\*([^*]+)\*/g,"<i>$1</i>");}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var $=function(id){return document.getElementById(id);};
 var atual=nHoje;
@@ -135,7 +136,7 @@ var atual=nHoje;
   for(var n=Math.min(nHoje,T.length*50);n>=0;n--){var i=idx(n);if(i>=0&&T[i].id===m[1]){atual=n;return;}}})();
 var tam=+(LS&&LS.getItem("contos_tam"))||19;document.documentElement.style.setProperty("--tam",tam+"px");
 function aviso(t){var a=$("aviso");a.textContent=t;a.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove("on");},2200);}
-function minutos(t){var w=0;(t.paragrafos||[]).forEach(function(p){w+=String(p).split(/\s+/).length;});return Math.max(1,Math.round(w/200));}
+function minutos(t){var w=0;(t.paragrafos||[]).forEach(function(p){w+=String(p).split(/\s+/).length;});return Math.max(1,Math.round(w/180));}
 function lidos(){try{return JSON.parse(LS.getItem("contos_lidos")||"{}");}catch(e){return {};}}
 function marcaLido(id){try{var l=lidos();if(!l[id]){l[id]=Date.now();LS.setItem("contos_lidos",JSON.stringify(l));}}catch(e){}}
 function mostra(n,rolar){
@@ -148,17 +149,17 @@ function mostra(n,rolar){
   /* o vídeo curto (sem som, em volta) só no texto do dia; nos outros dias, a imagem */
   if(n===nHoje&&t.video)q='<div class="quadro"><video src="'+esc(t.video)+'" autoplay muted loop playsinline preload="metadata"'+(t.imagem?' poster="'+esc(t.imagem)+'"':'')+' aria-hidden="true"></video></div>';
   else if(t.imagem)q='<div class="quadro"><img src="'+esc(t.imagem)+'" alt="" loading="lazy"></div>';
-  var h='<article class="folha">'+q+'<div class="tipo">'+(lv?"Trecho do livro":"Texto do autor")+'</div>'
+  var h='<article class="folha">'+q+'<div class="tipo">'+(lv?"Do livro":"Texto do autor")+'</div>'
    +'<h2>'+esc(t.titulo)+'</h2><p class="meta">'+(lv?esc(lv.titulo)+" · ":"")+minutos(t)+' min de leitura</p>'
-   +'<div class="texto">'+(t.paragrafos||[]).map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'</div>';
-  if(lv){h+='<div class="fim" aria-hidden="true">· · ·</div><div class="livro"><p>'+esc(t.chamada||"A história continua no livro")+'</p>'
+   +'<div class="texto">'+(t.paragrafos||[]).map(function(p){return "<p>"+ital(esc(p))+"</p>";}).join("")+'</div>';
+  if(lv){h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><p>'+esc(t.chamada||"A história continua no livro")+'</p>'
      +'<p class="nome">'+esc(lv.titulo)+'</p>'
      +'<a class="btn" href="'+lv.url+'" target="_blank" rel="noopener" data-leia>Leia mais na Amazon <span aria-hidden="true">↗</span></a></div>';}
   else h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><a class="discreto" href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">Conheça os livros do autor ↗</a></div>';
   h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button></div></article>';
   if(window.Ouvir)Ouvir.parar();
   el.innerHTML=h;marcaLido(t.id);
-  if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return t.titulo+". "+(t.paragrafos||[]).join(" ");});else $("ouvir").hidden=true;
+  if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return (t.titulo+". "+(t.paragrafos||[]).join(" ")).replace(/\*/g,"");});else $("ouvir").hidden=true;
   try{var u=new URL(location.href);if(n===nHoje)u.searchParams.delete("t");else u.searchParams.set("t",t.id);history.replaceState(history.state,"",u);}catch(e){}
   if(rolar)el.scrollIntoView({behavior:"smooth",block:"start"});
   lista();
