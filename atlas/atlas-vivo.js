@@ -293,6 +293,32 @@ function sugereMundo(){
  var pool=viz.length?viz:cands,dia=Math.floor(Date.now()/864e5),m=pool[dia%pool.length],inf=info(m.id);
  alvo.innerHTML='Pelo que você já visitou, talvez goste de conhecer <button type="button" class="sug-ver" data-ver="'+m.id+'">'+esc(inf.nome)+'</button>. <button type="button" class="sug-fora" data-fora="'+m.id+'" aria-label="Não sugerir este mundo">✕</button>';
  alvo.hidden=false;}
+/* ---------- novidades: uma linha discreta quando um mundo já visitado ganhou algo novo depois da última visita (dez/2026) ---------- */
+/* Para anunciar algo novo, acrescente aqui: mundo, data (AAAA-MM-DD) e o que mudou, em poucas palavras. */
+var NOVIDADES=[
+ {mundo:"mitos",d:"2026-12-26",t:"cada história pode ser partilhada como imagem"},
+ {mundo:"contos",d:"2026-12-26",t:"cada conto pode ser partilhado como imagem"},
+ {mundo:"arvore",d:"2026-12-25",t:"a pintura da Árvore muda com a hora do dia"},
+ {mundo:"animais",d:"2026-12-25",t:"a prática de três minutos tem modo vela"},
+ {mundo:"caderno",d:"2026-12-25",t:"carta do mês e releitura do que você guardou"},
+ {mundo:"instrumentos",d:"2026-12-25",t:"teste rápido do microfone antes de treinar"},
+ {mundo:"constelacao",d:"2026-12-25",t:"na Mesa das Raízes, ver pelo olhar da peça"}
+];
+var NOVK="atlas_novidades_vistas";
+function novidades(){
+ var alvo=document.getElementById("novidades");
+ if(!alvo){var ref=document.querySelector(".modos");if(!ref)return;alvo=document.createElement("p");alvo.id="novidades";alvo.className="novidades";ref.parentNode.insertBefore(alvo,ref);
+  alvo.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+   if(b.hasAttribute("data-ver")){abrePrevia(b.getAttribute("data-ver"));return;}
+   if(b.hasAttribute("data-ok")){var v={};try{v=JSON.parse(localStorage.getItem(NOVK)||"{}")||{};}catch(x){}v[b.getAttribute("data-ok")]=1;try{localStorage.setItem(NOVK,JSON.stringify(v));}catch(x){}novidades();}});}
+ var vistas={};try{vistas=JSON.parse(localStorage.getItem(NOVK)||"{}")||{};}catch(x){}
+ var hoje=Date.now(),lista=NOVIDADES.filter(function(n){var e=estado[n.mundo],t=Date.parse(n.d+"T00:00:00-03:00"),k=n.mundo+"|"+n.d;
+  return e&&e.t<t&&!vistas[k]&&hoje-t<30*864e5&&info(n.mundo);});
+ if(!lista.length){alvo.hidden=true;alvo.innerHTML="";return;}
+ var n=lista[0],inf=info(n.mundo),k=n.mundo+"|"+n.d;
+ alvo.innerHTML='Novo em <button type="button" class="nov-ver" data-ver="'+n.mundo+'">'+esc(inf.nome)+'</button>: '+esc(n.t)+'.'+(lista.length>1?' <span class="nov-mais">E mais '+(lista.length-1)+' '+(lista.length>2?'mundos':'mundo')+' com novidade.</span>':'')+
+  ' <button type="button" class="nov-ok" data-ok="'+esc(k)+'" aria-label="Já vi esta novidade">✕</button>';
+ alvo.hidden=false;}
 /* ---------- busca única: verbetes de todos os mundos ---------- */
 var IDX=null,idxPedido=false,idxEspera=[];
 function carregaIdx(cb){
@@ -370,7 +396,7 @@ if(bv){
  });
 }
 
-function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}try{ceuDoTempo();}catch(e){}}
+function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}try{ceuDoTempo();}catch(e){}try{novidades();}catch(e){}}
 tudo();try{calmaUI();voltaEstrela();}catch(e){}
 /* a conta pode trazer o rastro de outro aparelho depois de entrar */
 addEventListener("storage",function(e){if(e.key==="atlas_rastro_v1")tudo();});

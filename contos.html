@@ -156,7 +156,7 @@ function mostra(n,rolar){
      +'<p class="nome">'+esc(lv.titulo)+'</p>'
      +'<a class="btn" href="'+lv.url+'" target="_blank" rel="noopener" data-leia>Leia mais na Amazon <span aria-hidden="true">↗</span></a></div>';}
   else h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><a class="discreto" href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">Conheça os livros do autor ↗</a></div>';
-  h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button></div></article>';
+  h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button><button type="button" data-pimg>Partilhar como imagem</button></div></article>';
   if(window.Ouvir)Ouvir.parar();
   el.innerHTML=h;marcaLido(t.id);
   if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return (t.titulo+". "+(t.paragrafos||[]).join(" ")).replace(/\*/g,"");});else $("ouvir").hidden=true;
@@ -172,6 +172,14 @@ function lista(){
   $("lista").innerHTML=h;$("arquivo").hidden=!h;
 }
 document.addEventListener("click",function(e){
+  var pi=e.target.closest("[data-pimg]");
+  if(pi){var ti=idx(atual),tt=T[ti];if(!tt||!window.PartilhaImagem)return;var lvv=tt.livro&&L[tt.livro];
+    /* a imagem leva o começo do conto e o convite para ler o resto no app */
+    var ps=(tt.paragrafos||[]).map(function(p){return String(p).replace(/\*/g,"");}),tx="",k=0;
+    while(k<ps.length&&(tx+ps[k]).length<520){tx+=(tx?"\n\n":"")+ps[k];k++;}
+    if(!tx&&ps[0])tx=ps[0].slice(0,500)+"…";else if(k<ps.length)tx+="\n\n(continua no Conto do Dia)";
+    PartilhaImagem.gerar({kicker:"Conto do Dia",data:lvv?lvv.titulo:"Thiago C Rodrigues",titulo:tt.titulo,img:tt.imagem||null,texto:tx,
+      arquivo:"conto-"+String(tt.id||"do-dia")});return;}
   var b=e.target.closest("[data-tam],[data-partilhar],[data-n]");if(!b)return;
   if(b.hasAttribute("data-tam")){tam=Math.min(26,Math.max(15,tam+(+b.getAttribute("data-tam"))));document.documentElement.style.setProperty("--tam",tam+"px");try{LS.setItem("contos_tam",tam);}catch(x){}}
   else if(b.hasAttribute("data-partilhar")){var t=T[idx(atual)];if(!t)return;var url=location.origin+location.pathname+"?t="+encodeURIComponent(t.id);
@@ -187,5 +195,7 @@ mostra(atual);
 <script src="/arvore/instalar.js?v=2"></script>
 <script src="/arvore/fio.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<script src="/arvore/leitura.js?v=1"></script>
+<script src="/arvore/partilha-img.js?v=2"></script>
 </body>
 </html>

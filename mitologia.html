@@ -545,7 +545,7 @@ function capitulo(n){
    ${k.hist.map((h,j)=>{const gx=comGrego(h.res.concat(h.mais||[])),rs=gx.slice(0,h.res.length),ms=gx.slice(h.res.length);return `<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${rs.map(x=>`<p>${x}</p>`).join('')}
      ${h.mais?`<div class="lv-mais oculto" id="m${j}">${ms.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
      ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
-     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}</div></article>`;}).join('')}
+     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}<button data-pi="${j}">Partilhar como imagem</button></div></article>`;}).join('')}
    ${LIVRO.aprof&&LIVRO.aprof[n]?`<details class="lv-aprof"><summary>✦ Aprofundar: as fontes antigas e a leitura</summary><div class="ap-c">${comGrego(LIVRO.aprof[n].t).map(x=>`<p>${x}</p>`).join('')}<div class="ap-o"><b>Para ir às obras</b><ul>${LIVRO.aprof[n].obras.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></div></details>`:''}
    <div class="painel centro"><div class="botoes">
      <button class="btn${o.lidos[n]?'':' ouro'}" id="cpLido">${o.lidos[n]?'Capítulo lido ✓':'Marcar como lido'}</button>
@@ -556,6 +556,11 @@ function capitulo(n){
   $('t-cap').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=$('m'+b.dataset.m);const ab=m.classList.toggle('oculto');b.textContent=ab?'Aprofundar':'Mostrar menos';});
   $('t-cap').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>arquetipo(b.dataset.a));
   $('t-cap').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>visao(b.dataset.v));
+  /* partilhar a história como imagem (dez/2026), como na Mensagem do Dia */
+  $('t-cap').querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{const h=k.hist[+b.dataset.pi];if(!h||!window.PartilhaImagem)return;
+    const txt=h.res.join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+    PartilhaImagem.gerar({kicker:'Mitologia grega',data:'Bulfinch, capítulo '+ROM(n),titulo:h.t,img:CIMG(n),texto:txt,
+      arquivo:'mito-'+h.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()});});
   $('cpLido').onclick=()=>{const q=lvCarrega();if(q.lidos[n])delete q.lidos[n];else q.lidos[n]=1;lvSalva(q);const l=!!q.lidos[n];$('cpLido').textContent=l?'Capítulo lido ✓':'Marcar como lido';$('cpLido').classList.toggle('ouro',!l);};
   if(prox)$('cpProx').onclick=()=>{const q=lvCarrega();q.lidos[n]=1;lvSalva(q);capitulo(prox);};
 }
@@ -732,5 +737,7 @@ inicio();VOLTAR.marca();
 <script src="/arvore/fio.js"></script>
 <script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/areia.js" defer></script>
+<script src="/arvore/leitura.js?v=1"></script>
+<script src="/arvore/partilha-img.js?v=2"></script>
 </body>
 </html>
