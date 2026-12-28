@@ -955,6 +955,12 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 @media (prefers-reduced-motion: reduce){.mao,.jogar{animation:none}}
 .shake{animation:shake .45s}
 .tbh{white-space:nowrap}.jogdock .e svg{display:block}
+.tbbadge.zero{background:#9aa5ad}
+.tbnext{border:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 26px;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.tbnext[hidden]{display:none}
+.tbnext .e{font-size:44px;line-height:1}.tbnext .e svg{display:block}.tbnext b{font-size:20px}.tbnext small{font-size:14px;font-weight:700;opacity:.95}
+.tbnext.go{background:linear-gradient(#45d47e,#22a85a);animation:jogpulse 1.8s ease-in-out infinite}
+.tbnext.casa{background:linear-gradient(#ffb347,#f08a24)}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3251,19 +3257,19 @@ function tbDado(){const P={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[
 function tbMk(){if($('#tab'))return;const s=document.createElement('section');s.id='tab';s.className='scr';
  s.innerHTML='<header class="top"><button id="bTabBack" class="round" aria-label="Voltar">‹</button><h2 class="tbh">Tabuleiro</h2><span class="sp"></span><span class="tbcnt" id="tbCnt"></span></header>'+
   '<div class="tbwrap"><div class="tbplane" id="tbPlane"></div></div>'+
-  '<div class="tbbar"><button class="dadoB" id="tbRoll" aria-label="Jogar o dado">'+tbDado()+'<span class="tbbadge" id="tbBadge"></span></button><button class="btn go big tbLic" id="tbLic" hidden>▶ Lição</button></div>'+
+  '<div class="tbbar"><button class="dadoB" id="tbRoll" aria-label="Jogar o dado">'+tbDado()+'<span class="tbbadge" id="tbBadge"></span></button><button class="tbnext" id="tbLic" hidden></button></div>'+
   '<p class="tbmsg" id="tbMsg"></p>';
  const ref=$('#album')||document.querySelector('.scr:last-of-type');ref.parentNode.insertBefore(s,ref);
  $('#bTabBack').onclick=()=>{hush();tbFecha();renderHome();show('home')};
- $('#tbRoll').onclick=tbJoga;$('#tbLic').onclick=()=>{hush();needWho(()=>startLesson(S.cur,false))}}
+ $('#tbRoll').onclick=tbJoga;$('#tbLic').onclick=()=>{ac();pop();hush();if(canNew())needWho(()=>startLesson(S.cur,false));else{tbFecha();renderHome();show('home')}}}
 function tbCnt(){const c=$('#tbCnt');if(c)c.innerHTML='<span title="Dados">🎲 '+TB.dados+'</span><span title="Estrelas">⭐ '+TB.est+'</span><span title="Voltas">🏁 '+TB.voltas+'</span>';
- const b=$('#tbBadge');if(b){b.textContent=TB.dados;b.hidden=!TB.dados}const r=$('#tbRoll');if(r)r.classList.toggle('vazio',!TB.dados&&!TBBUSY);
- const l=$('#tbLic');if(l)l.hidden=!!TB.dados||TBBUSY||!canNew();const hb=$('#bTabN');if(hb){hb.textContent=TB.dados;hb.hidden=!TB.dados}}
+ const b=$('#tbBadge');if(b){b.textContent=TB.dados;b.hidden=false;b.classList.toggle('zero',!TB.dados)}const r=$('#tbRoll');if(r)r.classList.toggle('vazio',!TB.dados&&!TBBUSY);
+ const l=$('#tbLic');if(l){l.hidden=!!TB.dados||TBBUSY;const nw=canNew();l.className='tbnext'+(nw?' go':' casa');l.setAttribute('aria-label',nw?'Fazer a lição':'Voltar para casa');l.innerHTML=nw?'<span class="e"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></span><b>Lição</b><small>ganha 🎲</small>':'<span class="e">🏠</span><b>Casa</b><small>amanhã tem 🎲</small>'}const dv=$('#tbDado');if(dv&&!TBBUSY)dv.parentNode.classList.toggle('vazio',!TB.dados);const hb=$('#bTabN');if(hb){hb.textContent=TB.dados;hb.hidden=!TB.dados}}
 function tbPos(i,inst){const p=$('#tbPwn');if(!p)return;const [r,c]=tbXY(i);p.style.transition=inst?'none':'';p.style.left=((c+.5)/7*100)+'%';p.style.top=((r+.5)/7*100)+'%';
  document.querySelectorAll('#tbPlane .tbc').forEach(x=>x.classList.toggle('aqui',+x.dataset.i===i))}
 let TBBUSY=false;
 function abreTab(){tbMk();$('#tbPlane').innerHTML=tbHTML();{const t=tut(),n=document.querySelector('#tbPlane .tbtut');if(n){n.innerHTML=face(t.id);n.classList.toggle('isimg',!!IMG[t.id])}}tbPos(TB.pos,true);tbCnt();$('#tbMsg').textContent='';show('tab');
- setTimeout(()=>say(TB.dados?'Você tem '+(TB.dados===1?'um dado':TB.dados+' dados')+'! Toque no dado para jogar.':canNew()?'Faça a lição de hoje para ganhar um dado. Toque no botão verde!':'Você já jogou hoje. Amanhã tem lição nova e mais um dado!'),250)}
+ setTimeout(()=>say(TB.dados?'Você tem '+(TB.dados===1?'um dado':TB.dados+' dados')+'! Toque no dado para jogar.':canNew()?'Faça a lição de hoje para ganhar um dado. Toque no botão verde!':'Os dados de hoje acabaram. Amanhã tem lição nova e mais um dado! Toque na casinha para voltar.'),250)}
 function tbJoga(){if(TBBUSY)return;ac();if(!TB.dados){say(canNew()?'Primeiro a lição de hoje! Toque no botão verde para ganhar um dado.':'Os dados acabaram por hoje. Amanhã tem mais!');anim($('#tbRoll'),'shake');return}
  TBBUSY=true;TB.dados--;tbSave();tbCnt();const n=1+Math.floor(Math.random()*6),d=$('#tbDado');
  const R={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]}[n];const sx=(2+Math.floor(Math.random()*2))*360,sy=(2+Math.floor(Math.random()*2))*360;
@@ -3283,8 +3289,8 @@ function tbCai(i){const t=TBSP[i],m=$('#tbMsg');let fala='';const e0=TB.est;
  else if(t==='porta'){TB.est+=1;tbPorta();fala='Uma porta mágica! Ela leva para uma sala do Prédio do Saber. Toque na porta!'}
  else if(t==='ini'){TB.voltas++;TB.est+=3;confetti();fala='Você deu uma volta inteira no tabuleiro! Ganhou três estrelas!'}
  else{TB.est+=1;fala=['Mais uma estrela!','Muito bem!','Uma estrela para você!','Que legal!'][Math.floor(Math.random()*4)]}
- tbSave();tbCnt();const pw=$('#tbPwn');try{burst(pw)}catch(_){}const tn=pw&&pw.querySelector('.tuca');if(tn){mood(tn,'happy',1500)}
- if(m)m.textContent=(t?TBICO[t]+'  ':'')+(TB.est>e0?'+'+(TB.est-e0)+' ⭐':'')+(TB.dados?'   🎲 '+TB.dados:'');say(fala);TBBUSY=false;guiaTela()}
+ tbSave();const pw=$('#tbPwn');try{burst(pw)}catch(_){}const tn=pw&&pw.querySelector('.tuca');if(tn){mood(tn,'happy',1500)}
+ TBBUSY=false;tbCnt();if(m)m.textContent=(t?TBICO[t]+'  ':'')+(TB.est>e0?'+'+(TB.est-e0)+' ⭐':'');const prox=TB.dados?'Toque no dado para jogar de novo!':canNew()?'Agora faça a lição para ganhar outro dado. Toque no botão verde!':'Os dados de hoje acabaram. Volte amanhã para ganhar outro dado!';say(fala+' '+prox);const l=$('#tbLic');if(l&&!l.hidden){anim(l,'pop')}guiaTela()}
 function tbFecha(){['#tbOver'].forEach(q=>{const x=$(q);if(x)x.remove()});try{seloFecha()}catch(_){}}
 function tbCartaVer(j,nova){tbFecha();const c=CARTB[j];const v=el('div','scview');v.id='tbOver';v.setAttribute('role','dialog');
  const w=el('div','scw');const k=el('button','scard big tbcard'+(nova?' chega':''),tbCarta(j,true));k.setAttribute('aria-label','Carta '+c[1]);w.appendChild(k);
@@ -3313,12 +3319,12 @@ function proximo(){if(canNew())return needWho(()=>startLesson(S.cur,false));abre
 let MAO=null,MAOT=0,ociT=0,ociN=0;
 function maoAlvo(){if(cur==='home')return $('#bJogar');
  if(cur==='end'){const b=$('#bDado');return b&&!b.hidden?b:$('#bHome')}
- if(cur==='tab'){if($('#tbOver'))return $('#tbDoor')||null;if(TBBUSY)return null;if(TB.dados)return $('#tbRoll');const l=$('#tbLic');return l&&!l.hidden?l:null}
+ if(cur==='tab'){if($('#tbOver'))return $('#tbDoor')||null;if(TBBUSY)return null;if(TB.dados)return $('#tbRoll');const l=$('#tbLic');return l&&!l.hidden?l:$('#bTabBack')}
  if(cur==='predio'&&canNew()&&!PROOM)return document.querySelector('#predBody .flic')||document.querySelector('#predBody .pdoor');
  return null}
 function maoDica(){if(cur==='home')return canNew()?'Toque no botão verde para começar a lição de hoje!':TB.dados?'Você tem um dado! Toque no botão verde para jogar no tabuleiro.':'A lição de hoje já foi. Você pode brincar no Prédio, na Biblioteca, na Cozinha ou nas Dobraduras!';
  if(cur==='end')return TBNOVO?'Toque no dado para andar no tabuleiro!':'Toque no botão para voltar.';
- if(cur==='tab')return $('#tbOver')?($('#tbDoor')?'Toque na porta!':'Toque na carta para virar.'):TB.dados?'Toque no dado para jogar!':canNew()?'Toque no botão verde para fazer a lição!':'';
+ if(cur==='tab')return $('#tbOver')?($('#tbDoor')?'Toque na porta!':'Toque na carta para virar.'):TB.dados?'Toque no dado para jogar!':canNew()?'Os dados acabaram. Toque no botão verde para fazer a lição e ganhar outro dado!':'Os dados de hoje acabaram. Toque na casinha para voltar. Amanhã tem outro dado!';
  if(cur==='predio')return 'Toque na porta para começar a lição!';return ''}
 function maoPos(){const a=maoAlvo();if(!MAO)return;if(!a||!a.offsetParent||document.querySelector('.dlg:not([hidden])')){MAO.hidden=true;return}
  const r=a.getBoundingClientRect();if(r.width<2||r.bottom<0||r.top>innerHeight){MAO.hidden=true;return}MAO.hidden=false;
