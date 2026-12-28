@@ -855,6 +855,58 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 .tEmail{margin:8px 0 4px}.tEmail #tEmailBox{margin-top:8px}.tEmail label{display:block;margin-top:6px}.tEmail input{width:100%;box-sizing:border-box}
 .famConv{border:3px solid #2fbf71}.famConv h3{margin:0 0 6px}.famConv .btn{margin:6px 0}
 .famPulse{animation:famPulse 1.2s ease-in-out infinite}@keyframes famPulse{50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(47,191,113,.3)}}
+/* ---------- tabuleiro de progresso e mãozinha (dez/2026) ---------- */
+#tab{background:radial-gradient(circle at 50% 30%,#fff6dc,#ffe0a3 70%,#f6c977);overflow-x:hidden}
+#tab .top h2{margin:0}
+.tbcnt{display:flex;gap:8px;font-weight:800;font-size:15px}.tbcnt span{background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.tbwrap{perspective:1100px;perspective-origin:50% 0;display:flex;justify-content:center;margin:6px 0 0;padding-bottom:4px}
+.tbplane{position:relative;width:min(92vw,520px,62vh);aspect-ratio:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;padding:6px;background:#2f8f5b;border-radius:18px;
+ transform:rotateX(42deg);transform-style:preserve-3d;box-shadow:0 14px 0 #1f6b42,0 28px 30px rgba(0,0,0,.28)}
+.tbc{background:linear-gradient(#fff,#fff8ec);border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 -6px 0 var(--c),0 2px 0 rgba(0,0,0,.18);position:relative}
+.tbc .e{font-size:clamp(16px,5vw,30px);line-height:1}
+.tbc.sp{background:linear-gradient(#fffbe6,#ffe8a3)}.tbc.ini{background:linear-gradient(#e9ffe9,#bdf0c4)}.tbc.porta{background:linear-gradient(#f3e6ff,#d9c2ff)}
+.tbc.aqui{outline:3px solid #ff5d5d;outline-offset:-2px}
+.tbmid{grid-row:2/7;grid-column:2/7;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border-radius:14px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tbmIco{font-size:clamp(40px,14vw,84px)}.tbmT{font-weight:800;font-size:clamp(16px,4.5vw,26px);letter-spacing:.04em}
+.tbpwn{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .34s ease,top .34s ease;z-index:5}
+.tbst{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(-42deg);transform-style:preserve-3d}
+.tbhop{width:clamp(44px,12vw,70px);height:clamp(52px,14vw,82px)}
+.tbhop.pula{animation:tbpula .4s ease}
+@keyframes tbpula{40%{transform:translateY(-38%)}}
+.tbtut{width:100%;height:100%}
+.tbsh{position:absolute;left:50%;bottom:-4px;width:70%;height:10px;margin-left:-35%;background:rgba(0,0,0,.28);border-radius:50%;filter:blur(2px);z-index:-1}
+.tbbar{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px}
+.dadoB{position:relative;border:0;background:none;padding:18px;cursor:pointer;perspective:500px}
+.dadoB.vazio{opacity:.45;filter:grayscale(.5)}
+.dado{width:74px;height:74px;position:relative;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(24deg);transition:transform 1.25s cubic-bezier(.2,.9,.3,1)}
+.dado.rola{transition:transform 1.25s cubic-bezier(.15,.85,.25,1)}
+.df{position:absolute;inset:0;background:#fff;border-radius:14px;border:2px solid #e3d6bf;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:9px;box-shadow:inset 0 0 10px rgba(0,0,0,.08)}
+.df i{display:block;margin:auto;width:13px;height:13px;border-radius:50%}.df i.on{background:#e23d3d;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.df.f1{transform:translateZ(37px)}.df.f6{transform:rotateY(180deg) translateZ(37px)}.df.f2{transform:rotateY(90deg) translateZ(37px)}.df.f5{transform:rotateY(-90deg) translateZ(37px)}.df.f3{transform:rotateX(90deg) translateZ(37px)}.df.f4{transform:rotateX(-90deg) translateZ(37px)}
+.tbbadge{position:absolute;top:4px;right:4px;min-width:26px;height:26px;border-radius:13px;background:#ff5d5d;color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;border:2px solid #fff}
+.tbbadge[hidden]{display:none}
+.tbLic{font-size:22px}
+.tbmsg{text-align:center;font-weight:800;font-size:20px;min-height:28px;margin:4px 0}
+.tbbal{position:absolute;bottom:-60px;animation:tbsobe 3.8s ease-in forwards}
+@keyframes tbsobe{to{transform:translateY(-115vh) rotate(12deg)}}
+.tbdoor{border:0;background:linear-gradient(#a26cff,#6b3fd1);border-radius:28px 28px 10px 10px;width:170px;height:230px;box-shadow:0 0 0 6px #fff,0 0 40px 10px rgba(180,140,255,.8);animation:dglow 2s ease-in-out infinite;cursor:pointer}
+.tbdoor .e{font-size:110px}
+.scard.chega{animation:tbchega 1s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tbchega{0%{transform:scale(.2) rotateY(540deg);opacity:0}100%{transform:none;opacity:1}}
+.albtab{margin-top:18px}.albtab h3{margin:0 0 8px}.albtab h3 small{font-weight:700;color:#777;font-size:14px}
+.tbEnd{margin:10px auto 0;font-size:24px}
+.jogdock{display:flex;justify-content:center;gap:14px;margin:0 0 12px}
+.jogdock button{position:relative;border:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.jogdock .e{font-size:40px;line-height:1}.jogdock b{font-size:15px}
+.jogar{background:linear-gradient(#45d47e,#22a85a);padding:10px 34px;animation:jogpulse 1.8s ease-in-out infinite}
+.tabb{background:linear-gradient(#ffb347,#f08a24);padding:10px 22px}
+@keyframes jogpulse{50%{transform:scale(1.07)}}
+.mao{position:fixed;z-index:9000;font-size:46px;pointer-events:none;transform:translate(-30%,0);animation:maobob 1.1s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.mao[hidden]{display:none}
+.mao.forte{animation:maobob .5s ease-in-out infinite;font-size:58px}
+@keyframes maobob{50%{transform:translate(-30%,-14px)}}
+@media (prefers-reduced-motion: reduce){.mao,.jogar{animation:none}}
+.shake{animation:shake .45s}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3127,6 +3179,108 @@ function famConvHTML(){const s=fbS(),o=famOutro();
  const on=box.querySelector('#fbOn');if(!on)return;const b=el('button','btn sm','Convidar '+famOutro()+' pelo WhatsApp');b.id='famConv2';on.after(b)}}
 function famAbreTermo(){FAM_CONV=true;$('#tAceito').checked=false;$('#tSim').disabled=true;$('#tCode').value='';if($('#tPw'))$('#tPw').value='';$('#tMsg').textContent='Para convidar, primeiro entre. Leia, marque o aceite e entre com o Google ou com e-mail e senha.';$('#dTermo').hidden=false}
 document.addEventListener('click',e=>{const t=e.target.closest('#famConv,#famConv2');if(!t)return;famAbreTermo()});
+
+/* ---------- tabuleiro de progresso (dez/2026): cada lição feita vale um dado; o amigo anda pelas casas em 3D leve ---------- */
+const TBK='licao-tab';
+let TB=(()=>{try{const o=JSON.parse(localStorage.getItem(TBK)||'null');if(o&&typeof o==='object')return Object.assign({pos:0,dados:0,est:0,voltas:0,cartas:[]},o)}catch(e){}return {pos:0,dados:1,est:0,voltas:0,cartas:[]}})();
+function tbSave(){try{localStorage.setItem(TBK,JSON.stringify(TB))}catch(e){}}
+const TBN=24,TBSP={0:'ini',3:'est',6:'bau',9:'est',12:'porta',15:'est',18:'bau',21:'est'};
+const TBICO={ini:'🏁',est:'⭐',bau:'🎁',porta:'🚪'};
+const TBDEC={fazenda:['🐄','🐔','🌻','🍎','🐑','🚜'],cidade:['🚌','🏢','🚲','🌭','🚦','🎈'],floresta:['🌲','🍄','🦊','🐿️','🦉','🍃'],casa:['🛋️','🧸','📚','🍪','🛁','🪴'],cachorros:['🦴','🎾','🐾','🥣','🐕','🏠'],verde:['🌱','💚','🌼','🐸','🍃','🌿']};
+const TBCOR=['#ff8a80','#ffd166','#7bd389','#74c0fc','#c3a6ff','#ffb4d6'];
+const CARTB=[['🌈','arco-íris'],['🚀','foguete'],['🎠','carrossel'],['🐳','baleia azul'],['🦄','unicórnio'],['🌋','vulcão'],['🎪','circo'],['🪐','planeta'],['🦖','tiranossauro'],['🏰','castelo'],['🐠','peixe-palhaço'],['🎡','roda-gigante']];
+const PIADAS=['O que o pato disse para a pata? Vem quá!','Por que a vaca foi para o espaço? Para ver a Via Láctea!','Qual é o animal que anda com uma pata? O pato!','O que é, o que é: cai em pé e corre deitado? A chuva!','O que é, o que é: tem dentes mas não morde? O pente!','Por que o livro de matemática ficou triste? Porque tinha muitos problemas!'];
+function tbXY(i){const s=Math.floor(i/6),k=i%6;return s===0?[6,6-k]:s===1?[6-k,0]:s===2?[0,k]:[k,6]}
+function tbCena(){return TBDEC[S.cena]||TBDEC.fazenda}
+function tbCarta(i,big){const c=CARTB[i],h=(i*53+200)%360;return '<span class="sc3"><span class="scf" style="--h:'+h+'"><span class="scn">Tabuleiro</span><span class="sce e">'+c[0]+'</span><span class="sct">'+esc(Cap(c[1]))+'</span><i class="scsh"></i><i class="scho"></i></span><span class="scb" style="--h:'+h+'"><span class="sce2 e">'+c[0]+'</span><b>Carta do tabuleiro</b><span class="scl">Casa da estrela</span></span></span>'}
+function tbHTML(){const d=tbCena();let h='';
+ for(let i=0;i<TBN;i++){const [r,c]=tbXY(i),t=TBSP[i];h+='<div class="tbc'+(t?' sp '+t:'')+'" data-i="'+i+'" style="grid-row:'+(r+1)+';grid-column:'+(c+1)+';--c:'+TBCOR[Math.floor(i/4)%6]+'"><span class="e">'+(t?TBICO[t]:d[i%6])+'</span></div>'}
+ h+='<div class="tbmid"><span class="e tbmIco">🎲</span><span class="tbmT">Tabuleiro</span></div><div class="tbpwn" id="tbPwn"><div class="tbst"><div class="tbhop"><div class="tuca me tbtut"></div></div><i class="tbsh"></i></div></div>';
+ return h}
+function tbDado(){const P={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+ return '<div class="dado" id="tbDado">'+[1,2,3,4,5,6].map(n=>'<div class="df f'+n+'">'+[1,2,3,4,5,6,7,8,9].map(k=>'<i'+(P[n].includes(k)?' class="on"':'')+'></i>').join('')+'</div>').join('')+'</div>'}
+function tbMk(){if($('#tab'))return;const s=document.createElement('section');s.id='tab';s.className='scr';
+ s.innerHTML='<header class="top"><button id="bTabBack" class="round" aria-label="Voltar">‹</button><h2>🎲 Tabuleiro</h2><span class="sp"></span><span class="tbcnt" id="tbCnt"></span></header>'+
+  '<div class="tbwrap"><div class="tbplane" id="tbPlane"></div></div>'+
+  '<div class="tbbar"><button class="dadoB" id="tbRoll" aria-label="Jogar o dado">'+tbDado()+'<span class="tbbadge" id="tbBadge"></span></button><button class="btn go big tbLic" id="tbLic" hidden>▶ Lição</button></div>'+
+  '<p class="tbmsg" id="tbMsg"></p>';
+ const ref=$('#album')||document.querySelector('.scr:last-of-type');ref.parentNode.insertBefore(s,ref);
+ $('#bTabBack').onclick=()=>{hush();tbFecha();renderHome();show('home')};
+ $('#tbRoll').onclick=tbJoga;$('#tbLic').onclick=()=>{hush();needWho(()=>startLesson(S.cur,false))}}
+function tbCnt(){const c=$('#tbCnt');if(c)c.innerHTML='<span title="Dados">🎲 '+TB.dados+'</span><span title="Estrelas">⭐ '+TB.est+'</span><span title="Voltas">🏁 '+TB.voltas+'</span>';
+ const b=$('#tbBadge');if(b){b.textContent=TB.dados;b.hidden=!TB.dados}const r=$('#tbRoll');if(r)r.classList.toggle('vazio',!TB.dados);
+ const l=$('#tbLic');if(l)l.hidden=!!TB.dados||!canNew();const hb=$('#bTabN');if(hb){hb.textContent=TB.dados;hb.hidden=!TB.dados}}
+function tbPos(i,inst){const p=$('#tbPwn');if(!p)return;const [r,c]=tbXY(i);p.style.transition=inst?'none':'';p.style.left=((c+.5)/7*100)+'%';p.style.top=((r+.5)/7*100)+'%';
+ document.querySelectorAll('#tbPlane .tbc').forEach(x=>x.classList.toggle('aqui',+x.dataset.i===i))}
+let TBBUSY=false;
+function abreTab(){tbMk();$('#tbPlane').innerHTML=tbHTML();{const t=tut(),n=document.querySelector('#tbPlane .tbtut');if(n){n.innerHTML=face(t.id);n.classList.toggle('isimg',!!IMG[t.id])}}tbPos(TB.pos,true);tbCnt();$('#tbMsg').textContent='';show('tab');
+ setTimeout(()=>say(TB.dados?'Você tem '+(TB.dados===1?'um dado':TB.dados+' dados')+'! Toque no dado para jogar.':canNew()?'Faça a lição de hoje para ganhar um dado. Toque no botão verde!':'Você já jogou hoje. Amanhã tem lição nova e mais um dado!'),250)}
+function tbJoga(){if(TBBUSY)return;ac();if(!TB.dados){say(canNew()?'Primeiro a lição de hoje! Toque no botão verde para ganhar um dado.':'Os dados acabaram por hoje. Amanhã tem mais!');anim($('#tbRoll'),'shake');return}
+ TBBUSY=true;TB.dados--;tbSave();tbCnt();const n=1+Math.floor(Math.random()*6),d=$('#tbDado');
+ const R={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]}[n];const sx=(2+Math.floor(Math.random()*2))*360,sy=(2+Math.floor(Math.random()*2))*360;
+ d.classList.add('rola');d.style.transform='rotateX('+(R[0]+sx)+'deg) rotateY('+(R[1]+sy)+'deg)';try{whoosh()}catch(_){}
+ for(let k=0;k<6;k++)setTimeout(()=>tone(300+Math.random()*300,.04,'square',.06),k*150);
+ const fast=location.hash==='#teste';
+ setTimeout(()=>{d.classList.remove('rola');tone(880,.12,'triangle',.14);say(['','Um','Dois','Três','Quatro','Cinco','Seis'][n]+'!');$('#tbMsg').textContent=n+(n===1?' casa':' casas');tbAnda(n,fast)},fast?10:1300)}
+function tbAnda(n,fast){let k=0;const pw=$('#tbPwn');
+ const passo=()=>{if(k>=n){tbCai(TB.pos);return}k++;TB.pos=(TB.pos+1)%TBN;if(TB.pos===0&&k<n){TB.voltas++;TB.est+=3;confetti();tone(1046,.2,'triangle',.15)}
+  tbPos(TB.pos);const h=pw&&pw.querySelector('.tbhop');if(h){h.classList.remove('pula');void h.offsetWidth;h.classList.add('pula')}tone(520+k*60,.08,'sine',.12);setTimeout(passo,fast?5:430)};
+ setTimeout(passo,fast?5:500)}
+function tbCai(i){const t=TBSP[i],m=$('#tbMsg'),tt=tut();let fala='';
+ if(t==='est'){const falta=CARTB.map((_,j)=>j).filter(j=>!TB.cartas.includes(j));
+  if(falta.length){const j=falta[Math.floor(Math.random()*falta.length)];TB.cartas.push(j);tbSave();tbCartaVer(j,true);fala='Casa da estrela! Você ganhou a carta '+CARTB[j][1]+'!'}
+  else{TB.est+=3;fala='Casa da estrela! Você já tem todas as cartas, então ganhou três estrelas!'}}
+ else if(t==='bau'){TB.est+=2;tbBaloes();fala='Um baú surpresa! Ganhou duas estrelas. E uma piada: '+PIADAS[Math.floor(Math.random()*PIADAS.length)]}
+ else if(t==='porta'){TB.est+=1;tbPorta();fala='Uma porta mágica! Ela leva para uma sala do Prédio do Saber. Toque na porta!'}
+ else if(t==='ini'){TB.voltas++;TB.est+=3;confetti();fala='Você deu uma volta inteira no tabuleiro! Ganhou três estrelas!'}
+ else{TB.est+=1;fala=['Mais uma estrela!','Muito bem!','Uma estrela para você!','Que legal!'][Math.floor(Math.random()*4)]}
+ tbSave();tbCnt();const pw=$('#tbPwn');try{burst(pw)}catch(_){}const tn=pw&&pw.querySelector('.tuca');if(tn){mood(tn,'happy',1500)}
+ if(m)m.textContent=(t?TBICO[t]+' ':'⭐ ')+(TB.dados?'Ainda tem dado!':'');say(fala);TBBUSY=false;guiaTela()}
+function tbFecha(){['#tbOver'].forEach(q=>{const x=$(q);if(x)x.remove()});try{seloFecha()}catch(_){}}
+function tbCartaVer(j,nova){tbFecha();const c=CARTB[j];const v=el('div','scview');v.id='tbOver';v.setAttribute('role','dialog');
+ const w=el('div','scw');const k=el('button','scard big tbcard'+(nova?' chega':''),tbCarta(j,true));k.setAttribute('aria-label','Carta '+c[1]);w.appendChild(k);
+ const x=el('button','round scx','✕');x.setAttribute('aria-label','Fechar');v.append(w,x);document.body.appendChild(v);try{seloTilt(k,22,v)}catch(_){}
+ k.onclick=e=>{e.stopPropagation();k.classList.toggle('flip');try{pop()}catch(_){}say(c[1])};x.onclick=e=>{e.stopPropagation();tbFecha()};v.onclick=e=>{if(e.target===v)tbFecha()}}
+function tbBaloes(){const c=$('#conf');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<14;i++){const b=el('span','tbbal','🎈');b.style.left=(5+Math.random()*90)+'%';b.style.animationDelay=(Math.random()*.8)+'s';b.style.fontSize=(28+Math.random()*24)+'px';c.appendChild(b);setTimeout(()=>b.remove(),4200)}}
+function tbPorta(){tbFecha();const v=el('div','scview');v.id='tbOver';v.innerHTML='<button class="tbdoor" id="tbDoor" aria-label="Entrar no Prédio do Saber"><span class="e">🚪</span></button>';
+ const x=el('button','round scx','✕');x.setAttribute('aria-label','Fechar');v.appendChild(x);document.body.appendChild(v);
+ x.onclick=e=>{e.stopPropagation();tbFecha()};$('#tbDoor').onclick=e=>{e.stopPropagation();ac();pop();tbFecha();openPredio()}}
+/* álbum: as cartas do tabuleiro entram numa parte própria */
+{const _ra=renderAlbum;renderAlbum=function(){_ra.apply(this,arguments);const g=$('#albGrid');if(!g)return;let w=$('#albTab');if(!w){w=el('div','albtab');w.id='albTab';g.after(w)}
+ w.innerHTML='<h3>🎲 Cartas do tabuleiro <small>'+TB.cartas.length+' de '+CARTB.length+'</small></h3><div class="albgrid" id="albTabG"></div>';const G=$('#albTabG');
+ CARTB.forEach((c,j)=>{if(!TB.cartas.includes(j)){const b=el('div','scard off','<span class="sc3"><span class="scf"><span class="scq">⭐</span></span></span>');b.setAttribute('aria-hidden','true');G.appendChild(b);return}
+  const b=el('button','scard',tbCarta(j));b.setAttribute('aria-label','Carta do tabuleiro: '+c[1]);b.onclick=()=>{tbCartaVer(j,false);say(c[1]+'!')};G.appendChild(b)})}}
+/* fim da lição: ganha um dado e o botão do dado aparece */
+let TBNOVO=false;
+{const _f=finish;finish=function(){const novo=!!(LS&&!LS.prac&&!replay);if(novo){TB.dados++;tbSave()}TBNOVO=novo;const r=_f.apply(this,arguments);
+ if(novo){setTimeout(()=>{if(cur==='end'&&TBNOVO)say('Agora toque no dado para andar no tabuleiro!')},location.hash==='#teste'?20:7500)}return r}}
+function tbEndBtn(){let b=$('#bDado');const h=$('#bHome');if(!b&&h){b=el('button','btn go big tbEnd','🎲 Jogar o dado');b.id='bDado';h.before(b);b.onclick=()=>{hush();TBNOVO=false;abreTab()}}if(b)b.hidden=!TBNOVO}
+/* casa de jogar na tela inicial: botão verde que sempre leva ao próximo passo e botão do tabuleiro */
+function jogaDock(){const hc=document.querySelector('#home .homeCard');if(!hc||$('#jogDock'))return;const d=el('div','jogdock');d.id='jogDock';
+ d.innerHTML='<button id="bJogar" class="jogar" aria-label="Jogar"><span class="e">▶</span><b>Jogar</b></button><button id="bTab" class="tabb" aria-label="Tabuleiro"><span class="e">🎲</span><b>Tabuleiro</b><span class="tbbadge" id="bTabN"></span></button>';
+ hc.prepend(d);$('#bJogar').onclick=()=>{ac();pop();hush();proximo()};$('#bTab').onclick=()=>{ac();pop();hush();abreTab()}}
+function proximo(){if(canNew())return needWho(()=>startLesson(S.cur,false));abreTab()}
+/* mãozinha que aponta o próximo toque; o amigo repete a dica quando a criança fica parada */
+let MAO=null,MAOT=0,ociT=0,ociN=0;
+function maoAlvo(){if(cur==='home')return $('#bJogar');
+ if(cur==='end'){const b=$('#bDado');return b&&!b.hidden?b:$('#bHome')}
+ if(cur==='tab'){if($('#tbOver'))return $('#tbDoor')||null;if(TBBUSY)return null;if(TB.dados)return $('#tbRoll');const l=$('#tbLic');return l&&!l.hidden?l:null}
+ if(cur==='predio'&&canNew()&&!PROOM)return document.querySelector('#predBody .flic')||document.querySelector('#predBody .pdoor');
+ return null}
+function maoDica(){if(cur==='home')return canNew()?'Toque no botão verde para começar a lição de hoje!':TB.dados?'Você tem um dado! Toque no botão verde para jogar no tabuleiro.':'A lição de hoje já foi. Você pode brincar no Prédio, na Biblioteca, na Cozinha ou nas Dobraduras!';
+ if(cur==='end')return TBNOVO?'Toque no dado para andar no tabuleiro!':'Toque no botão para voltar.';
+ if(cur==='tab')return $('#tbOver')?($('#tbDoor')?'Toque na porta!':'Toque na carta para virar.'):TB.dados?'Toque no dado para jogar!':canNew()?'Toque no botão verde para fazer a lição!':'';
+ if(cur==='predio')return 'Toque na porta para começar a lição!';return ''}
+function maoPos(){const a=maoAlvo();if(!MAO)return;if(!a||!a.offsetParent||document.querySelector('.dlg:not([hidden])')){MAO.hidden=true;return}
+ const r=a.getBoundingClientRect();if(r.width<2||r.bottom<0||r.top>innerHeight){MAO.hidden=true;return}MAO.hidden=false;
+ MAO.style.left=Math.round(r.left+r.width*.62)+'px';MAO.style.top=Math.round(r.top+r.height*.55)+'px'}
+function guiaTela(){if(!MAO){MAO=el('div','mao','👆');MAO.id='mao';MAO.setAttribute('aria-hidden','true');document.body.appendChild(MAO);clearInterval(MAOT);MAOT=setInterval(maoPos,250)}
+ maoPos();ociN=0;clearTimeout(ociT);ociT=setTimeout(ocioso,9000)}
+function ocioso(){if(ociN>=3)return;const a=maoAlvo(),f=maoDica();if(a&&f&&!document.querySelector('.dlg:not([hidden])')&&cur!=='play'){ociN++;if(MAO){MAO.classList.remove('forte');void MAO.offsetWidth;MAO.classList.add('forte')}say(f)}ociT=setTimeout(ocioso,20000)}
+document.addEventListener('pointerdown',()=>{if(MAO)MAO.classList.remove('forte');ociN=0;clearTimeout(ociT);ociT=setTimeout(ocioso,9000)},true);
+{const _sh=show;show=function(id){const r=_sh.apply(this,arguments);if(id==='end')tbEndBtn();if(id==='home'||id==='tab')tbCnt();if(id!=='tab')tbFecha();setTimeout(guiaTela,60);return r}}
+{const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);jogaDock();tbCnt();return r}}
+setTimeout(()=>{jogaDock();tbCnt();guiaTela()},0);
 
 /* ---------- início ---------- */
 function start(d){
