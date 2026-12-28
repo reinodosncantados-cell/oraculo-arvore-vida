@@ -961,6 +961,38 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 .tbnext .e{font-size:44px;line-height:1}.tbnext .e svg{display:block}.tbnext b{font-size:20px}.tbnext small{font-size:14px;font-weight:700;opacity:.95}
 .tbnext.go{background:linear-gradient(#45d47e,#22a85a);animation:jogpulse 1.8s ease-in-out infinite}
 .tbnext.casa{background:linear-gradient(#ffb347,#f08a24)}
+/* ---------- lições melhores (dez/2026) ---------- */
+.show .e.cnt{position:relative;display:inline-block}
+.cnum{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#ff5d5d;color:#fff;font:800 13px/22px sans-serif;text-align:center;animation:pop .3s ease}
+.pbox{min-height:96px;border:4px dashed #c9a46a;border-radius:18px;background:#fff6e4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px;margin:6px auto;max-width:420px}
+.ppool,.pout{min-height:70px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:8px}
+.pout .pc{opacity:.35;pointer-events:none}
+.pc{position:relative;display:inline-block;width:18px;height:62px;border-radius:9px;background:linear-gradient(90deg,var(--pc),#fff 50%,var(--pc));box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer;transition:transform .25s}
+.ppool .pc{animation:pcbob 1.6s ease-in-out infinite}.ppool .pc:nth-child(2n){animation-delay:.3s}
+@keyframes pcbob{50%{transform:translateY(-6px)}}
+.pc.vai{transform:translateY(-40px) rotate(20deg);opacity:.4}
+.pc .cnum{top:-14px;right:-12px}
+.pq{text-align:center;font-weight:800;font-size:18px;margin:6px 0}
+.mnum{min-height:150px}
+.mcnt{font-size:44px;font-weight:800;text-align:center;color:#2f7dff}
+.mbtns{display:flex;gap:12px;justify-content:center;margin:10px 0}
+.mb{border:0;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:18px;cursor:pointer;min-width:84px}
+.rod.mini{grid-template-rows:repeat(10,5px);gap:1px}.rod.mini i{height:5px;width:20px}
+.mb .unit{width:20px;height:20px}
+.mb.mz{font-size:28px}
+.livsec h3{margin:6px 0 8px}.livsec h3 small{font-weight:700;color:#777;font-size:14px}.livsec .livJ{margin-top:18px}
+.livpage{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.livfig{font-size:clamp(80px,26vw,150px);line-height:1}
+.livtxt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px}
+.lw{border:0;background:#fff;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.12);padding:8px 14px;font:800 clamp(30px,9vw,54px)/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:.06em;color:#1d2b4f;cursor:pointer}
+.lw.ajuda{background:#fff3c4}
+.livdica{text-align:center}
+.livbar{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0}
+.livbt{border:0;border-radius:50%;width:64px;height:64px;font-size:30px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
+.livbt.rec.on{background:#ff5d5d;color:#fff;animation:jogpulse 1s ease-in-out infinite}
+.livnav{font-size:26px}
+.livok{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}.livok .e{font-size:60px}.livok b{font-size:22px}
+.grow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0}.grow audio{max-width:220px;height:36px}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3336,6 +3368,146 @@ document.addEventListener('pointerdown',()=>{if(MAO)MAO.classList.remove('forte'
 {const _sh=show;show=function(id){const r=_sh.apply(this,arguments);if(id==='end')tbEndBtn();if(id==='home'||id==='tab')tbCnt();if(id!=='tab')tbFecha();setTimeout(guiaTela,60);return r}}
 {const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);jogaDock();tbCnt();return r}}
 setTimeout(()=>{jogaDock();tbCnt();guiaTela()},0);
+
+/* ---------- lições melhores (dez/2026): erro que ensina, peças para mexer, domínio, livrinhos para ler sozinha e gravação ---------- */
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+/* 1. erro que ensina: no primeiro erro de cada rodada, o amigo mostra o caminho */
+function contaJunto(api,sel,ate){const its=[...api.stage.querySelectorAll(sel)];const n=Math.min(ate||its.length,its.length);
+ its.forEach(x=>{const b=x.querySelector('.cnum');if(b)b.remove()});
+ its.slice(0,n).forEach((x,i)=>setTimeout(()=>{if(!x.isConnected)return;x.classList.add('cnt');const b=el('b','cnum',String(i+1));x.appendChild(b);tone(500+i*40,.06,'sine',.08)},location.hash==='#teste'?0:i*520))}
+function exemplo(L,ex){const w=WORDS.filter(x=>x.i===L&&(!ex||x.e!==ex.e));return w.length?pick(w):null}
+function explica(A,r,api){const nm=String(A.name||'').replace(/^Revisão: /,'');const sy=w=>w&&w.syl?w.syl.map(s=>s.toLowerCase()).join(', '):'';let f='';
+ if(nm==='Contar'&&r.n){contaJunto(api,'.show .e');f='Vamos contar juntos, um de cada vez: '+Array.from({length:r.n},(_,i)=>i+1).join(', ')+'.'}
+ else if(nm==='Mais e menos'){f='Conte cada grupo. Um tem '+r.a+', o outro tem '+r.b+'. '+Math.max(r.a,r.b)+' é mais que '+Math.min(r.a,r.b)+'.'}
+ else if(nm==='Juntar'&&r.res!=null){contaJunto(api,'.show .e');f='Guarde o '+r.a+' na cabeça e conte mais '+r.b+': '+Array.from({length:r.b},(_,i)=>r.a+i+1).join(', ')+'.'}
+ else if(nm==='Tirar'&&r.res!=null){const its=[...api.stage.querySelectorAll('.show .e')].filter(x=>x.style.opacity!=='0.25');its.forEach((x,i)=>setTimeout(()=>{x.classList.add('cnt');x.appendChild(el('b','cnum',String(i+1)))},i*520));f='Os riscados foram embora. Conte só os que ficaram.'}
+ else if(nm==='Vizinhos dos números'){const a=Math.max(0,r.n-3);f=r.ant?'Conte devagar: '+Array.from({length:r.n-a+1},(_,i)=>a+i).join(', ')+'. Quem vem logo antes do '+r.n+'?':'Conte devagar: '+Array.from({length:r.n-a+1},(_,i)=>a+i).join(', ')+', e depois?'}
+ else if(nm==='Dezenas'&&r.d!=null){f='Cada barrinha vale dez. Conte de dez em dez: '+Array.from({length:r.d},(_,i)=>(i+1)*10).join(', ')+'. Depois some os quadradinhos.'}
+ else if(nm==='Letra do começo'&&r.L){const ex=exemplo(r.L,r.ok);f='A letra '+LN[r.L]+' faz o som do começo de '+(ex?ex.s:'algumas palavras')+(ex&&ex.syl?': '+ex.syl[0].toLowerCase()+', '+ex.syl[0].toLowerCase()+', '+ex.s:'')+'. Fale cada figura bem devagar e escute o começo.'}
+ else if(nm==='Achar a letra'&&r.L){const ex=exemplo(r.L);f='A letra '+LN[r.L]+' é a primeira de '+(ex?ex.s:'muitas palavras')+'. Procure com calma.'}
+ else if(nm==='Rimas'&&r.a){const fim=r.a.w?r.a.w.slice(-3).toLowerCase():'';f='Rimar é terminar com o mesmo som. '+r.a.s+' termina com '+fim+'. Fale cada palavra e escute o final.'}
+ else if(nm==='Palmas nas sílabas'&&r.w){f='Fale devagar e bata uma palma em cada pedacinho: '+sy(r.w)+'.'}
+ else if(nm==='Completar a palavra'&&r.w){f='Fale a palavra bem devagar: '+sy(r.w)+'. Qual pedacinho vem primeiro?'}
+ else if(nm==='Montar palavras'&&r.w){f='Fale devagar: '+sy(r.w)+'. Comece pelo primeiro pedacinho.'}
+ else if(nm==='Do menor ao maior'){f='Comece pelo menor. Pense na contagem: zero, um, dois, três... Qual aparece primeiro?'}
+ else if(nm==='Juntar com peças'||nm==='Tirar com peças'){contaJunto(api,'.pbox .pc');f='Vamos contar as peças da caixa, uma por uma.'}
+ else if(nm==='Montar o número'&&r.n){f=r.n+' tem '+Math.floor(r.n/10)+(Math.floor(r.n/10)===1?' dezena':' dezenas')+' e '+(r.n%10)+(r.n%10===1?' unidade':' unidades')+'. Cada barrinha é uma dezena, cada quadradinho é uma unidade.'}
+ if(f){api._ens=1;say(f)}}
+function ensina(A){if(!A||A._ens||typeof A.render!=='function')return;A._ens=1;const o=A.render;
+ A.render=function(r,api){const m=api.miss;api.miss=function(){if(api.busy)return;m.apply(api,arguments);if(api.misses===1&&!api.busy){try{explica(A,r,api)}catch(e){}}};return o.call(this,r,api)}}
+{const _sl=startLesson;startLesson=function(){const x=_sl.apply(this,arguments);try{LS&&LS.acts.forEach(ensina)}catch(e){}return x}}
+{const _sp=startPrac;startPrac=function(make,key,label){return _sp(()=>{const a=make();ensina(a);return a},key,label)}}
+
+/* 4. matemática com peças: tocar para pôr na caixa ou tirar dela, e montar números com barrinhas de dez */
+function pecaHTML(cor){return '<span class="pc" style="--pc:'+cor+'"></span>'}
+const PCOR=['#ff8a3d','#3da5ff','#2fbf71','#c06cff'];
+function actPecas(P,sub){const rounds=[];const cap=Math.max(5,P.sumCap||5);
+ for(let k=0;k<3;k++){let a,b,res;if(sub){a=ri(3,Math.min(10,cap));b=ri(1,a-1);res=a-b}else{a=ri(1,Math.min(6,cap-1));b=ri(1,Math.max(1,Math.min(5,cap-a)));res=a+b}
+  const set=new Set([res]);while(set.size<(DIF>=.4?4:3))set.add(Math.max(0,res+ri(-2,2)));rounds.push({a,b,res,opts:shuf([...set])})}
+ return{area:'Matemática',name:sub?'Tirar com peças':'Juntar com peças',intro:sub?'Vamos tirar peças da caixa!':'Vamos juntar peças na caixa!',rounds,render(r,api){
+  api.ask(sub?'Tire '+r.b:'Junte '+r.a+' + '+r.b,sub?'Tem '+r.a+' peças na caixa. Toque em '+r.b+' peças para tirar. Depois conte quantas ficaram.':'Tem '+r.a+' peças na caixa. Toque nas '+r.b+' peças de fora para pôr na caixa. Depois conte quantas ficaram.');
+  const box=el('div','pbox');const pool=el('div','ppool');const c1=PCOR[ri(0,3)],c2=PCOR[(PCOR.indexOf(c1)+1)%4];
+  for(let i=0;i<r.a;i++)box.insertAdjacentHTML('beforeend',pecaHTML(c1));if(!sub)for(let i=0;i<r.b;i++)pool.insertAdjacentHTML('beforeend',pecaHTML(c2));
+  const out=el('div','pout');let feitos=0;const fim=()=>{api.stage.appendChild(el('p','small pq',sub?'Quantas ficaram na caixa?':'Quantas peças tem na caixa agora?'));choose(api,r.opts.map(String),r.opts.indexOf(r.res),'num');say(sub?'Agora conte: quantas ficaram na caixa?':'Agora conte: quantas peças tem na caixa?')};
+  if(sub){box.addEventListener('click',e=>{const p=e.target.closest('.pc');if(!p||api.busy||feitos>=r.b||p.classList.contains('vai'))return;p.classList.add('vai');feitos++;pop();say(String(feitos));setTimeout(()=>{out.appendChild(p);p.classList.remove('vai')},250);if(feitos===r.b)setTimeout(fim,500)})}
+  else{pool.addEventListener('click',e=>{const p=e.target.closest('.pc');if(!p||api.busy)return;box.appendChild(p);feitos++;pop();say(String(r.a+feitos));if(feitos===r.b)setTimeout(fim,500)})}
+  api.hint=()=>{const g=api.stage.querySelector('.opts');if(g){const b=[...g.children].find(x=>x.textContent===String(r.res));b&&b.classList.add('right','glow')}};
+  api.stage.append(box,sub?out:pool);
+ }}}
+function actMontaNum(P){const rounds=[];const big=Math.max(20,P.big||20);for(let k=0;k<3;k++){const d=ri(1,Math.floor(big/10)),u=ri(0,9);rounds.push({n:d*10+u})}
+ return{area:'Matemática',name:'Montar o número',intro:'Vamos montar números com barrinhas e quadradinhos!',rounds,render(r,api){
+  api.noGiveUp=true;api.ask('Monte o '+r.n,'Monte o número '+r.n+'. Cada barrinha vale dez, cada quadradinho vale um. Depois toque em pronto.');
+  let d=0,u=0;const area=el('div','show rods mnum');const cnt=el('div','mcnt','0');
+  const draw=()=>{area.innerHTML='';for(let i=0;i<d;i++){const rd=el('div','rod');for(let j=0;j<10;j++)rd.appendChild(el('i'));area.appendChild(rd)}const us=el('div','units');for(let j=0;j<u;j++)us.appendChild(el('span','unit'));area.appendChild(us);cnt.textContent=String(d*10+u)};
+  const bt=el('div','mbtns');const bd=el('button','mb','<span class="rod mini">'+'<i></i>'.repeat(10)+'</span><b>+10</b>');const bu=el('button','mb','<span class="unit"></span><b>+1</b>');const bz=el('button','mb mz','↩');bz.setAttribute('aria-label','Apagar');bd.setAttribute('aria-label','Mais uma barrinha de dez');bu.setAttribute('aria-label','Mais um quadradinho');
+  bd.onclick=()=>{if(api.busy||d>=9)return;d++;pop();draw();say(String(d*10+u))};bu.onclick=()=>{if(api.busy||u>=9)return;u++;pop();draw();say(String(d*10+u))};bz.onclick=()=>{if(api.busy)return;d=0;u=0;draw()};
+  const ok=el('button','btn go','Pronto');ok.onclick=()=>{if(api.busy)return;if(d*10+u===r.n)api.ok(1200);else api.miss()};
+  api.hint=()=>{cnt.classList.add('glow');say(r.n+': '+Math.floor(r.n/10)+' barrinhas e '+(r.n%10)+' quadradinhos.')};
+  bt.append(bd,bu,bz);draw();api.stage.append(cnt,area,bt,ok);
+ }}}
+{const add=[['mPecas','Matemática','🧺','Juntar com peças',3,P=>actPecas(P,false)],['mPecasT','Matemática','🫳','Tirar com peças',12,P=>actPecas(P,true)],['mMonta','Matemática','🧱','Montar o número',25,P=>actMontaNum(P)]];
+ add.forEach(x=>{REG.push(x);REGK[x[0]]=x;const F=FLOORS.find(F=>F.a==='Matemática');if(F)F.r.push([x[2],x[3],P=>regAct(x[0],P),P=>x[4]<=P.w,x[4]])})}
+
+/* 5. domínio: cada brincadeira guarda os últimos acertos de primeira; sobe quando está firme, segura e volta quando está difícil */
+const DOMK='licao-dom';let DOM=(()=>{try{return JSON.parse(localStorage.getItem(DOMK)||'{}')||{}}catch(e){return {}}})();
+function domSave(){try{localStorage.setItem(DOMK,JSON.stringify(DOM))}catch(e){}}
+function domUpd(){if(!res)return;res.forEach(x=>{if(!x.rk||!x.t)return;const h=DOM[x.rk]||(DOM[x.rk]=[]);h.push(Math.round(100*x.f/x.t)/100);while(h.length>4)h.shift()});domSave()}
+function domM(k){const h=DOM[k];if(!h||h.length<2)return null;return h.reduce((s,x)=>s+x,0)/h.length}
+function domAdj(k){const m=domM(k);if(m==null)return 0;return m>=.9?.2:m>=.75?.1:m<.5?-.2:m<.65?-.1:0}
+{const _f=finish;finish=function(){try{if(LS)domUpd()}catch(e){}return _f.apply(this,arguments)}}
+{const _fp=finishPrac;finishPrac=function(){try{if(LS)domUpd()}catch(e){}return _fp.apply(this,arguments)}}
+{const _bl=buildLesson;buildLesson=function(n,extra){const L=_bl(n,extra);const P=L.P,base=difN(n);
+ L.acts=L.acts.map((a,i)=>{if(!a||!a.rk||!REGK[a.rk]||/^Revisão/.test(a.name)||REGK[a.rk][4]>P.w)return a;
+  let k=a.rk;if((k==='mSomar'||k==='mTirar')&&(n+i)%2===1)k=k==='mSomar'?'mPecas':'mPecasT';if(k==='mDez'&&n%2===0&&P.w>=25)k='mMonta';
+  const adj=domAdj(a.rk);if(!adj&&k===a.rk)return a;DIF=Math.max(0,Math.min(1,base+adj));try{const b=regAct(k,P);if(b){b.rk=k===a.rk?a.rk:k;return b}}catch(e){}finally{DIF=base}return a});
+ const used=new Set(L.acts.map(a=>a&&a.rk));const fracos=Object.keys(DOM).filter(k=>REGK[k]&&REGK[k][4]<=P.w&&!used.has(k)&&domM(k)!=null&&domM(k)<.6).sort((a,b)=>domM(a)-domM(b));
+ const nRev=L.acts.filter(a=>a&&/^Revisão/.test(a.name)).length;
+ if(fracos.length&&nRev<2){DIF=Math.max(0,base-.2);try{const a=regAct(fracos[0],P);if(a){a.name='Revisão: '+a.name;a.intro='Vamos treinar de novo o que foi difícil!';L.acts.push(a)}}catch(e){}finally{DIF=base}}
+ return L}}
+{const _rp=renderPai;renderPai=function(){const r=_rp.apply(this,arguments);try{const ref=$('#pAreas');if(!ref)return r;let b=$('#pDom');if(!b){b=el('div','box');b.id='pDom';ref.closest('.box').after(b)}
+ const ks=Object.keys(DOM).filter(k=>REGK[k]&&domM(k)!=null);const fir=ks.filter(k=>domM(k)>=.8),tre=ks.filter(k=>domM(k)>=.6&&domM(k)<.8),dif=ks.filter(k=>domM(k)<.6);
+ const nm=k=>esc(REGK[k][3]);b.innerHTML='<h3>Como ela está em cada brincadeira</h3>'+(ks.length?
+  (fir.length?'<p><b>Firme:</b> '+fir.map(nm).join(', ')+'.</p>':'')+(tre.length?'<p><b>Quase lá:</b> '+tre.map(nm).join(', ')+'.</p>':'')+(dif.length?'<p><b>Ainda difícil:</b> '+dif.map(nm).join(', ')+'. Essas voltam mais vezes, um pouco mais fáceis.</p>':'')
+  :'<p class="small">Depois de duas vezes em cada brincadeira, aparece aqui o que já está firme e o que ainda está difícil.</p>')+'<p class="small">Quando ela acerta bem uma brincadeira, ela fica um pouco mais difícil. Quando erra muito, segura o nível e volta mais vezes.</p>'}catch(e){}return r}}
+
+/* 2. livrinhos para ler sozinha: só com as letras que ela já aprendeu */
+const LIVROS=[
+ {t:'A pipa',e:'🪁',p:[['👨','PAPAI'],['🪁','A PIPA'],['👨🪁','O PAPAI E A PIPA'],['👧🪁','EU E A PIPA']]},
+ {t:'O bebê',e:'👶',p:[['👶','O BEBÊ'],['👢','A BOTA'],['👶👢','O BEBÊ E A BOTA'],['🍼','O BEBÊ BEBE']]},
+ {t:'O dado da mamãe',e:'🎲',p:[['🎲','O DADO'],['👩','A MAMÃE'],['👩🎲','MAMÃE TEM O DADO'],['👧🎲','O DADO É MEU']]},
+ {t:'A pata',e:'🦆',p:[['🦆','A PATA'],['🦆🦆','A PATA E O PATO'],['🐣','O PATO TEM UM BEBÊ'],['🦆💤','A PATA DEITOU']]},
+ {t:'A lua',e:'🌙',p:[['🌙','A LUA'],['🌙✨','A LUA É LINDA'],['👦🌙','O MENINO E A LUA'],['😴','A LUA NINA O MENINO']]},
+ {t:'A fada',e:'🧚',p:[['🧚','A FADA'],['🧚✨','A FADA VOA'],['🐺','O LOBO É FOFO'],['🧚🐺','A FADA E O LOBO']]},
+ {t:'O sapo',e:'🐸',p:[['🐸','O SAPO'],['🐸💨','O SAPO PULA'],['🏠','A CASA DO SAPO'],['🐸🏠','O SAPO PULA NA CASA']]},
+ {t:'O gato e o rato',e:'🐱',p:[['🐱','O GATO'],['🐭','O RATO'],['🐭💨','O RATO CORRE'],['🐱🐭','O GATO NÃO PEGA O RATO']]},
+ {t:'A zebra',e:'🦓',p:[['🦓','A ZEBRA'],['🦓🌿','A ZEBRA COME CAPIM'],['🐟','O PEIXE NO RIO'],['🦓🐟','A ZEBRA VÊ O PEIXE']]},
+ {t:'A galinha',e:'🐔',p:[['🐔','A GALINHA'],['🧀','O QUEIJO'],['🐔🧀','A GALINHA QUER QUEIJO'],['🐔😋','QUE GALINHA GULOSA']]}];
+function livLetras(L){const s=new Set();L.p.forEach(p=>nrm(p[1]).replace(/[^A-Z]/g,'').split('').forEach(c=>s.add(c)));return s}
+function livSemana(L){const s=livLetras(L);let w=0;s.forEach(c=>{const i=ORDER.indexOf(c);if(i>w)w=i});return w}
+function livAberto(L){if(S.allStories)return true;const w=Math.floor((Math.max(1,S.cur)-1)/5);return livSemana(L)<=w}
+const LIVK='licao-livros';let LIVS=(()=>{try{return JSON.parse(localStorage.getItem(LIVK)||'{}')||{}}catch(e){return {}}})();
+function livSave(){try{localStorage.setItem(LIVK,JSON.stringify(LIVS))}catch(e){}}
+{const _rb=renderBooks;renderBooks=function(){const r=_rb.apply(this,arguments);const g=$('#books');if(!g)return r;let w=$('#livSec');if(!w){w=el('div','livsec');w.id='livSec';g.before(w)}
+ w.innerHTML='<h3>📖 Ler sozinha <small>com as letras que você já aprendeu</small></h3><div class="books" id="livList"></div><h3 class="livJ">👨‍👧 Ler juntos</h3>';const G=$('#livList');
+ LIVROS.forEach((L,i)=>{const op=livAberto(L),info=LIVS[i]||{};const b=el('button','book'+(op?'':' lock')+(info.n?' feito':''),E(L.e)+'<b>'+esc(L.t)+'</b><small>'+(op?(info.n?'⭐ '+info.n:L.p.length+' páginas'):'🔒 Lição '+(livSemana(L)*5+1))+'</small>');
+  b.onclick=()=>{if(!op){say('Esse livrinho abre quando você aprender mais letras.');return}livAbre(i)};G.appendChild(b)});return r}}
+let LV=null,lpg=0,lajuda=0,LVOK=false;
+function livMk(){if($('#liv'))return;const s=document.createElement('section');s.id='liv';s.className='scr';
+ s.innerHTML='<header class="top"><button id="bLivBack" class="round" aria-label="Voltar">‹</button><h2 id="livTit"></h2><span class="who" id="livPg"></span></header><div class="livpage"><div class="livfig e" id="livFig"></div><div class="livtxt" id="livTxt"></div></div>'+
+  '<p class="small livdica">Toque numa palavra se precisar de ajuda.</p><div class="livbar"><button class="round livnav" id="livAnt" aria-label="Página anterior">◀</button><button class="livbt" id="livOuv" aria-label="Ouvir a página">🔊</button><button class="livbt rec" id="livRec" aria-label="Gravar a minha leitura">🎤</button><button class="round livnav" id="livProx" aria-label="Próxima página">▶</button></div><div id="livFim"></div>';
+ const ref=$('#hist')||$('#ler');ref.parentNode.insertBefore(s,ref.nextSibling);
+ $('#bLivBack').onclick=()=>{hush();gravPara();renderBooks();show('ler')};
+ $('#livAnt').onclick=()=>{if(lpg>0){lpg--;LVOK=false;pop();livPagina()}};$('#livProx').onclick=()=>{const L=LIVROS[LV];if(lpg<L.p.length-1){lpg++;pop();livPagina()}else if(!LVOK){LVOK=true;livAcabou()}};
+ $('#livOuv').onclick=()=>{lajuda++;say(LIVROS[LV].p[lpg][1].toLowerCase())};$('#livRec').onclick=()=>gravToca('livro',LIVROS[LV].t,LIVROS[LV].p[lpg][1])}
+function livAbre(i){livMk();hush();LV=i;lpg=0;lajuda=0;LVOK=false;show('liv');livPagina();setTimeout(()=>say('Leia sozinha! Se precisar, toque na palavra.'),300)}
+function livPagina(){const L=LIVROS[LV],p=L.p[lpg];$('#livTit').textContent=L.t;$('#livPg').textContent=(lpg+1)+'/'+L.p.length;$('#livFig').textContent=p[0];$('#livFim').innerHTML='';
+ const T=$('#livTxt');T.innerHTML='';p[1].split(' ').forEach(w=>{const b=el('button','lw',esc(w));b.onclick=()=>{lajuda++;b.classList.add('ajuda');say(w.toLowerCase())};T.appendChild(b)});
+ $('#livAnt').disabled=lpg===0;$('#livProx').textContent=lpg===L.p.length-1?'✓':'▶'}
+function livAcabou(){const L=LIVROS[LV];const i=LV;LIVS[i]=LIVS[i]||{};LIVS[i].n=(LIVS[i].n||0)+1;LIVS[i].d=today();LIVS[i].sozinha=lajuda===0?(LIVS[i].sozinha||0)+1:(LIVS[i].sozinha||0);livSave();
+ confetti();try{good()}catch(_){}$('#livFim').innerHTML='<div class="livok"><span class="e">⭐</span><b>'+(lajuda?'Você leu '+esc(L.t)+'!':'Você leu sozinha!')+'</b><button class="btn go big" id="livVolta">📚 Mais livrinhos</button></div>';
+ $('#livVolta').onclick=()=>{hush();renderBooks();show('ler')};say(lajuda?'Muito bem! Você leu o livrinho '+L.t+'!':'Uau! Você leu o livrinho inteirinho sozinha!')}
+
+/* 3. gravar a leitura dela: o microfone só é pedido no toque e a gravação fica só neste aparelho */
+let GR=null,GRch=[],GRt=0;
+function gdb(){return new Promise((ok,no)=>{try{const q=indexedDB.open('licao-gravacoes',1);q.onupgradeneeded=()=>q.result.createObjectStore('g',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}})}
+async function gPut(o){const d=await gdb();return new Promise((ok,no)=>{const t=d.transaction('g','readwrite');t.objectStore('g').put(o);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}
+async function gAll(){const d=await gdb();return new Promise((ok,no)=>{const q=d.transaction('g').objectStore('g').getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>no(q.error)})}
+async function gDel(id){const d=await gdb();return new Promise(ok=>{const t=d.transaction('g','readwrite');id==null?t.objectStore('g').clear():t.objectStore('g').delete(id);t.oncomplete=()=>ok()})}
+function gravPara(){clearTimeout(GRt);if(GR&&GR.state==='recording'){try{GR.stop()}catch(e){}}}
+async function gravToca(tipo,titulo,texto){const b=$('#livRec');if(GR&&GR.state==='recording'){gravPara();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){say('Este aparelho não deixa gravar aqui.');return}
+ let st;try{hush();st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say('Sem o microfone não dá para gravar. Peça ajuda ao papai ou à mamãe.');return}
+ GRch=[];GR=new MediaRecorder(st);GR.ondataavailable=e=>{if(e.data&&e.data.size)GRch.push(e.data)};
+ GR.onstop=async()=>{st.getTracks().forEach(t=>t.stop());if(b){b.classList.remove('on');b.textContent='🎤'}const blob=new Blob(GRch,{type:GR.mimeType||'audio/webm'});if(!blob.size)return;
+  try{await gPut({id:Date.now(),tipo,titulo,texto,d:today(),blob});say('Guardei a sua leitura! O papai e a mamãe vão ouvir.')}catch(e){say('Não consegui guardar agora.')}};
+ GR.start();if(b){b.classList.add('on');b.textContent='⏹'}tone(880,.1,'sine',.12);GRt=setTimeout(gravPara,30000)}
+{const _rp=renderPai;renderPai=function(){const r=_rp.apply(this,arguments);try{const ref=$('#pLeitura');if(!ref)return r;let b=$('#pGrav');if(!b){b=el('div','box');b.id='pGrav';ref.closest('.box').after(b)}
+ b.innerHTML='<h3>🎤 Leituras gravadas</h3><div id="pGravL"><p class="small">Carregando...</p></div><p class="small">Nos livrinhos de ler sozinha, ela toca no microfone para gravar. As gravações ficam só neste aparelho, não vão para a nuvem nem para nenhum serviço.</p>';
+ gAll().then(L=>{const w=$('#pGravL');if(!w)return;if(!L.length){w.innerHTML='<p class="small">Ainda nenhuma gravação.</p>';return}w.innerHTML='';L.sort((a,c)=>c.id-a.id).forEach(g=>{const row=el('div','grow');const u=URL.createObjectURL(g.blob);
+  row.innerHTML='<div><b>'+esc(g.titulo||'Leitura')+'</b> <small>'+esc(brD?brD(g.d):g.d)+'</small><br><small>'+esc(Cap(String(g.texto||'').toLowerCase()))+'</small></div><audio controls preload="none" src="'+u+'"></audio><button class="btn sm" data-gdel="'+g.id+'">Apagar</button>';w.appendChild(row)});
+  const z=el('button','btn sm','Apagar todas');z.onclick=()=>ask('Apagar todas as gravações?','Elas saem deste aparelho e não dá para desfazer.',async()=>{await gDel(null);renderPai()});w.appendChild(z);
+  w.querySelectorAll('[data-gdel]').forEach(x=>x.onclick=async()=>{await gDel(+x.dataset.gdel);renderPai()})}).catch(()=>{const w=$('#pGravL');if(w)w.innerHTML='<p class="small">Este navegador não guarda gravações.</p>'})}catch(e){}return r}}
+{const _sh=show;show=function(id){if(id!=='liv')gravPara();return _sh.apply(this,arguments)}}
 
 
 /* ---------- lição no papel (dez/2026): a lição do dia e o tabuleiro numa folha para imprimir ---------- */
