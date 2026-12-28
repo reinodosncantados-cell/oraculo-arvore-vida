@@ -995,6 +995,7 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 .grow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0}.grow audio{max-width:220px;height:36px}
 #liv{background:linear-gradient(#fff8e6,#ffe6ad)}
 #liv .livpage{margin-top:4vh}
+.pbox{min-width:min(86vw,360px)}.pc{width:22px;height:70px}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3428,7 +3429,7 @@ function actMontaNum(P){const rounds=[];const big=Math.max(20,P.big||20);for(let
   bt.append(bd,bu,bz);draw();api.stage.append(cnt,area,bt,ok);
  }}}
 {const add=[['mPecas','Matemática','🧺','Juntar com peças',3,P=>actPecas(P,false)],['mPecasT','Matemática','🫳','Tirar com peças',12,P=>actPecas(P,true)],['mMonta','Matemática','🧱','Montar o número',25,P=>actMontaNum(P)]];
- add.forEach(x=>{REG.push(x);REGK[x[0]]=x;const F=FLOORS.find(F=>F.a==='Matemática');if(F)F.r.push([x[2],x[3],P=>regAct(x[0],P),P=>x[4]<=P.w,x[4]])})}
+ add.forEach(x=>{REG.push(x);REGK[x[0]]=x;const F=FLOORS.find(F=>F.a==='Matemática');if(F){const it=[x[2],x[3],P=>regAct(x[0],P),P=>x[4]<=P.w,x[4]];const j=F.r.findIndex(r=>typeof r[4]==='number'&&r[4]>x[4]);if(j<0)F.r.push(it);else F.r.splice(j,0,it)}})}
 
 /* 5. domínio: cada brincadeira guarda os últimos acertos de primeira; sobe quando está firme, segura e volta quando está difícil */
 const DOMK='licao-dom';let DOM=(()=>{try{return JSON.parse(localStorage.getItem(DOMK)||'{}')||{}}catch(e){return {}}})();
