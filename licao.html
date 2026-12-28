@@ -690,6 +690,53 @@ span.note{display:inline-grid;place-items:center;width:96px;height:52px;border-r
 #bSom.off{background:#ffe1dc;border-color:#e0624c}
 #bSom:active{transform:scale(.92)}
 @media print{#bSom{display:none}}
+#folhaImp{display:none}
+body.previa>*:not(#folhaImp){display:none!important}body.previa{background:#fff!important}body.previa #folhaImp{display:block!important;max-width:190mm;margin:0 auto;padding:10px}
+@media print{
+ body.imprimindo>*:not(#folhaImp){display:none!important}
+ body.imprimindo{background:#fff!important;overflow:visible!important}
+ body.imprimindo #folhaImp{display:block!important}
+ @page{size:A4;margin:12mm}
+}
+#folhaImp{font-family:'Nunito','Trebuchet MS',Arial,sans-serif;color:#222;background:#fff}
+#folhaImp .pg{page-break-after:always;break-after:page}
+#folhaImp .pg:last-child{page-break-after:auto;break-after:auto}
+#folhaImp h1{font-size:24px;margin:0 0 2px}
+#folhaImp .cab{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:10px;gap:10px}
+#folhaImp .cab small{font-size:13px;color:#555}
+#folhaImp .linhaN{font-size:15px;white-space:nowrap}
+#folhaImp h2{font-size:17px;margin:14px 0 6px}
+#folhaImp h2 span{display:inline-block;background:#222;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:14px;margin-right:6px}
+#folhaImp .cobrir{display:flex;gap:14px;flex-wrap:wrap;font-size:56px;font-weight:700;color:#cfcfcf;letter-spacing:4px;line-height:1.1}
+#folhaImp .pauta{height:46px;border-bottom:2px solid #888;border-top:1px dashed #bbb;margin:4px 0 2px}
+#folhaImp .figs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center}
+#folhaImp .figs div{border:1.5px solid #999;border-radius:12px;padding:6px 2px}
+#folhaImp .figs .e,#folhaImp .comp .e{font-size:34px;display:block}
+#folhaImp .figs b{font-size:12px;font-weight:600}
+#folhaImp .comp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:22px;letter-spacing:2px;text-align:center}
+#folhaImp .comp u{display:inline-block;width:30px;border-bottom:2px solid #222;text-decoration:none}
+#folhaImp .conta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#folhaImp .conta div{border:1.5px solid #999;border-radius:12px;padding:8px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;min-height:70px}
+#folhaImp .conta .g{font-size:22px;line-height:1.15;word-break:break-all}
+#folhaImp .cx{flex:none;width:38px;height:38px;border:2px solid #222;border-radius:8px}
+#folhaImp .somas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;font-size:24px}
+#folhaImp .somas u{display:inline-block;width:44px;border-bottom:2px solid #222;text-decoration:none}
+#folhaImp .desafio{border:2px dashed #999;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.45}
+#folhaImp .desenho{border:1.5px solid #999;border-radius:12px;height:150px;margin-top:8px;position:relative}
+#folhaImp .desenho small{position:absolute;left:10px;top:6px;color:#888}
+#folhaImp .tab{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);width:100%;max-width:170mm;aspect-ratio:1;margin:6px auto;gap:3px}
+#folhaImp .tab .c{border:1.5px solid #444;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;position:relative}
+#folhaImp .tab .c i{position:absolute;left:4px;top:2px;font-size:11px;font-style:normal;color:#666}
+#folhaImp .tab .meio{grid-row:2/7;grid-column:2/7;border:0;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;font-size:13.5px;line-height:1.45}
+#folhaImp .tab .meio b{font-size:16px}
+#folhaImp .recorte{display:flex;gap:18mm;align-items:flex-start;justify-content:center;margin-top:8px}
+#folhaImp .dnet{display:grid;grid-template-columns:repeat(4,15mm);grid-template-rows:repeat(3,15mm)}
+#folhaImp .dnet i{border:1px dashed #555;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px;font-weight:700}
+#folhaImp .peoes{display:flex;gap:6mm}
+#folhaImp .peao{width:24mm;text-align:center;font-size:11px}
+#folhaImp .peao .r{width:24mm;height:24mm;border:1px dashed #555;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#folhaImp .peao svg,#folhaImp .peao img{width:20mm;height:20mm;object-fit:contain}
+#folhaImp .rod{margin-top:10px;font-size:11px;color:#666;text-align:center}
 
 .wart .wfam{width:auto}
 .wart .wfam img{height:100%;width:auto;display:block;filter:drop-shadow(0 4px 3px rgba(43,42,39,.22));transform-origin:50% 100%}
@@ -1065,6 +1112,7 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
   <header class="top"><button id="bPaiBack" class="round" aria-label="Voltar">‹</button><h2>Lições e ajustes</h2></header>
   <div class="figs" id="pFigs"></div>
   <div class="box"><h3>Esta semana</h3><div id="pSemana"></div></div>
+  <div class="box"><h3>Lição no papel</h3><p class="small" style="margin-top:0">Uma folha com a lição de hoje e um tabuleiro de papel, para fazer junto longe da tela. No celular, escolha "Salvar como PDF" ou a impressora.</p><div class="btns" style="justify-content:flex-start"><button class="btn go" id="bImprimir">🖨 Imprimir a lição de hoje</button></div></div>
   <div class="box"><h3>Resumo da semana</h3><div id="pResumo"></div></div>
   <div class="box"><h3>Acertos de primeira</h3><div id="pAreas"></div><p class="small">Conta só a primeira tentativa de cada rodada. Errar e tentar de novo faz parte.</p></div>
   <div class="box"><h3>Leitura em dupla</h3><div id="pLeitura"></div></div>
@@ -3282,6 +3330,52 @@ document.addEventListener('pointerdown',()=>{if(MAO)MAO.classList.remove('forte'
 {const _sh=show;show=function(id){const r=_sh.apply(this,arguments);if(id==='end')tbEndBtn();if(id==='home'||id==='tab')tbCnt();if(id!=='tab')tbFecha();setTimeout(guiaTela,60);return r}}
 {const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);jogaDock();tbCnt();return r}}
 setTimeout(()=>{jogaDock();tbCnt();guiaTela()},0);
+
+
+/* ---------- lição no papel (dez/2026): a lição do dia e o tabuleiro numa folha para imprimir ---------- */
+function folhaImp(){
+ const n=Math.max(1,S.cur),w=Math.floor((n-1)/5),P=plan(w),R0=R;R=rng(n*4243+77);
+ let h='';
+ try{
+ const L=letterOf(P),lc=L.toLowerCase();
+ const nm=S.nome?esc(S.nome.trim()):'';
+ const com=WORDS.filter(x=>x.i===L),outras=WORDS.filter(x=>x.i!==L);
+ const certas=sample(com,Math.min(3,com.length)),figs=shuf(certas.concat(sample(outras,6-certas.length)));
+ const comp=sample(WORDS.filter(x=>P.learned.includes(x.i)&&x.w.length<=7),3);
+ const cap=Math.min(12,Math.max(5,P.cap));
+ const grupos=[0,1,2].map(()=>{const it=pick(ITENS);return[it,ri(2,cap)]});
+ const sc=Math.min(10,P.sumCap),somas=[0,1,2,3].map(k=>{if(w>=18&&k%2){const a=ri(2,sc),b=ri(0,a);return a+' − '+b}const a=ri(0,sc-1),b=ri(1,sc-a);return a+' + '+b});
+ const des=DESAFIOS[(n*7+w)%DESAFIOS.length](L);
+ const cab='<div class="cab"><div><h1>Lição do dia '+n+'</h1><small>'+esc(planText(P))+'</small></div><div class="linhaN">Nome: '+(nm||'______________')+'<br>Data: ____/____</div></div>';
+ h+='<section class="pg">'+cab+
+  '<h2><span>1</span>Cubra as letras e depois escreva sozinho</h2><div class="cobrir"><span>'+L+L+L+'</span><span>'+lc+lc+lc+'</span></div><div class="pauta"></div>'+
+  '<h2><span>2</span>Pinte as figuras que começam com '+L+'</h2><div class="figs">'+figs.map(x=>'<div><span class="e">'+x.e+'</span><b>'+x.w+'</b></div>').join('')+'</div>'+
+  '<h2><span>3</span>Escreva a primeira letra</h2><div class="comp">'+comp.map(x=>'<div><span class="e">'+x.e+'</span><u></u>'+x.w.slice(1)+'</div>').join('')+'</div>'+
+  '<h2><span>4</span>Conte e escreva quantos tem</h2><div class="conta">'+grupos.map(g=>'<div><span class="g">'+g[0][0].repeat(g[1])+'</span><span class="cx"></span></div>').join('')+'</div>'+
+  '<h2><span>5</span>Faça as contas</h2><div class="somas">'+somas.map(x=>'<div>'+x+' = <u></u></div>').join('')+'</div>'+
+  '<h2><span>6</span>'+esc(P.th[0])+'</h2><div class="desafio">'+esc(des)+'<div class="desenho"><small>Desenhe aqui</small></div></div>'+
+  '<p class="rod">Com amor, para minha Luiza · Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com</p></section>';
+ const d=tbCena();let tb='';
+ for(let i=0;i<TBN;i++){const [r,c]=tbXY(i),t=TBSP[i];tb+='<div class="c" style="grid-row:'+(r+1)+';grid-column:'+(c+1)+'"><i>'+(i===0?'':i)+'</i>'+(t?TBICO[t]:d[i%6])+'</div>'}
+ tb+='<div class="c meio"><b>Como jogar</b>Cada atividade feita vale uma jogada do dado. Ande as casas no sentido dos números.<br>⭐ Estrela: desenhe uma figurinha no verso da folha.<br>🎁 Baú: ganhe duas estrelas e conte uma piada.<br>🚪 Porta: escolha uma atividade da folha para fazer de novo.<br>🏁 Passou pela largada: uma volta completa!</div>';
+ const t=tut(),pts={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+ const face6=k=>'<svg viewBox="0 0 30 30" width="100%" height="100%">'+pts[k].map(q=>{const x=5+((q-1)%3)*10,y=5+Math.floor((q-1)/3)*10;return '<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="#222"/>'}).join('')+'</svg>';
+ const net=[[1,2],[2,1],[2,2],[2,3],[2,4],[3,2]],num=[1,2,3,6,4,5];
+ h+='<section class="pg"><div class="cab"><div><h1>Tabuleiro de papel</h1><small>Recorte o dado e os peões. Para montar o dado, dobre nas linhas e cole as abas com fita.</small></div><div class="linhaN">Lição '+n+'</div></div>'+
+  '<div class="tab">'+tb+'</div>'+
+  '<div class="recorte"><div class="dnet">'+net.map((q,k)=>'<i style="grid-row:'+q[0]+';grid-column:'+q[1]+'">'+face6(num[k])+'</i>').join('')+'</div>'+
+  '<div class="peoes"><div class="peao"><div class="r">'+face(t.id)+'</div>'+esc(quem(t))+'</div><div class="peao"><div class="r" style="font-size:44px">🧑</div>Adulto</div></div></div>'+
+  '<p class="rod">Elaborado por Thiago Cabral Rodrigues · reinodosncantados@gmail.com</p></section>';
+ }finally{R=R0}
+ return h;
+}
+function imprimeLicao(){let f=$('#folhaImp');if(!f){f=el('div');f.id='folhaImp';document.body.appendChild(f)}
+ f.innerHTML=folhaImp();document.body.classList.add('imprimindo');
+ const fim=()=>{document.body.classList.remove('imprimindo')};
+ window.addEventListener('afterprint',fim,{once:true});
+ setTimeout(()=>{try{window.print()}catch(e){fim()}},250)}
+document.addEventListener('click',e=>{if(e.target.closest('#bImprimir')){ac();pop();imprimeLicao()}});
+if(location.hash==='#imprimir')setTimeout(()=>{try{const f=el('div');f.id='folhaImp';f.innerHTML=folhaImp();document.body.appendChild(f);document.body.classList.add('imprimindo','previa')}catch(e){console.error(e)}},1500);
 
 /* ---------- início ---------- */
 function start(d){

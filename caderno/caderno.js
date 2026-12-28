@@ -104,6 +104,43 @@ function cartaDoMes(){
  ov.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===ov||(b&&b.hasAttribute("data-x"))){ov.remove();return;}
   if(b&&b.hasAttribute("data-g")){var n=nova("pautada");n.texto=titulo+"\n\n"+linhas.join("\n");n.criada=n.atual=Date.now();salva(n,true);ov.remove();carregaTodas();rerenderSumario();toast("A carta do mês virou uma página do caderno.");}});
 }
+/* cápsula do tempo (dez/2026): uma carta para si mesmo que só abre na data escolhida.
+   Fica guardada à parte das páginas (não aparece no sumário, na busca nem no PDF) até o dia chegar; então vira uma página. */
+var CAPK="caderno_capsulas_v1";
+function capsulas(){var c=lerJ(CAPK,[]);return Array.isArray(c)?c:[];}
+function gravaCaps(c){try{LS.setItem(CAPK,JSON.stringify(c));}catch(e){}}
+function diaLocal(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function abreEm(c){var p=String(c.abre||"").split("-");return new Date(+p[0],(+p[1]||1)-1,+p[2]||1).getTime();}
+function cssCm(){if(!document.getElementById("cm-css")){var st=document.createElement("style");st.id="cm-css";st.textContent=".carta-mes{position:fixed;inset:0;z-index:80;background:rgba(5,4,12,.7);display:flex;align-items:center;justify-content:center;padding:16px}.cm-caixa{background:#f6ecd4;color:#3b2a14;border-radius:14px;max-width:460px;width:100%;max-height:86vh;overflow:auto;padding:20px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5);font:17px/1.55 'EB Garamond',Georgia,serif}.cm-caixa h3{font-family:Cinzel,Georgia,serif;font-size:18px;margin:0 0 8px;color:#6b3f0a}.cm-caixa small{display:block;opacity:.7;font-size:13px}.cm-bt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.cm-bt button{border:1px solid #8a5a14;background:#8a5a14;color:#fff6e0;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}.cm-bt button[data-x]{background:none;color:#8a5a14}";document.head.appendChild(st);}
+ if(!document.getElementById("cap-css")){var s2=document.createElement("style");s2.id="cap-css";s2.textContent=".cap-caixa textarea{width:100%;min-height:150px;box-sizing:border-box;border:1px solid #c9a96a;border-radius:10px;padding:10px;font:17px/1.5 'EB Garamond',Georgia,serif;background:#fffaf0;color:#3b2a14}.cap-caixa label{display:block;font-size:15px;margin:10px 0 4px}.cap-caixa input[type=date]{font:16px Georgia,serif;padding:6px 8px;border:1px solid #c9a96a;border-radius:8px;background:#fffaf0;color:#3b2a14}.cap-rap{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cap-rap button{border:1px solid #c9a96a;background:none;color:#6b3f0a;border-radius:999px;padding:5px 11px;font:14px Georgia,serif;cursor:pointer}.capsula-aviso{margin:10px 0;padding:10px 12px;border:1px dashed #b98c3c;border-radius:10px;font-style:italic;font-size:15px}.capsula-aviso button{background:none;border:0;padding:0;font:inherit;color:#8a5a14;text-decoration:underline;cursor:pointer}";document.head.appendChild(s2);}}
+function capsulaNova(){
+ cssCm();var d=new Date(),am=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),um=new Date(d.getFullYear()+1,d.getMonth(),d.getDate());
+ var ov=el("div","carta-mes");ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Cápsula do tempo");
+ ov.innerHTML='<div class="cm-caixa cap-caixa"><h3>✉ Cápsula do tempo</h3><p>Escreva para quem você vai ser. A carta fica fechada até o dia que você escolher, e então aparece aqui no caderno.</p>'+
+  '<textarea id="capTx" maxlength="6000" placeholder="Querido eu de daqui a um tempo…"></textarea>'+
+  '<label for="capDt">Abrir em</label><input type="date" id="capDt" min="'+diaLocal(am)+'" value="'+diaLocal(um)+'">'+
+  '<div class="cap-rap"><button type="button" data-m="1">1 mês</button><button type="button" data-m="6">6 meses</button><button type="button" data-m="12">1 ano</button><button type="button" data-m="60">5 anos</button></div>'+
+  '<div class="cm-bt"><button type="button" data-fecha="1">Fechar a cápsula</button><button type="button" data-x="1">Cancelar</button></div><small>Fica só neste aparelho, a não ser que você entre na sua conta.</small></div>';
+ document.body.appendChild(ov);var tx=$("#capTx",ov),dt=$("#capDt",ov);setTimeout(function(){tx.focus();},50);
+ ov.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===ov||(b&&b.hasAttribute("data-x"))){ov.remove();return;}
+  if(!b)return;
+  if(b.hasAttribute("data-m")){var m=+b.getAttribute("data-m");dt.value=diaLocal(new Date(d.getFullYear(),d.getMonth()+m,d.getDate()));return;}
+  if(b.hasAttribute("data-fecha")){var t=tx.value.trim();if(!t){toast("Escreva a carta antes de fechar a cápsula.");return;}
+   if(!dt.value||dt.value<=diaLocal(d)){toast("Escolha um dia a partir de amanhã.");return;}
+   var c=capsulas();c.push({id:"cap"+Date.now().toString(36),escrita:Date.now(),abre:dt.value,texto:t});gravaCaps(c);ov.remove();rerenderSumario();
+   toast("Cápsula fechada. Ela abre em "+dataLonga(abreEm({abre:dt.value}))+".");}});
+}
+function capsulaHTML(){try{
+ var c=capsulas();if(!c.length)return"";var hoje=Date.now(),prontas=c.filter(function(x){return abreEm(x)<=hoje;}),fech=c.filter(function(x){return abreEm(x)>hoje;});
+ var h="";
+ if(prontas.length){var x=prontas[0];h+='<div class="capsula-aviso">✉ Chegou a sua cápsula do tempo, escrita em '+esc(dataLonga(x.escrita))+'. <button type="button" data-capabre="'+esc(x.id)+'">Abrir a carta</button></div>';}
+ if(fech.length){fech.sort(function(a,b){return abreEm(a)-abreEm(b);});
+  h+='<div class="capsula-aviso">✉ '+(fech.length===1?"1 cápsula fechada":fech.length+" cápsulas fechadas")+'. A próxima abre em '+esc(dataLonga(abreEm(fech[0])))+'.</div>';}
+ return h;}catch(e){return"";}}
+function capsulaAbre(id){
+ var c=capsulas(),x=null;c=c.filter(function(k){if(k.id===id){x=k;return false;}return true;});if(!x)return;
+ var n=nova("pautada");n.texto="Cápsula do tempo, escrita em "+dataLonga(x.escrita)+"\n\n"+x.texto;n.criada=n.atual=Date.now();salva(n,true);gravaCaps(c);
+ carregaTodas();abreNota(n.id,S.tela==="nota"?"replace":"");}
 /* releitura (dez/2026): o que a pessoa escreveu antes sobre o mesmo símbolo, juntando Mensagem do Dia e Sonhos */
 function releituraHTML(){try{
  var d=new Date(),hoje=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
@@ -256,10 +293,10 @@ function folhaSumario(lado){
   '<div class="busca"><span aria-hidden="true">⌕</span><input type="search" id="busca" placeholder="procurar nas notas" value="'+esc(S.busca)+'" aria-label="Procurar nas notas"></div>'+
   '<div class="filtros" role="group" aria-label="Mostrar">'+
    [["todas","Todas"],["trechos","Trechos"],["minhas","Minhas páginas"]].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(S.filtro===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+
-  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button><button type="button" data-carta="1">✦ carta do mês</button></div>';
+  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button><button type="button" data-carta="1">✦ carta do mês</button><button type="button" data-capsula="1">✉ cápsula do tempo</button></div>';
  var logado=window.Conta&&Conta.info&&Conta.info().usuario;
  if(!logado)h+='<div class="aviso-nuvem">As notas ficam neste aparelho. Entre na sua conta para levá-las ao celular e ao computador.<br><button type="button" data-conta="1">Entrar</button></div>';
- if(!S.busca)h+=releituraHTML();
+ if(!S.busca)h+=capsulaHTML()+releituraHTML();
  var q=norm(S.busca).trim(),lista=notas.filter(function(n){
   if(S.filtro==="trechos"&&!n.trecho)return false;
   if(S.filtro==="minhas"&&n.trecho)return false;
@@ -279,6 +316,8 @@ function folhaSumario(lado){
  f.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.hasAttribute("data-carta")){cartaDoMes();return;}
+  if(t.hasAttribute("data-capsula")){capsulaNova();return;}
+  if(t.hasAttribute("data-capabre")){capsulaAbre(t.getAttribute("data-capabre"));return;}
   if(t.hasAttribute("data-pdf")){if(!(f.__lista||[]).length){toast("Não há páginas para baixar com esse filtro.");return;}baixaPdf(f.__lista);return;}
   if(t.hasAttribute("data-f")){S.filtro=t.getAttribute("data-f");rerenderSumario();return;}
   if(t.hasAttribute("data-nova")){saiDaNota();rascunho=nova(t.getAttribute("data-nova"));abreNota(rascunho.id,S.tela==="nota"?"replace":"");return;}

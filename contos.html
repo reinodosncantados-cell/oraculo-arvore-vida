@@ -72,6 +72,11 @@
   .lista{list-style:none;padding:0 10px 10px}
   .lista button{width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(217,180,90,.12);color:var(--pergaminho);font:inherit;font-size:16px;padding:10px 8px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
   .lista button small{opacity:.6;font-style:italic;white-space:nowrap}
+  .ferr button[data-fav][aria-pressed="true"]{background:rgba(217,90,110,.18);border-color:rgba(240,138,150,.6);color:#ffd2d8}
+  details.estante{margin-top:22px;border:1px solid rgba(217,180,90,.25);border-radius:14px;background:rgba(10,8,22,.7)}
+  details.estante summary{cursor:pointer;list-style:none;padding:12px 16px;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:1px;color:var(--ouro-claro)}
+  details.estante summary::-webkit-details-marker{display:none}
+  details.estante summary:after{content:' ▾';opacity:.7}details.estante[open] summary:after{content:' ▴'}
   .livros{margin-top:26px;text-align:center}
   .livros .fio{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:var(--ouro);text-transform:uppercase;margin-bottom:6px}
   .livros a{color:var(--ouro-claro);text-decoration:none;font-size:15px;opacity:.85}
@@ -95,6 +100,11 @@
   </header>
 
   <main id="leitura" aria-live="polite"></main>
+
+  <details class="estante" id="estante" hidden>
+    <summary>♥ Seus contos favoritos</summary>
+    <ul class="lista" id="favs"></ul>
+  </details>
 
   <details class="arquivo" id="arquivo" hidden>
     <summary>Textos dos dias anteriores</summary>
@@ -138,6 +148,16 @@ var tam=+(LS&&LS.getItem("contos_tam"))||19;document.documentElement.style.setPr
 function aviso(t){var a=$("aviso");a.textContent=t;a.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove("on");},2200);}
 function minutos(t){var w=0;(t.paragrafos||[]).forEach(function(p){w+=String(p).split(/\s+/).length;});return Math.max(1,Math.round(w/180));}
 function lidos(){try{return JSON.parse(LS.getItem("contos_lidos")||"{}");}catch(e){return {};}}
+/* favoritos (dez/2026): ficam só neste aparelho */
+function favs(){try{var f=JSON.parse(LS.getItem("contos_favoritos")||"{}");return f&&typeof f==="object"?f:{};}catch(e){return {};}}
+function gravaFavs(f){try{LS.setItem("contos_favoritos",JSON.stringify(f));}catch(e){}}
+function diaDe(id){for(var n=nHoje;n>=0&&n>nHoje-T.length*50;n--){var i=idx(n);if(i>=0&&T[i].id===id)return n;}return -1;}
+function pintaFav(){var b=document.querySelector("[data-fav]"),t=T[idx(atual)];if(!b||!t)return;var on=!!favs()[t.id];
+  b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"♥ Favorito":"♡ Favorito";}
+function estante(){var f=favs(),ids=Object.keys(f).sort(function(a,b){return f[b]-f[a];}),h="";
+  ids.forEach(function(id){var n=diaDe(id);if(n<0)return;var t=T[idx(n)];
+    h+='<li><button type="button" data-n="'+n+'"><span>'+esc(t.titulo)+'</span><small>'+(t.livro&&L[t.livro]?esc(L[t.livro].titulo):"texto do autor")+'</small></button></li>';});
+  $("favs").innerHTML=h;$("estante").hidden=!h;}
 function marcaLido(id){try{var l=lidos();if(!l[id]){l[id]=Date.now();LS.setItem("contos_lidos",JSON.stringify(l));}}catch(e){}}
 function mostra(n,rolar){
   atual=n;$("data").textContent=rotulo(n);
@@ -156,13 +176,13 @@ function mostra(n,rolar){
      +'<p class="nome">'+esc(lv.titulo)+'</p>'
      +'<a class="btn" href="'+lv.url+'" target="_blank" rel="noopener" data-leia>Leia mais na Amazon <span aria-hidden="true">↗</span></a></div>';}
   else h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><a class="discreto" href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">Conheça os livros do autor ↗</a></div>';
-  h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button><button type="button" data-pimg>Partilhar como imagem</button></div></article>';
+  h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button><button type="button" data-fav aria-pressed="false">♡ Favorito</button><button type="button" data-pimg>Partilhar como imagem</button></div></article>';
   if(window.Ouvir)Ouvir.parar();
-  el.innerHTML=h;marcaLido(t.id);
+  el.innerHTML=h;marcaLido(t.id);pintaFav();
   if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return (t.titulo+". "+(t.paragrafos||[]).join(" ")).replace(/\*/g,"");});else $("ouvir").hidden=true;
   try{var u=new URL(location.href);if(n===nHoje)u.searchParams.delete("t");else u.searchParams.set("t",t.id);history.replaceState(history.state,"",u);}catch(e){}
   if(rolar)el.scrollIntoView({behavior:"smooth",block:"start"});
-  lista();
+  lista();estante();
 }
 function lista(){
   if(!T.length||nHoje<1){$("arquivo").hidden=true;return;}
@@ -180,12 +200,15 @@ document.addEventListener("click",function(e){
     if(!tx&&ps[0])tx=ps[0].slice(0,500)+"…";else if(k<ps.length)tx+="\n\n(continua no Conto do Dia)";
     PartilhaImagem.gerar({kicker:"Conto do Dia",data:lvv?lvv.titulo:"Thiago C Rodrigues",titulo:tt.titulo,img:tt.imagem||null,texto:tx,
       arquivo:"conto-"+String(tt.id||"do-dia")});return;}
+  var fv=e.target.closest("[data-fav]");
+  if(fv){var t0=T[idx(atual)];if(!t0)return;var F=favs();if(F[t0.id]){delete F[t0.id];aviso("Saiu dos favoritos");}else{F[t0.id]=Date.now();aviso("Guardado nos favoritos");}
+    gravaFavs(F);pintaFav();estante();return;}
   var b=e.target.closest("[data-tam],[data-partilhar],[data-n]");if(!b)return;
   if(b.hasAttribute("data-tam")){tam=Math.min(26,Math.max(15,tam+(+b.getAttribute("data-tam"))));document.documentElement.style.setProperty("--tam",tam+"px");try{LS.setItem("contos_tam",tam);}catch(x){}}
   else if(b.hasAttribute("data-partilhar")){var t=T[idx(atual)];if(!t)return;var url=location.origin+location.pathname+"?t="+encodeURIComponent(t.id);
     var dados={title:t.titulo+" · Conto do Dia",text:"\u201C"+t.titulo+"\u201D, de Thiago C Rodrigues.",url:url};
     if(navigator.share)navigator.share(dados).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(dados.text+" "+url).then(function(){aviso("Link copiado");});}
-  else if(b.hasAttribute("data-n")){$("arquivo").open=false;mostra(+b.getAttribute("data-n"),true);}
+  else if(b.hasAttribute("data-n")){$("arquivo").open=false;$("estante").open=false;mostra(+b.getAttribute("data-n"),true);}
 });
 $("ant").addEventListener("click",function(){if(atual>0)mostra(atual-1);});
 $("prox").addEventListener("click",function(){if(atual<nHoje)mostra(atual+1);});
