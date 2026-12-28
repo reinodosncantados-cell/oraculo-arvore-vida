@@ -993,6 +993,8 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 .livnav{font-size:26px}
 .livok{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}.livok .e{font-size:60px}.livok b{font-size:22px}
 .grow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0}.grow audio{max-width:220px;height:36px}
+#liv{background:linear-gradient(#fff8e6,#ffe6ad)}
+#liv .livpage{margin-top:4vh}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3467,8 +3469,8 @@ function livSemana(L){const s=livLetras(L);let w=0;s.forEach(c=>{const i=ORDER.i
 function livAberto(L){if(S.allStories)return true;const w=Math.floor((Math.max(1,S.cur)-1)/5);return livSemana(L)<=w}
 const LIVK='licao-livros';let LIVS=(()=>{try{return JSON.parse(localStorage.getItem(LIVK)||'{}')||{}}catch(e){return {}}})();
 function livSave(){try{localStorage.setItem(LIVK,JSON.stringify(LIVS))}catch(e){}}
-{const _rb=renderBooks;renderBooks=function(){const r=_rb.apply(this,arguments);const g=$('#books');if(!g)return r;let w=$('#livSec');if(!w){w=el('div','livsec');w.id='livSec';g.before(w)}
- w.innerHTML='<h3>📖 Ler sozinha <small>com as letras que você já aprendeu</small></h3><div class="books" id="livList"></div><h3 class="livJ">👨‍👧 Ler juntos</h3>';const G=$('#livList');
+{const _rb=renderBooks;renderBooks=function(){const r=_rb.apply(this,arguments);const g=$('#books');if(!g)return r;let w=$('#livSec');if(!w){w=el('div','livsec');w.id='livSec';const nt=document.querySelector('#ler .note');(nt||g).before(w)}
+ w.innerHTML='<h3>📖 Ler sozinha <small>com as letras que você já aprendeu</small></h3><div class="books" id="livList"></div><h3 class="livJ">👨‍👧 Ler juntos <small>o adulto lê e ela lê a palavra colorida</small></h3>';const G=$('#livList');
  LIVROS.forEach((L,i)=>{const op=livAberto(L),info=LIVS[i]||{};const b=el('button','book'+(op?'':' lock')+(info.n?' feito':''),E(L.e)+'<b>'+esc(L.t)+'</b><small>'+(op?(info.n?'⭐ '+info.n:L.p.length+' páginas'):'🔒 Lição '+(livSemana(L)*5+1))+'</small>');
   b.onclick=()=>{if(!op){say('Esse livrinho abre quando você aprender mais letras.');return}livAbre(i)};G.appendChild(b)});return r}}
 let LV=null,lpg=0,lajuda=0,LVOK=false;
