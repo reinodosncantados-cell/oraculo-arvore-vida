@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Jogo educativo para crianças do 1º ano do ensino fundamental, com uma lição curta por dia guiada por uma lontra falante chamada Tuca. A criança toca, arrasta e traça letras e números com o dedo para aprender alfabetização, matemática, ciências, história, geografia e artes. Tem leitura em dupla com um adulto, álbum de figurinhas e uma área do adulto com o progresso. Parecido com apps de alfabetização e jogos educativos infantis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Limelight&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Limelight&family=Marcellus&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sky:#48c4f0;--sky2:#a8e6ff;--sea:#0b8fb3;--sea2:#0a6f8f;--sand:#ffe2a0;--coral:#ff5d5d;--sun:#ffd23f;--ink:#13324a;--soft:#5b7488;--card:#fff;--ok:#2fbf71;--line:#d8e7ef}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -996,6 +996,112 @@ body.bgart #hist{background:linear-gradient(rgba(255,247,224,.8),rgba(255,247,22
 #liv{background:linear-gradient(#fff8e6,#ffe6ad)}
 #liv .livpage{margin-top:4vh}
 .pbox{min-width:min(86vw,360px)}.pc{width:22px;height:70px}
+/* ---------- prédio do saber em corte (casa de bonecas) ---------- */
+#predio.pcn{background:radial-gradient(circle at 88% 6%,#fff6cf 0 18px,rgba(255,246,207,.16) 19px 32px,transparent 33px),radial-gradient(1.6px 1.6px at 12% 8%,#fff 60%,transparent 70%),radial-gradient(1.4px 1.4px at 30% 15%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 52% 5%,#fff 60%,transparent 70%),radial-gradient(1.6px 1.6px at 70% 18%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 6% 30%,#fff 60%,transparent 70%),radial-gradient(1.4px 1.4px at 94% 34%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 22% 42%,#dfe8ff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 80% 48%,#dfe8ff 60%,transparent 70%),linear-gradient(#060913,#111933 46%,#25305a 86%,#3a3452);color:#f3ead8}
+#predio.pcn .top h2{color:#f3ead8;text-shadow:none}
+#predio.pcn .pnote{color:#d8c9a6}
+.pcasa{position:relative;width:min(96%,620px);margin:22px auto 0;container-type:inline-size}
+.pc-cam{transform-origin:0 0;transition:transform .62s cubic-bezier(.45,.05,.25,1)}
+.pc-cam .pc-rm{transition:filter .5s}
+.pc-cam.zoom .pc-rm:not(.pc-focus){filter:brightness(.55)}
+.pc-roof{position:relative;height:14cqw;margin:0 3%}
+.pc-roof:before{content:"";position:absolute;inset:0;background:linear-gradient(#4b3757,#2a1f37);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.pc-flag{position:absolute;left:50%;top:-7cqw;width:.7cqw;height:8cqw;background:#3c4a4c}
+.pc-flag:after{content:"";position:absolute;left:.7cqw;top:0;width:6cqw;height:3.6cqw;background:#e85d5d;clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%);transform-origin:0 50%;animation:flagw 2.6s ease-in-out infinite}
+.pc-sign,.pc-plate,.pc-sw,.pc-call,.pc-go,.pc-lift{background:radial-gradient(circle at 7px 7px,#5a421a 0 1.6px,transparent 2.2px),radial-gradient(circle at calc(100% - 7px) 7px,#5a421a 0 1.6px,transparent 2.2px),linear-gradient(160deg,#d8b86e 0%,#a8843a 38%,#8a6a28 72%,#a0803a 100%);border:2px solid #6f5220;box-shadow:inset 0 2px 0 rgba(255,240,190,.65),inset 0 -3px 0 rgba(70,45,8,.35);color:#1d1204;text-shadow:0 1px 0 rgba(255,238,190,.6)}
+.pc-plate,.pc-sw,.pc-call,.pc-go{background:linear-gradient(160deg,#d8b86e 0%,#a8843a 38%,#8a6a28 72%,#a0803a 100%)}
+.pc-sign{position:absolute;left:50%;bottom:-2.6cqw;transform:translateX(-50%);z-index:2;white-space:nowrap;font:400 4.6cqw/1 "Limelight","Baloo 2",serif;letter-spacing:.05em;padding:1.8cqw 4.4cqw 1.5cqw;border-radius:.8cqw}
+.pc-body{display:flex;gap:1.2cqw;margin:0 1.5%;padding:3.6cqw 1.2cqw 1.2cqw;background:#2a1d33;border:1.2cqw solid #3a2a45;border-top:0;box-shadow:0 2cqw 5cqw rgba(0,0,0,.5)}
+.pc-floors{flex:1;display:flex;flex-direction:column;gap:1.4cqw;background:#6b4426;padding:0 0 1.4cqw;box-shadow:0 0 0 .6cqw #6b4426}
+.pc-lv{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
+.pc-lv.pc-g{grid-template-columns:1fr}
+.pc-lv.pc-hi .pc-rm{animation:pchi 1.3s ease-out}
+@keyframes pchi{25%,65%{box-shadow:inset 0 0 0 .8cqw #ffe39a,0 0 3cqw #ffd76a}}
+.pc-rm{position:relative;aspect-ratio:10/7;overflow:hidden;background:radial-gradient(circle,rgba(0,0,0,.08) 1px,transparent 1.7px) 0 0/3.4cqw 3.4cqw,linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.05)),var(--wall,#f6e7c8);box-shadow:inset 0 0 0 .4cqw rgba(0,0,0,.14)}
+.pc-lobby{aspect-ratio:29/10}
+.pc-rm:before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:0;background:repeating-linear-gradient(90deg,#b07a44 0 8cqw,#9b6735 8cqw 8.4cqw);box-shadow:inset 0 .7cqw 0 rgba(0,0,0,.2)}
+.pc-lobby:before{height:24%;background:conic-gradient(#efe3c6 25%,#7b2e2e 0 50%,#efe3c6 0 75%,#7b2e2e 0) 0 0/5cqw 5cqw;box-shadow:inset 0 .7cqw 0 rgba(0,0,0,.25)}
+.pc-rm:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(255,226,150,.42),transparent 62%);transition:background .35s}
+.pc-rm.off:after,.pc-sala.off .pc-sroom:after{background:radial-gradient(ellipse at 50% 10%,rgba(20,30,70,.4),transparent 70%),rgba(6,9,22,.74)}
+.pc-furn{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.pc-host{position:absolute;left:37%;bottom:13%;width:26%;height:58%;z-index:2;animation:bob 3s ease-in-out infinite}
+.pc-host svg,.pc-host img,.pc-side svg,.pc-side img,.pc-tut svg,.pc-tut img{width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
+.off .pc-host{animation:none;transform:rotate(-8deg) translateY(4%);transform-origin:50% 100%}
+.pc-zz{position:absolute;left:58%;top:24%;z-index:6;opacity:0;font:800 3cqw/1 "Baloo 2",sans-serif;color:#cfe0ff;pointer-events:none}
+.off .pc-zz{opacity:1;animation:pczz 2.4s ease-in-out infinite}
+@keyframes pczz{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(2cqw,-4cqw);opacity:0}}
+.pc-lamp{position:absolute;left:50%;top:0;width:.3cqw;height:9%;background:#3a2a14;z-index:3}
+.pc-lamp i{position:absolute;left:50%;top:100%;width:6.4cqw;height:2.8cqw;transform:translateX(-50%);background:linear-gradient(#ffe7a3,#e0a940);border-radius:50% 50% 12% 12%/100% 100% 12% 12%;box-shadow:0 1.4cqw 3cqw 1cqw rgba(255,214,120,.55)}
+.off .pc-lamp i{background:#6b5a3a;box-shadow:none}
+.pc-in{position:absolute;inset:0;z-index:7;margin:0;padding:0;border:0;border-radius:0;background:transparent;min-height:0;box-shadow:none;cursor:pointer}
+.pc-in:focus-visible{outline:.6cqw solid #ffe39a;outline-offset:-.6cqw}
+.pc-plate{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:8;pointer-events:none;white-space:nowrap;font:400 2.5cqw/1 "Marcellus","Baloo 2",serif;letter-spacing:.06em;text-transform:uppercase;padding:.9cqw 1.6cqw .7cqw;border-radius:.6cqw;border-width:.25cqw}
+.pc-sw{position:absolute;left:3%;top:47%;z-index:9;width:5.4cqw;height:8cqw;margin:0;padding:0;border-radius:.6cqw;border-width:.25cqw;min-height:0;cursor:pointer}
+.pc-sw .k{position:absolute;left:50%;top:16%;width:1.8cqw;height:3.2cqw;transform:translateX(-50%);background:#f6eedb;border-radius:.4cqw;box-shadow:0 .35cqw 0 #6f5220;transition:top .15s}
+.pc-sw[aria-pressed="false"] .k{top:46%;background:#c9b994;box-shadow:0 -.35cqw 0 #6f5220}
+.pc-sw:active{filter:brightness(1.12)}
+.pc-flash{animation:pcfl .6s ease-out}
+@keyframes pcfl{0%{filter:brightness(1.7)}100%{filter:none}}
+.pc-clock{position:absolute;left:24%;top:9%;width:6%;aspect-ratio:1;z-index:1}
+.pc-clock svg,.pc-palm svg,.pc-desk svg{width:100%;height:100%;display:block}
+.pc-palm{position:absolute;bottom:12%;width:9%;height:58%;z-index:1}
+.pc-palm.l{left:2%}.pc-palm.r{right:13%}
+.pc-palm svg{transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.pc-side{position:absolute;bottom:13%;width:11%;height:56%;z-index:2;animation:bob 3.4s ease-in-out infinite}
+.pc-side.l{left:12%}.pc-side.r{right:24%;animation-delay:-1.3s}
+.pc-tut{position:absolute;left:43%;bottom:38%;width:14%;height:52%;z-index:2;transform:translateX(-50%)}
+.pc-desk{position:absolute;left:43%;bottom:10%;width:34%;height:34%;z-index:3;transform:translateX(-50%)}
+.pc-bell{position:absolute;left:54%;bottom:42%;z-index:9;width:7cqw;height:6cqw;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;display:block;cursor:pointer;transform-origin:50% 100%}
+.pc-bell .dome{position:absolute;left:8%;right:8%;top:10%;bottom:22%;border-radius:50% 50% 10% 10%/90% 90% 10% 10%;background:radial-gradient(circle at 35% 30%,#fff6d0,#e2bd5c 40%,#9c7a32);box-shadow:inset 0 -.4cqw 0 rgba(70,45,8,.35)}
+.pc-bell .dome:before{content:"";position:absolute;left:50%;top:-22%;width:1.2cqw;height:1.2cqw;transform:translateX(-50%);border-radius:50%;background:#c9a24a}
+.pc-bell .bbase{position:absolute;left:0;right:0;bottom:6%;height:20%;border-radius:.5cqw;background:linear-gradient(#5a331b,#3a2010)}
+.pc-bell.glow{animation:pcbg 1.8s ease-in-out infinite}
+@keyframes pcbg{50%{filter:drop-shadow(0 0 1.6cqw #ffd76a) brightness(1.15)}}
+.pc-bell.ring{animation:pcring .5s ease-in-out}
+@keyframes pcring{20%{transform:rotate(-10deg)}40%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+.pc-lp{left:43%;bottom:auto;top:5%;font-size:2.6cqw}
+.pc-panel{position:absolute;right:2%;top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:1cqw;padding:1cqw;border-radius:1cqw;background:#3a2a45;box-shadow:inset 0 0 0 .3cqw #6f5220}
+.pc-call{width:6cqw;height:6cqw;margin:0;padding:0;border-radius:50%;border-width:.3cqw;min-height:0;font:400 2.8cqw/1 "Marcellus","Baloo 2",serif;display:grid;place-items:center;cursor:pointer}
+.pc-call.on{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffe39a 45%,#c79a3a);box-shadow:0 0 1.6cqw #ffd76a,inset 0 2px 0 rgba(255,255,255,.7)}
+.pc-shaft{position:relative;width:12cqw;flex:none;background:repeating-linear-gradient(90deg,transparent 0 3.6cqw,rgba(255,255,255,.06) 3.6cqw 3.9cqw),#15101c;box-shadow:inset 0 0 0 .4cqw #3a2a45}
+.pc-shaft:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:.3cqw;transform:translateX(-50%);background:#55505e}
+.pc-cab{position:absolute;left:50%;top:-1.6cqw;width:4cqw;height:4cqw;transform:translateX(-50%);border-radius:50%;background:#55505e;box-shadow:inset 0 0 0 .8cqw #2a2530}
+.pc-car{position:absolute;left:8%;right:8%;height:calc(33.333% - 2cqw);top:calc((2 - var(--lv,0)) * 33.333% + .8cqw);transition:top .9s ease-in-out;background:#ffcf6e;border:.5cqw solid #b8862f;border-radius:.6cqw;overflow:hidden;box-shadow:0 0 2cqw rgba(255,207,110,.45)}
+.pc-car .dl,.pc-car .dr{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#c9a24a,#9c7a32);transition:transform .5s ease}
+.pc-car .dl{left:0;box-shadow:inset -.2cqw 0 0 #6f5220}.pc-car .dr{right:0;box-shadow:inset .2cqw 0 0 #6f5220}
+.pc-car.open .dl{transform:translateX(-85%)}.pc-car.open .dr{transform:translateX(85%)}
+.pc-ind{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:2;font:400 2.4cqw/1 "Marcellus",serif;color:#ffe9a8;background:#2a1d33;border-radius:.4cqw;padding:.3cqw .8cqw}
+.pc-base{height:3cqw;margin:0 -1%;background:linear-gradient(#6d5a48,#4b3b2e);border-radius:.4cqw .4cqw 0 0;box-shadow:0 1.6cqw 0 #2a2330}
+/* sala por dentro */
+.pc-sala{width:min(100%,640px);background:#2a1d33;border:6px solid #3a2a45;padding:10px;color:#2b2a27}
+body.bgart .pc-sala{background:#2a1d33}
+.pc-sala.pc-ride{animation:pcride .45s ease-out}
+@keyframes pcride{from{transform:translateY(22px);opacity:.25}}
+.pc-sroom{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:radial-gradient(circle,rgba(0,0,0,.08) 1px,transparent 1.7px) 0 0/3cqw 3cqw,linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.05)),var(--wall,#f6e7c8);box-shadow:inset 0 0 0 4px rgba(0,0,0,.14)}
+.pc-sroom:before{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;z-index:0;background:repeating-linear-gradient(90deg,#b07a44 0 9cqw,#9b6735 9cqw 9.4cqw);box-shadow:inset 0 .6cqw 0 rgba(0,0,0,.2)}
+.pc-sroom:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 8%,rgba(255,226,150,.4),transparent 60%);transition:background .35s}
+.pc-sroom .pc-lamp{height:8%}
+.pc-sroom .pc-lamp i{width:9cqw;height:3.8cqw}
+.pc-sroom .pc-host{left:39%;width:22%;height:62%;bottom:12%}
+.pc-tp{font-size:3.6cqw;padding:1.2cqw 2.4cqw 1cqw;border-width:2px}
+.pc-sroom .pc-sw{width:5cqw;height:7.6cqw;left:2.5%;top:46%}
+.pc-sroom .pc-zz{font-size:4cqw}
+.pc-shelf{margin-top:10px;padding:10px;background:linear-gradient(#7a4d2b,#5b3b23);box-shadow:inset 0 3px 0 rgba(255,255,255,.12),inset 0 -6px 0 rgba(0,0,0,.25)}
+.pc-sala .room{background:linear-gradient(#fffaf0,#f3e2bf);border:3px solid #4a2e19;border-radius:6px;box-shadow:0 4px 0 #3a2010,inset 0 0 0 3px #f8ecd0;min-height:96px;color:#2b2a27}
+.pc-sala .room .e{font-size:34px;line-height:1}
+.pc-sala .room .pc-nm{display:block;margin-top:4px;padding:3px 6px;border-radius:4px;background:linear-gradient(160deg,#d8b86e,#a8843a 45%,#8a6a28);color:#1d1204;font:700 13px/1.15 "Baloo 2",sans-serif;box-shadow:inset 0 1px 0 rgba(255,240,190,.6)}
+.pc-sala .room.done:after{color:#ffd23f;text-shadow:0 1px 0 #6f5220}
+.pc-sala .room.rev{background:linear-gradient(#fff6dc,#ffe7a8)}
+.pc-sala .room:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2010,inset 0 0 0 3px #f8ecd0}
+.pc-sala.off .pc-shelf .room:not(.lock){box-shadow:0 4px 0 #3a2010,0 0 14px rgba(255,214,120,.55),inset 0 0 0 3px #f8ecd0}
+.pc-lift{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:8px}
+.pc-lt{width:100%;text-align:center;font:400 14px/1 "Marcellus","Baloo 2",serif;letter-spacing:.14em;text-transform:uppercase}
+.pc-go{width:56px;height:56px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;font:400 22px/1 "Marcellus","Baloo 2",serif;cursor:pointer}
+.pc-go span{font-size:26px;line-height:1}
+.pc-go.t span{font-size:24px}
+.pc-go.on{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffe39a 45%,#c79a3a);box-shadow:0 0 14px #ffd76a,inset 0 2px 0 rgba(255,255,255,.7)}
+.pc-go:active,.pc-call:active{transform:translateY(2px)}
+@media(prefers-reduced-motion:reduce){.pc-cam,.pc-car,.pc-car .dl,.pc-car .dr{transition:none}.pc-host,.pc-side,.pc-palm svg,.pc-flag:after,.pc-bell.glow{animation:none}}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3360,7 +3466,7 @@ function maoAlvo(){if(cur==='home')return $('#bJogar');
 function maoDica(){if(cur==='home')return canNew()?'Toque no botão verde para começar a lição de hoje!':TB.dados?'Você tem um dado! Toque no botão verde para jogar no tabuleiro.':'A lição de hoje já foi. Você pode brincar no Prédio, na Biblioteca, na Cozinha ou nas Dobraduras!';
  if(cur==='end')return TBNOVO?'Toque no dado para andar no tabuleiro!':'Toque no botão para voltar.';
  if(cur==='tab')return $('#tbOver')?($('#tbDoor')?'Toque na porta!':'Toque na carta para virar.'):TB.dados?'Toque no dado para jogar!':canNew()?'Os dados acabaram. Toque no botão verde para fazer a lição e ganhar outro dado!':'Os dados de hoje acabaram. Toque na casinha para voltar. Amanhã tem outro dado!';
- if(cur==='predio')return 'Toque na porta para começar a lição!';return ''}
+ if(cur==='predio')return 'Toque na campainha ou no botão para começar a lição!';return ''}
 function maoPos(){const a=maoAlvo();if(!MAO)return;if(!a||!a.offsetParent||document.querySelector('.dlg:not([hidden])')){MAO.hidden=true;return}
  const r=a.getBoundingClientRect();if(r.width<2||r.bottom<0||r.top>innerHeight){MAO.hidden=true;return}MAO.hidden=false;
  MAO.style.left=Math.round(r.left+r.width*.86)+'px';MAO.style.top=Math.round(r.top+r.height*.62)+'px'}
@@ -3511,6 +3617,114 @@ async function gravToca(tipo,titulo,texto){const b=$('#livRec');if(GR&&GR.state=
   const z=el('button','btn sm','Apagar todas');z.onclick=()=>ask('Apagar todas as gravações?','Elas saem deste aparelho e não dá para desfazer.',async()=>{await gDel(null);renderPai()});w.appendChild(z);
   w.querySelectorAll('[data-gdel]').forEach(x=>x.onclick=async()=>{await gDel(+x.dataset.gdel);renderPai()})}).catch(()=>{const w=$('#pGravL');if(w)w.innerHTML='<p class="small">Este navegador não guarda gravações.</p>'})}catch(e){}return r}}
 {const _sh=show;show=function(id){if(id!=='liv')gravPara();return _sh.apply(this,arguments)}}
+
+/* ---------- prédio do saber em corte, como casa de bonecas ----------
+   As salas aparecem por dentro, cada uma com seus móveis e um amigo.
+   Interruptor de luz em cada sala, elevador com botões dos andares e campainha da lição no saguão.
+   Tocar numa sala aproxima a câmera dela; voltar afasta. */
+const PC_LUZ=(()=>{try{return JSON.parse(localStorage.getItem('licao-luz')||'{}')}catch(e){return{}}})();
+const pcLuz=fi=>PC_LUZ[fi]!==0;
+function pcSetLuz(fi,on){PC_LUZ[fi]=on?1:0;try{localStorage.setItem('licao-luz',JSON.stringify(PC_LUZ))}catch(e){}}
+const PC_LV={2:2,3:2,0:1,1:1};
+let PC_ELEV=0,PC_BACK=null,PC_BUSY=false;
+const pcSnd={
+ clik:()=>{tone(1400,.03,'square',.06);tone(900,.04,'square',.05,.03)},
+ luz:()=>{tone(523,.12,'triangle',.1);tone(784,.18,'triangle',.08,.08)},
+ sino:()=>{tone(1568,.9,'sine',.2,0,false);tone(2093,.7,'sine',.09,.01);tone(3136,.4,'sine',.04,.02)},
+ elev:()=>{tone(988,.35,'sine',.13);tone(1319,.5,'sine',.1,.18)},
+ mot:()=>{tone(140,.5,'sawtooth',.03);tone(160,.5,'sawtooth',.02,.25)}
+};
+function pcBooks(x,y,w,h){const C=['#e85d5d','#f2b134','#3f8fd8','#4fb36b','#9a62d6','#ef7fa6','#2fb3b0'];let o='',cx=x,i=0;
+ while(cx<x+w-4){const bw=4+((i*7+3)%4),bh=h-((i*5)%7);o+='<rect x="'+cx+'" y="'+(y+h-bh)+'" width="'+bw+'" height="'+bh+'" fill="'+C[i%C.length]+'"/>';cx+=bw+1;i++}return o}
+const PC_FURN={
+ 'Português':'<rect x="10" y="12" width="76" height="48" rx="2" fill="#8a5a33"/><rect x="14" y="16" width="68" height="40" fill="#2f4f3a"/><text x="48" y="44" text-anchor="middle" font-family="Marcellus,Baloo 2,serif" font-size="21" fill="#f6f2e6">A b C</text><rect x="17" y="58" width="62" height="4" fill="#6b4426"/><rect x="24" y="55" width="9" height="3" rx="1" fill="#fff"/><rect x="38" y="55" width="7" height="3" rx="1" fill="#ffd2d2"/>'+
+  '<rect x="146" y="30" width="46" height="84" fill="#7a4d2b"/>'+[34,60,86].map(y=>'<rect x="150" y="'+y+'" width="38" height="22" fill="#4a2e19"/>'+pcBooks(151,y+2,36,20)).join('')+'<ellipse cx="98" cy="125" rx="50" ry="8" fill="#e86a6a" opacity=".5"/>',
+ 'Matemática':'<rect x="10" y="12" width="76" height="48" rx="2" fill="#8a5a33"/><rect x="14" y="16" width="68" height="40" fill="#24415f"/><text x="48" y="44" text-anchor="middle" font-family="Marcellus,Baloo 2,serif" font-size="20" fill="#f6f2e6">1+2=3</text>'+
+  '<rect x="142" y="44" width="52" height="66" rx="3" fill="none" stroke="#8a5a33" stroke-width="5"/>'+[60,77,94].map((y,j)=>'<line x1="144" y1="'+y+'" x2="192" y2="'+y+'" stroke="#c9b28a" stroke-width="2"/>'+[0,1,2,3].map(k=>'<circle cx="'+(152+k*9+(j%2)*6)+'" cy="'+y+'" r="4.2" fill="'+['#e85d5d','#f2b134','#3f8fd8'][j]+'"/>').join('')).join('')+'<rect x="146" y="108" width="6" height="8" fill="#6b4426"/><rect x="184" y="108" width="6" height="8" fill="#6b4426"/>'+
+  '<g transform="translate(22 0)"><rect x="18" y="98" width="16" height="16" fill="#3f8fd8"/><rect x="34" y="98" width="16" height="16" fill="#e85d5d"/><rect x="26" y="82" width="16" height="16" fill="#f2b134"/><text x="34" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text></g><ellipse cx="98" cy="125" rx="50" ry="8" fill="#5d9be8" opacity=".45"/>',
+ 'Mundo':'<rect x="12" y="12" width="60" height="46" fill="#fff"/><rect x="16" y="16" width="52" height="38" fill="#9fd8ff"/><circle cx="56" cy="26" r="6" fill="#ffd23f"/><path d="M16 54q14-16 28-6t24-4v10H16z" fill="#5cb85c"/><rect x="41" y="16" width="2" height="38" fill="#fff"/>'+
+  '<g transform="translate(18 0)"><path d="M20 114l3-22h22l3 22z" fill="#c8693c"/><path d="M34 92c-12-10-14-24-6-30 4 10 6 18 6 30zm0 0c10-12 18-18 26-16-4 10-14 14-26 16zm0 0c-4-14 0-26 8-30 2 12-2 22-8 30z" fill="#3f9b52"/></g>'+
+  '<circle cx="166" cy="66" r="20" fill="#4aa3df"/><path d="M152 58q8-6 12 2t10 2 6 8q-6 8-14 4t-10-6-4-10zm18-14q6 2 8 8-6 0-8-8z" fill="#5cb85c"/><path d="M142 66a24 24 0 0 0 48 0" fill="none" stroke="#b8862f" stroke-width="3"/><rect x="164" y="90" width="4" height="18" fill="#8a5a33"/><rect x="152" y="108" width="28" height="6" rx="2" fill="#8a5a33"/><ellipse cx="98" cy="125" rx="50" ry="8" fill="#5cb85c" opacity=".45"/>',
+ 'Artes':'<rect x="12" y="12" width="50" height="40" fill="#d6a838"/><rect x="17" y="17" width="40" height="30" fill="#fff8ea"/><circle cx="37" cy="30" r="5" fill="#f2b134"/>'+[0,1,2,3,4].map(k=>'<ellipse cx="'+(37+Math.cos(k*1.256)*8).toFixed(1)+'" cy="'+(30+Math.sin(k*1.256)*8).toFixed(1)+'" rx="4" ry="4" fill="#ef7fa6"/>').join('')+'<path d="M37 37v9" stroke="#3f9b52" stroke-width="2"/>'+
+  '<path d="M150 114l16-76 16 76M166 38v76" stroke="#7a4d2b" stroke-width="4" fill="none"/><rect x="138" y="40" width="56" height="44" fill="#fff"/><path d="M146 78a20 20 0 0 1 40 0" fill="none" stroke="#e85d5d" stroke-width="5"/><path d="M152 78a14 14 0 0 1 28 0" fill="none" stroke="#f2b134" stroke-width="5"/><path d="M158 78a8 8 0 0 1 16 0" fill="none" stroke="#3f8fd8" stroke-width="5"/><rect x="140" y="84" width="52" height="4" fill="#7a4d2b"/>'+
+  '<g transform="translate(18 0)">'+[['#e85d5d',18],['#3f8fd8',31],['#f2b134',44]].map(([c,x])=>'<rect x="'+x+'" y="100" width="11" height="14" rx="2" fill="#e9e2d2"/><rect x="'+x+'" y="98" width="11" height="5" rx="2" fill="'+c+'"/>').join('')+'</g><ellipse cx="98" cy="125" rx="50" ry="8" fill="#9a62d6" opacity=".42"/>'
+};
+const PC_PALM='<svg viewBox="0 0 40 60" aria-hidden="true"><path d="M10 60h20l-3-16H13z" fill="#c8693c"/><path d="M20 44C6 38 0 24 6 12c6 10 10 20 14 32zm0 0c4-18 10-30 20-32-2 14-10 24-20 32zm0 0C10 30 12 14 18 4c4 12 4 28 2 40z" fill="#2f7d45"/></svg>';
+const PC_CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f4ead6" stroke="#b8862f" stroke-width="2.4"/><path d="M12 6v6l4 2.4" stroke="#3a2a14" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+const PC_DESK='<svg viewBox="0 0 104 42" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="6" width="100" height="36" fill="#6b3f22"/><rect x="0" y="0" width="104" height="8" rx="2" fill="#8a5a33"/><rect x="2" y="15" width="100" height="3" fill="#cdab62"/><rect x="10" y="23" width="24" height="14" fill="#5a331b"/><rect x="40" y="23" width="24" height="14" fill="#5a331b"/><rect x="70" y="23" width="24" height="14" fill="#5a331b"/></svg>';
+function pcStars(fi){const F=FLOORS[fi],pr=S.prat||{};const d=F.r.filter(r=>pr[F.a+':'+r[1]]).length;return d?' '+'★'.repeat(Math.min(3,Math.ceil(d/3))):''}
+function pcSwitch(fi){const on=pcLuz(fi);return '<button class="pc-sw" data-sw="'+fi+'" aria-pressed="'+on+'" aria-label="'+(on?'Apagar':'Acender')+' a luz da sala de '+esc(FLOORS[fi].a)+'"><span class="k"></span></button>'}
+function pcRoom(fi,i){const F=FLOORS[fi],on=pcLuz(fi);
+ return '<div class="pc-rm'+(on?'':' off')+'" data-fl="'+fi+'" style="--wall:'+F.wall+'"><span class="pc-lamp"><i></i></span>'+
+  '<svg class="pc-furn" viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+PC_FURN[F.a]+'</svg>'+
+  '<span class="pc-host" style="animation-delay:-'+(i*.7).toFixed(1)+'s">'+hostArt(i)+'</span><span class="pc-zz" aria-hidden="true">z z</span>'+
+  '<button class="pwin pc-in" data-fl="'+fi+'" aria-label="Entrar na sala de '+esc(F.a)+'"></button>'+
+  '<span class="pc-plate">'+F.e+' '+esc(F.a)+pcStars(fi)+'</span>'+pcSwitch(fi)+'</div>'}
+function pcLobby(P,nw){const T=tut();
+ return '<div class="pc-rm pc-lobby" style="--wall:#f3dcb4"><span class="pc-lamp"><i></i></span><span class="pc-clock">'+PC_CLOCK+'</span>'+
+  '<span class="pc-palm l">'+PC_PALM+'</span><span class="pc-palm r">'+PC_PALM+'</span>'+
+  '<span class="pc-side l">'+hostArt(4)+'</span><span class="pc-side r">'+hostArt(5)+'</span>'+
+  '<span class="pc-tut">'+face(T.id)+'</span><span class="pc-desk">'+PC_DESK+'</span>'+
+  '<button class="pdoor pc-bell'+(nw?' glow':'')+'" data-lic="1" aria-label="'+(nw?'Tocar a campainha: lição '+S.cur:'Tocar a campainha: brincar de novo')+'"><span class="dome"></span><span class="bbase"></span></button>'+
+  '<span class="pc-plate pc-lp">'+(nw?'⭐ Lição '+S.cur:'🔁 Brincar de novo')+'</span>'+
+  '<div class="pc-panel" aria-label="Botões do elevador">'+[2,1,0].map(l=>'<button class="pc-call'+(PC_ELEV===l?' on':'')+'" data-lv="'+l+'" aria-label="Elevador: '+(l?l+'º andar':'térreo')+'">'+(l||'T')+'</button>').join('')+'</div></div>'}
+function pcOverview(P,nw){
+ return '<div class="pcasa" id="pCasa"><div class="pc-cam" id="pCam">'+
+  '<div class="pc-roof"><span class="pc-flag"></span><span class="pc-sign">Prédio do Saber</span></div>'+
+  '<div class="pc-body"><div class="pc-floors">'+
+   '<div class="pc-lv" data-lv="2">'+pcRoom(2,0)+pcRoom(3,1)+'</div>'+
+   '<div class="pc-lv" data-lv="1">'+pcRoom(0,2)+pcRoom(1,3)+'</div>'+
+   '<div class="pc-lv pc-g" data-lv="0">'+pcLobby(P,nw)+'</div>'+
+  '</div><div class="pc-shaft" aria-hidden="true"><span class="pc-cab"></span><span class="pc-car" style="--lv:'+PC_ELEV+'"><span class="dl"></span><span class="dr"></span><span class="pc-ind">'+(PC_ELEV||'T')+'</span></span></div></div>'+
+  '<div class="pc-base"></div></div></div>'+
+  '<button class="pdoor flic'+(nw?' glow':'')+'" data-lic="1"><span class="e">'+(nw?'⭐':'🔁')+'</span><b>'+(nw?'Lição '+S.cur:'Brincar de novo')+'</b><small>'+(nw?esc(P.L?'Letra '+P.L:'Revisão'):'já feita hoje')+'</small></button>'+
+  '<p class="pnote">Toque na campainha para a lição do dia ou numa sala para entrar.</p>'}
+function pcSala(P){const F=FLOORS[PROOM],pr=S.prat||{},on=pcLuz(PROOM);
+ const rooms=(typeof revRoom==='function'&&revRoom(F).length?'<button class="room rev" data-fl="'+PROOM+'" data-rev="1"><span class="e">🔁</span><span class="pc-nm">Treinar o que foi difícil</span></button>':'')+
+  F.r.map((r,ri_)=>{if(r[3]&&!r[3](P)){if(r[4]==null)return '';return '<button class="room lock" disabled><span class="e">🔒</span><span class="pc-nm">'+esc(r[1])+'</span><small>chega na semana '+(r[4]+1)+'</small></button>'}
+   const k=F.a+':'+r[1];return '<button class="room'+(pr[k]?' done':'')+'" data-fl="'+PROOM+'" data-r="'+ri_+'"><span class="e">'+r[0]+'</span><span class="pc-nm">'+esc(r[1])+'</span></button>'}).join('');
+ return '<div class="sala pc-sala'+(on?'':' off')+'" style="--wall:'+F.wall+'">'+
+  '<div class="pc-sroom"><span class="pc-lamp"><i></i></span><svg class="pc-furn" viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+PC_FURN[F.a]+'</svg>'+
+   '<span class="pc-host">'+hostArt(PROOM)+'</span><span class="pc-zz" aria-hidden="true">z z</span><span class="pc-plate pc-tp">'+F.e+' '+esc(F.a)+'</span>'+pcSwitch(PROOM)+'</div>'+
+  '<div class="pc-shelf"><div class="rooms">'+rooms+'</div></div>'+
+  '<div class="pc-lift" aria-label="Elevador"><span class="pc-lt">Elevador</span>'+
+   [[2,3],[0,1]].map(p=>p.map(fi=>'<button class="pc-go'+(fi===PROOM?' on':'')+'" data-go="'+fi+'" aria-label="Ir para a sala de '+esc(FLOORS[fi].a)+'"><span>'+FLOORS[fi].e+'</span></button>').join('')).join('')+
+   '<button class="pc-go t" data-go="T" aria-label="Voltar ao saguão"><span>T</span></button></div></div>'}
+const PC_MOTION=()=>!(location.hash==='#teste'||matchMedia('(prefers-reduced-motion: reduce)').matches);
+function pcCamFor(el){const cam=$('#pCam');if(!cam||!el)return null;const rc=cam.getBoundingClientRect(),re=el.getBoundingClientRect();if(!rc.width||!re.width)return null;
+ const s=Math.min(2.8,Math.max(1.3,Math.min(innerWidth*.94/re.width,innerHeight*.7/re.height)));
+ const cx=re.left+re.width/2-rc.left,cy=re.top+re.height/2-rc.top,X=innerWidth/2-rc.left,Y=innerHeight*.48-rc.top;
+ return 'translate('+(X-s*cx).toFixed(1)+'px,'+(Y-s*cy).toFixed(1)+'px) scale('+s.toFixed(3)+')'}
+function pcElevTo(lv){if(PC_ELEV===lv)return false;PC_ELEV=lv;const c=$('#pCam .pc-car');if(c){c.style.setProperty('--lv',lv);c.classList.remove('open');const i=c.querySelector('.pc-ind');if(i)i.textContent=lv||'T'}
+ document.querySelectorAll('#pCam .pc-call').forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));return true}
+function pcEnter(fi){if(PC_BUSY)return;const rm=document.querySelector('#pCam .pc-rm[data-fl="'+fi+'"]');ac();whoosh();
+ const moved=pcElevTo(PC_LV[fi]);if(moved)pcSnd.mot();
+ const go=()=>{PC_BUSY=false;PROOM=fi;renderPredio();const s=$('#predio');if(s)s.scrollTop=0;const F=FLOORS[PROOM];say('Sala de '+F.a.toLowerCase()+'! Escolha uma brincadeira.')};
+ const t=PC_MOTION()&&pcCamFor(rm);if(!t)return go();
+ PC_BUSY=true;const cam=$('#pCam');cam.classList.add('zoom');cam.style.transform=t;rm.classList.add('pc-focus');setTimeout(go,640)}
+function pcBack(){const f=PROOM;PROOM=null;PC_BACK=f;renderPredio()}
+function pcAfterOverview(){const f=PC_BACK;PC_BACK=null;if(f==null||!PC_MOTION())return;const cam=$('#pCam'),rm=document.querySelector('#pCam .pc-rm[data-fl="'+f+'"]');const t=pcCamFor(rm);if(!t)return;
+ rm.classList.add('pc-focus');cam.style.transition='none';cam.style.transform=t;void cam.offsetWidth;cam.style.transition='';requestAnimationFrame(()=>{cam.classList.add('zoom');cam.style.transform='';setTimeout(()=>{cam.classList.remove('zoom');rm.classList.remove('pc-focus')},700)})}
+renderPredio=function(){const P=pracP(),nw=canNew(),B=$('#predBody');if(!B)return;const sec=$('#predio');if(sec){sec.classList.remove('bgw');sec.classList.add('pcn')}
+ if(PROOM===null){$('#predTit').textContent='Prédio do Saber';B.innerHTML=pcOverview(P,nw);pcAfterOverview();return}
+ $('#predTit').textContent='Sala de '+FLOORS[PROOM].a;B.innerHTML=pcSala(P)};
+openPredio=function(){PROOM=null;PC_BACK=null;renderPredio();show('predio');say(canNew()?'Bem-vindo ao Prédio do Saber! Toque na campainha para a lição do dia, ou numa sala para brincar.':'Bem-vindo ao Prédio do Saber! A lição de hoje já foi feita. Toque numa sala para brincar.')};
+$('#predBody').addEventListener('click',e=>{const t=e.target;
+ const stop=()=>{e.stopPropagation();e.stopImmediatePropagation();e.preventDefault()};
+ const sw=t.closest('.pc-sw');if(sw){stop();ac();pcSnd.clik();const fi=+sw.dataset.sw,on=!pcLuz(fi);pcSetLuz(fi,on);
+  const box=sw.closest('.pc-rm,.pc-sala');if(box){box.classList.toggle('off',!on);if(on){box.classList.remove('pc-flash');void box.offsetWidth;box.classList.add('pc-flash')}}
+  sw.setAttribute('aria-pressed',on);sw.setAttribute('aria-label',(on?'Apagar':'Acender')+' a luz da sala de '+FLOORS[fi].a);if(on)setTimeout(pcSnd.luz,60);say(on?'Luz acesa!':'Luz apagada. Psiu, o amigo vai dormir!');return}
+ const cl=t.closest('.pc-call');if(cl){stop();ac();pcSnd.clik();const lv=+cl.dataset.lv;
+  const moved=pcElevTo(lv);if(moved)pcSnd.mot();const lvEl=document.querySelector('#pCam .pc-lv[data-lv="'+lv+'"]');
+  setTimeout(()=>{pcSnd.elev();const c=$('#pCam .pc-car');if(c)c.classList.add('open');if(lvEl){lvEl.classList.remove('pc-hi');void lvEl.offsetWidth;lvEl.classList.add('pc-hi')}},moved&&PC_MOTION()?900:0);
+  say(lv===2?'Segundo andar: Mundo e Artes.':lv===1?'Primeiro andar: Português e Matemática.':'Térreo: aqui fica a campainha da lição do dia.');return}
+ const bell=t.closest('.pc-bell');if(bell){stop();ac();pcSnd.sino();bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');
+  lateGo(()=>{if(canNew())needWho(()=>startLesson(S.cur,false));else startLesson(Math.max(1,S.cur-1),true)},520);return}
+ const w=t.closest('.pwin');if(w){stop();pcEnter(+w.dataset.fl);return}
+ const g=t.closest('.pc-go');if(g){stop();ac();pop();hush();if(g.dataset.go==='T'){pcBack();say('De volta ao saguão!');return}
+  const fi=+g.dataset.go;if(fi===PROOM)return;pcSnd.elev();PROOM=fi;renderPredio();const sl=document.querySelector('#predBody .pc-sala');if(sl&&PC_MOTION())sl.classList.add('pc-ride');say('Sala de '+FLOORS[fi].a.toLowerCase()+'!');return}
+},true);
+$('#bPredBack').onclick=()=>{hush();if(PROOM!==null){pcBack();return}renderHome();show('home')};
 
 
 /* ---------- lição no papel (dez/2026): a lição do dia e o tabuleiro numa folha para imprimir ---------- */
