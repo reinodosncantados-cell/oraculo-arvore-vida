@@ -37,7 +37,7 @@ function junta(o,m){var mudou=false;Object.keys(m||{}).forEach(function(k){var a
 var KV="atlas_vivido_v1",MAXV=900;
 function nrm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 var GEN=/^(proxim[oa]|anterior|voltar|come[cç]ar|comecar|continuar|iniciar|ok|sim|nao|fechar|menu|ver|ver mais|ver menos|ver todos|ouvir|parar|pausar|tocar|play|partilhar|compartilhar|partilhar como imagem|baixar|baixar pdf|imprimir|aprofundar|salvar|guardar|guardar no caderno|enviar|limpar|apagar|editar|mais|menos|entrar|sair|abrir|ir|seguir|confirmar|cancelar|pular|repetir|reiniciar|recomecar|sortear|embaralhar|inicio|sobre|ajuda|curso|fontes|trilha|quiz|tutor|indice a z|indice|glossario|resumo|lista|grade|mapa|todos|todas|opcoes|configuracoes|som|musica|aa|tema|temas|praticar|pratica|concluir|concluido|feito|pronto|responder|perguntar|pesquisar|buscar|filtrar|hoje|ontem|agora nao|depois|x|ok entendi|entendi)$/;
-function generico(l){var n=nrm(l);return !n||n.length<2||GEN.test(n)||/^\d+( de \d+)?$/.test(n);}
+function generico(l){var n=nrm(l);return !n||n.length<2||GEN.test(n)||/^\d+( de \d+)?$/.test(n)||/^m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/.test(n);}
 function lerV(){try{var a=JSON.parse(LS.getItem(KV)||"[]");return Array.isArray(a)?a.filter(function(x){return Array.isArray(x)&&typeof x[0]==="number";}):[];}catch(e){return [];}}
 function gravaV(a){a.sort(function(x,y){return x[0]-y[0];});if(a.length>MAXV)a=a.slice(-MAXV);try{LS.setItem(KV,JSON.stringify(a));}catch(e){}}
 function juntaV(lista){if(!Array.isArray(lista)||!lista.length)return;var a=lerV(),vistos={};
@@ -88,7 +88,9 @@ function salva(cresce){
  o[id]=e;grava(o);
 }
 function rotulo(el){
- var t=String(el.innerText||el.textContent||"").split("\n").map(function(x){return x.trim();}).filter(Boolean)[0]||el.getAttribute("aria-label")||"";
+ var ls=String(el.innerText||el.textContent||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
+ /* um numeral sozinho (XV, 3.) não diz o que foi aberto: vale a linha seguinte, o título */
+ var t=ls.filter(function(x){return !/^([ivxlcdm]+|\d+)[.)º°]?$/i.test(x)&&x.replace(/[^0-9A-Za-zÀ-ÿ]/g,"").length>1;})[0]||ls[0]||el.getAttribute("aria-label")||"";
  t=t.replace(/^[^0-9A-Za-zÀ-ÿ]+/,"").replace(/\s+/g," ").trim();
  return t.length>60?t.slice(0,60).trim():t;
 }
