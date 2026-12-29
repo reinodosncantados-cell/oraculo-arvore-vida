@@ -287,13 +287,13 @@ function constelacao(corpo){
  /* os fios: um nó por palavra em comum, entre as estrelas que ela liga */
  posTema={};var temas=[];
  TEMAV.forEach(function(l,ti){if(!l.length)return;var x=0,y=0;l.forEach(function(it){x+=posItem[it.id].x;y+=posItem[it.id].y;});x/=l.length;y/=l.length;
-  if(l.length===1){var c=C[l[0].m],dx=x-c.x,dy=y-c.y,d=Math.sqrt(dx*dx+dy*dy)||1;x+=dx/d*48;y+=dy/d*48;}
+  if(l.length===1){var c=C[l[0].m],dx=x-c.x,dy=y-c.y,d=Math.sqrt(dx*dx+dy*dy)||1;x+=dx/d*72;y+=dy/d*72;}
   else{var r=rnd("t"+ti);x+=(r()-.5)*30;y+=(r()-.5)*30;}
   posTema[ti]={x:x,y:y};temas.push(ti);});
  var pts=Object.keys(posItem).map(function(k){return posItem[k];});
  for(var it2=0;it2<80;it2++){temas.forEach(function(a){var p=posTema[a];
-  temas.forEach(function(b){if(a===b)return;var q=posTema[b],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<74){var f=(74-d)/74*3;p.x+=dx/d*f;p.y+=dy/d*f;}});
-  pts.forEach(function(q){var dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<26){var f=(26-d)/26*3;p.x+=dx/d*f;p.y+=dy/d*f;}});
+  temas.forEach(function(b){if(a===b)return;var q=posTema[b],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<92){var f=(92-d)/92*3;p.x+=dx/d*f;p.y+=dy/d*f;}});
+  pts.forEach(function(q){var dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<44){var f=(44-d)/44*3;p.x+=dx/d*f;p.y+=dy/d*f;}});
   p.x=Math.max(30,Math.min(970,p.x));p.y=Math.max(30,Math.min(970,p.y));});}
  /* de longe, só o nome do mais recente de cada mundo (até cinco); de perto, todos */
  var recentes=[],jaM={};ITENS.slice().sort(function(a,b){return b.ult-a.ult;}).forEach(function(it){if(recentes.length<5&&!jaM[it.m]){jaM[it.m]=1;recentes.push(it.id);}});
@@ -342,10 +342,12 @@ function aplica(){if(!cena)return;cena.setAttribute("transform","translate("+tf.
 function enquadra(suave){
  /* mostra tudo o que já acendeu, com folga */
  var xs=[],ys=[];Object.keys(posItem).forEach(function(k){xs.push(posItem[k].x);ys.push(posItem[k].y);});Object.keys(posTema).forEach(function(k){xs.push(posTema[k].x);ys.push(posTema[k].y);});
- VISITAS.forEach(function(v){var m=V.MUNDOS.filter(function(z){return z.id===v.m;})[0];if(m){xs.push(60+m.x*8.8);ys.push(60+m.y*8.8);}});
+ if(!xs.length)VISITAS.forEach(function(v){var m=V.MUNDOS.filter(function(z){return z.id===v.m;})[0];if(m){xs.push(60+m.x*8.8);ys.push(60+m.y*8.8);}});
  if(!xs.length){tf={x:0,y:0,k:1};aplica();return;}
- var x0=Math.min.apply(0,xs)-70,x1=Math.max.apply(0,xs)+110,y0=Math.min.apply(0,ys)-60,y1=Math.max.apply(0,ys)+60;
- var k=Math.min(1000/(x1-x0),1000/(y1-y0),2.6);k=Math.max(k,.6);
+ var x0=Math.min.apply(0,xs)-90,x1=Math.max.apply(0,xs)+90,y0=Math.min.apply(0,ys)-70,y1=Math.max.apply(0,ys)+70;
+ /* usa a área inteira do quadro, também no celular em pé */
+ var rr=svg.getBoundingClientRect(),sc=Math.min(rr.width,rr.height)/1000||1,AW=rr.width?rr.width/sc:1000,AH=rr.height?rr.height/sc:1000;
+ var k=Math.min(AW*.94/(x1-x0),AH*.94/(y1-y0),2.6);k=Math.max(k,.6);
  var alvo={k:k,x:500-k*(x0+x1)/2,y:500-k*(y0+y1)/2};
  if(!suave||calmo()){tf=alvo;aplica();return;}
  var de={x:tf.x,y:tf.y,k:tf.k},t0=performance.now();

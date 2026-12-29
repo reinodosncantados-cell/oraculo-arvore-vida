@@ -50,7 +50,7 @@ function anota(w,l,u,h,c){
  if(!w)return;l=String(l||"").trim();if(l&&generico(l))return;
  var a=lerV(),agora=Date.now(),n=nrm(l);
  for(var i=a.length-1;i>=0&&i>=a.length-20;i--){var x=a[i];if(agora-x[0]>15*60000)break;if(x[1]===w&&nrm(x[2])===n)return;}
- a.push([agora,w,l.slice(0,60),u||"",h||location.host,(c||[]).filter(function(z){return !generico(z);}).slice(-3)]);gravaV(a);
+ a.push([agora,w,l.slice(0,60),u||"",h||location.host,(c||[]).slice(-3)]);gravaV(a);
 }
 
 /* ---------- 1. o rastro que chega no link (#rastro=...) ---------- */
