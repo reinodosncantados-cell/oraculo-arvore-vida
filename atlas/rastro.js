@@ -31,12 +31,32 @@ function grava(o){try{LS.setItem(K,JSON.stringify(o));}catch(e){}}
 function junta(o,m){var mudou=false;Object.keys(m||{}).forEach(function(k){var a=o[k],b=m[k];if(!b||typeof b!=="object"||!b.t)return;
  if(!a||!a.t||b.t>a.t){o[k]=b;mudou=true;}});return mudou;}
 
+/* ---------- o vivido: cada coisa aberta vira uma linha [quando, mundo, rótulo, caminho, endereço, telas] ---------- */
+/* O Atlas desenha com isto o "Meu mapa": a constelação do que a pessoa leu e fez, ligada por fios de tema.
+   Fica no navegador, na chave atlas_vivido_v1 (lista; a conta única junta as listas sem perder nada). */
+var KV="atlas_vivido_v1",MAXV=900;
+function nrm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+var GEN=/^(proxim[oa]|anterior|voltar|come[cç]ar|comecar|continuar|iniciar|ok|sim|nao|fechar|menu|ver|ver mais|ver menos|ver todos|ouvir|parar|pausar|tocar|play|partilhar|compartilhar|partilhar como imagem|baixar|baixar pdf|imprimir|aprofundar|salvar|guardar|guardar no caderno|enviar|limpar|apagar|editar|mais|menos|entrar|sair|abrir|ir|seguir|confirmar|cancelar|pular|repetir|reiniciar|recomecar|sortear|embaralhar|inicio|sobre|ajuda|curso|fontes|trilha|quiz|tutor|indice a z|indice|glossario|resumo|lista|grade|mapa|todos|todas|opcoes|configuracoes|som|musica|aa|tema|temas|praticar|pratica|concluir|concluido|feito|pronto|responder|perguntar|pesquisar|buscar|filtrar|hoje|ontem|agora nao|depois|x|ok entendi|entendi)$/;
+function generico(l){var n=nrm(l);return !n||n.length<2||GEN.test(n)||/^\d+( de \d+)?$/.test(n);}
+function lerV(){try{var a=JSON.parse(LS.getItem(KV)||"[]");return Array.isArray(a)?a.filter(function(x){return Array.isArray(x)&&typeof x[0]==="number";}):[];}catch(e){return [];}}
+function gravaV(a){a.sort(function(x,y){return x[0]-y[0];});if(a.length>MAXV)a=a.slice(-MAXV);try{LS.setItem(KV,JSON.stringify(a));}catch(e){}}
+function juntaV(lista){if(!Array.isArray(lista)||!lista.length)return;var a=lerV(),vistos={};
+ a.forEach(function(x){vistos[x[0]+"|"+x[1]+"|"+x[2]]=1;});var mudou=false;
+ lista.forEach(function(x){if(!Array.isArray(x)||typeof x[0]!=="number"||typeof x[1]!=="string")return;var k=x[0]+"|"+x[1]+"|"+x[2];if(!vistos[k]){vistos[k]=1;a.push(x);mudou=true;}});
+ if(mudou)gravaV(a);}
+function anota(w,l,u,h,c){
+ if(!w)return;l=String(l||"").trim();if(l&&generico(l))return;
+ var a=lerV(),agora=Date.now(),n=nrm(l);
+ for(var i=a.length-1;i>=0&&i>=a.length-20;i--){var x=a[i];if(agora-x[0]>15*60000)break;if(x[1]===w&&nrm(x[2])===n)return;}
+ a.push([agora,w,l.slice(0,60),u||"",h||location.host,(c||[]).filter(function(z){return !generico(z);}).slice(-3)]);gravaV(a);
+}
+
 /* ---------- 1. o rastro que chega no link (#rastro=...) ---------- */
 if(/^#rastro=/.test(location.hash)){
- try{var vem=JSON.parse(decodeURIComponent(location.hash.slice(8)));var o0=ler();if(junta(o0,vem))grava(o0);}catch(e){}
+ try{var vem=JSON.parse(decodeURIComponent(location.hash.slice(8)));var o0=ler();if(junta(o0,vem))grava(o0);if(vem&&vem._v)juntaV(vem._v);}catch(e){}
  try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}
 }
-window.ATLAS_RASTRO={ler:ler,grava:grava,junta:junta,K:K};
+window.ATLAS_RASTRO={ler:ler,grava:grava,junta:junta,K:K,KV:KV,lerV:lerV,juntaV:juntaV,generico:generico};
 
 /* ---------- 2. o rastro que sai num link para o outro endereço ---------- */
 function anexa(e){
@@ -47,6 +67,7 @@ function anexa(e){
  var o=ler(),m={},ks=Object.keys(o).sort(function(x,y){return (o[y].t||0)-(o[x].t||0);}).slice(0,24);
  ks.forEach(function(k){var e2=o[k];m[k]={t:e2.t,u:e2.u,h:e2.h,s:(e2.s||[]).slice(-4)};});
  if(!ks.length)return;
+ var v=lerV().slice(-40);if(v.length)m._v=v.map(function(x){return [x[0],x[1],x[2],x[3],x[4],(x[5]||[]).slice(-2)];});
  u.hash="rastro="+encodeURIComponent(JSON.stringify(m));a.href=u.toString();
 }
 document.addEventListener("pointerdown",anexa,true);
@@ -95,7 +116,7 @@ function empurra(){
  if(refazendo||!pend||Date.now()-pendT>1500)return;
  if(pilha[pilha.length-1]!==pend)pilha.push(pend);
  if(pilha.length>6)pilha=pilha.slice(-6);
- pend=null;salva(true);
+ var l=pend;pend=null;salva(true);anota(id,l,caminho(),location.host,pilha.slice(-3));
 }
 var oPush=history.pushState;
 history.pushState=function(){var r=oPush.apply(this,arguments);try{empurra();}catch(e){}return r;};
@@ -119,7 +140,7 @@ function acha(lbl){
 function refaz(lista){
  refazendo=true;var i=0,tent=0;
  (function passo(){
-  if(i>=lista.length){refazendo=false;pilha=lista.slice();salva(true);destaca();return;}
+  if(i>=lista.length){refazendo=false;pilha=lista.slice();salva(true);anota(id,lista[lista.length-1],caminho(),location.host,lista.slice(-3));destaca();return;}
   var el=acha(lista[i]);
   if(el){(clicavel(el)||el).click();i++;tent=0;setTimeout(passo,750);}
   else if(++tent<24)setTimeout(passo,250);
@@ -130,7 +151,7 @@ var q;try{q=new URLSearchParams(location.search);}catch(e){q=null;}
 var ir=q&&q.get("ir"),ret=q&&q.get("retomar"),achar=q&&q.get("achar");
 /* a busca do Atlas pede para mostrar um verbete: rola até ele e acende por um instante */
 function destaca(){
- if(!achar)return;var alvo=achar;achar=null;var t=0;
+ if(!achar)return;var alvo=achar;achar=null;var t=0;anota(id,alvo,caminho(),location.host,pilha.slice(-3));
  (function busca(){var el=acha(alvo);
   if(el){var c=el.closest("button,a,.item,li,article,.painel,section")||el;
    try{c.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){c.scrollIntoView();}
@@ -146,5 +167,5 @@ if(ir||ret||achar){
   if(document.readyState==="complete")vai();else addEventListener("load",vai);}
  else if(achar){var vai2=function(){setTimeout(destaca,450);};if(document.readyState==="complete")vai2();else addEventListener("load",vai2);}
 }
-salva(false);
+salva(false);anota(id,"",caminho(),location.host,[]);
 })();

@@ -170,7 +170,9 @@ function modo(m,salvar){
 }
 [].forEach.call(document.querySelectorAll(".modos button"),function(b){b.addEventListener("click",function(){modo(b.getAttribute("data-modo"),true);});});
 var m0="ceu";try{m0=localStorage.getItem(MODO)||"ceu";}catch(e){}
-modo(m0==="lista"?"lista":"ceu",false);
+if(/^#mapa/.test(location.hash))m0="mapa";
+modo(m0==="lista"||m0==="mapa"?m0:"ceu",false);
+window.ATLAS_MODO=function(m){modo(m,true);};
 
 /* ---------- guia de entrada ---------- */
 var B=BASE;
@@ -396,6 +398,9 @@ if(bv){
  });
 }
 
+/* o que o "Meu mapa" (atlas/mapa.js) usa daqui */
+window.ATLAS_VIVO={MUNDOS:MUNDOS,LACOS:LACOS,NOMES:NOMES,info:info,abrePrevia:abrePrevia,marcaVisita:marcaVisita,portal:portal,linkIdx:linkIdx,carregaIdx:carregaIdx,
+ idx:function(){return IDX;},norm:norm,esc:esc,quando:quando};
 function tudo(){calcula();pintaLista();pintaCeu();try{sugereMundo();}catch(e){}try{ceuDoTempo();}catch(e){}try{novidades();}catch(e){}}
 tudo();try{calmaUI();voltaEstrela();}catch(e){}
 /* a conta pode trazer o rastro de outro aparelho depois de entrar */
