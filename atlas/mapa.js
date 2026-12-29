@@ -338,7 +338,7 @@ function marcaSel(id){selAtual=id;if(!svg||!svg.isConnected)return;
 function aplica(){if(!cena)return;cena.setAttribute("transform","translate("+tf.x.toFixed(1)+" "+tf.y.toFixed(1)+") scale("+tf.k.toFixed(3)+")");
  var r=svg.getBoundingClientRect(),s=Math.min(r.width,r.height)/1000||.4,px=1/(s*tf.k);
  svg.style.setProperty("--fs",(12.5*px).toFixed(2)+"px");svg.style.setProperty("--fst",(14*px).toFixed(2)+"px");svg.style.setProperty("--fsm",(11*px).toFixed(2)+"px");
- svg.classList.toggle("perto",tf.k*s>.95);}
+ svg.classList.toggle("perto",tf.k*s>.7);}
 function enquadra(suave){
  /* mostra tudo o que já acendeu, com folga */
  var xs=[],ys=[];Object.keys(posItem).forEach(function(k){xs.push(posItem[k].x);ys.push(posItem[k].y);});Object.keys(posTema).forEach(function(k){xs.push(posTema[k].x);ys.push(posTema[k].y);});
