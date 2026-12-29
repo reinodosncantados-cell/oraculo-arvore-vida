@@ -1117,7 +1117,7 @@ body.bgart .pc-sala{background:#2a1d33}
 .pcp .pc-plate{font-size:2.1cqw;padding:.6cqw 1.4cqw .5cqw;bottom:1%;opacity:.96}
 .pcp .pc-sw{left:3%;top:44%;width:4.4cqw;height:6.6cqw}
 .pcp .pc-sw .k{width:1.5cqw;height:2.6cqw}
-.pcp-sign{position:absolute;bottom:auto;transform:none;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;padding:0;font:400 3.2cqw/1 "Limelight","Baloo 2",serif;color:#4a3410;text-shadow:0 1px 0 rgba(255,240,190,.7);letter-spacing:.02em}
+.pcp-sign{position:absolute;bottom:auto;transform:none;display:grid;place-items:center;padding:0;border-radius:.6cqw;font:400 3.2cqw/1 "Limelight","Baloo 2",serif;color:#4a3410;text-shadow:0 1px 0 rgba(255,240,190,.7);letter-spacing:.02em}
 .pcp .pc-lobby{background:none}
 .pcp .pc-tut,.pcp .pc-side,.pcp-desk{position:absolute;transform:none;bottom:auto;right:auto}
 .pcp .pc-tut{z-index:2}
@@ -1138,6 +1138,10 @@ body.bgart .pc-sala{background:#2a1d33}
 .pc-sala.off .pc-sroom.pcp-sr:after{mix-blend-mode:normal;background:radial-gradient(ellipse 30% 22% at 50% 22%,rgba(40,50,90,.35),transparent),rgba(8,12,30,.72)}
 .pcp-sr .pc-host{left:38%;width:24%;height:60%;bottom:9%}
 .pcp-sr .pc-sw{left:4.5%;top:44%}
+.pcp .pc-lp{bottom:auto;height:auto}
+.pcp-sign{font-size:2.5cqw;white-space:nowrap;letter-spacing:.03em}
+.pcp-sign:before,.pcp-sign:after{display:none}
+.pcp-sr .pc-host{height:54%;bottom:10%;left:39%;width:22%}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3749,7 +3753,7 @@ function pcLobbyP(P,nw){const T=tut(),bx=(x0,y0,x1,y1)=>'left:'+pcPct(x0-115,577
 const pcOverview0=pcOverview;
 pcOverview=function(P,nw){if(!PCP())return pcOverview0(P,nw);
  return '<div class="pcasa pcp" id="pCasa"><div class="pc-cam" id="pCam"><img class="pcp-bg" src="'+aU('pc-predio')+'" alt="">'+
-  '<span class="pc-sign pcp-sign" style="'+pcBox(335,253,472,297)+'">Prédio do Saber</span>'+
+  '<span class="pc-sign pcp-sign" style="'+pcBox(306,251,501,299)+'">Prédio do Saber</span>'+
   '<div class="pc-lv" data-lv="2">'+pcRoomP(2,0)+pcRoomP(3,1)+'</div><div class="pc-lv" data-lv="1">'+pcRoomP(0,2)+pcRoomP(1,3)+'</div>'+
   '<div class="pc-lv pc-g" data-lv="0">'+pcLobbyP(P,nw)+'</div>'+
   '<span class="pc-car pcp-car" data-lv="'+PC_ELEV+'" style="--lv:'+PC_ELEV+'"><img src="'+aU('pc-carro')+'" alt=""><span class="pc-ind">'+(PC_ELEV||'T')+'</span></span>'+
