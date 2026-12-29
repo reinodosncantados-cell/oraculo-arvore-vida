@@ -316,7 +316,7 @@ function constelacao(corpo){
    '<circle class="toque" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="15" fill="transparent"/>'+
    (function(){var esq=p.x>C[it.m].x+4||p.x>760;return '<text class="rot" x="'+(esq?p.x-r-4:p.x+r+4).toFixed(1)+'" y="'+(p.y+3.5).toFixed(1)+'"'+(esq?' text-anchor="end"':'')+'>'+esc(it.l.length>30?it.l.slice(0,29)+"…":it.l)+'</text>';})()+'</g>';});
  h+='</g><g class="mp-temas">';
- temas.forEach(function(ti){var p=posTema[ti],n=TEMAV[ti].length;
+ temas.forEach(function(ti){var p=posTema[ti],mm={};TEMAV[ti].forEach(function(it){mm[it.m]=1;});var n=Object.keys(mm).length;
   h+='<g class="mp-tema'+(n>1?" ponte":"")+'" data-tema="'+ti+'" tabindex="0" role="button" aria-label="Fio '+esc(TEMAS[ti][0])+'">'+
    '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="2.4"/><circle class="toque" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="16" fill="transparent"/>'+
    '<text x="'+p.x.toFixed(1)+'" y="'+(p.y-6).toFixed(1)+'">'+esc(TEMAS[ti][0])+'</text></g>';});

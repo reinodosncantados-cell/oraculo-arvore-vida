@@ -241,6 +241,10 @@ body[data-modo="mapa"] .abertura{min-height:0;padding-bottom:4px}
 .mp-tema{cursor:pointer}.mp-tema circle:first-child{fill:var(--pergaminho);opacity:.7}
 .mp-tema text{font-size:var(--fst,14px);font-style:italic;fill:var(--pergaminho);text-anchor:middle;opacity:.62}
 .mp-tema.ponte text{fill:var(--ouro-vivo);opacity:.95}
+/* de longe, só os fios que ligam dois mundos mostram o nome; de perto, todos */
+.mp-tema:not(.ponte) text{opacity:0;transition:opacity .3s}
+#mp-svg.perto .mp-tema text,.mp-tema.sel text,.mp-tema:hover text,.mp-tema:focus text{opacity:.62}
+#mp-svg.perto .mp-tema.ponte text,.mp-tema.ponte.sel text{opacity:.95}
 #mp-svg.com-sel .mp-estrela:not(.sel),#mp-svg.com-sel .mp-tema:not(.sel){opacity:.35}
 #mp-svg.com-sel .mp-fio:not(.sel){opacity:.12}
 .mp-fio.sel{opacity:.95;stroke-width:1.8}
@@ -641,7 +645,7 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 <script src="/atlas/tempo.js?v=3"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
-<script src="/atlas/mapa.js?v=3"></script>
+<script src="/atlas/mapa.js?v=4"></script>
 <script src="/arvore/notas.js?v=6" defer></script>
 <script src="/arvore/leitura.js?v=1"></script>
 </body>
