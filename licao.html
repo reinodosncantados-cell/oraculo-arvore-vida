@@ -3756,7 +3756,7 @@ function pcLobbyP(P,nw){const T=tut(),bx=(x0,y0,x1,y1)=>'left:'+pcPct(x0-115,577
   '<div class="pc-panel" aria-label="Botões do elevador">'+[2,1,0].map(l=>'<button class="pc-call'+(PC_ELEV===l?' on':'')+'" data-lv="'+l+'" aria-label="Elevador: '+(l?l+'º andar':'térreo')+'">'+(l||'T')+'</button>').join('')+'</div></div>'}
 const pcOverview0=pcOverview;
 pcOverview=function(P,nw){if(!PCP())return pcOverview0(P,nw);
- return '<div class="pcasa pcp" id="pCasa"><div class="pc-cam" id="pCam"><img class="pcp-bg" src="'+aU(PCP_IMG[S.cena]||'pc-predio')+'" alt="">'+
+ return '<div class="pcasa pcp" id="pCasa"><div class="pc-cam" id="pCam"><img class="pcp-bg" src="'+aU(PCP_IMG[S.cena||'fazenda']||'pc-predio')+'" alt="">'+
   '<span class="pc-sign pcp-sign" style="'+pcBox(306,251,501,299)+'">Prédio do Saber</span>'+
   '<div class="pc-lv" data-lv="2">'+pcRoomP(2,0)+pcRoomP(3,1)+'</div><div class="pc-lv" data-lv="1">'+pcRoomP(0,2)+pcRoomP(1,3)+'</div>'+
   '<div class="pc-lv pc-g" data-lv="0">'+pcLobbyP(P,nw)+'</div>'+
