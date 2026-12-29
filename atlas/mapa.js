@@ -83,8 +83,9 @@ function lerJ(k,def){try{var v=JSON.parse(LS.getItem(k)||"null");return v==null?
 function corte(){var c=0;try{c=+(LS.getItem(KCORTE)||0)||0;}catch(e){}return c;}
 var CONTOS=null,contosPedido=false;
 function pedeContos(cb){
- if(CONTOS||contosPedido){if(CONTOS&&cb)cb();return;}contosPedido=true;
- if(window.CONTOS){CONTOS=window.CONTOS;cb&&cb();return;}
+ /* carrega os títulos uma vez; o aviso de pronto só vem quando chegam */
+ if(CONTOS||contosPedido)return;contosPedido=true;
+ if(window.CONTOS){CONTOS=window.CONTOS;return;}
  var s=document.createElement("script");s.src="/contos/textos.js";s.async=true;
  s.onload=function(){CONTOS=window.CONTOS||{textos:[]};cb&&cb();};s.onerror=function(){CONTOS={textos:[]};};document.head.appendChild(s);
 }
@@ -282,7 +283,7 @@ function constelacao(corpo){
  var porMundo={};ITENS.forEach(function(it){(porMundo[it.m]=porMundo[it.m]||[]).push(it);});
  posItem={};var ang=2.39996;
  Object.keys(porMundo).forEach(function(m){var l=porMundo[m].slice().sort(function(a,b){return a.prim-b.prim;}),c=C[m];
-  l.forEach(function(it,i){var r=30+17*Math.sqrt(i),a=i*ang+(rnd(m)()*6.28);posItem[it.id]={x:c.x+r*Math.cos(a),y:c.y+r*Math.sin(a)};});});
+  l.forEach(function(it,i){var r=34+24*Math.sqrt(i),a=i*ang+(rnd(m)()*6.28);posItem[it.id]={x:c.x+r*Math.cos(a),y:c.y+r*Math.sin(a)};});});
  /* os fios: um nó por palavra em comum, entre as estrelas que ela liga */
  posTema={};var temas=[];
  TEMAV.forEach(function(l,ti){if(!l.length)return;var x=0,y=0;l.forEach(function(it){x+=posItem[it.id].x;y+=posItem[it.id].y;});x/=l.length;y/=l.length;
@@ -294,7 +295,8 @@ function constelacao(corpo){
   temas.forEach(function(b){if(a===b)return;var q=posTema[b],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<74){var f=(74-d)/74*3;p.x+=dx/d*f;p.y+=dy/d*f;}});
   pts.forEach(function(q){var dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<26){var f=(26-d)/26*3;p.x+=dx/d*f;p.y+=dy/d*f;}});
   p.x=Math.max(30,Math.min(970,p.x));p.y=Math.max(30,Math.min(970,p.y));});}
- var recentes=ITENS.slice().sort(function(a,b){return b.ult-a.ult;}).slice(0,6).map(function(it){return it.id;});
+ /* de longe, só o nome do mais recente de cada mundo (até cinco); de perto, todos */
+ var recentes=[],jaM={};ITENS.slice().sort(function(a,b){return b.ult-a.ult;}).forEach(function(it){if(recentes.length<5&&!jaM[it.m]){jaM[it.m]=1;recentes.push(it.id);}});
  var h='<defs><radialGradient id="mp-brilho"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g id="mp-cena">';
  /* os mundos, de leve, como referência */
  V.MUNDOS.forEach(function(m){var c=C[m.id],tem=!!porMundo[m.id]||VISITAS.some(function(v){return v.m===m.id;});
@@ -312,7 +314,7 @@ function constelacao(corpo){
    '<circle class="halo" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(r*3.2).toFixed(1)+'" fill="'+COR[it.m]+'"/>'+
    '<circle class="nucleo" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+COR[it.m]+'"/>'+
    '<circle class="toque" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="15" fill="transparent"/>'+
-   '<text class="rot" x="'+(p.x+r+4).toFixed(1)+'" y="'+(p.y+3.5).toFixed(1)+'">'+esc(it.l.length>34?it.l.slice(0,33)+"…":it.l)+'</text></g>';});
+   (function(){var esq=p.x>C[it.m].x+4||p.x>760;return '<text class="rot" x="'+(esq?p.x-r-4:p.x+r+4).toFixed(1)+'" y="'+(p.y+3.5).toFixed(1)+'"'+(esq?' text-anchor="end"':'')+'>'+esc(it.l.length>30?it.l.slice(0,29)+"…":it.l)+'</text>';})()+'</g>';});
  h+='</g><g class="mp-temas">';
  temas.forEach(function(ti){var p=posTema[ti],n=TEMAV[ti].length;
   h+='<g class="mp-tema'+(n>1?" ponte":"")+'" data-tema="'+ti+'" tabindex="0" role="button" aria-label="Fio '+esc(TEMAS[ti][0])+'">'+

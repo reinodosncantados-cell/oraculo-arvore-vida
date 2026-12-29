@@ -37,7 +37,9 @@ function junta(o,m){var mudou=false;Object.keys(m||{}).forEach(function(k){var a
 var KV="atlas_vivido_v1",MAXV=900;
 function nrm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 var GEN=/^(proxim[oa]|anterior|voltar|come[cç]ar|comecar|continuar|iniciar|ok|sim|nao|fechar|menu|ver|ver mais|ver menos|ver todos|ouvir|parar|pausar|tocar|play|partilhar|compartilhar|partilhar como imagem|baixar|baixar pdf|imprimir|aprofundar|salvar|guardar|guardar no caderno|enviar|limpar|apagar|editar|mais|menos|entrar|sair|abrir|ir|seguir|confirmar|cancelar|pular|repetir|reiniciar|recomecar|sortear|embaralhar|inicio|sobre|ajuda|curso|fontes|trilha|quiz|tutor|indice a z|indice|glossario|resumo|lista|grade|mapa|todos|todas|opcoes|configuracoes|som|musica|aa|tema|temas|praticar|pratica|concluir|concluido|feito|pronto|responder|perguntar|pesquisar|buscar|filtrar|hoje|ontem|agora nao|depois|x|ok entendi|entendi)$/;
-function generico(l){var n=nrm(l);return !n||n.length<2||GEN.test(n)||/^\d+( de \d+)?$/.test(n)||/^m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/.test(n);}
+/* botões de ação (presentear, marcar, ver no, fazer a tiragem…) não são coisas vividas */
+var ACAO=/^(presentear|marcar|ver no|ver na|ver o|ver a|fazer a|fazer o|fazer um|tirar|abrir o|abrir a|baixar|partilhar|compartilhar|guardar|enviar|ouvir|voltar|proxim|comecar|continuar|repetir|trocar|mudar|sortear|limpar|apagar|imprimir|copiar|instalar|ligar|desligar|testar|curso em modulos|ir para|ir ao|ir a )/;
+function generico(l){var n=nrm(l);return !n||n.length<2||GEN.test(n)||ACAO.test(n)||/^\d+( de \d+)?$/.test(n)||/^m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/.test(n);}
 function lerV(){try{var a=JSON.parse(LS.getItem(KV)||"[]");return Array.isArray(a)?a.filter(function(x){return Array.isArray(x)&&typeof x[0]==="number";}):[];}catch(e){return [];}}
 function gravaV(a){a.sort(function(x,y){return x[0]-y[0];});if(a.length>MAXV)a=a.slice(-MAXV);try{LS.setItem(KV,JSON.stringify(a));}catch(e){}}
 function juntaV(lista){if(!Array.isArray(lista)||!lista.length)return;var a=lerV(),vistos={};

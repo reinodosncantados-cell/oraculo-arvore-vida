@@ -222,7 +222,7 @@ body[data-modo="mapa"] .abertura{min-height:0;padding-bottom:4px}
 .mp-vistas{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 10px}
 .mp-vistas button{border:1px solid var(--linha);background:rgb(var(--vidro-rgb) / .6);color:var(--pergaminho-fosco);border-radius:999px;padding:6px 14px;font:600 11px 'Cinzel',serif;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer;min-height:34px}
 .mp-vistas button[aria-selected="true"]{background:rgba(233,199,123,.22);color:var(--ouro-vivo);border-color:rgba(255,220,150,.6)}
-.mp-campo{position:relative;height:min(68vh,620px);min-height:380px;border-radius:18px;border:1px solid var(--linha);background:radial-gradient(ellipse at 50% 40%,rgb(var(--vidro-rgb) / .55),rgb(var(--tinta) / .88));overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mp-campo{position:relative;height:min(68vh,620px);min-height:380px;border-radius:18px;border:1px solid var(--linha);background:radial-gradient(ellipse at 50% 40%,rgb(var(--vidro-rgb) / .9),rgb(var(--tinta) / .97));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mp-campo:active{cursor:grabbing}
 #mp-svg{width:100%;height:100%;display:block}
 #mp-svg text{font-family:'EB Garamond',Georgia,serif;paint-order:stroke;stroke:rgba(4,6,18,.85);stroke-width:3px;stroke-linejoin:round}
@@ -634,14 +634,14 @@ document.getElementById("mundos").addEventListener("click",function(e){
 addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
-<script src="/atlas/rastro.js?v=4"></script>
+<script src="/atlas/rastro.js?v=5"></script>
 <script src="/atlas/poeira.js?v=7"></script>
 <script src="/atlas/atlas-vivo.js?v=20"></script>
 <script src="/atlas/ambiente.js?v=5"></script>
 <script src="/atlas/tempo.js?v=3"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
-<script src="/atlas/mapa.js?v=1"></script>
+<script src="/atlas/mapa.js?v=2"></script>
 <script src="/arvore/notas.js?v=6" defer></script>
 <script src="/arvore/leitura.js?v=1"></script>
 </body>
