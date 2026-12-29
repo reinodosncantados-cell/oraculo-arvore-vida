@@ -193,9 +193,9 @@ function monta(){
   '<div class="mp-vistas" role="tablist" aria-label="Vistas do meu mapa">'+
    '<button type="button" role="tab" data-v="constelacao">Constelação</button><button type="button" role="tab" data-v="tempo">Linha do tempo</button><button type="button" role="tab" data-v="lista">Lista</button></div>'+
   '<div class="mp-corpo" id="mp-corpo"></div>'+
+  '<div class="mp-ficha" id="mp-ficha" hidden role="dialog" aria-modal="false" aria-labelledby="mp-ficha-t"></div>'+
   '<details class="mp-seguir" id="mp-seguir" hidden><summary>Se quiser, por onde seguir</summary><div class="mp-seguir-lista"></div><p class="mp-nota">Sugestões tiradas dos fios do seu mapa. Nada aqui é tarefa.</p></details>'+
-  '<p class="mp-rodape">Fica só neste aparelho. Com a <a href="#" data-conta="1">sua conta</a>, o mapa acompanha você entre o celular e o PC. <button type="button" class="mp-apaga">Apagar o meu mapa</button></p>'+
-  '<div class="mp-ficha" id="mp-ficha" hidden role="dialog" aria-modal="false" aria-labelledby="mp-ficha-t"></div>';
+  '<p class="mp-rodape">Fica só neste aparelho. Com a <a href="#" data-conta="1">sua conta</a>, o mapa acompanha você entre o celular e o PC. <button type="button" class="mp-apaga">Apagar o meu mapa</button></p>';
  raiz.querySelector(".mp-vistas").addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(!b)return;vista=b.getAttribute("data-v");try{LS.setItem(KVISTA,vista);}catch(x){}fechaFicha();desenha();});
  raiz.addEventListener("click",cliqueGeral);
  document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaFicha();});
@@ -222,7 +222,9 @@ function mostraFicha(h){ficha=document.getElementById("mp-ficha");ficha.innerHTM
  requestAnimationFrame(function(){var r=ficha.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)ficha.scrollIntoView({block:"nearest",behavior:calmo()?"auto":"smooth"});});}
 function data(t){return new Date(t).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(/\.$/,"");}
 function quandoCurto(t){var q=quando(t);return /^em /.test(q)?"em "+data(t):q;}
-function quandoLongo(t){var q=quando(t);if(q==="hoje")return "Hoje";if(q==="ontem")return "Ontem";if(/^há /.test(q))return "Há "+q.slice(3)+", em "+data(t);return "Em "+data(t);}
+function hora(t){return new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
+function maiuscula(x){return x?x.charAt(0).toUpperCase()+x.slice(1):x;}
+function quandoLongo(t){var q=quando(t);if(q==="hoje")return "Hoje, às "+hora(t);if(q==="ontem")return "Ontem, às "+hora(t);if(/^há /.test(q))return "Há "+q.slice(3)+", em "+data(t);return "Em "+data(t);}
 function abreItem(id){
  var it=PORID[id];if(!it)return;marcaSel(id);
  var app=nomeApp(it.w),h='<p class="mp-onde"><i style="background:'+COR[it.m]+'"></i>'+esc(nomeMundo(it.m))+(app&&app!==nomeMundo(it.m)?' · '+esc(app):'')+'</p>'+
@@ -387,7 +389,7 @@ function tempo(corpo){
  if(!diaSel){var dl=new Date(ultimo);diaSel=(dl.getFullYear()===ano&&dl.getMonth()===mes)?chaveDia(ultimo):null;
   if(!diaSel)for(var dd=dias;dd>=1;dd--){var kk=ano+"-"+(mes+1)+"-"+dd;if(porDia[kk]){diaSel=kk;break;}}}
  var hoje=chaveDia(Date.now());
- var h='<div class="mp-cal"><div class="mp-cal-topo"><button type="button" data-mes="-1" aria-label="Mês anterior">‹</button><b>'+esc(new Date(ano,mes,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}))+'</b><button type="button" data-mes="1" aria-label="Mês seguinte"'+(mesSel>=0?" disabled":"")+'>›</button></div>'+
+ var h='<div class="mp-cal"><div class="mp-cal-topo"><button type="button" data-mes="-1" aria-label="Mês anterior">‹</button><b>'+esc(maiuscula(new Date(ano,mes,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})))+'</b><button type="button" data-mes="1" aria-label="Mês seguinte"'+(mesSel>=0?" disabled":"")+'>›</button></div>'+
   '<div class="mp-cal-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="mp-cal-grade">';
  for(var i=0;i<primeiro;i++)h+='<span class="vazio"></span>';
  for(var d=1;d<=dias;d++){var k=ano+"-"+(mes+1)+"-"+d,l=porDia[k]||[],ms={};l.forEach(function(x){ms[x.it?x.it.m:x.v.m]=1;});
@@ -399,9 +401,10 @@ function tempo(corpo){
   sel.sort(function(a,b){return a.t-b.t;});
   /* uma entrada no mundo só aparece se, naquele dia, nada daquele mundo foi tocado */
   var comItem={};sel.forEach(function(x){if(x.it)comItem[x.it.m]=1;});
-  var vistos={},linha=sel.filter(function(x){if(x.it)return true;var k=x.v.m;if(comItem[k]||vistos[k])return false;vistos[k]=1;return true;});
+  /* a mesma coisa aberta de novo logo em seguida aparece uma vez só */
+  var vistos={},ant=null,linha=sel.filter(function(x){if(x.it){if(ant===x.it.id)return false;ant=x.it.id;return true;}var k=x.v.m;if(comItem[k]||vistos[k])return false;vistos[k]=1;return true;});
   var p=diaSel.split("-");
-  h+='<div class="mp-dia"><p class="mp-dia-t">'+esc(new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}))+'</p><ol class="mp-trilha">'+
+  h+='<div class="mp-dia"><p class="mp-dia-t">'+esc(maiuscula(new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})))+'</p><ol class="mp-trilha">'+
    linha.map(function(x){var m=x.it?x.it.m:x.v.m,hr=new Date(x.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     if(x.it)return '<li><button type="button" data-item="'+x.it.id+'"><i style="background:'+COR[m]+'"></i><span><b>'+esc(x.it.l)+'</b><small>'+esc(nomeMundo(m))+' · '+hr+'</small></span></button></li>';
     return '<li class="so-entrada"><span><i style="background:'+COR[m]+'"></i><span><b>Entrou em '+esc(nomeApp(x.v.w)||nomeMundo(m))+'</b><small>'+hr+'</small></span></span></li>';}).join("")+'</ol></div>';
