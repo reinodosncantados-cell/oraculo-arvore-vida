@@ -3805,7 +3805,7 @@ $('#bPredBack').onclick=()=>{hush();if(PROOM!==null){pcBack();return}renderHome(
 
 /* ---------- Eros como amigo principal; Ayra e Hera logo depois (pedido do Thiago, 29/12) ---------- */
 {const ORD=['eros','ayra','hera'];const k=t=>{const i=ORD.indexOf(t.id);return i<0?9:i};TUT.sort((a,b)=>k(a)-k(b))}
-function erosMig(){try{if(localStorage.getItem('licao-eros1'))return;localStorage.setItem('licao-eros1','1');
+function erosMig(){try{if(localStorage.getItem('licao-eros2'))return;localStorage.setItem('licao-eros2','1');
  if(S.tutor==='tuca'){S.tutor='eros';save();try{const p=pushEstado();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}catch(e){}}
 {const a0=applyTutor;applyTutor=function(){erosMig();return a0.apply(this,arguments)}}
 
