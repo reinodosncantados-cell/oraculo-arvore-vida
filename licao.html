@@ -1102,6 +1102,42 @@ body.bgart .pc-sala{background:#2a1d33}
 .pc-go.on{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffe39a 45%,#c79a3a);box-shadow:0 0 14px #ffd76a,inset 0 2px 0 rgba(255,255,255,.7)}
 .pc-go:active,.pc-call:active{transform:translateY(2px)}
 @media(prefers-reduced-motion:reduce){.pc-cam,.pc-car,.pc-car .dl,.pc-car .dr{transition:none}.pc-host,.pc-side,.pc-palm svg,.pc-flag:after,.pc-bell.glow{animation:none}}
+/* ---------- prédio pintado (Gemini): sobreposições no quadro 864x1152 ---------- */
+.pcasa.pcp{width:min(96%,620px,calc((100svh - 200px)*.75));margin-top:10px;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.pcp .pc-cam{position:relative;aspect-ratio:864/1152}
+.pcp-bg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.pcp .pc-lv{display:contents}
+.pcp .pc-rm{position:absolute;aspect-ratio:auto;background:none;overflow:visible;box-shadow:none;border:0;border-radius:0}
+.pcp .pc-rm:before{display:none}
+.pcp .pc-rm:after{background:radial-gradient(ellipse 60% 55% at var(--lx,50%) 22%,rgba(255,222,140,.28),transparent 70%);mix-blend-mode:screen;transition:background .4s}
+.pcp .pc-rm.off:after{mix-blend-mode:normal;background:radial-gradient(ellipse 30% 20% at var(--lx,50%) 22%,rgba(40,50,90,.35),transparent),rgba(8,12,30,.72)}
+.pcp .pc-lobby:after{background:radial-gradient(ellipse 40% 50% at 29% 14%,rgba(255,222,140,.22),transparent 70%),radial-gradient(ellipse 40% 50% at 74% 14%,rgba(255,222,140,.22),transparent 70%)}
+.pcp .pc-host{left:34%;bottom:5%;width:32%;height:62%}
+.pcp .pc-zz{font-size:3.2cqw;left:60%;top:30%}
+.pcp .pc-plate{font-size:2.1cqw;padding:.6cqw 1.4cqw .5cqw;bottom:1%;opacity:.96}
+.pcp .pc-sw{left:3%;top:44%;width:4.4cqw;height:6.6cqw}
+.pcp .pc-sw .k{width:1.5cqw;height:2.6cqw}
+.pcp-sign{position:absolute;bottom:auto;transform:none;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;padding:0;font:400 3.2cqw/1 "Limelight","Baloo 2",serif;color:#4a3410;text-shadow:0 1px 0 rgba(255,240,190,.7);letter-spacing:.02em}
+.pcp .pc-lobby{background:none}
+.pcp .pc-tut,.pcp .pc-side,.pcp-desk{position:absolute;transform:none;bottom:auto;right:auto}
+.pcp .pc-tut{z-index:2}
+.pcp-desk{z-index:3;display:block;pointer-events:none}
+.pcp .pc-side{z-index:4}
+.pcp .pc-bell{z-index:9;width:auto;height:auto;bottom:auto;border-radius:50%;background:transparent}
+.pcp .pc-bell.glow{box-shadow:0 0 0 .4cqw rgba(255,228,140,.65),0 0 2.6cqw rgba(255,214,90,.9)}
+.pcp .pc-lp{top:4%;left:50%;font-size:2.2cqw}
+.pcp .pc-panel{top:9%;right:1.2%;transform:none;flex-direction:row;gap:.8cqw;padding:.7cqw}
+.pcp .pc-call{width:4.6cqw;height:4.6cqw;font-size:2.2cqw}
+.pcp-car{position:absolute;left:81.48%;width:9.03%;height:20.66%;top:51.91%;right:auto;background:none;border:0;box-shadow:none;transition:top .9s ease-in-out;z-index:6;pointer-events:none}
+.pcp-car[data-lv="2"]{top:30.64%}.pcp-car[data-lv="0"]{top:70.49%}
+.pcp-car img{width:100%;height:100%;display:block}
+.pcp-car .pc-ind{top:-3.4cqw;font-size:2cqw;padding:.2cqw .8cqw}
+.pcp-sr{background-size:cover;background-position:50% 50%}
+.pcp-sr:before,.pcp-sr .pc-furn,.pcp-sr .pc-lamp{display:none}
+.pc-sroom.pcp-sr:after{background:radial-gradient(ellipse 45% 50% at 50% 22%,rgba(255,222,140,.25),transparent 70%);mix-blend-mode:screen}
+.pc-sala.off .pc-sroom.pcp-sr:after{mix-blend-mode:normal;background:radial-gradient(ellipse 30% 22% at 50% 22%,rgba(40,50,90,.35),transparent),rgba(8,12,30,.72)}
+.pcp-sr .pc-host{left:38%;width:24%;height:60%;bottom:9%}
+.pcp-sr .pc-sw{left:4.5%;top:44%}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -3690,12 +3726,45 @@ function pcSala(P){const F=FLOORS[PROOM],pr=S.prat||{},on=pcLuz(PROOM);
   '<div class="pc-lift" aria-label="Elevador"><span class="pc-lt">Elevador</span>'+
    [[2,3],[0,1]].map(p=>p.map(fi=>'<button class="pc-go'+(fi===PROOM?' on':'')+'" data-go="'+fi+'" aria-label="Ir para a sala de '+esc(FLOORS[fi].a)+'"><span>'+FLOORS[fi].e+'</span></button>').join('')).join('')+
    '<button class="pc-go t" data-go="T" aria-label="Voltar ao saguão"><span>T</span></button></div></div>'}
+/* ---------- versão pintada (Gemini): prédio em corte e salas por dentro ---------- */
+const PCP=()=>ARTOK||window.PCP_FORCE;
+const pcPct=(v,t)=>(v/t*100).toFixed(2)+'%';
+const pcBox=(x0,y0,x1,y1)=>'left:'+pcPct(x0,864)+';top:'+pcPct(y0,1152)+';width:'+pcPct(x1-x0,864)+';height:'+pcPct(y1-y0,1152);
+const PCP_R={2:[115,325,398,556],3:[410,325,692,556],0:[115,570,398,800],1:[410,570,692,800]};
+const PCP_L={2:58,3:45,0:58,1:45};
+const PCP_SALA={0:'port',1:'mat',2:'mundo',3:'artes'};
+function pcRoomP(fi,i){const F=FLOORS[fi],on=pcLuz(fi),R=PCP_R[fi];
+ return '<div class="pc-rm pcp-rm'+(on?'':' off')+'" data-fl="'+fi+'" style="'+pcBox(...R)+';--lx:'+PCP_L[fi]+'%">'+
+  '<span class="pc-host" style="animation-delay:-'+(i*.7).toFixed(1)+'s">'+hostArt(i)+'</span><span class="pc-zz" aria-hidden="true">z z</span>'+
+  '<button class="pwin pc-in" data-fl="'+fi+'" aria-label="Entrar na sala de '+esc(F.a)+'"></button>'+
+  '<span class="pc-plate">'+F.e+' '+esc(F.a)+pcStars(fi)+'</span>'+pcSwitch(fi)+'</div>'}
+function pcLobbyP(P,nw){const T=tut(),bx=(x0,y0,x1,y1)=>'left:'+pcPct(x0-115,577)+';top:'+pcPct(y0-815,230)+';width:'+pcPct(x1-x0,577)+';height:'+pcPct(y1-y0,230);
+ return '<div class="pc-rm pc-lobby pcp-lb" style="'+pcBox(115,815,692,1045)+'">'+
+  '<span class="pc-tut" style="'+bx(196,848,300,980)+'">'+face(T.id)+'</span>'+
+  '<img class="pcp-desk" src="'+aU('pc-balcao')+'" alt="" style="'+bx(178,937,388,1010)+'">'+
+  '<span class="pc-side l" style="'+bx(398,920,468,1040)+'">'+hostArt(4)+'</span><span class="pc-side r" style="'+bx(478,920,548,1040)+'">'+hostArt(5)+'</span>'+
+  '<button class="pdoor pc-bell'+(nw?' glow':'')+'" data-lic="1" style="'+bx(318,908,362,946)+'" aria-label="'+(nw?'Tocar a campainha: lição '+S.cur:'Tocar a campainha: brincar de novo')+'"></button>'+
+  '<span class="pc-plate pc-lp">'+(nw?'⭐ Lição '+S.cur:'🔁 Brincar de novo')+'</span>'+
+  '<div class="pc-panel" aria-label="Botões do elevador">'+[2,1,0].map(l=>'<button class="pc-call'+(PC_ELEV===l?' on':'')+'" data-lv="'+l+'" aria-label="Elevador: '+(l?l+'º andar':'térreo')+'">'+(l||'T')+'</button>').join('')+'</div></div>'}
+const pcOverview0=pcOverview;
+pcOverview=function(P,nw){if(!PCP())return pcOverview0(P,nw);
+ return '<div class="pcasa pcp" id="pCasa"><div class="pc-cam" id="pCam"><img class="pcp-bg" src="'+aU('pc-predio')+'" alt="">'+
+  '<span class="pc-sign pcp-sign" style="'+pcBox(335,253,472,297)+'">Prédio do Saber</span>'+
+  '<div class="pc-lv" data-lv="2">'+pcRoomP(2,0)+pcRoomP(3,1)+'</div><div class="pc-lv" data-lv="1">'+pcRoomP(0,2)+pcRoomP(1,3)+'</div>'+
+  '<div class="pc-lv pc-g" data-lv="0">'+pcLobbyP(P,nw)+'</div>'+
+  '<span class="pc-car pcp-car" data-lv="'+PC_ELEV+'" style="--lv:'+PC_ELEV+'"><img src="'+aU('pc-carro')+'" alt=""><span class="pc-ind">'+(PC_ELEV||'T')+'</span></span>'+
+  '</div></div>'+
+  '<button class="pdoor flic'+(nw?' glow':'')+'" data-lic="1"><span class="e">'+(nw?'⭐':'🔁')+'</span><b>'+(nw?'Lição '+S.cur:'Brincar de novo')+'</b><small>'+(nw?esc(P.L?'Letra '+P.L:'Revisão'):'já feita hoje')+'</small></button>'+
+  '<p class="pnote">Toque na campainha para a lição do dia ou numa sala para entrar.</p>'};
+const pcSala0=pcSala;
+pcSala=function(P){const h=pcSala0(P);if(!PCP())return h;
+ return h.replace('<div class="pc-sroom">','<div class="pc-sroom pcp-sr" style="background-image:url('+aU('pc-sala-'+PCP_SALA[PROOM])+')">')};
 const PC_MOTION=()=>!(location.hash==='#teste'||matchMedia('(prefers-reduced-motion: reduce)').matches);
 function pcCamFor(el){const cam=$('#pCam');if(!cam||!el)return null;const rc=cam.getBoundingClientRect(),re=el.getBoundingClientRect();if(!rc.width||!re.width)return null;
  const s=Math.min(2.8,Math.max(1.3,Math.min(innerWidth*.94/re.width,innerHeight*.7/re.height)));
  const cx=re.left+re.width/2-rc.left,cy=re.top+re.height/2-rc.top,X=innerWidth/2-rc.left,Y=innerHeight*.48-rc.top;
  return 'translate('+(X-s*cx).toFixed(1)+'px,'+(Y-s*cy).toFixed(1)+'px) scale('+s.toFixed(3)+')'}
-function pcElevTo(lv){if(PC_ELEV===lv)return false;PC_ELEV=lv;const c=$('#pCam .pc-car');if(c){c.style.setProperty('--lv',lv);c.classList.remove('open');const i=c.querySelector('.pc-ind');if(i)i.textContent=lv||'T'}
+function pcElevTo(lv){if(PC_ELEV===lv)return false;PC_ELEV=lv;const c=$('#pCam .pc-car');if(c){c.style.setProperty('--lv',lv);c.dataset.lv=lv;c.classList.remove('open');const i=c.querySelector('.pc-ind');if(i)i.textContent=lv||'T'}
  document.querySelectorAll('#pCam .pc-call').forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));return true}
 function pcEnter(fi){if(PC_BUSY)return;const rm=document.querySelector('#pCam .pc-rm[data-fl="'+fi+'"]');ac();whoosh();
  const moved=pcElevTo(PC_LV[fi]);if(moved)pcSnd.mot();
