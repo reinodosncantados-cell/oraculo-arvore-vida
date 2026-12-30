@@ -17,7 +17,7 @@ var CFG={
  appId:"1:818434745374:web:e682bf08cee6ed724fba0f"
 };
 var V="10.12.2";
-var BASE="https://oraculo-arvore-vida.vercel.app/";
+var BASE="https://atlasdosmundos.vercel.app/index.html";
 var META="nuvem_meta_v1";
 var MAXV=800000;
 /* Chaves que não sobem: as do próprio Firebase e desta camada, preferências do aparelho,

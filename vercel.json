@@ -180,6 +180,28 @@
       ],
       "destination": "/atlas-dos-mundos",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oraculo-arvore-vida.vercel.app"
+        }
+      ],
+      "destination": "/migrar.html?ir=/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!api/|_vercel/|migrar\\.html)(?:[^.]+|.+\\.html))",
+      "has": [
+        {
+          "type": "host",
+          "value": "(oraculo\\-arvore\\-vida|atlas\\-dos\\-mundos|arvoredavida|constelacao\\-hellinger|mesa\\-do\\-constelador|ervas\\-e\\-cristais|tapecaria\\-divina|gira\\-de\\-luz|luz\\-da\\-razao|animais\\-do\\-poder|filosofia\\-em\\-cenas|historia\\-em\\-cenas|sutil\\-arte\\-da\\-persuasao)\\.vercel\\.app"
+        }
+      ],
+      "destination": "/migrar.html?ir=/:path",
+      "permanent": false
     }
   ],
   "headers": [

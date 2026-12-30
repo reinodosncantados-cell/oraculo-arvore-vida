@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atlas dos Mundos</title>
+<style>html,body{margin:0;min-height:100%;background:#070a1c;color:#e9c77b;font:17px Georgia,serif}body{display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}</style>
+</head>
+<body>
+<p id="msg">Levando você ao Atlas dos Mundos…</p>
+<script>
+/* Um endereço só (dez/2026). Os apps passam a morar todos em atlasdosmundos.vercel.app.
+   Quem abre um endereço antigo passa por aqui uma vez: o que estava guardado no navegador naquele endereço
+   (caderno, progresso, visitas) vai junto para o Atlas, e daí em diante o endereço antigo só encaminha.
+   Nada é apagado no endereço antigo. No Atlas, o que já existia fica; o que chega soma (no caderno, vale a página mais recente). */
+(function(){
+"use strict";
+var CANON="atlasdosmundos.vercel.app";
+var HOSTS=["oraculo-arvore-vida.vercel.app","atlas-dos-mundos.vercel.app","arvoredavida.vercel.app","constelacao-hellinger.vercel.app",
+ "mesa-do-constelador.vercel.app","ervas-e-cristais.vercel.app","tapecaria-divina.vercel.app","gira-de-luz.vercel.app","luz-da-razao.vercel.app",
+ "animais-do-poder.vercel.app","filosofia-em-cenas.vercel.app","historia-em-cenas.vercel.app","sutil-arte-da-persuasao.vercel.app"];
+var FLAG="migrado_atlas_v1",LIM=150000,PROPRIOS=["ir","i","n","de","h"];
+var q=new URLSearchParams(location.search);
+var ir=q.get("ir")||"/";
+if(ir.charAt(0)!=="/"||ir.charAt(1)==="/"||ir.charAt(1)==="\\")ir="/";
+var extra=new URLSearchParams();q.forEach(function(v,k){if(PROPRIOS.indexOf(k)<0)extra.append(k,v);});
+var es=extra.toString();
+var noAtlas=location.host===CANON;
+var hash=q.get("h")||(noAtlas?"":location.hash)||"";
+if(hash&&hash.charAt(0)!=="#")hash="";
+function destino(){var u=ir;if(es)u+=(u.indexOf("?")<0?"?":"&")+es;return u+hash;}
+function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function de64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)));}
+function vaiAtlas(){location.replace("https://"+CANON+destino());}
+if(!noAtlas){
+ if(HOSTS.indexOf(location.host)<0){vaiAtlas();return;}
+ var i=+(q.get("i")||0),ja=null;try{ja=localStorage.getItem(FLAG);}catch(e){}
+ if(ja&&!q.has("i")){vaiAtlas();return;}
+ var o={};try{for(var k=0;k<localStorage.length;k++){var c=localStorage.key(k);if(c!==FLAG)o[c]=localStorage.getItem(c);}}catch(e){}
+ if(!Object.keys(o).length){try{localStorage.setItem(FLAG,String(Date.now()));}catch(e){}vaiAtlas();return;}
+ var p=b64(JSON.stringify(o)),n=Math.max(1,Math.ceil(p.length/LIM));if(i>=n)i=n-1;
+ if(i>=n-1){try{localStorage.setItem(FLAG,String(Date.now()));}catch(e){}}
+ location.replace("https://"+CANON+"/migrar.html?ir="+encodeURIComponent(ir)+(es?"&"+es:"")+"&i="+i+"&n="+n+"&de="+encodeURIComponent(location.host)+(hash?"&h="+encodeURIComponent(hash):"")+"#d="+p.slice(i*LIM,(i+1)*LIM));
+ return;
+}
+/* no Atlas: recebe as partes e junta ao que já está aqui */
+var de=q.get("de"),i2=+(q.get("i")||0),n2=+(q.get("n")||0),m=/^#d=(.*)$/.exec(location.hash||"");
+if(de&&HOSTS.indexOf(de)>=0&&n2>0&&m){
+ try{sessionStorage.setItem("mig_"+de+"_"+i2,m[1]);}catch(e){}
+ if(i2<n2-1){location.replace("https://"+de+"/migrar.html?ir="+encodeURIComponent(ir)+(es?"&"+es:"")+"&i="+(i2+1)+(hash?"&h="+encodeURIComponent(hash):""));return;}
+ var s="";for(var j=0;j<n2;j++){var pj=null;try{pj=sessionStorage.getItem("mig_"+de+"_"+j);sessionStorage.removeItem("mig_"+de+"_"+j);}catch(e){}s+=pj||"";}
+ try{importa(JSON.parse(de64(s)));}catch(e){}
+}
+location.replace(destino());
+
+function J(v){try{return JSON.parse(v);}catch(e){return undefined;}}
+function importa(o){
+ Object.keys(o||{}).forEach(function(k){
+  var v=o[k];if(typeof v!=="string"||k===FLAG)return;
+  try{
+   var cur=localStorage.getItem(k);
+   if(cur===null){localStorage.setItem(k,v);return;}
+   if(cur===v)return;
+   var a=J(v),b=J(cur);
+   if(/^caderno_n_/.test(k)){if(a&&b&&(a.atual||0)>(b.atual||0))localStorage.setItem(k,v);return;}
+   if(k==="atlas_rastro_v1"&&a&&b&&typeof a==="object"&&typeof b==="object"){
+    Object.keys(a).forEach(function(id){var x=a[id];if(!x||typeof x!=="object"||!x.t)return;if(!b[id]||!b[id].t||x.t>b[id].t)b[id]=x;});
+    localStorage.setItem(k,JSON.stringify(b));return;}
+   if(Array.isArray(a)&&Array.isArray(b)){
+    var vistos={},u=[];b.concat(a).forEach(function(x){var c=JSON.stringify(x);if(!vistos[c]){vistos[c]=1;u.push(x);}});
+    if(u.length&&typeof u[0]==="object"&&Array.isArray(u[0])&&typeof u[0][0]==="number")u.sort(function(x,y){return x[0]-y[0];});
+    localStorage.setItem(k,JSON.stringify(u.slice(-600)));return;}
+   /* qualquer outra chave: fica o que já estava no Atlas */
+  }catch(e){}
+ });
+}
+})();
+</script>
+</body>
+</html>

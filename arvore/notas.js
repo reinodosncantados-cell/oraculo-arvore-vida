@@ -18,7 +18,7 @@ var me=document.currentScript,RAIZ=(me&&me.src)?me.src.replace(/arvore\/notas\.j
 var CADERNO="/caderno.html";
 
 /* a conta única, para as notas seguirem para a nuvem também nas páginas que ainda não a carregam */
-try{if(!window.Conta&&!document.querySelector('script[src*="conta/conta.js"]')){var sc=document.createElement("script");sc.src=RAIZ+"conta/conta.js?v=1";document.head.appendChild(sc);}}catch(e){}
+try{if(!window.Conta&&!document.querySelector('script[src*="conta/conta.js"]')){var sc=document.createElement("script");sc.src=RAIZ+"conta/conta.js?v=2";document.head.appendChild(sc);}}catch(e){}
 
 var css=
 "#notas-btn{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9000;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;"+

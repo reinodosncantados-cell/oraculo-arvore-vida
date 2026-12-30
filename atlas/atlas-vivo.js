@@ -2,7 +2,7 @@
    o céu de constelações com prévia e o guia de entrada. Lê o rastro (atlas/rastro.js). */
 (function(){
 "use strict";
-var BASE="https://oraculo-arvore-vida.vercel.app";
+var BASE="https://atlasdosmundos.vercel.app";
 var calmo=false;try{calmo=matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("atlas_calma")==="1";}catch(e){}
 var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.getItem("atlas_rastro_v1")||"{}")||{};}catch(e){return {};}},grava:function(o){try{localStorage.setItem("atlas_rastro_v1",JSON.stringify(o));}catch(e){}}};
 

@@ -127,12 +127,12 @@ function coleta(){
    brutos.push({t:t,w:"contos",m:"contos",l:ct?ct.titulo:"Um conto",u:"/contos.html?t="+encodeURIComponent(id),h:"",c:[],x:ct?(ct.titulo+" "+(ct.chamada||"")):"",chave:"c"+id});});}
  /* com a conta única, os cadernos da Árvore chegam também aqui */
  lerJ("animais_caderno_v1",[]).forEach(function(e){if(!e||!e.n||!e.t||e.t<=c)return;
-  brutos.push({t:e.t,w:"animais",m:"animais",l:String(e.n).slice(0,60),u:"/animais.html",h:"oraculo-arvore-vida.vercel.app",c:[String(e.n)],x:""});});
+  brutos.push({t:e.t,w:"animais",m:"animais",l:String(e.n).slice(0,60),u:"/animais.html",h:"atlasdosmundos.vercel.app",c:[String(e.n)],x:""});});
  lerJ("ervas_caderno_v1",[]).forEach(function(e){if(!e||!e.nome)return;var t=e.t||e.criada||e.quando||0;if(!t||t<=c)return;
-  brutos.push({t:t,w:"ervas",m:"arvore",l:String(e.nome).slice(0,60),u:"/ervas.html",h:"oraculo-arvore-vida.vercel.app",c:[],x:String(e.intencao||"")});});
+  brutos.push({t:t,w:"ervas",m:"arvore",l:String(e.nome).slice(0,60),u:"/ervas.html",h:"atlasdosmundos.vercel.app",c:[],x:String(e.intencao||"")});});
  lerJ("baralhovivo_diario",[]).forEach(function(e){if(!e||!e.ts||e.ts<=c||!Array.isArray(e.cartas)||!e.cartas.length)return;
   var nomes=e.cartas.map(function(k){return typeof k==="string"?k:(k&&(k.nome||k.n||k.name))||"";}).filter(Boolean);if(!nomes.length)return;
-  brutos.push({t:e.ts,w:"cartas",m:"arvore",l:(nomes.length>1?"Tiragem: ":"")+nomes.slice(0,3).join(", ").slice(0,56),u:"/cartas.html",h:"oraculo-arvore-vida.vercel.app",c:[],x:nomes.join(" ")});});
+  brutos.push({t:e.ts,w:"cartas",m:"arvore",l:(nomes.length>1?"Tiragem: ":"")+nomes.slice(0,3).join(", ").slice(0,56),u:"/cartas.html",h:"atlasdosmundos.vercel.app",c:[],x:nomes.join(" ")});});
 
  brutos.sort(function(a,b){return a.t-b.t;});
  /* cada coisa é uma estrela; voltar a ela acende de novo a mesma estrela */

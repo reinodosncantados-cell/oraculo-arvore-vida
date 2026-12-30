@@ -12,7 +12,7 @@ var LS=null;try{LS=window.localStorage;}catch(e){}
 if(!LS)return;
 var ATLAS=/^atlas-?dos-?mundos\.vercel\.app$/;
 var noAtlas=ATLAS.test(location.hostname);
-var BASE="https://oraculo-arvore-vida.vercel.app";
+var BASE="https://atlasdosmundos.vercel.app";
 
 /* página -> id do rastro (o Atlas sabe a que mundo cada id pertence) */
 var PAG={"historia-em-cenas":"historia","filosofia-em-cenas":"historia","persuasao":"persuasao","diario-do-casal":"diario","casal":"diario",
@@ -23,7 +23,9 @@ var PAG={"historia-em-cenas":"historia","filosofia-em-cenas":"historia","persuas
  "ocultismo":"ocultismo","anjos":"anjos","fraternidade":"fraternidade","gita":"gita","budismo":"budismo"};
 function qual(){
  var f=location.pathname.replace(/^\/+/,"").replace(/\/+$/,"").replace(/\.html$/,"");
- if(f===""||f==="index")return noAtlas?null:(/^oraculo-arvore-vida\./.test(location.hostname)?"oraculo":null);
+ /* com um endereço só (dez/2026), o Oráculo mora em /index.html no Atlas; a raiz do Atlas é o próprio Atlas */
+ if(f==="index")return "oraculo";
+ if(f==="")return noAtlas?null:(/^oraculo-arvore-vida\./.test(location.hostname)?"oraculo":null);
  return PAG[f]||null;
 }
 function ler(){try{var o=JSON.parse(LS.getItem(K)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}

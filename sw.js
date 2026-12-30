@@ -7,7 +7,7 @@ const RUN="arvore-run-v1";
 const LISTA=[
 "/",
 "/manifest.json",
-"/arvore/fio.js",
+"/arvore/fio.js?v=2",
 "/arvore/areia.js",
 "/arvore/icone-192.png",
 "/arvore/icone-512.png",
@@ -20,7 +20,7 @@ const LISTA=[
 "/arvore/boasvindas.js",
 "/hub-art/fundo-pintura.jpg",
 "/perfil.html",
-"/conta/conta.js?v=1",
+"/conta/conta.js?v=2",
 "/privacidade.html",
 "/hub.html?apresentacao=1",
 "/index.html",

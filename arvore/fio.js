@@ -4,8 +4,8 @@
    Nada sai do aparelho: o tutor só recebe o resumo quando a pessoa pergunta. */
 (function(){
 "use strict";
-var BASE="https://oraculo-arvore-vida.vercel.app/";
-var HOST_APP="oraculo-arvore-vida.vercel.app";
+var BASE="https://atlasdosmundos.vercel.app/index.html";
+var HOST_APP="atlasdosmundos.vercel.app";
 var KEY="arvore_perfil_v1";
 
 var ATLAS="https://atlasdosmundos.vercel.app/";
@@ -300,9 +300,9 @@ window.ARVORE={APPS:APPS,TRAD:TRAD,TODOS:TODOS,FORA:FORA,POS:POS,TEMAS:TEMAS,MAR
  avaliaMarcos:avaliaMarcos,temaDaSemana:temaDaSemana,vibra:vibra,progresso:progresso,semanaNum:semanaNum,diaStr:diaStr,linkApp:linkApp,registraDia:registraDia};
 
 /* Conta única: login e cópia na nuvem do que os apps guardam no aparelho. */
-(function(){try{if(!window.Conta){var me=document.currentScript,src=me&&me.src?me.src.replace(/arvore\/fio\.js(\?.*)?$/,"conta/conta.js?v=1"):"/conta/conta.js?v=1";var sc=document.createElement("script");sc.src=src;document.head.appendChild(sc);}}catch(e){}})();
+(function(){try{if(!window.Conta){var me=document.currentScript,src=me&&me.src?me.src.replace(/arvore\/fio\.js(\?.*)?$/,"conta/conta.js?v=2"):"/conta/conta.js?v=2";var sc=document.createElement("script");sc.src=src;document.head.appendChild(sc);}}catch(e){}})();
 /* Rastro do Atlas dos Mundos: o último ponto aberto em cada app, para o Atlas retomar. */
-(function(){try{if(!window.__RASTRO){var me=document.currentScript,src=me&&me.src?me.src.replace(/arvore\/fio\.js(\?.*)?$/,"atlas/rastro.js?v=6"):"/atlas/rastro.js?v=6";var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
+(function(){try{if(!window.__RASTRO){var me=document.currentScript,src=me&&me.src?me.src.replace(/arvore\/fio\.js(\?.*)?$/,"atlas/rastro.js?v=7"):"/atlas/rastro.js?v=7";var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
 /* Caderno: guardar trechos selecionados e o botão que abre o caderno. */
 (function(){try{var me=document.currentScript,src=me&&me.src?me.src.replace(/fio\.js(\?.*)?$/,"notas.js?v=6"):"/arvore/notas.js?v=6";if(!window.__NOTAS){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);}}catch(e){}})();
 /* Efeito de areia ao voltar: vale em todas as páginas, também nos endereços antigos. */

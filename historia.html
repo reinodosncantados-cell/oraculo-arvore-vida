@@ -529,10 +529,10 @@ VOLTAR.liga(()=>({t:S.tela,r:S.tr,e:S.tela==="era"?S.era:null,c:S.tela==="cena"?
 if(window.SOLO&&$("marca"))$("marca").onclick=e=>{e.preventDefault();ir({tela:"portal"});};
 render();
 </script>
-<script>if(!window.SOLO)document.write('<script src="/arvore/fio.js"><\/script>');
+<script>if(!window.SOLO)document.write('<script src="/arvore/fio.js?v=2"><\/script>');
 else if("serviceWorker" in navigator&&/^(historia|filosofia)-em-cenas\./.test(location.hostname)){addEventListener("load",function(){navigator.serviceWorker.register("/historia/sw.js",{scope:"/"}).catch(function(){});});}</script>
 <script src="/arvore/areia.js" defer></script>
-<script src="/atlas/rastro.js?v=6" defer></script>
+<script src="/atlas/rastro.js?v=7" defer></script>
 <script src="/arvore/leitura.js?v=2"></script>
 </body>
 </html>

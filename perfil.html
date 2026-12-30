@@ -160,14 +160,14 @@
 <body>
 <div class="cosmos"></div><div class="arte" aria-hidden="true"></div><div class="estrelas e1"></div><div class="estrelas e2"></div><div class="motes"></div>
 <div class="wrap" id="app"></div>
-<script src="/conta/conta.js?v=1"></script>
-<script src="/arvore/fio.js" data-pagina="perfil"></script>
+<script src="/conta/conta.js?v=2"></script>
+<script src="/arvore/fio.js?v=2" data-pagina="perfil"></script>
 <script>
 "use strict";
 const A=window.ARVORE;
 const CODE="constelacao";
-const NO_APP=location.host==="oraculo-arvore-vida.vercel.app"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const HUB=location.host==="oraculo-arvore-vida.vercel.app"?"/hub.html":"https://arvoredavida.vercel.app";
+const NO_APP=location.host==="atlasdosmundos.vercel.app"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const HUB=location.host==="atlasdosmundos.vercel.app"?"/hub.html":"https://atlasdosmundos.vercel.app/hub.html";
 const app=document.getElementById("app");
 const ESTUDO_IR={curso:"o curso",fontes:"as fontes",praticas:"as práticas",historia:"a história",trilha:"a trilha de estudo",quiz:"o quiz",tutor:"o tutor"};
 const IR={
@@ -374,7 +374,7 @@ function renderInstalar(){
  const inst=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  let corpo;
- if(!NO_APP){corpo=`<p class="intro-trilha">A versão instalável mora no endereço principal da Árvore.</p><div class="fim"><a class="btn" href="https://oraculo-arvore-vida.vercel.app/perfil.html">ABRIR O ENDEREÇO PRINCIPAL</a></div>`;}
+ if(!NO_APP){corpo=`<p class="intro-trilha">A versão instalável mora no endereço principal da Árvore.</p><div class="fim"><a class="btn" href="https://atlasdosmundos.vercel.app/perfil.html">ABRIR O ENDEREÇO PRINCIPAL</a></div>`;}
  else if(inst){corpo=`<p class="intro-trilha">A Árvore já está instalada neste aparelho. Abra pelo ícone na tela inicial.</p>`;}
  else{corpo=(pedidoInstalar?`<div class="fim"><button class="btn" id="inst">INSTALAR A ÁRVORE</button></div>`:"")+
   `<div class="secao">${ios?"NO IPHONE":"NO ANDROID"}</div><ol class="passos">${ios?
