@@ -33,6 +33,7 @@
   .foot{color:#5c5647;text-align:center;font-size:.72rem;margin-top:26px}
   .res{color:#d9c08a}.err{color:#e0b0b0}.leitura p{margin:.6em 0}
   .reveal{border-left:2px solid var(--gold);padding-left:12px;margin:8px 0;color:#efe4cb}
+  .campos{display:flex;gap:10px;flex-wrap:wrap;padding:12px}.campos figure{flex:1 1 220px;margin:0}.campos img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}.campos figcaption{font-size:.82rem;color:var(--mut);text-align:center;margin-top:5px;font-style:italic}
   .comovoz{background:rgba(217,180,90,.06);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}.comovoz summary{cursor:pointer;color:var(--gold);font-size:.95rem}.comovoz ol{margin:8px 0 6px;padding-left:20px}.comovoz li{margin:5px 0;line-height:1.5}
   .ficha{display:flex;gap:12px;align-items:center;padding:10px;margin:-4px 0 14px;border:1px solid rgba(217,180,90,.35);border-radius:12px;background:rgba(0,0,0,.18)}.ficha .mapa{flex:0 0 auto}.ficha b{display:block;color:var(--gold);font-weight:normal;margin-bottom:3px}.ficha span{display:block;font-size:.88rem;color:var(--ink);line-height:1.45}
   .passo-res .pontos{display:flex;gap:6px;justify-content:center;margin:8px 0 12px}.passo-res .pontos i{width:8px;height:8px;border-radius:50%;background:var(--line)}.passo-res .pontos i.on{background:var(--gold)}
@@ -114,7 +115,7 @@ const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07
 const CORNOME=["neutro","ouro","azul","rosa","verde","violeta","terracota"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
 const S={fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,
-  leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",ress:null};
+  leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",ress:null,formado:null};
 let figSeq=0;
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
@@ -517,7 +518,7 @@ function viewAusencia(){app.innerHTML=`
     S.preReveal=true;S.sel=null;S.fase="palco";render();};
   nao.onclick=()=>{S.fase="leitura";render();};}
 
-function viewLeitura(){
+function viewLeitura(){guardaFormado();
   app.innerHTML=`<div class="kicker">a revelação</div><h2>O facilitador lê o campo</h2>
     <div class="loading" id="load">lendo o que você fez com cada figura, sem saber quem era...</div>${foot()}`;
   const _L=linhaById(S.linha);
@@ -551,6 +552,7 @@ Responda SOMENTE JSON: {"revelacoes":["uma frase por figura revelada"],"leitura"
     const aus=S.ausenteQ?`<div class="card"><p class="pergunta">${esc(S.ausenteQ)}</p></div>`:"";
     app.innerHTML=`<div class="kicker">a revelação</div><h2>O que a imagem mostra</h2>
       <p class="sub">hipóteses a testar na sua história, não afirmações</p>
+      ${figurasHTML()}
       ${rev}
       <div class="card leitura">${S.leitura.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}${S.movimento?`<p class="res">${esc(S.movimento)}</p>`:""}</div>
       ${aus}
@@ -559,7 +561,7 @@ Responda SOMENTE JSON: {"revelacoes":["uma frase por figura revelada"],"leitura"
       <button class="btn" id="go">Ir para as frases</button>${foot()}`;
     const _b=document.getElementById("baixarpdf");
     if(_b)_b.onclick=()=>{const blocos=[{h:"O que cada figura era",t:(S.revelacoes||[]).join("\n")},{h:"Leitura",t:S.leitura}];if(S.movimento)blocos.push({h:"Movimento",t:S.movimento});
-      const ok=baixarPDF("Revelação do campo",blocos,true,"campo-constelacao");
+      const ok=baixarPDF("Revelação do campo",blocos,true,"campo-constelacao",[["A imagem que você formou",imgFormado()]].filter(x=>x[1]));
       if(!ok){document.getElementById("pdferr").innerHTML='<div class="small err" style="margin:8px 0">Não consegui gerar o PDF agora. Verifique a internet e tente de novo.</div>';}};
     document.getElementById("go").onclick=()=>{S.ftRound=0;S.fase="fraseteste";render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
@@ -675,7 +677,7 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
       <div id="devbox"></div>${foot()}`;
     document.getElementById("play").onclick=()=>{document.getElementById("et").textContent="...";speak(med,()=>{document.getElementById("et").textContent="Fim. Fique um instante no silêncio.";ambientOff();});};
     document.getElementById("dev").onclick=gerarDevolutiva;
-    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:"",ress:null});figSeq=0;render();};
+    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:"",ress:null,formado:null});figSeq=0;render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
 
@@ -691,12 +693,15 @@ Frase que assentou: ${S.fraseOk||"nenhuma"}
 Ressignificação feita: ${S.ress?("imagem nova: "+S.ress.imagem+" | práticas: "+S.ress.praticas.map(x=>x.titulo+" ("+x.como+")").join("; ")+" | observar: "+S.ress.observar.join(" ")):"não feita"}
 Responda SOMENTE JSON: {"devolutiva":"texto"}`;
   chamar(instr).then(t=>{const d=parseJSON(t)||{};const txt=(d.devolutiva||t||"").trim();S.devolutiva=txt;
-    box.innerHTML=`<div class="card"><div class="kicker" style="text-align:left">devolutiva</div>
+    box.innerHTML=`${figurasHTML()}<div class="card"><div class="kicker" style="text-align:left">devolutiva</div>
       <div class="leitura">${txt.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")}</div>
-      <button class="btn" id="baixar">Salvar no meu aparelho</button>
+      <button class="btn" id="baixarpdf2">Baixar com as imagens do campo (PDF)</button><div id="pdferr2"></div>
+      <button class="btn ghost" id="baixar">Salvar só o texto</button>
       <button class="btn ghost" id="copiar">Copiar o texto</button></div>`;
     document.getElementById("baixar").onclick=()=>{const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");
       a.href=URL.createObjectURL(blob);a.download="campo-devolutiva.txt";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);};
+    document.getElementById("baixarpdf2").onclick=()=>{const ims=[["A imagem que você formou",imgFormado()],["A imagem que reordena",imgSolucao()]].filter(x=>x[1]);
+      const ok=baixarPDF("Devolutiva do campo",[{h:"Devolutiva",t:txt}],true,"campo-devolutiva",ims);if(!ok)document.getElementById("pdferr2").innerHTML='<div class="small err" style="margin:8px 0">Não consegui gerar o PDF agora. Verifique a internet e tente de novo.</div>';};
     document.getElementById("copiar").onclick=()=>{try{navigator.clipboard.writeText(txt);document.getElementById("copiar").textContent="Copiado";}catch(e){}};
   }).catch(e=>{box.innerHTML=`<div class="card err">${esc(e.msg||"Não consegui compor agora.")}</div>`;});}
 
@@ -714,12 +719,23 @@ function campoCanvas(showNames){const stage=document.getElementById('stage');con
   const cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.scale(sc,sc);
   const g=c.createRadialGradient(W/2,H*0.44,0,W/2,H*0.44,Math.max(W,H)*0.72);g.addColorStop(0,'#1b2432');g.addColorStop(1,'#0a0d13');c.fillStyle=g;c.fillRect(0,0,W,H);
   S.figs.forEach((f,i)=>drawFigCanvas(c,f,i,showNames));return cv;}
-function baixarPDF(titulo,blocos,showNames,nomeArq){if(!window.jspdf){return false;}
+/* a imagem do campo como a pessoa formou (guardada antes do movimento) e a imagem que reordena */
+function guardaFormado(){if(S.formado&&S.formado.n===S.figs.length)return;S.formado={n:S.figs.length,W:lastStageW||720,H:lastStageH||420,figs:S.figs.map(f=>({x:f.x,y:f.y,face:f.face,size:f.size,cor:f.cor}))};}
+function campoDe(lista,W,H,showNames){const sc=2,cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.scale(sc,sc);
+  const g=c.createRadialGradient(W/2,H*0.44,0,W/2,H*0.44,Math.max(W,H)*0.72);g.addColorStop(0,'#1b2432');g.addColorStop(1,'#0a0d13');c.fillStyle=g;c.fillRect(0,0,W,H);
+  lista.forEach((q,i)=>drawFigCanvas(c,Object.assign({},S.figs[i]||{},q),i,showNames));return cv;}
+function imgFormado(){if(!S.formado)return null;try{return campoDe(S.formado.figs,S.formado.W,S.formado.H,true);}catch(e){return null;}}
+function imgSolucao(){if(!S.formado||!S.posicoes)return null;const W=S.formado.W,H=S.formado.H;
+  try{return campoDe(S.posicoes.map((q,i)=>({x:clamp(q.x*W,10,W-10),y:clamp(q.y*H,10,H-10),face:typeof q.face==="number"?q.face:(S.formado.figs[i]||{}).face,size:(S.formado.figs[i]||{}).size,cor:(S.formado.figs[i]||{}).cor})),W,H,true);}catch(e){return null;}}
+function figurasHTML(){const a=imgFormado(),b=imgSolucao();if(!a)return "";
+  return `<div class="card campos"><figure><img alt="A imagem que você formou" src="${a.toDataURL('image/jpeg',0.85)}"><figcaption>A imagem que você formou</figcaption></figure>${b?`<figure><img alt="A imagem que reordena" src="${b.toDataURL('image/jpeg',0.85)}"><figcaption>A imagem que reordena</figcaption></figure>`:""}</div>`;}
+function baixarPDF(titulo,blocos,showNames,nomeArq,imgs){if(!window.jspdf){return false;}
   const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});
   const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),M=42;let y=50;
   pdf.setFont('times','bold');pdf.setFontSize(16);pdf.setTextColor(35,35,35);pdf.text(titulo,M,y);y+=16;
   pdf.setFont('times','italic');pdf.setFontSize(10);pdf.setTextColor(120,120,120);pdf.text(new Date().toLocaleDateString('pt-BR'),M,y);y+=16;
-  try{const cv=campoCanvas(showNames);const iw=pageW-2*M,ih=iw*cv.height/cv.width;pdf.addImage(cv.toDataURL('image/jpeg',0.85),'JPEG',M,y,iw,ih);y+=ih+20;}catch(e){}
+  try{const lst=imgs&&imgs.length?imgs:[[null,campoCanvas(showNames)]];lst.forEach(([leg,cv])=>{if(!cv)return;const iw=pageW-2*M,ih=Math.min(iw*cv.height/cv.width,pageH*0.42),iw2=ih*cv.width/cv.height;if(y+ih+30>pageH){pdf.addPage();y=50;}
+    if(leg){pdf.setFont('times','italic');pdf.setFontSize(10);pdf.setTextColor(120,120,120);pdf.text(leg,M,y);y+=12;}pdf.addImage(cv.toDataURL('image/jpeg',0.85),'JPEG',M+(iw-iw2)/2,y,iw2,ih);y+=ih+18;});}catch(e){}
   (blocos||[]).forEach(b=>{if(b.h){if(y>pageH-60){pdf.addPage();y=50;}pdf.setFont('times','bold');pdf.setFontSize(12);pdf.setTextColor(35,35,35);pdf.text(b.h,M,y);y+=17;}
     if(b.t){pdf.setFont('times','normal');pdf.setFontSize(11);pdf.setTextColor(30,30,30);
       pdf.splitTextToSize(b.t,pageW-2*M).forEach(ln=>{if(y>pageH-48){pdf.addPage();y=50;}pdf.text(ln,M,y);y+=15;});y+=10;}});
