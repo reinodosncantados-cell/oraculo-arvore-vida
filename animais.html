@@ -288,7 +288,7 @@ function renderAnimal(){
   const a=AMAP[S.animal];
   app.innerHTML=cab("")+`
     <div class="topbar"><span class="voltar" id="volta">‹ ${S.volta==="sorteio"?"sortear de novo":"voltar ao índice"}</span><span></span></div>
-    <div class="retrato ${a.img?'':'sem'}" id="retrato">${a.img?`<img src="animais-art/${a.s}.jpg" alt="${esc(a.n)}"><button class="rbtn" id="bPoeira" aria-label="Ver ${esc(a.n)} em poeira de estrelas" title="Poeira de estrelas">✦</button><button class="rbtn esq" id="bImgA" aria-label="Partilhar como imagem" title="Partilhar como imagem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:'✦'}</div>
+    <div class="retrato ${a.img?'':'sem'}" id="retrato">${a.img?`<img src="animais-art/${a.s}.jpg" alt="${esc(a.n)}"><button class="rbtn" id="bPoeira" aria-label="Ver ${esc(a.n)} em poeira de estrelas" title="Poeira de estrelas">✦</button><button class="rbtn esq" id="bImgA" aria-label="Presentear como imagem" title="Presentear como imagem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:'✦'}</div>
     <div class="animal-nome">${esc(a.n)}</div>
     <div class="animal-elem">Elemento: ${esc(a.e)}</div>
     <div class="animal-poder">${esc(a.p)}</div>

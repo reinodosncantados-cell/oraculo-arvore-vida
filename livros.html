@@ -60,7 +60,7 @@ var ORDEM=["jardim-alma","jardim-filosofia","jardim-historia","efesto","guerra",
 var h="";
 ORDEM.forEach(function(k){var L=C.livros&&C.livros[k];if(!L)return;
  var t=(C.textos||[]).filter(function(x){return x.livro===k;})[0],tr="";
- if(t){var p=String((t.paragrafos||[])[0]||"");if(p.length>320)p=p.slice(0,p.lastIndexOf(" ",320))+"…";tr='<p class="trecho">'+esc(p)+'<small>do texto "'+esc(t.titulo)+'"</small></p>';}
+ if(t){var p=String((t.paragrafos||[])[0]||"");if(p.length>320)p=p.slice(0,p.lastIndexOf(" ",320))+"…";tr='<p class="trecho">'+esc(p).replace(/\*([^*]+)\*/g,"<i>$1</i>").replace(/\*/g,"")+'<small>do texto "'+esc(t.titulo)+'"</small></p>';}
  var cv=(CONVERSA[k]||[]).map(function(c){return '<a href="'+esc(c[1])+'">'+esc(c[0])+'</a>';}).join(" · ");
  h+='<article class="livro"><div class="lombada" aria-hidden="true">'+esc(L.titulo)+'</div><div><h2>'+esc(L.titulo)+'</h2>'+tr+(cv?'<p class="conversa">Conversa com: '+cv+'</p>':'')+
   '<a class="amazon" href="'+esc(L.url)+'" rel="noopener">Ler na Amazon ↗</a></div></article>';});
