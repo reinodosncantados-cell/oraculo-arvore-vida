@@ -9,13 +9,13 @@ var SITE="https://atlasdosmundos.vercel.app",LS=null;try{LS=window.localStorage;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function limpa(x){return String(x||"").replace(/[<>\u0000-\u001f]/g,"").replace(/\s+/g," ").trim().slice(0,40);}
 function css(){if(document.getElementById("gestos-css"))return;var st=document.createElement("style");st.id="gestos-css";
- st.textContent=".gs-fundo{position:fixed;inset:0;z-index:9990;background:rgba(4,5,14,.78);display:flex;align-items:center;justify-content:center;padding:18px}"+
+ st.textContent=".gs-fundo{position:fixed;inset:0;z-index:99980;background:rgba(4,5,14,.9);display:flex;align-items:center;justify-content:center;padding:18px}"+
  ".gs-caixa{width:min(440px,100%);max-height:92vh;overflow:auto;background:#0d1028;color:#f4ead2;border:1px solid rgba(233,199,123,.45);border-radius:18px;padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);font-family:'EB Garamond',Georgia,serif}"+
  ".gs-caixa h3{font:600 20px 'Cinzel',Georgia,serif;color:#ffe3a3;margin:0 0 6px}.gs-caixa p{margin:6px 0;font-size:16px;line-height:1.45}.gs-caixa .gs-f{color:#cdbf9f;font-size:14.5px}"+
  ".gs-caixa label{display:block;font-size:14px;color:#cdbf9f;margin:10px 0 3px}.gs-caixa input{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(233,199,123,.4);background:rgba(255,255,255,.06);color:#f4ead2;font:16px 'EB Garamond',Georgia,serif}"+
  ".gs-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.gs-bts button,.gs-bts a{flex:1 1 auto;padding:10px 14px;border-radius:999px;border:1px solid rgba(233,199,123,.55);background:none;color:#ffe3a3;font:600 13.5px 'Cinzel',Georgia,serif;letter-spacing:.5px;cursor:pointer;text-align:center;text-decoration:none}"+
  ".gs-bts .gs-forte{background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;border:0}"+
- ".gs-env{position:fixed;inset:0;z-index:9995;background:radial-gradient(ellipse at 50% 40%,#1b1f45,#05060f 75%);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;transition:opacity .9s ease}"+
+ ".gs-env{position:fixed;inset:0;z-index:99985;background:radial-gradient(ellipse at 50% 40%,#1b1f45,#05060f 75%);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;transition:opacity .9s ease}"+
  ".gs-env.sai{opacity:0;pointer-events:none}.gs-env .gs-selo{font-size:54px;color:#ffe3a3;text-shadow:0 0 24px rgba(255,227,163,.6);animation:gsPulsa 2.4s ease-in-out infinite}"+
  ".gs-env h2{font:600 26px 'Cinzel',Georgia,serif;color:#ffe3a3;margin:10px 0 4px}.gs-env p{color:#f4ead2;font:18px 'EB Garamond',Georgia,serif;max-width:420px;margin:6px auto}"+
  ".gs-env button{margin-top:18px;padding:12px 26px;border-radius:999px;border:0;background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;font:600 15px 'Cinzel',Georgia,serif;cursor:pointer}"+
