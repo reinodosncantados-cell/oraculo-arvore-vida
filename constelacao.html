@@ -350,18 +350,22 @@ function viewElenco(){
 
 A pessoa relatou: "${S.relato}"${_ent}
 
-Defina o ELENCO deste campo aplicando os critérios de pertencimento de Hellinger ao que ela relatou e respondeu, não um número fixo. Princípios:
-- Parcimônia: só quem a questão pede. Comece pelo mínimo necessário (em geral de 2 a 4; nunca mais de 5). Elenco grande dilui o movimento.
+Lente escolhida pela pessoa: ${linhaById(S.linha).nome}.
+Defina o ELENCO deste campo aplicando os critérios de pertencimento de Hellinger ao que ela relatou e respondeu. NÃO existe número padrão: o tamanho do elenco sai desta questão. Raciocine assim:
+- Primeiro o núcleo: quem a questão envolve diretamente, pelas palavras dela. Uma questão entre ela e uma pessoa ou uma força pode pedir só 2 ou 3 figuras; uma questão que atravessa gerações pode pedir 5 ou 6.
+- Depois, acrescente alguém só se a entrevista revelou um motivo concreto para essa figura estar no campo (uma perda, uma exclusão, uma união anterior, um destino pesado, alguém de quem ela se aproxima ou se afasta). Pai e mãe NÃO entram por padrão: entram quando a questão ou as respostas os tocam.
+- Parcimônia: elenco grande dilui o movimento; elenco pequeno demais deixa fora quem pertence. Nunca mais de 6.
 - Pertencem ao sistema e podem entrar, se o relato os tocar: a própria pessoa; filhos, inclusive os que morreram ou não nasceram; pais e seus irmãos; avós; parceiros anteriores dos pais ou avós cujo lugar foi ocupado; e quem foi excluído, esquecido ou cujo destino pesado beneficiou os outros, o que inclui vítimas e autores ligados à família.
-- Um representante pode ser uma força, não só uma pessoa: o peso, a doença como lugar, o que foi perdido, o destino. Use quando o relato apontar para isso.
+- Um representante pode ser uma força, não só uma pessoa: o dinheiro, o trabalho, a doença como lugar, o que foi perdido, o destino, o objetivo. Nas Constelações Estruturais, considere também o objetivo, o obstáculo e um recurso; na lente de Ruppert, o intento da pessoa.
 - O primeiro é SEMPRE ela (rótulo "Você", eu:true).
 - NO MÁXIMO um representante de alguém que talvez falte (um excluído), só se o relato sugerir exclusão, rotulado "alguém que talvez falte". Nunca afirme como fato um parente específico que ela não citou.
-Responda SOMENTE JSON: {"personagens":[{"rotulo":"Você","eu":true},{"rotulo":"a sua mãe","eu":false}]}`;
+- Para cada figura, escreva em "motivo" a razão concreta, tirada do relato ou das respostas, para ela estar no campo. Se não houver razão concreta, ela não entra.
+Responda SOMENTE JSON: {"personagens":[{"rotulo":"Você","eu":true,"motivo":"..."},{"rotulo":"...","eu":false,"motivo":"..."}]}`;
   chamar(instr).then(t=>{
     const d=parseJSON(t)||{};let cast=Array.isArray(d.personagens)?d.personagens:[];
     if(!cast.length)cast=[{rotulo:"Você",eu:true},{rotulo:"a figura central da sua questão",eu:false}];
     if(!cast.some(c=>c.eu))cast[0].eu=true;
-    cast=cast.slice(0,5);for(let i=cast.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=cast[i];cast[i]=cast[j];cast[j]=t;}S.cast=cast;S.fase="abertura";render();
+    cast=cast.slice(0,6).map(c=>({rotulo:c.rotulo,eu:!!c.eu}));for(let i=cast.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=cast[i];cast[i]=cast[j];cast[j]=t;}S.cast=cast;S.fase="abertura";render();
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
 
