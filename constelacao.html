@@ -333,7 +333,7 @@ function animaCampo(box,fim){if(!box||!S.formado||!S.posicoes||!window.requestAn
   box.innerHTML="";box.appendChild(cv);const c=cv.getContext('2d');c.scale(sc,sc);
   const B=S.posicoes.map((q,i)=>({x:clamp(q.x*W,10,W-10),y:clamp(q.y*H,10,H-10),face:typeof q.face==="number"?q.face:(A[i]||{}).face||0}));
   const n=A.length,dur=2400,gap=1500,tot=gap*Math.max(0,n-1)+dur,t0=performance.now();
-  const calmo=matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calmo=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,ang=(a,b,p)=>{const d=((b-a)%360+540)%360-180;return a+d*p;};
   function quadro(e){const g=c.createRadialGradient(W/2,H*0.44,0,W/2,H*0.44,Math.max(W,H)*0.72);g.addColorStop(0,'#1b2432');g.addColorStop(1,'#0a0d13');c.fillStyle=g;c.fillRect(0,0,W,H);
     A.forEach((q,i)=>{const p=calmo?1:ease(clamp((e-i*gap)/dur,0,1)),b=B[i]||q;drawFigCanvas(c,Object.assign({},S.figs[i]||{},q,{x:q.x+(b.x-q.x)*p,y:q.y+(b.y-q.y)*p,face:ang(q.face||0,b.face,p)}),i,true);});}
@@ -736,7 +736,7 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
       ${S.corpo0?`<div class="card" id="cz1"><div class="kicker" style="text-align:left">o corpo agora</div><p class="small mut">No começo, pesava em: ${esc(corpoTxt(S.corpo0))}. E agora?</p>${corpoWidget("c1",S.corpo1||{zonas:[],sens:""})}<button class="btn ghost" id="cz1ok">Registrar</button><p class="res" id="cz1r"></p></div>`:""}
       <div id="devbox"></div>${foot()}`;
     const mv=document.getElementById("mover"),dn=document.getElementById("denovo");
-    if(mv){const roda=()=>{dn.hidden=true;animaCampo(mv,()=>{dn.hidden=false;});};roda();dn.onclick=roda;}
+    if(mv){const roda=()=>{dn.hidden=true;try{if(!animaCampo(mv,()=>{dn.hidden=false;}))mv.parentNode.hidden=true;}catch(e){mv.parentNode.hidden=true;}};roda();dn.onclick=roda;}
     if(S.corpo0){const c1=S.corpo1||{zonas:[],sens:""};ligaCorpo(document.getElementById("cz1"),"c1",c1);
       document.getElementById("cz1ok").onclick=()=>{S.corpo1=c1;const a=S.corpo0.zonas,b=c1.zonas,sai=a.filter(z=>!b.includes(z));
         document.getElementById("cz1r").textContent=!b.length&&!c1.sens?"Nada pesa agora em lugar nenhum. Fique um instante com isso.":(sai.length?"Saiu de: "+sai.join(", ")+". ":"")+"Agora: "+corpoTxt(c1)+".";};}
