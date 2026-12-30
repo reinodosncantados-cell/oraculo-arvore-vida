@@ -11,7 +11,7 @@ var ctx=null,mestre=null,ligado=false,fontes=[],timers=[];
 var bt=document.createElement("button");bt.type="button";bt.className="som-mundo";
 var css=document.createElement("style");
 css.textContent=".som-mundo{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid rgba(233,199,123,.45);background:rgba(10,14,34,.72);color:#e9c77b;font:16px Georgia,serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}"+
- ".som-mundo small{font:9px Georgia,serif;letter-spacing:.5px;margin-top:2px;opacity:.85}.som-mundo:not(.on) b{opacity:.5;text-decoration:line-through}.som-mundo.on{box-shadow:0 0 14px rgba(233,199,123,.4)}"+
+ ".som-mundo small{font:9px Georgia,serif;letter-spacing:.5px;margin-top:2px;opacity:.85}.som-mundo:not(.on) b{opacity:.5}.som-mundo.on{box-shadow:0 0 14px rgba(233,199,123,.4)}"+
  ".som-mundo.espera{border-style:dashed}";
 document.head.appendChild(css);
 function rotulo(){bt.innerHTML='<b aria-hidden="true">♪</b><small>'+NOMES[TIPO]+'</small>';
