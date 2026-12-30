@@ -673,10 +673,16 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
     app.innerHTML=`<div class="kicker">encerramento</div><h2>Liberação</h2><div class="breath"></div>
       <div class="card center"><p class="mut" id="et">Toque para a condução final, de olhos fechados.</p>
         <button class="btn" id="play">Ouvir a liberação</button>
+        <button class="btn ghost" id="ler" aria-expanded="false" aria-controls="medtxt">Ler a liberação</button>
+        <div class="leitura" id="medtxt" hidden style="text-align:left;margin:6px 0 14px"></div>
         <button class="btn ghost" id="dev">Gerar devolutiva para guardar</button>
         <button class="btn ghost" id="reset">Nova travessia</button></div>
       <div id="devbox"></div>${foot()}`;
     document.getElementById("play").onclick=()=>{document.getElementById("et").textContent="...";speak(med,()=>{document.getElementById("et").textContent="Fim. Fique um instante no silêncio.";ambientOff();});};
+    /* ler a liberação na tela, para quem prefere ou não pode ouvir agora (dez/2026) */
+    document.getElementById("ler").onclick=()=>{const bx=document.getElementById("medtxt"),bt=document.getElementById("ler");
+      if(!bx.innerHTML)bx.innerHTML=med.split(/\n{2,}/).map(p=>"<p>"+p.split("\n").map(esc).join("<br>")+"</p>").join("");
+      bx.hidden=!bx.hidden;bt.textContent=bx.hidden?"Ler a liberação":"Esconder o texto";bt.setAttribute("aria-expanded",bx.hidden?"false":"true");};
     document.getElementById("dev").onclick=gerarDevolutiva;
     document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:"",ress:null,formado:null});figSeq=0;render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
