@@ -58,14 +58,15 @@ body,.fundo{transition:background-color 1.6s ease}
 main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 18px calc(26px + env(safe-area-inset-bottom))}
 
 /* abertura */
-.abertura{min-height:56vh;min-height:56svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(34px + env(safe-area-inset-top))}
-.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--ouro);opacity:0;animation:surge 1.4s .2s ease forwards}
+.abertura{min-height:34vh;min-height:34svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(34px + env(safe-area-inset-top))}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--ouro);animation:surge-leve .7s ease both}
 h1{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size:clamp(38px,11vw,62px);line-height:1.02;letter-spacing:1px;margin-top:14px;
   background:linear-gradient(180deg,#fff5d6 0%,#f3d27f 45%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(60,30,0,.65)) drop-shadow(0 0 22px rgba(255,214,130,.45));opacity:0;animation:surge 1.6s .5s ease forwards}
+  filter:drop-shadow(0 2px 0 rgba(60,30,0,.65)) drop-shadow(0 0 22px rgba(255,214,130,.45));animation:surge-leve .8s .05s ease both}
 h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-family:'Cinzel',serif;font-weight:600}
-.lema{font-style:italic;font-size:19px;color:var(--pergaminho);margin-top:12px;max-width:340px;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 14px rgba(0,0,0,.95),0 0 28px rgb(var(--tinta) / .9);opacity:0;animation:surge 1.6s .9s ease forwards}
+.lema{font-style:italic;font-size:19px;color:var(--pergaminho);margin-top:12px;max-width:340px;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 14px rgba(0,0,0,.95),0 0 28px rgb(var(--tinta) / .9);animation:surge-leve .8s .1s ease both}
 @keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes surge-leve{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes gira{to{rotate:360deg}}
 @keyframes respira{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(5px);opacity:1}}
 
@@ -188,7 +189,7 @@ a.achado small{display:block;font-size:14.5px;line-height:1.3;color:var(--pergam
   color:var(--pergaminho-fosco);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
 .som-ambiente span{font-size:18px}
 .som-ambiente small{font:600 9px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
-.som-ambiente:not(.on) span{opacity:.55;text-decoration:line-through}
+.som-ambiente:not(.on) span{opacity:.55}
 .som-ambiente.on{color:var(--ouro-vivo);border-color:rgba(255,220,150,.7);box-shadow:0 0 16px rgba(233,199,123,.35)}
 .som-ambiente.espera{border-style:dashed}
 
@@ -366,8 +367,8 @@ html.calma .poeira,html.calma canvas.poeira{display:none!important}
 .astro{position:absolute;width:52px;height:52px;transform:translate(-50%,-50%);border:0;background:none;padding:0;margin:0;cursor:pointer;
   display:grid;place-items:center;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 .astro i{display:block;width:8px;height:8px;border-radius:50%;background:#e9e3d0;opacity:.8;box-shadow:0 0 8px 2px rgba(240,230,200,.45);transition:transform .3s}
-.astro span{position:absolute;top:calc(50% + 11px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Cinzel',serif;letter-spacing:1.6px;
-  text-transform:uppercase;color:var(--pergaminho-fosco);text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px rgb(var(--tinta) / .9);pointer-events:none;text-align:center;line-height:1.35}
+.astro span{position:absolute;top:calc(50% + 11px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12px 'Cinzel',serif;letter-spacing:1.2px;padding:1px 6px;border-radius:8px;background:rgb(var(--tinta) / .62);
+  text-transform:uppercase;color:var(--pergaminho);text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px rgb(var(--tinta) / .9);pointer-events:none;text-align:center;line-height:1.35}
 .astro.mae i{width:15px;height:15px;opacity:1;background:#f4f8ff;box-shadow:0 0 12px 4px rgba(200,225,255,.9),0 0 34px 12px rgba(160,200,255,.4)}
 .astro.l-a span{top:auto;bottom:calc(50% + 11px)}
 .astro.l-e span{top:50%;left:auto;right:calc(50% + 12px);transform:translateY(-50%)}
@@ -439,6 +440,38 @@ html.calma .poeira,html.calma canvas.poeira{display:none!important}
   .astro{transform:translate(-50%,-50%)!important}
   .estrelas{display:none}
 }
+/* ajustes num botão só (dez/2026): modo calma, tempo, letra e som */
+.ajustes{margin:2px auto 8px;text-align:center}
+.ajustes-bt{border:0;background:rgb(var(--vidro-rgb) / .55);border-radius:999px;padding:6px 14px;color:var(--pergaminho);font:italic 14.5px 'EB Garamond',Georgia,serif;cursor:pointer;min-height:34px}
+.ajustes-bt[aria-expanded="true"]{color:var(--ouro-vivo)}
+.ajustes-corpo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px auto 0;max-width:460px;padding:10px;border-radius:16px;background:rgb(var(--vidro-rgb) / .82);border:1px solid var(--linha)}
+.ajustes-corpo[hidden]{display:none}
+.ajustes-corpo .calma-bt,.ajustes-corpo .tempo-bt,.ajustes-corpo .aj-bt{display:inline-block;margin:0;border:1px solid var(--linha);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 13px;color:var(--pergaminho);font:italic 14.5px 'EB Garamond',Georgia,serif;cursor:pointer;min-height:36px}
+.ajustes-corpo [aria-pressed="true"]{color:var(--ouro-vivo);border-color:rgba(255,220,150,.7)}
+/* no Atlas, letra e som moram nos Ajustes */
+.leitura-bt,.som-ambiente{display:none!important}
+/* os mundos em grupos */
+.mundos .grupo-t{list-style:none;margin:14px 2px -4px;font:600 12px 'Cinzel',serif;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);text-shadow:0 1px 6px #000,0 0 14px rgba(0,0,0,.9);display:flex;align-items:center;gap:10px}
+.mundos .grupo-t:first-child{margin-top:4px}
+.mundos .grupo-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(233,199,123,.55),transparent)}
+.mundos .grupo-t h2{font:inherit;letter-spacing:inherit}
+details.ceu-porque{margin:4px auto 0;text-align:center;font-size:13.5px;color:var(--pergaminho-fosco);text-shadow:0 1px 6px #000}
+details.ceu-porque summary{cursor:pointer;font-style:italic;display:inline-block;padding:3px 10px;border-radius:999px;background:rgb(var(--vidro-rgb) / .5);list-style:none}
+details.ceu-porque summary::-webkit-details-marker{display:none}
+details.ceu-porque p{max-width:420px;margin:6px auto 0;font-style:italic}
+/* PC: os mundos em duas colunas, a pintura um pouco mais à esquerda */
+@media (min-width:1000px) and (min-aspect-ratio:1/1){
+  .fundo .arte{left:23%}
+  main{max-width:min(780px,55vw)}
+  .abertura,.boas-vindas,.guia,.novidades,.ceu-bloco{max-width:540px;margin-left:auto;margin-right:auto}
+  .mundos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .mundos .grupo-t{grid-column:1 / -1}
+  .mundo a{grid-template-columns:52px 1fr;padding:14px 14px 14px 12px}
+  .mundo .selo{width:52px;height:52px;font-size:23px}
+  .mundo .nome{font-size:17.5px}
+  .mundo .texto{font-size:15.5px}
+  .mundo a.porta{margin-left:18px}
+}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 <!-- prévia de link e busca -->
@@ -499,80 +532,86 @@ html.calma .poeira,html.calma canvas.poeira{display:none!important}
   <div class="modos" role="group" aria-label="Ver os mundos"><button type="button" data-modo="ceu" aria-pressed="true">Céu</button><button type="button" data-modo="lista" aria-pressed="false">Lista</button><button type="button" data-modo="mapa" aria-pressed="false">Meu mapa</button></div>
 
   <section class="ceu-bloco" aria-label="Os mundos como constelação">
-    <p class="ceu-dica">O céu desenha o Cão Maior. Toque numa estrela para ver o mundo antes de entrar.</p>
+    <p class="ceu-dica">Cada estrela é um mundo. Toque numa estrela para ver o mundo antes de entrar.</p>
     <div id="ceu"></div>
-    <p class="ceu-legenda">A Árvore da Vida é Sírius, e Sírius B brilha ao lado. Os mundos que você visita acendem, e o fio dourado vai traçando a figura. ⟡ marca os mundos que também estão na Árvore.<span class="ceu-hora" id="ceu-hora"></span></p>
+    <p class="ceu-legenda">Os mundos que você visita acendem, e um fio dourado liga um ao outro. ⟡ marca os que também estão na Árvore da Vida.<span class="ceu-hora" id="ceu-hora"></span></p>
+    <details class="ceu-porque"><summary>Por que estas estrelas?</summary><p>O desenho é a constelação do Cão Maior. A Árvore da Vida é Sírius, a estrela mais brilhante do céu da noite, e Sírius B é a pequena estrela que a acompanha.</p></details>
   </section>
 
   <section class="mapa" id="mapa" aria-label="Meu mapa: o que você já viveu nos mundos"></section>
 
   <ol class="mundos" id="mundos">
+    <li class="grupo-t" role="presentation"><h2>Praticar e consultar</h2></li>
     <li data-id="arvore" class="mundo mae"><a href="/hub.html">
       <span class="selo">✦</span>
-      <span><span class="num">Mundo I</span><span class="nome">Árvore da Vida</span>
+      <span><span class="num">Dez apps de consulta</span><span class="nome">Árvore da Vida</span>
       <span class="texto">Prática e consulta: tarô, baralho cigano, mensagem do dia, Plante sua Dor e outros frutos da mesma árvore.</span></span>
       <span class="seta">↗</span></a></li>
-    <li data-id="historia" class="mundo"><a href="/historia-em-cenas">
-      <span class="selo">Λ</span>
-      <span><span class="num">Mundo II</span><span class="nome">História em Cenas</span>
-      <span class="texto">Três histórias em cenas animadas de um minuto: a história da filosofia, a história do Homo sapiens e a história da humanidade na visão espiritual.</span></span>
-      <span class="seta">↗</span></a></li>
-    <li data-id="mitos" class="mundo"><a href="/mitologia.html">
-      <span class="selo">⚚</span>
-      <span><span class="num">Mundo III</span><span class="nome">Mitologia Grega</span>
-      <span class="texto">Os deuses e heróis gregos pelo livro de Bulfinch, de Zeus a Ulisses, no app Mitos e Linhas. Outras mitologias aparecem ao lado, para comparar.</span></span>
-      <span class="seta">↗</span></a></li>
     <li data-id="circulo" class="mundo"><a href="/ayahuasca.html">
-      <span class="selo">🜂</span>
-      <span><span class="num">Mundo IV</span><span class="nome">Círculo da Floresta</span>
+      <span class="selo">☘&#xFE0E;</span>
+      <span><span class="num">Comunidade</span><span class="nome">Círculo da Floresta</span>
       <span class="texto">A comunidade de quem trabalha com ayahuasca: agenda de trabalhos, relatos e rede de apoio.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="instrumentos" class="mundo"><a href="/instrumentos.html">
       <span class="selo">♪</span>
-      <span><span class="num">Mundo V</span><span class="nome">Instrumentos do Poder</span>
+      <span><span class="num">Música e ritmo</span><span class="nome">Instrumentos do Poder</span>
       <span class="texto">Tambor, maraca, atabaque, tigela e outros instrumentos, com 47 lições, ritmos e metrônomo.</span></span>
-      <span class="seta">↗</span></a></li>
-    <li data-id="tradicoes" class="mundo"><a href="/tradicoes.html">
-      <span class="selo">✣</span>
-      <span><span class="num">Mundo VI</span><span class="nome">Tradições espirituais</span>
-      <span class="texto">Os cursos das linhas espirituais lado a lado, todos no mesmo nível, cada um com fontes e tutor.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="animais" class="mundo"><a href="https://oraculo-arvore-vida.vercel.app/animais.html">
       <span class="selo">✵</span>
-      <span><span class="num">Mundo VII</span><span class="nome">Animais do Poder</span>
+      <span><span class="num">Consulta e prática</span><span class="nome">Animais do Poder</span>
       <span class="texto">Os animais que guiam e protegem em várias tradições: sorteio do seu animal, leitura por linha, prática guiada de 3 minutos e caderno dos encontros.</span>
       <span class="tambem" data-fruto="Geburah">⟡ também na Árvore da Vida</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="constelacao" class="mundo"><a href="/constelacao.html">
       <span class="selo">✶</span>
-      <span><span class="num">Mundo VIII</span><span class="nome">Constelação Familiar</span>
+      <span><span class="num">Sessão guiada</span><span class="nome">Constelação Familiar</span>
       <span class="texto">Constelação guiada: você conta a questão, monta a imagem do campo da família e recebe a leitura do que ela mostra.</span>
       <span class="tambem" data-fruto="Chesed">⟡ também na Árvore da Vida</span></span>
       <span class="seta">↗</span></a>
       <a class="porta" href="/mesa.html"><span class="sig">◈</span><span><b>Mesa do Constelador</b> · para quem conduz o campo</span><span class="seta">↗</span></a></li>
+    <li class="grupo-t" role="presentation"><h2>Estudar</h2></li>
+    <li data-id="historia" class="mundo"><a href="/historia-em-cenas">
+      <span class="selo">Λ</span>
+      <span><span class="num">Cenas animadas</span><span class="nome">História em Cenas</span>
+      <span class="texto">Três histórias em cenas animadas de um minuto: a história da filosofia, a história do Homo sapiens e a história da humanidade na visão espiritual.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li data-id="mitos" class="mundo"><a href="/mitologia.html">
+      <span class="selo">⚚</span>
+      <span><span class="num">O livro de Bulfinch</span><span class="nome">Mitologia Grega</span>
+      <span class="texto">Os deuses e heróis da Grécia pelo livro de Bulfinch, de Zeus a Ulisses, capítulo por capítulo. Outras mitologias aparecem ao lado, para comparar.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li data-id="tradicoes" class="mundo"><a href="/tradicoes.html">
+      <span class="selo">✣</span>
+      <span><span class="num">Onze cursos</span><span class="nome">Tradições espirituais</span>
+      <span class="texto">Os cursos das linhas espirituais lado a lado, todos no mesmo nível, cada um com fontes e tutor.</span></span>
+      <span class="seta">↗</span></a></li>
+    <li class="grupo-t" role="presentation"><h2>Ler e viver</h2></li>
     <li data-id="contos" class="mundo"><a href="/contos.html">
       <span class="selo">❧</span>
-      <span><span class="num">Mundo IX</span><span class="nome">Conto do Dia</span>
+      <span><span class="num">Um texto por dia</span><span class="nome">Conto do Dia</span>
       <span class="texto">Um conto de Thiago C Rodrigues por dia, para ler ou ouvir em poucos minutos. Quando a história pede mais, ela continua no livro.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="persuasao" class="mundo"><a href="/persuasao/">
       <span class="selo">❦</span>
-      <span><span class="num">Mundo X</span><span class="nome">A sutil arte da persuasão</span>
+      <span><span class="num">Lições curtas</span><span class="nome">A sutil arte da persuasão</span>
       <span class="texto">Carnegie, PNL, hipnose e negociação em lições curtas, ajustadas a quem você é.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="diario" class="mundo"><a href="/diario-do-casal">
       <span class="selo">♡</span>
-      <span><span class="num">Mundo XI</span><span class="nome">Diário de um Relacionamento</span>
+      <span><span class="num">Para casais</span><span class="nome">Diário de um Relacionamento</span>
       <span class="texto">Para casais: tarefas a dois, práticas que aproximam, presentes e um diário que só você lê.</span></span>
       <span class="seta">↗</span></a></li>
+    <li class="grupo-t" role="presentation"><h2>Para crianças, com os pais</h2></li>
     <li data-id="licao" class="mundo"><a href="/licao.html">
       <span class="selo">✎</span>
-      <span><span class="num">Mundo XII</span><span class="nome">Lição do dia</span>
-      <span class="texto">Uma lição por dia para crianças do primeiro ano, com histórias, cozinha e um amigo que acompanha.</span></span>
+      <span><span class="num">Para pais e crianças</span><span class="nome">Lição do dia</span>
+      <span class="texto">Para pais e filhos do primeiro ano: uma lição por dia, com histórias, cozinha e um amigo que acompanha.</span></span>
       <span class="seta">↗</span></a></li>
+    <li class="grupo-t" role="presentation"><h2>Para guardar</h2></li>
     <li data-id="caderno" class="mundo"><a href="/caderno.html">
       <span class="selo">✒</span>
-      <span><span class="num">Mundo XIII</span><span class="nome">Caderno</span>
+      <span><span class="num">Suas anotações</span><span class="nome">Caderno</span>
       <span class="texto">Um caderno de bolso para guardar trechos de qualquer app, que levam de volta ao texto, e para escrever pelo teclado ou à mão e desenhar numa folha em branco.</span></span>
       <span class="seta">↗</span></a></li>
   </ol>
@@ -639,14 +678,14 @@ addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
 <script src="/atlas/rastro.js?v=6"></script>
-<script src="/atlas/poeira.js?v=7"></script>
-<script src="/atlas/atlas-vivo.js?v=20"></script>
+<script src="/atlas/poeira.js?v=8"></script>
+<script src="/atlas/atlas-vivo.js?v=21"></script>
 <script src="/atlas/ambiente.js?v=5"></script>
-<script src="/atlas/tempo.js?v=3"></script>
+<script src="/atlas/tempo.js?v=4"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=1"></script>
 <script src="/atlas/mapa.js?v=6"></script>
 <script src="/arvore/notas.js?v=6" defer></script>
-<script src="/arvore/leitura.js?v=1"></script>
+<script src="/arvore/leitura.js?v=2"></script>
 </body>
 </html>

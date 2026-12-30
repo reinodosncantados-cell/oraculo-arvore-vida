@@ -232,3 +232,19 @@ window.ESTUDO_MENU=[
  ["tutor","❂","Conversa",E.menuTutor||(E.app==="espiritismo"?"Estude com o tutor ou peça uma orientação à luz da doutrina.":"Estude com o tutor ou converse sobre o que está vivendo.")]
 ];
 })();
+/* "Comece aqui" (dez/2026): no menu de cada curso, a primeira porta vem destacada e o resto fica em "Ou explore",
+   para quem chega e não sabe por onde começar. */
+(function(){
+"use strict";
+var st=document.createElement("style");
+st.textContent=".menu .mcard.comece{border-color:rgba(255,220,150,.9)!important;box-shadow:0 0 22px rgba(233,199,123,.3)}"+
+ ".comece-rot,.explore-rot{grid-column:1/-1;font:600 11px Cinzel,Georgia,serif;letter-spacing:3px;text-transform:uppercase;color:#e9c77b;margin:2px 2px 2px;text-shadow:0 1px 6px #000}"+
+ ".explore-rot{margin-top:12px}";
+(document.head||document.documentElement).appendChild(st);
+function marca(){[].forEach.call(document.querySelectorAll(".menu"),function(m){if(m.getAttribute("data-comece"))return;var cs=m.querySelectorAll(".mcard");if(cs.length<6)return;
+ m.setAttribute("data-comece","1");var c=cs[0];c.classList.add("comece");
+ var r=document.createElement("div");r.className="comece-rot";r.textContent="Comece aqui";m.insertBefore(r,c);
+ var e=document.createElement("div");e.className="explore-rot";e.textContent="Ou explore";c.parentNode.insertBefore(e,c.nextSibling);});}
+if(window.MutationObserver)new MutationObserver(marca).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",marca);else marca();
+})();

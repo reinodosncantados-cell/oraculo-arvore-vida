@@ -256,6 +256,7 @@ function viewAcesso(){app.innerHTML=`
     <p class="small mut">Ferramenta para consteladores. Você define quem é cada figura nesta tela privada e gera um link para o cliente. Ele abre o link no aparelho dele e arrasta as figuras para dentro do campo, às cegas. A revelação e a leitura ficam com você até o momento certo.</p>
     <label class="mut small">Código de acesso</label>
     <input type="text" id="code" value="${esc(getCode())}" placeholder="código">
+    <p class="mut small" style="margin:4px 0 10px">Não tem o código? <a href="mailto:reinodosncantados@gmail.com?subject=C%C3%B3digo%20de%20acesso%3A%20Mesa%20do%20Constelador" style="color:inherit;text-decoration:underline">Peça a Thiago por e-mail</a>.</p>
     <button class="btn" id="go">Entrar</button>
     <div id="acerr"></div>
     <button class="btn ghost" id="primeira">Primeira vez no app?</button>

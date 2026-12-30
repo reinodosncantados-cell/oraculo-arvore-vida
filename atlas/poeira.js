@@ -85,7 +85,7 @@ function abre(box,id,sig){
   var f=null,a=null;for(var k2=0;k2<formas.length;k2++){var j2=(i+k2+formas.length)%formas.length;a=amostra(formas[j2][0]);if(a){st.i=j2;f=formas[j2];break;}}
   if(!a){a=amostra(sig||"✦");f=[sig||"✦",""];st.i=(i+formas.length)%formas.length;}
   st.alvo=alvos(a);
-  leg.textContent=f[1]?f[1].charAt(0).toUpperCase()+f[1].slice(1):"";cv.setAttribute("aria-label","Pontos de luz formando "+(f[1]||"o mundo"));
+  leg.textContent=(f[1]?f[1].charAt(0).toUpperCase()+f[1].slice(1)+" · ":"")+"toque em ✧ para mudar a figura";cv.setAttribute("aria-label","Pontos de luz formando "+(f[1]||"o mundo"));
   for(var k=0;k<N*3;k++)vel[k]+=(Math.random()-.5)*.03;}
  mede();forma(0);
  bt.addEventListener("click",function(){forma(st.i+1);bt.classList.remove("gira");void bt.offsetWidth;bt.classList.add("gira");});

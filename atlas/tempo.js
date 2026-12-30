@@ -15,8 +15,8 @@ var local=ler(KL),estado=null,fraseT="";
 var bt=document.createElement("button");bt.type="button";bt.className="tempo-bt";
 var linha=document.createElement("p");linha.className="tempo-linha";linha.hidden=true;
 function poeUI(){
- var ref=document.querySelector(".calma-bt")||document.querySelector(".modos");
- if(ref&&!bt.parentNode)ref.insertAdjacentElement("afterend",bt);
+ var aj=document.getElementById("ajustes-corpo"),ref=document.querySelector(".calma-bt")||document.querySelector(".modos");
+ if(!bt.parentNode){if(aj)aj.appendChild(bt);else if(ref)ref.insertAdjacentElement("afterend",bt);}
  var leg=document.querySelector(".ceu-legenda")||document.querySelector(".ceu-dica");
  if(leg&&!linha.parentNode)leg.insertAdjacentElement("afterend",linha);
  bt.textContent=local?"☂ Esquecer minha cidade":"☂ Tempo e céu da minha cidade";

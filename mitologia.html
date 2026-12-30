@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mitos e Linhas · Mitologia grega</title>
-<meta name="description" content="Mitos e Linhas: a mitologia grega pelo livro de Bulfinch, história por história, com os deuses pelos nomes gregos e romanos, e outros povos ao lado para comparar.">
+<title>Mitologia Grega · Atlas dos Mundos</title>
+<meta name="description" content="Mitologia Grega: a mitologia grega pelo livro de Bulfinch, história por história, com os deuses pelos nomes gregos e romanos, e outros povos ao lado para comparar.">
 <style>
   @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
   @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -180,7 +180,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atlas dos Mundos">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Mitologia Grega · Mitos e Linhas">
+<meta property="og:title" content="Mitologia Grega · Atlas dos Mundos">
 <meta property="og:description" content="Os deuses e heróis gregos pelo livro de Bulfinch, de Zeus a Ulisses, com outras mitologias ao lado para comparar.">
 <meta property="og:url" content="https://atlasdosmundos.vercel.app/mitologia.html">
 <meta property="og:image" content="https://atlasdosmundos.vercel.app/compartilhar/mitos.jpg">
@@ -188,7 +188,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mitologia Grega">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mitologia Grega · Mitos e Linhas">
+<meta name="twitter:title" content="Mitologia Grega · Atlas dos Mundos">
 <meta name="twitter:description" content="Os deuses e heróis gregos pelo livro de Bulfinch, de Zeus a Ulisses, com outras mitologias ao lado para comparar.">
 <meta name="twitter:image" content="https://atlasdosmundos.vercel.app/compartilhar/mitos.jpg">
 <!-- /prévia -->
@@ -199,8 +199,8 @@
 <div class="wrap">
   <div class="topbar"><a href="https://atlasdosmundos.vercel.app/">← Atlas dos Mundos</a><span></span></div>
   <div class="crista">⚚</div>
-  <div class="genero">Mitologia grega</div>
-  <h1>Mitos e Linhas</h1>
+  <div class="genero">Atlas dos Mundos</div>
+  <h1>Mitologia Grega</h1>
   <div class="sub">os deuses e heróis da Grécia antiga, pelo livro de Bulfinch, e outros povos ao lado para comparar</div>
 
   <section id="t-inicio">
@@ -251,7 +251,7 @@
 
   <footer>Elaborado por Thiago Cabral Rodrigues · <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a> · v<span id="ver"></span></footer>
 </div>
-<script src="estudo/mitos-dados.js?v=3"></script>
+<script src="estudo/mitos-dados.js?v=4"></script>
 <script src="estudo/mitos-livro.js?v=2"></script><script src="estudo/mitos-livro-2.js?v=1"></script><script src="estudo/mitos-livro-3.js?v=1"></script><script src="estudo/mitos-livro-4.js?v=1"></script><script src="estudo/mitos-livro-5.js?v=1"></script><script src="estudo/mitos-mais.js?v=1"></script>
 <script>
 const VERSAO='2026.12.23-a';document.getElementById('ver').textContent=VERSAO;
@@ -563,6 +563,10 @@ function capitulo(n){
       arquivo:'mito-'+h.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()});});
   $('cpLido').onclick=()=>{const q=lvCarrega();if(q.lidos[n])delete q.lidos[n];else q.lidos[n]=1;lvSalva(q);const l=!!q.lidos[n];$('cpLido').textContent=l?'Capítulo lido ✓':'Marcar como lido';$('cpLido').classList.toggle('ouro',!l);};
   if(prox)$('cpProx').onclick=()=>{const q=lvCarrega();q.lidos[n]=1;lvSalva(q);capitulo(prox);};
+  /* quem chega ao fim do capítulo já o leu: conta sozinho, sem precisar marcar (dez/2026) */
+  if(!o.lidos[n]&&'IntersectionObserver' in window){let tm=null;const io=new IntersectionObserver(es=>{es.forEach(e=>{
+    if(e.isIntersecting){tm=setTimeout(()=>{const q=lvCarrega();if(!q.lidos[n]){q.lidos[n]=1;lvSalva(q);}const b=$('cpLido');if(b){b.textContent='Capítulo lido ✓';b.classList.remove('ouro');}io.disconnect();},1500);}
+    else clearTimeout(tm);});},{threshold:.6});io.observe($('cpLido'));}
 }
 function livroBusca(q){
   const r=$('livRes');q=(q||'').trim().toLowerCase();if(q.length<3){r.innerHTML='';return;}
@@ -737,7 +741,7 @@ inicio();VOLTAR.marca();
 <script src="/arvore/fio.js"></script>
 <script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/areia.js" defer></script>
-<script src="/arvore/leitura.js?v=1"></script>
+<script src="/arvore/leitura.js?v=2"></script>
 <script src="/arvore/partilha-img.js?v=2"></script>
 </body>
 </html>

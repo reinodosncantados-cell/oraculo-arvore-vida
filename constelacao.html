@@ -232,6 +232,7 @@ function viewSeguranca(){app.innerHTML=`
     <p class="mut small">Não é indicado agora se você está em crise, se pensa em se machucar, se vive uma situação de violência ou abuso, ou se tem histórico de psicose. Use papéis ou iniciais, não nomes completos. O texto é processado por uma IA e nada é guardado no servidor.</p>
     <label class="mut small">Código de acesso</label>
     <input type="text" id="code" value="${esc(getCode())}" placeholder="código de quem compartilhou">
+    <p class="mut small" style="margin:4px 0 10px">Não tem o código? <a href="mailto:reinodosncantados@gmail.com?subject=C%C3%B3digo%20de%20acesso%3A%20Constela%C3%A7%C3%A3o" style="color:inherit;text-decoration:underline">Peça a Thiago por e-mail</a>.</p>
     <button class="btn" id="go">Nenhum desses é o meu caso. Quero seguir.</button>
     <div id="acerr"></div>
     <button class="btn ghost" id="help">Quero falar com alguém</button>
@@ -760,6 +761,6 @@ render();
 </script>
 <script src="/arvore/fio.js"></script><script src="/arvore/ensinamentos.js?v=1" defer></script>
 <script src="/arvore/areia.js" defer></script>
-<script src="/arvore/leitura.js?v=1"></script>
+<script src="/arvore/leitura.js?v=2"></script>
 </body>
 </html>

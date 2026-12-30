@@ -144,7 +144,7 @@ var atual=nHoje;
 /* ?t=<id> abre um texto partilhado, desde que já tenha sido o texto de algum dia */
 (function(){var m=/[?&]t=([a-z0-9-]+)/i.exec(location.search);if(!m)return;
   for(var n=Math.min(nHoje,T.length*50);n>=0;n--){var i=idx(n);if(i>=0&&T[i].id===m[1]){atual=n;return;}}})();
-var tam=+(LS&&LS.getItem("contos_tam"))||19;document.documentElement.style.setProperty("--tam",tam+"px");
+/* o tamanho da letra agora vem só do botão Aa fixo, igual em todos os mundos (dez/2026) */var tam=19;document.documentElement.style.setProperty("--tam",tam+"px");
 function aviso(t){var a=$("aviso");a.textContent=t;a.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove("on");},2200);}
 function minutos(t){var w=0;(t.paragrafos||[]).forEach(function(p){w+=String(p).split(/\s+/).length;});return Math.max(1,Math.round(w/180));}
 function lidos(){try{return JSON.parse(LS.getItem("contos_lidos")||"{}");}catch(e){return {};}}
@@ -176,7 +176,7 @@ function mostra(n,rolar){
      +'<p class="nome">'+esc(lv.titulo)+'</p>'
      +'<a class="btn" href="'+lv.url+'" target="_blank" rel="noopener" data-leia>Leia mais na Amazon <span aria-hidden="true">↗</span></a></div>';}
   else h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><a class="discreto" href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">Conheça os livros do autor ↗</a></div>';
-  h+='<div class="ferr"><button type="button" data-tam="-1" aria-label="Letra menor">A−</button><button type="button" data-tam="1" aria-label="Letra maior">A+</button><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button><button type="button" data-fav aria-pressed="false">♡ Favorito</button><button type="button" data-pimg>Partilhar como imagem</button></div></article>';
+  h+='<div class="ferr"><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button><button type="button" data-fav aria-pressed="false">♡ Favorito</button><button type="button" data-pimg>Partilhar como imagem</button></div></article>';
   if(window.Ouvir)Ouvir.parar();
   el.innerHTML=h;marcaLido(t.id);pintaFav();
   if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return (t.titulo+". "+(t.paragrafos||[]).join(" ")).replace(/\*/g,"");});else $("ouvir").hidden=true;
@@ -218,7 +218,7 @@ mostra(atual);
 <script src="/arvore/instalar.js?v=2"></script>
 <script src="/arvore/fio.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
-<script src="/arvore/leitura.js?v=1"></script>
+<script src="/arvore/leitura.js?v=2"></script>
 <script src="/arvore/partilha-img.js?v=2"></script>
 </body>
 </html>

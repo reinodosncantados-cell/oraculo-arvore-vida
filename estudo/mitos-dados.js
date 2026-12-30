@@ -43,7 +43,7 @@ window.ESTUDO={
 app:"mitologia",
 sobre:"as mitologias do mundo e suas ligações com as linhas espirituais: o que é um mito, como o mundo começa, o dilúvio, a descida aos mortos, o trapaceiro, a árvore do mundo, o fim e o recomeço, e as três funções",
 chave:"mitos.estudo.v1",
-titulo:"Mitos e Linhas",
+titulo:"Mitologia Grega",
 menuCurso:"Oito módulos em ordem, do que é um mito às três funções, com progresso guardado no aparelho e quiz opcional.",
 menuFontes:"Os mitos por tema, lado a lado: cada povo com a obra e a passagem, e cada leitura com o autor.",
 menuTutor:"Estude com o tutor ou converse sobre um mito que fala com você.",

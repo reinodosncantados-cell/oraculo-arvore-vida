@@ -11,7 +11,7 @@ var R=window.ATLAS_RASTRO||{ler:function(){try{return JSON.parse(localStorage.ge
    posição em % do quadro, a partir das estrelas reais; lado do nome: b abaixo, a acima, e à esquerda, d à direita */
 var MUNDOS=[
  {id:"historia",x:48,y:11,lado:"a",estrela:"θ",curto:"História",ids:["historia"]},
- {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitos gregos",ids:["mitos"]},
+ {id:"mitos",x:35,y:27,lado:"a",estrela:"Muliphein",curto:"Mitologia",ids:["mitos"]},
  {id:"constelacao",x:45,y:36,lado:"e",estrela:"ι",curto:"Constelação",ids:["constelacao","mesa"],tambem:1},
  {id:"arvore",x:60,y:31,lado:"b",estrela:"Sírius",curto:"Árvore da Vida",ids:["arvore","jardim","sonhos","mensagem","ervas","caminho","animais","tapecaria","cartas","oraculo"]},
  {id:"tradicoes",x:86,y:39,lado:"b",estrela:"Mirzam",curto:"Tradições\nespirituais",ids:["tradicoes","umbanda","espiritismo","xamanismo","contato","geometria","ocultismo","anjos","fraternidade","gita","budismo","oraculo"]},
@@ -64,8 +64,11 @@ function calcula(){
   if(!pt){estado[m.id]={t:ult.t,rot:"",href:"",ponto:false};return;}
   var partes=[];
   if(uid!==m.id&&NOMES[uid])partes.push(NOMES[uid]);
-  (pt.s||[]).slice(-2).forEach(function(x){partes.push(x);});
-  estado[m.id]={t:ult.t,uid:uid,rot:partes.join(" › "),href:link(pt,true),ponto:true};
+  /* só o último passo que diz onde a pessoa estava: sem rótulos de botão em maiúsculas nem passos de navegação */
+  var passo="";(pt.s||[]).forEach(function(x){x=String(x||"").replace(/^[^A-Za-zÀ-ÿ0-9]+/,"").trim();
+   if(!x||!/[a-zà-ÿ]/.test(x)||/^(índice a-z|nenhum desses)/i.test(x))return;passo=x;});
+  if(passo)partes.push(passo);
+  estado[m.id]={t:ult.t,uid:uid,rot:partes.join(" › "),href:link(pt,true),ponto:!!partes.length};
  });
 }
 function aceso(id){return !!estado[id];}
@@ -279,7 +282,24 @@ function calmaUI(){var g=document.querySelector(".modos");if(!g||document.getEle
  function pinta(){var on=document.documentElement.classList.contains("calma");b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"◌ Modo calma ligado":"◌ Modo calma";b.title="Menos animação no céu, para quem chega cansado";}
  b.addEventListener("click",function(){var on=!document.documentElement.classList.contains("calma");document.documentElement.classList.toggle("calma",on);calmo=on||(function(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}})();
   try{localStorage.setItem("atlas_calma",on?"1":"0");}catch(x){}pinta();});
- pinta();g.parentNode.insertBefore(b,g.nextSibling);}
+ pinta();
+ var aj=document.createElement("div");aj.className="ajustes";
+ aj.innerHTML='<button type="button" class="ajustes-bt" aria-expanded="false" aria-controls="ajustes-corpo">Ajustes: letra, som, calma e tempo ▾</button><div class="ajustes-corpo" id="ajustes-corpo" hidden></div>';
+ g.parentNode.insertBefore(aj,g.nextSibling);
+ var corpo=aj.querySelector(".ajustes-corpo"),abre=aj.querySelector(".ajustes-bt");
+ abre.addEventListener("click",function(){var on=corpo.hidden;corpo.hidden=!on;abre.setAttribute("aria-expanded",on?"true":"false");abre.textContent="Ajustes: letra, som, calma e tempo "+(on?"▴":"▾");if(on)pintaProx();});
+ /* letra e som: os botões de sempre ficam escondidos no Atlas e são acionados daqui */
+ var bL=document.createElement("button");bL.type="button";bL.className="aj-bt";
+ var bS=document.createElement("button");bS.type="button";bS.className="aj-bt";
+ function pintaProx(){var l=document.querySelector(".leitura-bt"),sm=document.querySelector(".som-ambiente");
+  var nl=document.documentElement.classList.contains("leitura-2")?2:document.documentElement.classList.contains("leitura-1")?1:0;
+  bL.textContent="Aa Letra: "+["normal","grande","maior"][nl];bL.hidden=!l;
+  var so=!!(sm&&sm.classList.contains("on"));bS.textContent=so?"♪ Som ambiente ligado":"♪ Som ambiente";bS.setAttribute("aria-pressed",so?"true":"false");bS.hidden=!sm;}
+ bL.addEventListener("click",function(){var l=document.querySelector(".leitura-bt");if(l)l.click();pintaProx();});
+ bS.addEventListener("click",function(){var sm=document.querySelector(".som-ambiente");if(sm)sm.click();setTimeout(pintaProx,60);});
+ corpo.appendChild(bL);corpo.appendChild(bS);corpo.appendChild(b);
+ var t=document.querySelector(".tempo-bt");if(t)corpo.appendChild(t);
+ setTimeout(pintaProx,400);}
 /* ---------- um mundo por conhecer, conforme o uso, só neste aparelho (dez/2026) ---------- */
 var SUG="atlas_sugestao_dispensada";
 function sugereMundo(){
@@ -315,7 +335,7 @@ function novidades(){
    if(b.hasAttribute("data-ok")){var v={};try{v=JSON.parse(localStorage.getItem(NOVK)||"{}")||{};}catch(x){}v[b.getAttribute("data-ok")]=1;try{localStorage.setItem(NOVK,JSON.stringify(v));}catch(x){}novidades();}});}
  var vistas={};try{vistas=JSON.parse(localStorage.getItem(NOVK)||"{}")||{};}catch(x){}
  var hoje=Date.now(),lista=NOVIDADES.filter(function(n){var e=estado[n.mundo],t=Date.parse(n.d+"T00:00:00-03:00"),k=n.mundo+"|"+n.d;
-  return e&&e.t<t&&!vistas[k]&&hoje-t<30*864e5&&info(n.mundo);});
+  return e&&e.t<t&&!vistas[k]&&hoje-t<10*864e5&&info(n.mundo);});
  if(!lista.length){alvo.hidden=true;alvo.innerHTML="";return;}
  var n=lista[0],inf=info(n.mundo),k=n.mundo+"|"+n.d;
  alvo.innerHTML='Novo em <button type="button" class="nov-ver" data-ver="'+n.mundo+'">'+esc(inf.nome)+'</button>: '+esc(n.t)+'.'+(lista.length>1?' <span class="nov-mais">E mais '+(lista.length-1)+' '+(lista.length>2?'mundos':'mundo')+' com novidade.</span>':'')+
