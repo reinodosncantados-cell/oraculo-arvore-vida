@@ -292,9 +292,10 @@ function pinta(){
   if(!e||!e.t)return;
   li.querySelector(".texto").insertAdjacentHTML("afterend",'<span class="quando">visitado '+esc(quando(e.t))+'</span>');
   if(e.s&&e.s.length){
+   function passo(ss){var p="";(ss||[]).forEach(function(x){x=String(x||"").replace(/^[^A-Za-zÀ-ÿ0-9]+/,"").trim();if(!x||!/[a-zà-ÿ]/.test(x)||/^(índice a-z|nenhum desses)/i.test(x))return;p=x;});return p||"de onde parou";}
    var host=e.h&&e.h!==location.host&&!/^(oraculo-arvore-vida|atlas-dos-mundos)\./.test(e.h)?"https://"+e.h:"";var u=(e.u||"/").split("#")[0];
    var c2=document.createElement("a");c2.className="porta continuar";c2.href=host+u+(u.indexOf("?")<0?"?":"&")+"retomar=1";
-   c2.innerHTML='<span class="sig">↻</span><span><b>Continuar</b> · '+esc(e.s.slice(-2).join(" › "))+'</span><span class="seta">↗</span>';
+   c2.innerHTML='<span class="sig">↻</span><span><b>Continuar</b> · '+esc(passo(e.s))+'</span><span class="seta">↗</span>';
    li.appendChild(c2);
   }
  });
