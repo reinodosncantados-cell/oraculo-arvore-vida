@@ -189,7 +189,7 @@ var aberto=false,montado=false;
 function monta(){
  if(montado)return;montado=true;
  raiz.innerHTML=
-  '<header class="mp-topo"><h2>Meu mapa</h2><p>O que você leu e fez nos mundos vira estrela, na cor do mundo de onde veio. Palavras em comum ligam os mundos por fios.</p></header>'+
+  '<header class="mp-topo"><h2>O que você viveu</h2><p>O que você leu e fez nos mundos vira estrela, na cor do mundo de onde veio. Palavras em comum ligam os mundos por fios.</p></header>'+
   '<div class="mp-vistas" role="tablist" aria-label="Vistas do meu mapa">'+
    '<button type="button" role="tab" data-v="constelacao">Constelação</button><button type="button" role="tab" data-v="tempo">Linha do tempo</button><button type="button" role="tab" data-v="lista">Lista</button></div>'+
   '<div class="mp-corpo" id="mp-corpo"></div>'+

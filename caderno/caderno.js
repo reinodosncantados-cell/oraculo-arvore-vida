@@ -76,7 +76,8 @@ function baixaPdf(lista){
 /* carta do mês (dez/2026): um resumo feito aqui mesmo, só com o que a pessoa registrou neste aparelho */
 var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 var PARADA=" a o e é de da do das dos em no na nos nas um uma uns umas que se por para com sem como mais mas eu me meu minha meus minhas você voce ele ela eles elas isso isto aquilo esse essa este esta foi ser ter tem estou está esta sou era muito pouco já ja não nao sim também tambem ao aos à às ou quando onde porque pra pro hoje dia lhe nos nós seu sua seus suas tudo todo toda nada algo ainda só so ";
-function cartaDoMes(){
+function cartaDoMes(){var D=dadosDoMes(),titulo=D.titulo,linhas=D.linhas;mostraCarta(titulo,linhas);}
+function dadosDoMes(){
  var d=new Date(),ini=new Date(d.getFullYear(),d.getMonth(),1).getTime(),fim=new Date(d.getFullYear(),d.getMonth()+1,1).getTime();
  function noMes(t){return t>=ini&&t<fim;}
  carregaTodas();
@@ -96,6 +97,8 @@ function cartaDoMes(){
   var tn=top(an,3);if(tn.length)linhas.push("Animais que caminharam com você: "+tn.join(", ")+".");
   var tp=top(pal,5,2);if(tp.length)linhas.push("Palavras que se repetiram no que você escreveu: "+tp.join(", ")+".");
   linhas.push("O que esse mês quis te mostrar?");}
+ return {titulo:titulo,linhas:linhas,pags:pags,ini:ini,fim:fim,mes:MESES[d.getMonth()]+" de "+d.getFullYear()};}
+function mostraCarta(titulo,linhas){
  var ov=el("div","carta-mes");ov.setAttribute("role","dialog");ov.setAttribute("aria-label",titulo);
  ov.innerHTML='<div class="cm-caixa"><h3>'+esc(titulo)+'</h3>'+linhas.map(function(l){return "<p>"+esc(l)+"</p>";}).join("")+
   '<div class="cm-bt"><button type="button" data-g="1">Guardar como página</button><button type="button" data-x="1">Fechar</button></div><small>Feita só com o que está neste aparelho.</small></div>';
@@ -103,6 +106,38 @@ function cartaDoMes(){
  document.body.appendChild(ov);
  ov.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===ov||(b&&b.hasAttribute("data-x"))){ov.remove();return;}
   if(b&&b.hasAttribute("data-g")){var n=nova("pautada");n.texto=titulo+"\n\n"+linhas.join("\n");n.criada=n.atual=Date.now();salva(n,true);ov.remove();carregaTodas();rerenderSumario();toast("A carta do mês virou uma página do caderno.");}});
+}
+
+/* livro do mês (dez/2026): um capítulo do Livro do Viajante, para imprimir ou salvar em PDF, só com o que está neste aparelho */
+function livroDoMes(){
+ var D=dadosDoMes(),w=window.open("","_blank");if(!w){toast("O navegador bloqueou a janela. Permita janelas para este site e tente de novo.");return;}
+ function monta(C){
+  var T=(C&&C.textos)||[],porId={};T.forEach(function(t){porId[t.id]=t;});
+  var fav=lerJ("contos_favoritos",{}),favs=Object.keys(fav||{}).filter(function(k){return fav[k]>=D.ini&&fav[k]<D.fim&&porId[k];}).map(function(k){return porId[k].titulo;});
+  var pags=D.pags.slice().sort(function(a,b){return (a.criada||0)-(b.criada||0);});
+  var corpo=pags.map(function(n){var dt=new Date(n.criada||n.atual||0).toLocaleDateString("pt-BR",{day:"2-digit",month:"long"});
+   var h='<section class="pg"><div class="dt">'+esc(dt)+(n.trecho&&n.trecho.app?" · "+esc(n.trecho.app):"")+'</div>';
+   if(n.trecho&&n.trecho.txt)h+='<blockquote>'+esc(n.trecho.txt)+'</blockquote>';
+   if(n.texto)h+=String(n.texto).split(/\n+/).map(function(l){return "<p>"+esc(l)+"</p>";}).join("");
+   if(n.tracos&&n.tracos.length&&!n.texto&&!(n.trecho&&n.trecho.txt))h+='<p class="nota">Uma página desenhada, que fica no caderno.</p>';
+   return h+'</section>';}).join("");
+  var html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Livro do Viajante · '+esc(D.mes)+'</title>'+
+   '<style>@page{size:A4;margin:18mm}body{font-family:Georgia,serif;color:#222;max-width:720px;margin:0 auto;padding:20px;line-height:1.5}'+
+   '.capa{min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;color:#fff;background:#0b0e20 url(/atlas/fundo.jpg) center 30%/cover;border-radius:6px;page-break-after:always;text-shadow:0 2px 10px #000}'+
+   '.capa small{letter-spacing:4px;text-transform:uppercase;font-size:12px}.capa h1{font-size:44px;margin:8px 0;font-weight:normal}.capa p{font-style:italic;font-size:18px}'+
+   'h2{font-weight:normal;font-size:24px;border-bottom:1px solid #c9a86a;padding-bottom:6px;margin-top:30px}.pg{margin:18px 0;page-break-inside:avoid}.dt{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a6a2a}'+
+   'blockquote{margin:8px 0;padding-left:14px;border-left:3px solid #c9a86a;font-style:italic}.nota{color:#777;font-style:italic}'+
+   '.bt{position:fixed;right:16px;top:16px;padding:10px 18px;border-radius:999px;border:0;background:#c9963f;color:#2a1a05;font:600 14px Georgia,serif;cursor:pointer}@media print{.bt{display:none}.capa{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+   'footer{margin-top:40px;font-size:12px;color:#777;text-align:center}</style></head><body>'+
+   '<button class="bt" onclick="print()">Imprimir ou salvar em PDF</button>'+
+   '<div class="capa"><small>Atlas dos Mundos</small><h1>Livro do Viajante</h1><p>'+esc(D.mes)+'</p></div>'+
+   '<h2>'+esc(D.titulo)+'</h2>'+D.linhas.map(function(l){return "<p>"+esc(l)+"</p>";}).join("")+
+   (favs.length?'<h2>Contos que você guardou</h2><p>'+favs.map(esc).join(" · ")+'</p>':'')+
+   '<h2>O que você guardou</h2>'+(corpo||'<p class="nota">Nenhuma página neste mês ainda.</p>')+
+   '<footer>Feito só com o que está neste aparelho. Atlas dos Mundos, de Thiago Cabral Rodrigues.</footer></body></html>';
+  w.document.open();w.document.write(html);w.document.close();}
+ if(window.CONTOS)monta(window.CONTOS);
+ else{var sc=document.createElement("script");sc.src="/contos/textos.js?v=3";sc.onload=function(){monta(window.CONTOS);};sc.onerror=function(){monta(null);};document.head.appendChild(sc);}
 }
 /* cápsula do tempo (dez/2026): uma carta para si mesmo que só abre na data escolhida.
    Fica guardada à parte das páginas (não aparece no sumário, na busca nem no PDF) até o dia chegar; então vira uma página. */
@@ -293,7 +328,7 @@ function folhaSumario(lado){
   '<div class="busca"><span aria-hidden="true">⌕</span><input type="search" id="busca" placeholder="procurar nas notas" value="'+esc(S.busca)+'" aria-label="Procurar nas notas"></div>'+
   '<div class="filtros" role="group" aria-label="Mostrar">'+
    [["todas","Todas"],["trechos","Trechos"],["minhas","Minhas páginas"]].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(S.filtro===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+
-  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button><button type="button" data-carta="1">✦ carta do mês</button><button type="button" data-capsula="1">✉ cápsula do tempo</button></div>';
+  '<div class="novas"><button type="button" data-nova="pautada">+ folha pautada</button><button type="button" data-nova="branca">+ folha em branco</button><button type="button" data-pdf="1">⇩ baixar em PDF</button><button type="button" data-carta="1">✦ carta do mês</button><button type="button" data-livro="1">❡ livro do mês</button><button type="button" data-viveu="1">✧ o que você viveu</button><button type="button" data-capsula="1">✉ cápsula do tempo</button></div>';
  var logado=window.Conta&&Conta.info&&Conta.info().usuario;
  if(!logado)h+='<div class="aviso-nuvem">As notas ficam neste aparelho. Entre na sua conta para levá-las ao celular e ao computador.<br><button type="button" data-conta="1">Entrar</button></div>';
  if(!S.busca)h+=capsulaHTML()+releituraHTML();
@@ -316,6 +351,8 @@ function folhaSumario(lado){
  f.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.hasAttribute("data-carta")){cartaDoMes();return;}
+  if(t.hasAttribute("data-livro")){livroDoMes();return;}
+  if(t.hasAttribute("data-viveu")){location.href="/atlas-dos-mundos#mapa";return;}
   if(t.hasAttribute("data-capsula")){capsulaNova();return;}
   if(t.hasAttribute("data-capabre")){capsulaAbre(t.getAttribute("data-capabre"));return;}
   if(t.hasAttribute("data-pdf")){if(!(f.__lista||[]).length){toast("Não há páginas para baixar com esse filtro.");return;}baixaPdf(f.__lista);return;}

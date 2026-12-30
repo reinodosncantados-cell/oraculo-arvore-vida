@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biblioteca · Atlas dos Mundos</title>
+<meta name="description" content="Os livros de Thiago C Rodrigues, com um trecho de cada um e os mundos do Atlas com que cada livro conversa.">
+<meta name="theme-color" content="#070a1c">
+<link rel="icon" href="/atlas/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#e9c77b;--ouro-vivo:#ffe3a3;--perg:#f4ead2;--fosco:#cdbf9f;--linha:rgba(233,199,123,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#070a1c;min-height:100%}
+body{font-family:'EB Garamond',Georgia,serif;color:var(--perg);-webkit-font-smoothing:antialiased}
+.fundo{position:fixed;inset:-40px;background:url(/atlas/fundo-borrado.jpg) center/cover;filter:brightness(.4) saturate(1.1);z-index:0}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
+.volta{font:12px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);text-decoration:none}
+header{text-align:center;margin:22px 0 18px}
+.eyebrow{font:11px 'Cinzel',serif;letter-spacing:5px;text-transform:uppercase;color:var(--ouro)}
+h1{font:700 clamp(34px,9vw,52px)/1.05 'Cinzel Decorative','Cinzel',serif;margin-top:10px;background:linear-gradient(180deg,#fff5d6,#f3d27f 45%,#b8862f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{font-style:italic;font-size:18px;margin-top:10px;color:var(--perg)}
+.livro{display:grid;grid-template-columns:74px 1fr;gap:16px;margin-top:16px;padding:16px;border-radius:18px;background:rgba(10,14,34,.8);border:1px solid var(--linha);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lombada{width:74px;height:108px;border-radius:4px 8px 8px 4px;background:linear-gradient(90deg,#3a2410,#6b4318 18%,#8a5a22 60%,#5a3814);border:1px solid rgba(233,199,123,.55);box-shadow:inset 6px 0 10px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;font:600 10px/1.25 'Cinzel',serif;color:#ffe3a3}
+.livro h2{font:600 19px 'Cinzel',serif;color:var(--perg);line-height:1.2}
+.trecho{margin-top:8px;font-style:italic;font-size:16.5px;line-height:1.45;color:var(--perg)}
+.trecho small{display:block;font-style:normal;font-size:13.5px;color:var(--fosco);margin-top:3px}
+.conversa{margin-top:10px;font-size:15px;color:var(--fosco)}
+.conversa a{color:var(--ouro-vivo)}
+.amazon{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;font:600 13px 'Cinzel',serif;letter-spacing:1px;text-decoration:none}
+footer{margin-top:30px;text-align:center;font-size:14px;color:var(--fosco)}footer a{color:var(--ouro)}
+@media (max-width:420px){.livro{grid-template-columns:56px 1fr;gap:12px}.lombada{width:56px;height:84px;font-size:8.5px}}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+<main>
+  <a class="volta" href="/atlas-dos-mundos">← Atlas dos Mundos</a>
+  <header><div class="eyebrow">Atlas dos Mundos</div><h1>Biblioteca</h1><p class="lema">Os livros de onde os mundos nasceram.</p></header>
+  <div id="livros"><p class="lema" style="text-align:center">…</p></div>
+  <footer>Elaborado por Thiago Cabral Rodrigues &middot; <a href="mailto:reinodosncantados@gmail.com">reinodosncantados@gmail.com</a></footer>
+</main>
+<script src="/contos/textos.js?v=3"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CONTOS||{textos:[],livros:{}};
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+/* os mundos com que cada livro conversa (o que o próprio Atlas já liga a cada livro) */
+var CONVERSA={
+ "jardim-alma":[["Conto do Dia","/contos.html"],["Gira de Luz, em Oxalá e Nanã, pelo conto \"O Ar de Oxalá\"","/umbanda.html"]],
+ "jardim-filosofia":[["Conto do Dia","/contos.html"],["História em Cenas, na História da Filosofia","/historia-em-cenas"]],
+ "jardim-historia":[["Conto do Dia","/contos.html"],["História em Cenas","/historia-em-cenas"]],
+ "efesto":[["Gira de Luz, em Exus e Pombagiras","/umbanda.html"],["Conto do Dia","/contos.html"]],
+ "guerra":[["Conto do Dia","/contos.html"]],
+ "meditacoes":[]};
+var ORDEM=["jardim-alma","jardim-filosofia","jardim-historia","efesto","guerra","meditacoes"];
+var h="";
+ORDEM.forEach(function(k){var L=C.livros&&C.livros[k];if(!L)return;
+ var t=(C.textos||[]).filter(function(x){return x.livro===k;})[0],tr="";
+ if(t){var p=String((t.paragrafos||[])[0]||"");if(p.length>320)p=p.slice(0,p.lastIndexOf(" ",320))+"…";tr='<p class="trecho">'+esc(p)+'<small>do texto "'+esc(t.titulo)+'"</small></p>';}
+ var cv=(CONVERSA[k]||[]).map(function(c){return '<a href="'+esc(c[1])+'">'+esc(c[0])+'</a>';}).join(" · ");
+ h+='<article class="livro"><div class="lombada" aria-hidden="true">'+esc(L.titulo)+'</div><div><h2>'+esc(L.titulo)+'</h2>'+tr+(cv?'<p class="conversa">Conversa com: '+cv+'</p>':'')+
+  '<a class="amazon" href="'+esc(L.url)+'" rel="noopener">Ler na Amazon ↗</a></div></article>';});
+document.getElementById("livros").innerHTML=h||'<p class="lema">Os livros não carregaram agora.</p>';
+})();
+</script>
+<script src="/atlas/rastro.js?v=8"></script>
+<script src="/arvore/leitura.js?v=2"></script>
+<script src="/arvore/notas.js?v=6" defer></script>
+</body>
+</html>

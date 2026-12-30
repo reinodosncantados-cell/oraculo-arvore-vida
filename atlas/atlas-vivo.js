@@ -18,9 +18,8 @@ var MUNDOS=[
  {id:"animais",x:72,y:66,lado:"d",estrela:"σ",curto:"Animais",ids:["animais"],tambem:1},
  {id:"diario",x:50,y:62,lado:"d",estrela:"ο¹",curto:"Diário",ids:["diario"]},
  {id:"instrumentos",x:30,y:71,lado:"e",estrela:"Wezen",curto:"Instrumentos",ids:["instrumentos"]},
- {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
+ {id:"biblioteca",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Biblioteca",ids:["biblioteca"]},
  {id:"circulo",x:12,y:86,lado:"b",estrela:"Aludra",curto:"Círculo",ids:["circulo"]},
- {id:"licao",x:88,y:88,lado:"e",estrela:"Furud",curto:"Lição do dia",ids:["licao"]},
  {id:"caderno",x:63,y:46,lado:"e",estrela:"ν²",curto:"Caderno",ids:["caderno"]},
  {id:"contos",x:21,y:45,lado:"a",estrela:"ξ¹",curto:"Conto do Dia",ids:["contos"]}
 ];
@@ -28,7 +27,7 @@ var MUNDOS=[
 var SIRIUS_B={x:64.5,y:27};
 /* os traços do Cão Maior; acendem em ouro quando os dois mundos já foram visitados */
 var LACOS=[["tradicoes","arvore"],["arvore","constelacao"],["constelacao","mitos"],["mitos","historia"],["historia","constelacao"],
- ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","persuasao"],["tradicoes","licao"],["diario","animais"],["arvore","caderno"],["mitos","contos"]];
+ ["arvore","diario"],["diario","instrumentos"],["instrumentos","circulo"],["instrumentos","biblioteca"],["diario","animais"],["arvore","caderno"],["mitos","contos"]];
 var NOMES={contos:"Conto do Dia",arvore:"Árvore da Vida",jardim:"Plante sua Dor",sonhos:"Sonhos e Sinais",mensagem:"Mensagem do Dia",ervas:"Ervas e Cristais",
  caminho:"Caminho Espiritual",animais:"Animais do Poder",tapecaria:"Tapeçaria Divina",cartas:"Baralho Vivo",oraculo:"Oráculo da Árvore",
  umbanda:"Gira de Luz",espiritismo:"Luz da Razão",xamanismo:"Caminho do Xamã",contato:"Contato Estelar",geometria:"Geometria Sagrada",
@@ -174,6 +173,7 @@ function modo(m,salvar){
 }
 [].forEach.call(document.querySelectorAll(".modos button"),function(b){b.addEventListener("click",function(){modo(b.getAttribute("data-modo"),true);});});
 var m0="ceu";try{m0=localStorage.getItem(MODO)||"ceu";}catch(e){}
+if(m0==="mapa")m0="ceu";
 if(/^#mapa/.test(location.hash))m0="mapa";
 modo(m0==="lista"||m0==="mapa"?m0:"ceu",false);
 window.ATLAS_MODO=function(m){modo(m,true);};

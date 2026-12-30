@@ -100,6 +100,9 @@ h1 span{display:block;font-size:.42em;letter-spacing:10px;margin:6px 0 2px;font-
 
 /* abaixo dos mundos: os livros do autor */
 .livros{margin:26px auto 4px;text-align:center}
+.livros.outros a{margin:12px 4px 0;font-size:14px}
+.mapa-volta{display:none}
+body[data-modo="mapa"] .mapa-volta{display:block;width:max-content;margin:0 auto 10px;color:var(--ouro-vivo);font:italic 15px 'EB Garamond',Georgia,serif;text-shadow:0 1px 6px #000}
 .livros .fio{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--ouro);font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
 .livros .fio::before,.livros .fio::after{content:"";height:1px;width:48px;background:linear-gradient(90deg,transparent,rgba(233,199,123,.7),transparent)}
 .livros a{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:11px 22px;border-radius:999px;text-decoration:none;
@@ -531,7 +534,7 @@ details.ceu-porque p{max-width:420px;margin:6px auto 0;font-style:italic}
     <div class="resposta" id="guia-r" hidden aria-live="polite"></div>
   </form>
 
-  <div class="modos" role="group" aria-label="Ver os mundos"><button type="button" data-modo="ceu" aria-pressed="true">Céu</button><button type="button" data-modo="lista" aria-pressed="false">Lista</button><button type="button" data-modo="mapa" aria-pressed="false">Meu mapa</button></div>
+  <div class="modos" role="group" aria-label="Ver os mundos"><button type="button" data-modo="ceu" aria-pressed="true">Céu</button><button type="button" data-modo="lista" aria-pressed="false">Lista</button></div>
 
   <section class="ceu-bloco" aria-label="Os mundos como constelação">
     <p class="ceu-dica">Cada estrela é um mundo. Toque numa estrela para ver o mundo antes de entrar.</p>
@@ -540,7 +543,8 @@ details.ceu-porque p{max-width:420px;margin:6px auto 0;font-style:italic}
     <details class="ceu-porque"><summary>Por que estas estrelas?</summary><p>O desenho é a constelação do Cão Maior. A Árvore da Vida é Sírius, a estrela mais brilhante do céu da noite, e Sírius B é a pequena estrela que a acompanha.</p></details>
   </section>
 
-  <section class="mapa" id="mapa" aria-label="Meu mapa: o que você já viveu nos mundos"></section>
+  <a class="mapa-volta" href="/caderno.html">← Voltar ao Caderno</a>
+  <section class="mapa" id="mapa" aria-label="O que você viveu nos mundos"></section>
 
   <ol class="mundos" id="mundos">
     <li class="grupo-t" role="presentation"><h2>Praticar e consultar</h2></li>
@@ -594,21 +598,15 @@ details.ceu-porque p{max-width:420px;margin:6px auto 0;font-style:italic}
       <span><span class="num">Um texto por dia</span><span class="nome">Conto do Dia</span>
       <span class="texto">Um conto de Thiago C Rodrigues por dia, para ler ou ouvir em poucos minutos. Quando a história pede mais, ela continua no livro.</span></span>
       <span class="seta">↗</span></a></li>
-    <li data-id="persuasao" class="mundo"><a href="/persuasao/">
-      <span class="selo">❦</span>
-      <span><span class="num">Lições curtas</span><span class="nome">A sutil arte da persuasão</span>
-      <span class="texto">Carnegie, PNL, hipnose e negociação em lições curtas, ajustadas a quem você é.</span></span>
+    <li data-id="biblioteca" class="mundo"><a href="/livros.html">
+      <span class="selo">❡</span>
+      <span><span class="num">Os livros do autor</span><span class="nome">Biblioteca</span>
+      <span class="texto">Os livros de Thiago C Rodrigues, com um trecho de cada um e os mundos do Atlas com que cada livro conversa.</span></span>
       <span class="seta">↗</span></a></li>
     <li data-id="diario" class="mundo"><a href="/diario-do-casal">
       <span class="selo">♡</span>
       <span><span class="num">Para casais</span><span class="nome">Diário de um Relacionamento</span>
       <span class="texto">Para casais: tarefas a dois, práticas que aproximam, presentes e um diário que só você lê.</span></span>
-      <span class="seta">↗</span></a></li>
-    <li class="grupo-t" role="presentation"><h2>Para crianças, com os pais</h2></li>
-    <li data-id="licao" class="mundo"><a href="/licao.html">
-      <span class="selo">✎</span>
-      <span><span class="num">Para pais e crianças</span><span class="nome">Lição do dia</span>
-      <span class="texto">Para pais e filhos do primeiro ano: uma lição por dia, com histórias, cozinha e um amigo que acompanha.</span></span>
       <span class="seta">↗</span></a></li>
     <li class="grupo-t" role="presentation"><h2>Para guardar</h2></li>
     <li data-id="caderno" class="mundo"><a href="/caderno.html">
@@ -619,6 +617,11 @@ details.ceu-porque p{max-width:420px;margin:6px auto 0;font-style:italic}
   </ol>
 
   <div data-instalar data-app="Atlas dos Mundos" data-url="/atlas-dos-mundos" data-titulo="✦ Ter o Atlas no celular"></div>
+  <nav class="livros outros" aria-label="Outros apps do autor">
+    <div class="fio">Outros apps do autor</div>
+    <a href="/persuasao/"><span class="sig">❦</span> A sutil arte da persuasão <span aria-hidden="true">↗</span></a>
+    <a href="/licao.html"><span class="sig">✎</span> Lição do dia, para pais e filhos <span aria-hidden="true">↗</span></a>
+  </nav>
   <nav class="livros" aria-label="Livros do autor">
     <div class="fio">Livros do autor</div>
     <a href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener"><span class="sig">❂</span> Thiago C Rodrigues no Linktree <span aria-hidden="true">↗</span></a>
@@ -679,14 +682,15 @@ document.getElementById("mundos").addEventListener("click",function(e){
 addEventListener("pageshow",function(){portal.classList.remove("abre");});
 })();
 </script>
-<script src="/atlas/rastro.js?v=7"></script>
+<script src="/atlas/rastro.js?v=8"></script>
 <script src="/atlas/poeira.js?v=8"></script>
-<script src="/atlas/atlas-vivo.js?v=23"></script>
+<script src="/atlas/atlas-vivo.js?v=24"></script>
+<script src="/atlas/obra.js?v=1"></script>
 <script src="/atlas/ambiente.js?v=5"></script>
 <script src="/atlas/tempo.js?v=4"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/conta/conta.js?v=2"></script>
-<script src="/atlas/mapa.js?v=7"></script>
+<script src="/atlas/mapa.js?v=8"></script>
 <script src="/arvore/notas.js?v=6" defer></script>
 <script src="/arvore/leitura.js?v=2"></script>
 </body>
