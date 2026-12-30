@@ -21,7 +21,7 @@ var MUNDOS=[
  {id:"persuasao",x:44,y:84,lado:"b",estrela:"Adhara",curto:"Persuasão",ids:["persuasao"]},
  {id:"circulo",x:12,y:86,lado:"b",estrela:"Aludra",curto:"Círculo",ids:["circulo"]},
  {id:"licao",x:88,y:88,lado:"e",estrela:"Furud",curto:"Lição do dia",ids:["licao"]},
- {id:"caderno",x:63,y:46,lado:"d",estrela:"ν²",curto:"Caderno",ids:["caderno"]},
+ {id:"caderno",x:63,y:46,lado:"e",estrela:"ν²",curto:"Caderno",ids:["caderno"]},
  {id:"contos",x:21,y:45,lado:"a",estrela:"ξ¹",curto:"Conto do Dia",ids:["contos"]}
 ];
 /* Sírius B, a anã branca que acompanha Sírius */
@@ -47,7 +47,8 @@ function quando(t){if(!t)return "";var d0=new Date();d0.setHours(0,0,0,0);var d=
 /* o último ponto de cada mundo */
 var rastro={},estado={};
 function link(e,retomar){
- var u=e.u||"/";var host=e.h&&e.h!==location.host?"https://"+e.h:"";
+ /* endereços antigos já levam ao Atlas (dez/2026): o link fica no próprio Atlas */
+ var u=e.u||"/";var host=e.h&&e.h!==location.host&&!/^(oraculo-arvore-vida|atlas-dos-mundos)\./.test(e.h)?"https://"+e.h:"";
  if(!retomar||!(e.s&&e.s.length)||/#/.test(u))return host+u;
  var i=u.indexOf("#"),cam=i<0?u:u.slice(0,i),h=i<0?"":u.slice(i);
  return host+cam+(cam.indexOf("?")<0?"?":"&")+"retomar=1"+h;
