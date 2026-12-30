@@ -33,6 +33,9 @@
   .foot{color:#5c5647;text-align:center;font-size:.72rem;margin-top:26px}
   .res{color:#d9c08a}.err{color:#e0b0b0}.leitura p{margin:.6em 0}
   .reveal{border-left:2px solid var(--gold);padding-left:12px;margin:8px 0;color:#efe4cb}
+  .comovoz{background:rgba(217,180,90,.06);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}.comovoz summary{cursor:pointer;color:var(--gold);font-size:.95rem}.comovoz ol{margin:8px 0 6px;padding-left:20px}.comovoz li{margin:5px 0;line-height:1.5}
+  .ficha{display:flex;gap:12px;align-items:center;padding:10px;margin:-4px 0 14px;border:1px solid rgba(217,180,90,.35);border-radius:12px;background:rgba(0,0,0,.18)}.ficha .mapa{flex:0 0 auto}.ficha b{display:block;color:var(--gold);font-weight:normal;margin-bottom:3px}.ficha span{display:block;font-size:.88rem;color:var(--ink);line-height:1.45}
+  .passo-res .pontos{display:flex;gap:6px;justify-content:center;margin:8px 0 12px}.passo-res .pontos i{width:8px;height:8px;border-radius:50%;background:var(--line)}.passo-res .pontos i.on{background:var(--gold)}
   .pergunta{border-left:2px solid #7fa3b0;padding-left:12px;margin:10px 0;color:#cfe0e6;font-style:italic}
   #stageWrap{position:relative}
   #stage{position:relative;width:100%;height:58vh;min-height:340px;border:1px solid var(--line);border-radius:16px;
@@ -111,7 +114,7 @@ const PALETTE=["#9a917f","#c9a86a","#7fa3b0","#b07f8f","#8fae8a","#6f6a7d","#c07
 const CORNOME=["neutro","ouro","azul","rosa","verde","violeta","terracota"];
 const SIZES=[44,58,76];const SIZENOME=["pequena","média","grande"];
 const S={fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,
-  leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:""};
+  leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",ress:null};
 let figSeq=0;
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
@@ -191,7 +194,7 @@ function resumoGeometria(){let sx=0,sy=0;S.figs.forEach(f=>{sx+=f.x;sy+=f.y;});c
   return S.figs.map((f,i)=>{const vx=cx-f.x,vy=cy-f.y,d=Math.hypot(vx,vy);const fx=Math.cos(f.face*Math.PI/180),fy=Math.sin(f.face*Math.PI/180);
     const dot=d>0?(fx*vx+fy*vy)/d:1;const dir=dot<-0.3?"olha para fora do campo":(dot>0.6?"olha para o centro":"olha de lado");
     const dist=d>Math.min(W,H)*0.42?"afastada das demais":(d<Math.min(W,H)*0.17?"no centro":"a meia distância");
-    return `- Figura ${i+1} (é: ${f.rotulo||"?"}; a pessoa NÃO sabia quem era esta figura): ${dist}, ${dir}; tamanho ${SIZENOME[f.size]}, cor ${CORNOME[f.cor]}. No corpo: ${f.corpo||"não disse"}. Diz: ${f.diz?('"'+f.diz+'"'):"nada"}.`;}).join("\n");}
+    return `- Figura ${i+1} (é: ${f.rotulo||"?"}; a pessoa NÃO sabia quem era esta figura): ${dist}, ${dir}; tamanho ${SIZENOME[f.size]}, cor ${CORNOME[f.cor]}. No corpo: ${f.corpo||"não disse"}. Diz: ${f.diz?('"'+f.diz+'"'):"nada"}. Movimento que ela quer: ${f.quer||"não disse"}.`;}).join("\n");}
 
 let actx=null,amMaster=null,amOn=false,lastStageW=0,lastStageH=0;
 function ambientOn(){if(amOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
@@ -218,7 +221,7 @@ const FRASES_FALLBACK=["Vejo você.","Tomo a vida tal como veio.","Você pertenc
 function foot(){return '<div class="foot">Revelação do campo inconsciente, fundamentada na constelação familiar. Não é terapia nem constelação ao vivo. Sessão efêmera.</div>';}
 function render(){shutUp();({seguranca:viewSeguranca,sistema:viewSistema,cartas:viewCartas,apoio:viewApoio,linha:viewLinha,relato:viewRelato,entrevista:viewEntrevista,elenco:viewElenco,abertura:viewAbertura,
   palco:viewPalco,metaposicao:viewMeta,vozes:viewVozes,ausencia:viewAusencia,leitura:viewLeitura,fraseteste:viewFraseTeste,
-  movimento:viewMovimento,encerramento:viewEncerramento}[S.fase])();}
+  movimento:viewMovimento,ressignificar:viewRessignificar,encerramento:viewEncerramento}[S.fase])();}
 
 function viewSeguranca(){app.innerHTML=`
   <div class="kicker">o campo</div><h1>Revelação do campo inconsciente</h1>
@@ -277,7 +280,7 @@ function viewLinha(){app.innerHTML=`
 function viewApoio(){app.innerHTML=`
   <div class="kicker">apoio</div><h2>Falar com alguém</h2>
   <div class="card"><p>Você não precisa atravessar isso sozinho.</p>
-    <p><b>CVV</b> — ligue <b>188</b>, gratuito, 24h, ou chat em cvv.org.br.</p>
+    <p><b>CVV</b>: ligue <b>188</b>, gratuito, 24h, ou chat em cvv.org.br.</p>
     <p>Em caso de violência: <b>Ligue 180</b> e <b>Disque 100</b>.</p>
     <p class="mut">Risco imediato: emergência 192 / 190.</p>
     <button class="btn ghost" id="back">Voltar</button></div>${foot()}`;
@@ -313,7 +316,7 @@ Responda SOMENTE JSON: {"suficiente":false,"pergunta":"texto","opcoes":["curta",
     const multi=!!d.multi;
     const perg=(d.pergunta||["Quem mais pertence a essa história, mesmo citado de passagem?","Houve mortes ou perdas precoces no sistema, inclusive entre pais e avós?","Houve filhos que não nasceram ou morreram cedo (aborto, natimorto)?","Algum dos seus pais teve uma união anterior importante?","Há alguém excluído ou um segredo de família de que quase não se fala?","Houve afastamentos ou rupturas que ainda pesam?"][Math.min(S.entrevista.length,5)]).toString();
     let sel=[];
-    app.innerHTML=`<div class="kicker">o facilitador pergunta — ${S.entrevista.length+1}</div><h2>Para entender melhor</h2>
+    app.innerHTML=`<div class="kicker">o facilitador pergunta · ${S.entrevista.length+1}</div><h2>Para entender melhor</h2>
       <div class="card"><p class="pergunta" style="font-style:normal">${esc(perg)}</p>
       ${multi&&opcoes.length?`<p class="mut small">pode marcar mais de uma</p>`:""}
       <div class="row" id="ops" style="margin-top:6px"></div>
@@ -326,7 +329,7 @@ Responda SOMENTE JSON: {"suficiente":false,"pergunta":"texto","opcoes":["curta",
       sel=[...ob.querySelectorAll(".chip.on")].map(x=>x.textContent);};ob.appendChild(ch);});
     function enviar(resp){S.entrevista.push({pergunta:perg,resposta:resp});S.fase="entrevista";render();}
     document.getElementById("resp").onclick=()=>{const livre=document.getElementById("livre").value.trim();
-      const r=[sel.join(", "),livre].filter(Boolean).join(" — ");
+      const r=[sel.join(", "),livre].filter(Boolean).join("; ");
       if(!r){document.getElementById("livre").focus();return;}enviar(r);};
     document.getElementById("pular").onclick=()=>enviar("(não soube responder)");
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
@@ -393,8 +396,8 @@ function renderPanel(){const p=document.getElementById("panel");if(!p)return;
   if(!f){p.innerHTML=`<div class="panel center mut small">Toque numa figura para mudar o tamanho e a cor.</div>`;return;}
   const i=S.figs.indexOf(f);
   p.innerHTML=`<div class="panel">
-    <p class="lab">Figura ${i+1} — tamanho</p>
-    <div class="stepper"><button id="sz-">–</button><span class="mut">${SIZENOME[f.size]}</span><button id="sz+">+</button></div>
+    <p class="lab">Figura ${i+1} · tamanho</p>
+    <div class="stepper"><button id="sz-">−</button><span class="mut">${SIZENOME[f.size]}</span><button id="sz+">+</button></div>
     <p class="lab" style="margin-top:12px">cor</p><div class="row" id="cores"></div>
   </div>`;
   const stage=document.getElementById("stage");
@@ -440,25 +443,55 @@ function viewMeta(){app.innerHTML=`
   const stage=document.getElementById("stage");S.sel=null;S.figs.forEach((f,i)=>drawFig(stage,f,i));
   go.onclick=()=>{S.metaobs=document.getElementById("metaobs").value;S.vozIdx=0;S.fase="vozes";render();};}
 
-function viewVozes(){const f=S.figs[S.vozIdx];const corpoChips=["peso","aperto no peito","frio","calor","vontade de sair","vazio","nada"];
-  const titulo="Figura "+(S.vozIdx+1);
+/* onde está e para onde olha a figura, em palavras, para a caixa da voz */
+function descreveFig(f,i,W,H){let sx=0,sy=0;S.figs.forEach(q=>{sx+=q.x;sy+=q.y;});const cx=sx/S.figs.length,cy=sy/S.figs.length;
+  const d=Math.hypot(cx-f.x,cy-f.y),m=Math.min(W||360,H||360);
+  const lugar=d>m*0.42?"afastada das outras":(d<m*0.17?"perto do centro":"a meia distância");
+  const rad=f.face*Math.PI/180,fx=Math.cos(rad),fy=Math.sin(rad);let alvo=null,melhor=0.9;
+  S.figs.forEach((q,j)=>{if(q===f)return;const vx=q.x-f.x,vy=q.y-f.y,dd=Math.hypot(vx,vy)||1;const c=(fx*vx+fy*vy)/dd;if(c>melhor){melhor=c;alvo=j;}});
+  let olha;if(alvo!=null)olha="olhando para a Figura "+(alvo+1);else{const vx=cx-f.x,vy=cy-f.y,dd=Math.hypot(vx,vy);const c=dd>0?(fx*vx+fy*vy)/dd:1;olha=c<-0.3?"olhando para fora do campo":(c>0.6?"olhando para o centro":"olhando de lado");}
+  let perto=null,dm=1e9;S.figs.forEach((q,j)=>{if(q===f)return;const dd=Math.hypot(q.x-f.x,q.y-f.y);if(dd<dm){dm=dd;perto=j;}});
+  return {cor:CORNOME[f.cor],tam:SIZENOME[f.size],lugar,olha,perto:perto!=null?"mais perto da Figura "+(perto+1):""};}
+function miniMapa(f,W,H){const w=150,h=Math.max(90,Math.round(150*(H||1)/(W||1))),k=w/(W||1);
+  const pts=S.figs.map((q,j)=>{const x=q.x*k,y=q.y*h/(H||1);
+    if(q===f){const rad=q.face*Math.PI/180;return `<line x1="${x}" y1="${y}" x2="${x+Math.cos(rad)*22}" y2="${y+Math.sin(rad)*22}" stroke="#f0d58a" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="10" fill="${PALETTE[q.cor]}" stroke="#f0d58a" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="#1a1430" font-family="Georgia">${j+1}</text>`;}
+    return `<circle cx="${x}" cy="${y}" r="7" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.35)"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="9" fill="#cfc2a4" font-family="Georgia">${j+1}</text>`;}).join("");
+  return `<svg class="mapa" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(217,180,90,.35)"/>${pts}</svg>`;}
+function viewVozes(){const f=S.figs[S.vozIdx];const corpoChips=["peso","aperto no peito","frio","calor","leveza","vontade de sair","vontade de chegar perto","vazio","nada"];
+  const titulo="Figura "+(S.vozIdx+1);const primeira=S.vozIdx===0;
+  const outros=S.figs.map((q,j)=>j).filter(j=>j!==S.vozIdx);
+  const querOps=outros.map(j=>"chegar perto da Figura "+(j+1)).concat(["se afastar de todos","virar para outro lado","ficar onde está"]);
   app.innerHTML=`
-  <div class="kicker">dar voz — ${S.vozIdx+1} de ${S.figs.length}</div><h2>${esc(titulo)}</h2>
+  <div class="kicker">dar voz · ${S.vozIdx+1} de ${S.figs.length}</div><h2>${esc(titulo)}</h2>
   <p class="sub">você ainda não sabe quem é; fale rápido, sem pensar; o corpo primeiro</p>
+  <details class="comovoz"${primeira?" open":""}><summary>Como dar voz a uma figura</summary>
+    <p>Você entra, uma de cada vez, no lugar de cada figura, como faz um representante numa constelação.</p>
+    <ol><li>Olhe a figura em destaque: onde ela está, para onde olha, quem está perto.</li>
+    <li>Imagine-se de pé ali, no corpo dela. Respire e repare no que o corpo sente: peso, aperto, frio, calor, vontade de ficar ou de sair.</li>
+    <li>Deixe vir uma frase curta, a primeira que surgir, mesmo que pareça sem sentido.</li>
+    <li>Se quiser, diga para onde ela gostaria de ir.</li></ol>
+    <p class="mut small">Você ainda não sabe quem é cada figura, e isso é de propósito: o que surge vem da imagem, não do que você já pensa sobre as pessoas. Se nada vier, marque "nada" e siga.</p></details>
   <div id="stageWrap"><div id="stage" class="ro"></div></div>
   <div class="card">
-    <p>Entrando no lugar desta figura, o que ela sente no corpo?</p>
-    <div class="row" id="corpo"></div><input type="text" id="corpolivre" placeholder="ou descreva com as suas palavras">
-    <p style="margin-top:14px">E, se ela dissesse uma só frase agora, qual seria?</p>
+    <div class="ficha" id="ficha"></div>
+    <p>No lugar desta figura, o que o corpo sente?</p>
+    <div class="row" id="corpo"></div><input type="text" id="corpolivre" placeholder="ou descreva com as suas palavras" value="${esc(corpoChips.includes(f.corpo)?"":f.corpo)}">
+    <p style="margin-top:14px">Se ela dissesse uma só frase agora, qual seria?</p>
     <textarea id="diz" placeholder="a frase dela...">${esc(f.diz)}</textarea>
+    <p style="margin-top:14px">Se ela pudesse se mover, o que faria? <span class="mut small">(opcional)</span></p>
+    <div class="row" id="quer"></div>
     <button class="btn" id="next">${S.vozIdx<S.figs.length-1?"Próxima figura":"Terminei as vozes"}</button>
   </div>${foot()}`;
   const vstage=document.getElementById("stage");S.sel=null;S.figs.forEach((f2,i)=>drawFig(vstage,f2,i));
   const vcur=vstage.querySelector('[data-id="'+f.id+'"]');if(vcur)vcur.classList.add("sel");
-  let corpoSel="";const cbox=document.getElementById("corpo");
-  corpoChips.forEach(c=>{const ch=el(`<button class="chip">${esc(c)}</button>`);ch.onclick=()=>{corpoSel=c;cbox.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));ch.classList.add("on");};cbox.appendChild(ch);});
-  next.onclick=()=>{f.corpo=document.getElementById("corpolivre").value.trim()||corpoSel;f.diz=document.getElementById("diz").value.trim();
-    if(S.vozIdx<S.figs.length-1){S.vozIdx++;render();}else{S.fase="ausencia";render();}};}
+  const W=vstage.clientWidth,H=vstage.clientHeight,ds=descreveFig(f,S.vozIdx,W,H);
+  document.getElementById("ficha").innerHTML=`${miniMapa(f,W,H)}<div><b>Você é agora a Figura ${S.vozIdx+1}</b><span>${esc(ds.cor)}, ${esc(ds.tam)}, ${esc(ds.lugar)}</span><span>${esc(ds.olha)}${ds.perto?", "+esc(ds.perto):""}</span></div>`;
+  let corpoSel=corpoChips.includes(f.corpo)?f.corpo:"";const cbox=document.getElementById("corpo");
+  corpoChips.forEach(c=>{const ch=el(`<button class="chip${c===corpoSel?" on":""}">${esc(c)}</button>`);ch.onclick=()=>{corpoSel=c;cbox.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));ch.classList.add("on");};cbox.appendChild(ch);});
+  let querSel=f.quer||"";const qbox=document.getElementById("quer");
+  querOps.forEach(c=>{const ch=el(`<button class="chip${c===querSel?" on":""}">${esc(c)}</button>`);ch.onclick=()=>{querSel=querSel===c?"":c;qbox.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===ch&&querSel===c));};qbox.appendChild(ch);});
+  next.onclick=()=>{f.corpo=document.getElementById("corpolivre").value.trim()||corpoSel;f.diz=document.getElementById("diz").value.trim();f.quer=querSel;
+    if(S.vozIdx<S.figs.length-1){S.vozIdx++;render();scrollTo(0,0);}else{S.fase="ausencia";render();}};}
 
 function viewAusencia(){app.innerHTML=`
   <div class="kicker">antes de revelar</div><h2>Falta alguém no campo?</h2>
@@ -479,7 +512,7 @@ function viewLeitura(){
   const _L=linhaById(S.linha);
   const _lente=_L.guia?`
 
-LENTE DE LEITURA PRIORITÁRIA — ${_L.nome}: embora os princípios acima descrevam as Ordens do Amor, para ESTE campo PRIORIZE a seguinte lente e releia a geometria por ela, sem forçar o vocabulário das Ordens: ${_L.guia}`:"";
+LENTE DE LEITURA PRIORITÁRIA (${_L.nome}): embora os princípios acima descrevam as Ordens do Amor, para ESTE campo PRIORIZE a seguinte lente e releia a geometria por ela, sem forçar o vocabulário das Ordens: ${_L.guia}`:"";
   const _entL=S.entrevista.length?("\nEntrevista:\n"+S.entrevista.map((q,i)=>`P${i+1}: ${q.pergunta}\nR${i+1}: ${q.resposta}`).join("\n")):"";
   const instr=`${SISTEMA}${_lente}
 
@@ -525,7 +558,7 @@ function validaPosicoes(p){if(!Array.isArray(p)||p.length!==S.figs.length)return
 
 function viewFraseTeste(){const lista=S.frases||FRASES_FALLBACK;const frase=lista[Math.min(S.ftRound,lista.length-1)];
   app.innerHTML=`
-  <div class="kicker">frase-teste — rodada ${S.ftRound+1} de 3</div><h2>Diga em voz alta</h2>
+  <div class="kicker">frase-teste · rodada ${S.ftRound+1} de 3</div><h2>Diga em voz alta</h2>
   <div class="card center"><p class="res" style="font-size:1.25rem">“${esc(frase)}”</p>
     <button class="btn ghost" id="hear">Ouvir a frase</button>
     <p class="mut small" style="margin-top:14px">Diga você, devagar, e sinta. Como o corpo reagiu?</p>
@@ -541,14 +574,78 @@ function viewFraseTeste(){const lista=S.frases||FRASES_FALLBACK;const frase=list
 
 function viewMovimento(){app.innerHTML=`
   <div class="kicker">o movimento</div><h2>A imagem que reordena</h2><p class="sub">deixe acontecer; não é tarefa para hoje</p>
-  <div id="stageWrap"><div id="stage"></div></div>${S.movimento?`<div class="card res center">${esc(S.movimento)}</div>`:""}<button class="btn" id="go">Ir para o encerramento</button>${foot()}`;
+  <div id="stageWrap"><div id="stage"></div></div>${S.movimento?`<div class="card res center">${esc(S.movimento)}</div>`:""}<button class="btn" id="go">Ressignificar: tomar o novo lugar</button>${foot()}`;
   const stage=document.getElementById("stage");S.sel=null;S.figs.forEach((f,i)=>drawFig(stage,f,i));
   setTimeout(()=>{const W=stage.clientWidth,H=stage.clientHeight;
     if(S.posicoes){S.posicoes.forEach((q,i)=>{const f=S.figs[i];if(!f)return;setTimeout(()=>{f.x=clamp(q.x*W,10,W-10);f.y=clamp(q.y*H,10,H-10);if(typeof q.face==="number")f.face=q.face;drawFig(stage,f,i);},i*140);});}
     else{const eu=S.figs.find(f=>f.eu);const outros=S.figs.filter(f=>!f.eu);
       outros.forEach((f,i)=>{f.x=W*(0.22+0.56*(outros.length>1?i/(outros.length-1):0.5));f.y=H*0.3;f.face=90;drawFig(stage,f,S.figs.indexOf(f));});
       if(eu){eu.x=W*0.5;eu.y=H*0.7;eu.face=-90;drawFig(stage,eu,S.figs.indexOf(eu));}}},350);
-  go.onclick=()=>{S.fase="encerramento";render();};}
+  go.onclick=()=>{S.fase="ressignificar";render();scrollTo(0,0);};}
+
+/* ressignificar: do ver ao tomar. Lugares, movimento guiado, imagem nova e práticas para os próximos dias */
+function vozesResumo(){return S.figs.map((f,i)=>`${figLabel(f,i)||"Figura "+(i+1)}: corpo ${f.corpo||"-"}; disse ${f.diz?'"'+f.diz+'"':"nada"}; queria ${f.quer||"-"}`).join(" | ");}
+function viewRessignificar(){
+  app.innerHTML=`<div class="kicker">ressignificar</div><h2>Do ver ao tomar</h2><p class="sub">agora a imagem nova entra no corpo</p>
+    <div class="loading" id="load">o facilitador prepara o movimento de ressignificação...</div>${foot()}`;
+  const _L=linhaById(S.linha);
+  const instr=`${SISTEMA}
+
+LENTE DESTE CAMPO: ${_L.nome}.
+Relato: "${S.relato}"
+Figuras reveladas: ${S.figs.map((f,i)=>"Figura "+(i+1)+" = "+(f.rotulo||"?")+(f.eu?" (a própria pessoa)":"")).join("; ")}
+O que cada figura sentiu, disse e quis: ${vozesResumo()}
+Revelações: ${S.revelacoes.join(" | ")||"-"}
+Leitura: ${S.leitura||"-"}
+Movimento que reordena: ${S.movimento||"-"}
+Frase que assentou no corpo: ${S.fraseOk||"nenhuma assentou"}
+
+Agora o passo de RESSIGNIFICAR. Ver o padrão não basta; a pessoa precisa tomar um novo lugar na imagem interna. Seja fiel às Ordens do Amor de Bert Hellinger e à lente acima, e parta do que surgiu nesta sessão, não de fórmulas soltas.
+1) lugares: para cada figura revelada, uma frase curta, em segunda pessoa, que dá a ela o lugar de direito na nova imagem (quem veio antes, quem fica ao lado, quem é olhado, quem volta a pertencer).
+2) passos: de 4 a 6 passos de um movimento guiado para fazer agora, um de cada vez. Cada passo tem "acao" (uma ou duas frases concretas: imaginar a figura à sua frente, olhar nos olhos, uma leve reverência por dentro, devolver o que não é seu, tomar a força, virar-se para a própria vida) e, quando couber, "frase" para dizer em voz alta, no estilo das frases de solução das constelações, adaptada a quem surgiu ("Eu sou o filho, você é o pai", "Isto é seu, eu deixo com você com amor", "Eu tomo a vida que veio de você, pelo preço que custou", "Você também pertence", "Agora eu fico"). Se uma frase assentou, use-a num dos passos.
+3) imagem: a nova imagem interna para guardar, em uma ou duas frases.
+4) praticas: exatamente 3 práticas simples para os próximos 7 dias, de poucos minutos, sem custo e sem exigir ninguém, ligadas a esta sessão. Cada uma com "titulo" (curto) e "como" (uma ou duas frases).
+5) observar: 2 frases: um sinal do padrão antigo voltando no dia a dia e a frase para dizer nessa hora; e um sinal de que algo se moveu.
+6) cuidado: uma linha sóbria lembrando que isto é reflexão, não terapia nem constelação ao vivo, e que, se mexer muito, vale conversar com um facilitador ou um psicólogo.
+Regras: sem promessa de cura, sem diagnóstico, sem acusar ninguém, sem obrigar contato com quem feriu, sem travessão.
+Responda SOMENTE JSON: {"lugares":["..."],"passos":[{"acao":"...","frase":"..."}],"imagem":"...","praticas":[{"titulo":"...","como":"..."}],"observar":["...","..."],"cuidado":"..."}`;
+  chamar(instr,"deep").then(t=>{const d=parseJSON(t)||{};
+    const R={lugares:(Array.isArray(d.lugares)?d.lugares:[]).filter(Boolean).map(String),
+      passos:(Array.isArray(d.passos)?d.passos:[]).filter(p=>p&&p.acao).map(p=>({acao:String(p.acao),frase:p.frase?String(p.frase):""})),
+      imagem:d.imagem?String(d.imagem):"",praticas:(Array.isArray(d.praticas)?d.praticas:[]).filter(p=>p&&p.titulo).slice(0,3).map(p=>({titulo:String(p.titulo),como:String(p.como||"")})),
+      observar:(Array.isArray(d.observar)?d.observar:[]).filter(Boolean).map(String).slice(0,2),cuidado:d.cuidado?String(d.cuidado):""};
+    if(!R.passos.length){R.passos=[{acao:"Imagine à sua frente as figuras que se revelaram, cada uma no lugar da imagem nova. Respire devagar.",frase:""},{acao:"Olhe para quem veio antes de você e faça, por dentro, uma pequena reverência.",frase:"Vocês são os grandes, eu sou a pequena, o pequeno."},{acao:"Devolva, com respeito, o que não é seu de carregar.",frase:"Isto é seu. Eu deixo com você, com amor."},{acao:"Sinta a força que vem de trás e vire-se para a sua vida.",frase:"Agora eu fico, e sigo."}];}
+    S.ress=R;desenhaRess(0);
+  }).catch(e=>{document.getElementById("load").outerHTML=`<div class="card err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button><button class="btn ghost" id="pula">Seguir para a liberação</button>`;
+    document.getElementById("retry").onclick=()=>render();document.getElementById("pula").onclick=()=>{S.fase="encerramento";render();};});}
+function desenhaRess(k){const R=S.ress,N=R.passos.length,fim=k>=N,p=R.passos[Math.min(k,N-1)];
+  app.innerHTML=`<div class="kicker">ressignificar</div><h2>Do ver ao tomar</h2><p class="sub">agora a imagem nova entra no corpo</p>
+    ${R.lugares.length?`<div class="card"><div class="kicker" style="text-align:left">o lugar de cada um</div>${R.lugares.map(x=>`<p class="reveal">${esc(x)}</p>`).join("")}</div>`:""}
+    <div class="card passo-res">${fim?`<div class="kicker">a imagem para guardar</div><p class="res" style="font-size:1.12rem;text-align:center">${esc(R.imagem||"Cada um no seu lugar, e você de frente para a sua vida.")}</p><p class="mut small center">Feche os olhos um instante e deixe esta imagem assentar.</p><button class="btn ghost" id="refaz">Fazer o movimento de novo</button>`
+      :`<div class="kicker">movimento de reconhecimento · passo ${k+1} de ${N}</div><div class="pontos">${R.passos.map((_,j)=>`<i class="${j<=k?"on":""}"></i>`).join("")}</div>
+      <p style="font-size:1.06rem">${esc(p.acao)}</p>${p.frase?`<p class="res center" style="font-size:1.18rem">“${esc(p.frase)}”</p><p class="mut small center">Diga em voz alta, devagar, e espere o corpo responder.</p>`:""}
+      <button class="btn ghost" id="ouvir">Ouvir este passo</button><button class="btn" id="prox">${k<N-1?"Próximo passo":"Concluir o movimento"}</button>`}</div>
+    ${fim&&R.praticas.length?`<div class="card"><div class="kicker" style="text-align:left">para os próximos 7 dias</div>${R.praticas.map((x,j)=>`<p><b class="res">${j+1}. ${esc(x.titulo)}.</b> ${esc(x.como)}</p>`).join("")}
+      <button class="btn ghost" id="cad">Guardar no caderno</button><button class="btn ghost" id="lem">Lembrar por 7 dias na agenda do celular</button><div id="lemok" class="mut small center"></div></div>`:""}
+    ${fim&&R.observar.length?`<div class="card"><div class="kicker" style="text-align:left">no dia a dia, repare</div>${R.observar.map(x=>`<p class="pergunta">${esc(x)}</p>`).join("")}</div>`:""}
+    ${fim&&R.cuidado?`<p class="mut small center">${esc(R.cuidado)}</p>`:""}
+    ${fim?`<button class="btn" id="go">Ir para a liberação</button>`:`<button class="btn ghost" id="pula" style="margin-top:6px">Pular para o fim</button>`}${foot()}`;
+  if(!fim){document.getElementById("ouvir").onclick=()=>speak(p.acao+(p.frase?" "+p.frase:""));document.getElementById("prox").onclick=()=>{shutUp();desenhaRess(k+1);};document.getElementById("pula").onclick=()=>{shutUp();desenhaRess(N);};return;}
+  document.getElementById("refaz").onclick=()=>desenhaRess(0);
+  document.getElementById("go").onclick=()=>{S.fase="encerramento";render();scrollTo(0,0);};
+  const cad=document.getElementById("cad");if(cad)cad.onclick=()=>{try{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),ag=Date.now();
+      const txt=["Constelação, "+new Date().toLocaleDateString("pt-BR"),"A imagem para guardar: "+(R.imagem||""),"Para os próximos 7 dias:"].concat(R.praticas.map((x,j)=>(j+1)+". "+x.titulo+". "+x.como),R.observar.length?["No dia a dia, repare:"].concat(R.observar):[]).join("\n");
+      localStorage.setItem("caderno_n_"+id,JSON.stringify({v:1,id,criada:ag,atual:ag,tipo:"trecho",folha:"pautada",trecho:{txt,app:"Constelação",url:location.origin+"/constelacao.html",antes:"",depois:""},texto:"",tracos:[],alt:900}));
+      cad.textContent="Guardado no caderno";cad.disabled=true;}catch(e){cad.textContent="Não coube no aparelho";}};
+  const lem=document.getElementById("lem");if(lem)lem.onclick=()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(8,0,0,0);const dois=n=>(n<10?"0":"")+n;
+    const fmt=x=>x.getFullYear()+dois(x.getMonth()+1)+dois(x.getDate())+"T"+dois(x.getHours())+dois(x.getMinutes())+"00";
+    const esc2=t=>String(t).replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\n/g,"\\n");
+    const desc=esc2(["A imagem para guardar: "+(R.imagem||"")].concat(R.praticas.map((x,j)=>(j+1)+". "+x.titulo+". "+x.como)).join("\n"));
+    const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Thiago C Rodrigues//Atlas dos Mundos//PT","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:constelacao-"+Date.now()+"@atlasdosmundos",
+      "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z"),"DTSTART:"+fmt(d),"DURATION:PT10M","RRULE:FREQ=DAILY;COUNT=7","SUMMARY:✦ Prática da constelação","DESCRIPTION:"+desc,
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Prática da constelação","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(t);a.download="pratica-constelacao.ics";document.body.appendChild(a);a.click();a.remove();
+    document.getElementById("lemok").textContent="Abra o arquivo baixado para pôr na agenda: um lembrete às 8h nos próximos 7 dias.";};}
 
 function viewEncerramento(){
   app.innerHTML=`<div class="kicker">encerramento</div><h2>Liberação</h2><div class="breath"></div>
@@ -556,7 +653,7 @@ function viewEncerramento(){
   const instr=`${SISTEMA}
 
 Componha a MEDITAÇÃO DE ENCERRAMENTO (liberação), personalizada pelo que surgiu. Registro: presente, "você", frases curtas, movimento em direção às figuras reveladas, tomar e honrar. No máximo DUAS frases de reconhecimento, de preferência a que assentou: ${S.fraseOk?('"'+S.fraseOk+'"'):"nenhuma assentou, então sem frase, só respiração e silêncio"}. Devolva a autoria; não vire tarefa.
-Relato: "${S.relato}". Figuras reveladas: ${S.figs.map((f,i)=>figLabel(f,i)).join(", ")}.
+Relato: "${S.relato}". Figuras reveladas: ${S.figs.map((f,i)=>figLabel(f,i)).join(", ")}.${S.ress&&S.ress.imagem?` A imagem nova que a pessoa tomou: "${S.ress.imagem}"; leve a meditação até ela.`:""}
 Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras de linha"}`;
   chamar(instr).then(t=>{const d=parseJSON(t)||{};const med=d.meditacao||t||"Feche os olhos e volte à respiração. Deixe a imagem assentar no silêncio.";S.med=med;
     app.innerHTML=`<div class="kicker">encerramento</div><h2>Liberação</h2><div class="breath"></div>
@@ -567,19 +664,20 @@ Responda SOMENTE JSON: {"meditacao":"texto, linhas curtas separadas por quebras 
       <div id="devbox"></div>${foot()}`;
     document.getElementById("play").onclick=()=>{document.getElementById("et").textContent="...";speak(med,()=>{document.getElementById("et").textContent="Fim. Fique um instante no silêncio.";ambientOff();});};
     document.getElementById("dev").onclick=gerarDevolutiva;
-    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:""});figSeq=0;render();};
+    document.getElementById("reset").onclick=()=>{shutUp();ambientOff();amOn=false;Object.assign(S,{fase:"seguranca",linha:"classico",relato:"",entrevista:[],cast:[],figs:[],nPost:1,sel:null,vozIdx:0,ftRound:0,frases:null,fraseOk:null,leitura:"",movimento:"",revelacoes:[],ausenteQ:"",posicoes:null,metaobs:"",preReveal:false,devolutiva:"",med:"",ress:null});figSeq=0;render();};
   }).catch(e=>{document.getElementById("load").outerHTML=`<div class="err">${esc(e.msg||"Falha.")}</div><button class="btn" id="retry">Tentar de novo</button>`;document.getElementById("retry").onclick=()=>render();});
 }
 
 function gerarDevolutiva(){const box=document.getElementById("devbox");box.innerHTML=`<div class="loading">compondo a devolutiva...</div>`;
   const instr=`${SISTEMA}
 
-Escreva uma DEVOLUTIVA escrita para a pessoa guardar, em segunda pessoa, sóbria e desenvolvida (250 a 400 palavras). Recolha o que surgiu: a questão trazida, o que cada figura era e como ela a tratou às cegas, a hipótese central, o movimento de reordenação e a frase que assentou. Tudo como hipótese a testar na vida, devolvendo a autoria. Sem melodrama, sem diagnóstico, sem tarefa.
+Escreva uma DEVOLUTIVA escrita para a pessoa guardar, em segunda pessoa, sóbria e desenvolvida (350 a 550 palavras), em parágrafos separados por linha em branco. Primeiro recolha o que surgiu: a questão trazida, o que cada figura era e como ela a tratou às cegas, a hipótese central, o movimento de reordenação e a frase que assentou. Depois, num parágrafo que comece por "O que fazer com isto:", dê direção concreta: a imagem nova para sustentar, as práticas dos próximos dias, o que reparar quando o padrão antigo voltar e a frase para dizer nessa hora, e um próximo passo possível na vida real, pequeno e seguro. Tudo como hipótese a testar na vida, devolvendo a autoria. Sem melodrama, sem diagnóstico, sem promessa de cura, sem travessão.
 Relato: "${S.relato}"
 Revelações: ${S.revelacoes.join(" | ")||"-"}
 Leitura: ${S.leitura||"-"}
 Movimento: ${S.movimento||"-"}
 Frase que assentou: ${S.fraseOk||"nenhuma"}
+Ressignificação feita: ${S.ress?("imagem nova: "+S.ress.imagem+" | práticas: "+S.ress.praticas.map(x=>x.titulo+" ("+x.como+")").join("; ")+" | observar: "+S.ress.observar.join(" ")):"não feita"}
 Responda SOMENTE JSON: {"devolutiva":"texto"}`;
   chamar(instr).then(t=>{const d=parseJSON(t)||{};const txt=(d.devolutiva||t||"").trim();S.devolutiva=txt;
     box.innerHTML=`<div class="card"><div class="kicker" style="text-align:left">devolutiva</div>
@@ -627,7 +725,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
    else if(k!==ult){if(d>0&&pilha[d-1]===k){ignora=true;d--;history.back();}
     else{d++;pilha[d]=k;pilha.length=d+1;try{history.pushState({__tela:s,__d:d},'');}catch(e){}}}ult=k;},
   volta:function(semHist){if(d>0)history.back();else if(semHist)semHist();}};})();
-const FASE_IA={entrevista:1,elenco:1,leitura:1,encerramento:1};
+const FASE_IA={entrevista:1,elenco:1,leitura:1,ressignificar:1,encerramento:1};
 const _renderBase=render;render=function(){_renderBase();if(!FASE_IA[S.fase])VOLTAR.marca();};
 VOLTAR.liga(()=>({fase:S.fase,v:S.fase==="vozes"?S.vozIdx:0,f:S.fase==="fraseteste"?S.ftRound:0}),st=>{
   if(FASE_IA[st.fase])return;S.fase=st.fase;if(st.fase==="vozes")S.vozIdx=st.v;if(st.fase==="fraseteste")S.ftRound=st.f;_renderBase();scrollTo(0,0);});
