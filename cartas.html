@@ -404,7 +404,7 @@ function renderCarta(){
   app.innerHTML=cab(esc(c.n))+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
     <div class="carta" style="width:120px;margin:4px auto"><div class="cnum">${taro?esc(c.g):S.carta+1}</div><div class="ico" style="font-size:44px;height:150px">${icoHTML(S.baralho,S.carta,c.ico)}</div><div class="cn" style="font-size:15px">${esc(c.n)}</div></div>
     <div class="item"><div class="dom">${esc(c.kw)}</div><p style="margin-bottom:8px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p>${esc(c.l)}</p>${taro?"":`<p style="margin-top:8px;font-size:13px;color:var(--pergaminho-fosco)">No Grand Tableau, a casa ${S.carta+1} carrega este mesmo tema.</p>`}</div>
-    <div class="centrado"><button class="btn ghost" id="pImg">Partilhar como imagem</button> <button class="btn ghost" id="pPres">Presentear esta carta</button></div>
+    <div class="centrado"><button class="btn ghost" id="pImg">Presentear como imagem</button> <button class="btn ghost" id="pPres">Presentear esta carta</button></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.getElementById("pImg").onclick=()=>partilhaCarta(c,S.carta);
@@ -443,7 +443,7 @@ function renderTiragem(){
     <div class="item">${d.map((i,k)=>`<p style="margin-bottom:6px"><b style="color:var(--ouro-claro)">${labels?esc(labels[k]):(k+1)+"."} ${esc(D[i].n)}:</b> ${esc(D[i].c)}</p>`).join("")}
       <p style="margin-top:8px;font-size:13.5px;color:var(--pergaminho-fosco)">${nota}</p></div>
     <textarea id="perg" placeholder="sua pergunta ou o tema em que está pensando (opcional)">${esc(S.pergunta||"")}</textarea>
-    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button> <button class="btn ghost" id="pImg">Partilhar como imagem</button></div>
+    <div class="centrado"><button class="btn" id="aprof">Aprofundar com a síntese</button> <button class="btn ghost" id="pImg">Presentear como imagem</button></div>
     <div id="rev"></div>
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
@@ -658,7 +658,7 @@ function renderRecebida(){
 render();
 </script>
 <script src="/arvore/fio.js?v=2"></script>
-<script src="/arvore/partilha-img.js?v=2"></script>
+<script src="/arvore/partilha-img.js?v=3"></script>
 <script src="/arvore/toque.js?v=1"></script>
 <script src="/arvore/leitura.js?v=2"></script>
 </body>

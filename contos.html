@@ -85,6 +85,21 @@
   .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(12,9,30,.95);border:1px solid rgba(217,180,90,.5);color:var(--ouro-claro);border-radius:999px;padding:9px 16px;font-size:14px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
   .aviso.on{opacity:1}
   @media (max-width:480px){.folha{padding:24px 18px 20px}.texto p{text-align:left}}
+.dormir{position:fixed;inset:0;z-index:9000;background:rgba(3,3,10,.86);display:flex;align-items:center;justify-content:center;padding:18px;font-family:'EB Garamond',Georgia,serif}
+.dm-caixa{position:relative;z-index:2;width:min(440px,100%);text-align:center;color:#f4ead2}
+.dm-lua{font-size:44px;color:#ffe3a3;text-shadow:0 0 20px rgba(255,227,163,.5)}
+.dm-caixa h2{font:600 24px 'Cinzel',Georgia,serif;color:#ffe3a3;margin:6px 0}
+.dm-caixa p{font-size:17px;line-height:1.45;margin:6px 0}
+.dm-op{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:14px 0 8px}.dm-op span{width:100%;font-size:14px;color:#cdbf9f}
+.dm-op button,.dm-bts button{padding:9px 16px;border-radius:999px;border:1px solid rgba(233,199,123,.55);background:none;color:#ffe3a3;font:600 13.5px 'Cinzel',Georgia,serif;cursor:pointer}
+.dm-op button[aria-pressed="true"]{background:rgba(233,199,123,.22)}
+.dm-ch{display:block;font-size:16px;margin:6px 0}
+.dm-bts{display:flex;gap:8px;justify-content:center;margin-top:14px}.dm-bts .dm-forte{background:linear-gradient(180deg,#f6d98f,#c9963f);color:#2a1a05;border:0}
+.dm-nota{font-size:14px!important;color:#cdbf9f}
+.dm-escuro{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;transition:opacity 180s linear}
+.dm-toque{position:absolute;z-index:4;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;color:rgba(205,191,159,.45);font-size:14px;display:none}
+.dormir.on .dm-caixa{display:none}.dormir.on .dm-escuro{opacity:.97}.dormir.on .dm-toque{display:block}.dormir.on{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.dm-escuro{transition:opacity 20s linear}}
 </style>
 <script src="/arvore/hora.js?v=2"></script>
 </head>
@@ -102,7 +117,7 @@
   <main id="leitura" aria-live="polite"></main>
 
   <details class="estante" id="estante" hidden>
-    <summary>♥ Seus contos favoritos</summary>
+    <summary>♥ Seus contos guardados</summary>
     <ul class="lista" id="favs"></ul>
   </details>
 
@@ -125,6 +140,7 @@
 <div class="aviso" id="aviso" role="status"></div>
 <script src="/contos/textos.js?v=3"></script>
 <script src="/arvore/ouvir.js?v=1"></script>
+<script src="/atlas/gestos.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -153,7 +169,7 @@ function favs(){try{var f=JSON.parse(LS.getItem("contos_favoritos")||"{}");retur
 function gravaFavs(f){try{LS.setItem("contos_favoritos",JSON.stringify(f));}catch(e){}}
 function diaDe(id){for(var n=nHoje;n>=0&&n>nHoje-T.length*50;n--){var i=idx(n);if(i>=0&&T[i].id===id)return n;}return -1;}
 function pintaFav(){var b=document.querySelector("[data-fav]"),t=T[idx(atual)];if(!b||!t)return;var on=!!favs()[t.id];
-  b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"♥ Favorito":"♡ Favorito";}
+  b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"♥ Guardado":"♡ Guardar";}
 function estante(){var f=favs(),ids=Object.keys(f).sort(function(a,b){return f[b]-f[a];}),h="";
   ids.forEach(function(id){var n=diaDe(id);if(n<0)return;var t=T[idx(n)];
     h+='<li><button type="button" data-n="'+n+'"><span>'+esc(t.titulo)+'</span><small>'+(t.livro&&L[t.livro]?esc(L[t.livro].titulo):"texto do autor")+'</small></button></li>';});
@@ -176,13 +192,43 @@ function mostra(n,rolar){
      +'<p class="nome">'+esc(lv.titulo)+'</p>'
      +'<a class="btn" href="'+lv.url+'" target="_blank" rel="noopener" data-leia>Leia mais na Amazon <span aria-hidden="true">↗</span></a></div>';}
   else h+='<div class="fim" aria-hidden="true">❧</div><div class="livro"><a class="discreto" href="https://linktr.ee/thiagocrodrigues.livros" rel="noopener">Conheça os livros do autor ↗</a></div>';
-  h+='<div class="ferr"><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-partilhar>Partilhar</button><button type="button" data-fav aria-pressed="false">♡ Favorito</button><button type="button" data-pimg>Partilhar como imagem</button></div></article>';
+  h+='<div class="ferr"><button type="button" id="ouvir">▶ Ouvir</button><button type="button" data-fav aria-pressed="false">♡ Guardar</button><button type="button" data-presente>Presentear</button><button type="button" data-dormir>☾ Para dormir</button></div></article>';
   if(window.Ouvir)Ouvir.parar();
   el.innerHTML=h;marcaLido(t.id);pintaFav();
   if(window.Ouvir)Ouvir.botao($("ouvir"),function(){return (t.titulo+". "+(t.paragrafos||[]).join(" ")).replace(/\*/g,"");});else $("ouvir").hidden=true;
   try{var u=new URL(location.href);if(n===nHoje)u.searchParams.delete("t");else u.searchParams.set("t",t.id);history.replaceState(history.state,"",u);}catch(e){}
   if(rolar)el.scrollIntoView({behavior:"smooth",block:"start"});
   lista();estante();
+}
+
+/* Para dormir (dez/2026): o conto lido em voz baixa, um som de fundo suave, a tela que escurece devagar e um tempo para tudo parar.
+   O som é feito aqui mesmo (ruído suave, sem arquivo) e a voz é a do aparelho. */
+function dormir(t){
+  var ov=document.createElement("div");ov.className="dormir";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Para dormir");
+  ov.innerHTML='<div class="dm-caixa"><div class="dm-lua" aria-hidden="true">☾</div><h2>Para dormir</h2><p>\u201c'+esc(t.titulo)+'\u201d lido em voz baixa, com um som de fundo suave. A tela escurece aos poucos e tudo para no tempo escolhido.</p>'+
+   '<div class="dm-op" role="group" aria-label="Parar depois de"><span>Parar depois de</span><button type="button" data-min="15" aria-pressed="true">15 min</button><button type="button" data-min="30" aria-pressed="false">30 min</button><button type="button" data-min="45" aria-pressed="false">45 min</button></div>'+
+   '<label class="dm-ch"><input type="checkbox" id="dmVoz" checked> ler o conto em voz alta</label><label class="dm-ch"><input type="checkbox" id="dmSom" checked> som de fundo</label>'+
+   '<div class="dm-bts"><button type="button" class="dm-forte" data-ir>Começar</button><button type="button" data-sai>Fechar</button></div><p class="dm-nota">Deixe a tela ligada: com a tela apagada, o aparelho para a voz.</p></div><div class="dm-escuro"></div><p class="dm-toque">toque para parar</p>';
+  document.body.appendChild(ov);
+  var min=15,ctx=null,ganho=null,wl=null,tFim=null,rodando=false;
+  ov.querySelectorAll("[data-min]").forEach(function(b){b.onclick=function(){min=+b.getAttribute("data-min");ov.querySelectorAll("[data-min]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});};});
+  function som(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();var n=ctx.sampleRate*4,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0),u=0;
+    for(var i=0;i<n;i++){var w=Math.random()*2-1;u=(u+.02*w)/1.02;d[i]=u*3.2;}
+    var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=420;
+    ganho=ctx.createGain();ganho.gain.setValueAtTime(0,ctx.currentTime);ganho.gain.linearRampToValueAtTime(.16,ctx.currentTime+8);
+    src.connect(lp);lp.connect(ganho);ganho.connect(ctx.destination);src.start();}catch(e){ctx=null;}}
+  function fim(suave){if(!rodando){ov.remove();return;}rodando=false;clearTimeout(tFim);if(window.Ouvir)Ouvir.parar();
+    try{if(wl)wl.release();}catch(e){}
+    if(ctx&&ganho){try{ganho.gain.cancelScheduledValues(ctx.currentTime);ganho.gain.setValueAtTime(ganho.gain.value,ctx.currentTime);ganho.gain.linearRampToValueAtTime(0,ctx.currentTime+(suave?20:1.5));}catch(e){}
+      var c=ctx;setTimeout(function(){try{c.close();}catch(e){}},suave?21000:1700);}
+    if(suave){ov.querySelector(".dm-toque").textContent="Boa noite.";setTimeout(function(){ov.remove();},22000);}else ov.remove();}
+  ov.addEventListener("click",function(e){if(rodando){fim(false);return;}var b=e.target.closest("button");if(!b)return;
+    if(b.hasAttribute("data-sai")){ov.remove();return;}
+    if(b.hasAttribute("data-ir")){rodando=true;ov.classList.add("on");
+      if(ov.querySelector("#dmSom").checked)som();
+      try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x;}).catch(function(){});}catch(x){}
+      if(ov.querySelector("#dmVoz").checked&&window.Ouvir&&Ouvir.ok)setTimeout(function(){if(rodando)Ouvir.ler((t.titulo+". "+(t.paragrafos||[]).join(" ")).replace(/\*/g,""));},2500);
+      tFim=setTimeout(function(){fim(true);},min*60000);}});
 }
 function lista(){
   if(!T.length||nHoje<1){$("arquivo").hidden=true;return;}
@@ -200,8 +246,13 @@ document.addEventListener("click",function(e){
     if(!tx&&ps[0])tx=ps[0].slice(0,500)+"…";else if(k<ps.length)tx+="\n\n(continua no Conto do Dia)";
     PartilhaImagem.gerar({kicker:"Conto do Dia",data:lvv?lvv.titulo:"Thiago C Rodrigues",titulo:tt.titulo,img:tt.imagem||null,texto:tx,
       arquivo:"conto-"+String(tt.id||"do-dia")});return;}
+  var pr=e.target.closest("[data-presente]");
+  if(pr){var tp=T[idx(atual)];if(!tp||!window.Gestos)return;
+    Gestos.presentear({tipo:"um conto",titulo:tp.titulo,caminho:"/contos.html?t="+encodeURIComponent(tp.id),imagem:window.PartilhaImagem?function(){var bi=document.createElement("button");bi.setAttribute("data-pimg","");bi.hidden=true;document.body.appendChild(bi);bi.click();bi.remove();}:null});return;}
+  var dm=e.target.closest("[data-dormir]");
+  if(dm){var td=T[idx(atual)];if(td)dormir(td);return;}
   var fv=e.target.closest("[data-fav]");
-  if(fv){var t0=T[idx(atual)];if(!t0)return;var F=favs();if(F[t0.id]){delete F[t0.id];aviso("Saiu dos favoritos");}else{F[t0.id]=Date.now();aviso("Guardado nos favoritos");}
+  if(fv){var t0=T[idx(atual)];if(!t0)return;var F=favs();if(F[t0.id]){delete F[t0.id];aviso("Saiu dos contos guardados");}else{F[t0.id]=Date.now();aviso("Guardado nos seus contos");}
     gravaFavs(F);pintaFav();estante();return;}
   var b=e.target.closest("[data-tam],[data-partilhar],[data-n]");if(!b)return;
   if(b.hasAttribute("data-tam")){tam=Math.min(26,Math.max(15,tam+(+b.getAttribute("data-tam"))));document.documentElement.style.setProperty("--tam",tam+"px");try{LS.setItem("contos_tam",tam);}catch(x){}}
@@ -213,12 +264,13 @@ document.addEventListener("click",function(e){
 $("ant").addEventListener("click",function(){if(atual>0)mostra(atual-1);});
 $("prox").addEventListener("click",function(){if(atual<nHoje)mostra(atual+1);});
 mostra(atual);
+if(window.Gestos)Gestos.chegada({tipo:"um conto"});
 })();
 </script>
 <script src="/arvore/instalar.js?v=2"></script>
 <script src="/arvore/fio.js?v=2"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 <script src="/arvore/leitura.js?v=2"></script>
-<script src="/arvore/partilha-img.js?v=2"></script>
+<script src="/arvore/partilha-img.js?v=3"></script>
 </body>
 </html>

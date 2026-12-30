@@ -695,7 +695,7 @@ function desenhaRess(k){const R=S.ress,N=R.passos.length,fim=k>=N,p=R.passos[Mat
       <p style="font-size:1.06rem">${esc(p.acao)}</p>${p.frase?`<p class="res center" style="font-size:1.18rem">“${esc(p.frase)}”</p><p class="mut small center">Diga em voz alta, devagar, e espere o corpo responder.</p>`:""}
       <button class="btn ghost" id="ouvir">Ouvir este passo</button><button class="btn" id="prox">${k<N-1?"Próximo passo":"Concluir o movimento"}</button>`}</div>
     ${fim&&R.praticas.length?`<div class="card"><div class="kicker" style="text-align:left">para os próximos 7 dias</div>${R.praticas.map((x,j)=>`<p><b class="res">${j+1}. ${esc(x.titulo)}.</b> ${esc(x.como)}</p>`).join("")}
-      <button class="btn ghost" id="cad">Guardar no caderno</button><button class="btn ghost" id="lem">Lembrar por 7 dias na agenda do celular</button><div id="lemok" class="mut small center"></div></div>`:""}
+      <button class="btn ghost" id="cad">Guardar no Caderno</button><button class="btn ghost" id="lem">Lembrar por 7 dias na agenda do celular</button><div id="lemok" class="mut small center"></div></div>`:""}
     ${fim&&R.observar.length?`<div class="card"><div class="kicker" style="text-align:left">no dia a dia, repare</div>${R.observar.map(x=>`<p class="pergunta">${esc(x)}</p>`).join("")}</div>`:""}
     ${fim&&R.cuidado?`<p class="mut small center">${esc(R.cuidado)}</p>`:""}
     ${fim?`<button class="btn" id="go">Ir para a liberação</button>`:`<button class="btn ghost" id="pula" style="margin-top:6px">Pular para o fim</button>`}${foot()}`;

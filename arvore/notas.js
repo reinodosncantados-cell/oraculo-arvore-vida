@@ -70,7 +70,7 @@ var pil=null,selTxt="",selRange=null,tSel=null;
 function pilula(){
  if(pil)return pil;estilo();
  pil=document.createElement("div");pil.id="notas-pilula";pil.setAttribute("role","toolbar");pil.setAttribute("aria-label","Trecho selecionado");
- pil.innerHTML='<button type="button" data-a="guarda">'+ICONE+'<span>Guardar no caderno</span></button>';
+ pil.innerHTML='<button type="button" data-a="guarda">'+ICONE+'<span>Guardar no Caderno</span></button>';
  /* tocar na pílula não pode desfazer a seleção */
  pil.addEventListener("pointerdown",function(e){e.preventDefault();});
  pil.addEventListener("mousedown",function(e){e.preventDefault();});

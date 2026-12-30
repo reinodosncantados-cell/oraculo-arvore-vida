@@ -118,7 +118,7 @@ function renderModulo(i){
   const R=P.resp[m.id]=P.resp[m.id]||{};
   const exHTML=m.ex.map((q,k)=>{const r=R[k];return `<div class="item" data-k="${k}"><h3 style="font-size:1rem">${k+1}. ${esc(q.q)}</h3>${q.ops.map((o,j)=>{let c="";if(r!=null){if(j===q.ok)c=" certo";else if(j===r)c=" errado";}return `<button class="es-op${c}" data-k="${k}" data-j="${j}">${esc(o)}</button>`;}).join("")}<div class="es-int" style="display:${r!=null?"block":"none"}">${r!=null?(r===q.ok?"<b style='color:#8fcf8f'>Certo</b>":"<b style='color:#e0a0a0'>Não é essa</b>")+esc(q.ex):""}</div></div>`;}).join("");
   app.innerHTML=cab("Módulo "+(i+1)+" de "+E.curso.length)+barraTopo(`<span class="voltar" id="esmlist">módulos ›</span>`)+
-   `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p><p><button class="btn ghost" id="esOuvir" style="padding:6px 14px;font-size:.88rem">▶ Ouvir o módulo</button></p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${aprofHTML(m)}
+   `<div class="bloco-texto"><h2>${esc(m.t)}</h2><p style="font-style:italic;opacity:.85">${esc(m.obj)}</p><p><button class="btn ghost" id="esOuvir" style="padding:6px 14px;font-size:.88rem">▶ Ouvir</button></p>${m.texto.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${aprofHTML(m)}
     <div class="es-grupo"><h2>Para ler nas fontes</h2><p>Toque para abrir o verbete.</p></div>
     <div class="es-chips" id="esler">${m.ler.map(r=>`<span class="es-chip" data-r="${esc(r)}">${esc(achaFonte(r)?(achaFonte(r).tema+" · "+r):r)}</span>`).join("")}</div>
     <details class="es-quiz"${Object.keys(R).length?" open":""}><summary>fazer o quiz do módulo (opcional)</summary><div id="esex">${exHTML}</div></details>

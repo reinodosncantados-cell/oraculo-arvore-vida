@@ -60,7 +60,7 @@ function gerar(o){
   var v=document.createElement("div");v.className="pi-v";v.setAttribute("role","dialog");v.setAttribute("aria-label","Imagem para partilhar");
   var arq=null;try{arq=new File([r.blob],nome,{type:"image/png"});}catch(e){}
   var podeShare=!!(arq&&navigator.canShare&&navigator.canShare({files:[arq]}));
-  v.innerHTML='<img alt="Prévia da imagem para partilhar"><div class="pi-b">'+(podeShare?'<button class="p" data-s>Partilhar</button>':'')+
+  v.innerHTML='<img alt="Prévia da imagem para partilhar"><div class="pi-b">'+(podeShare?'<button class="p" data-s>Enviar</button>':'')+
    '<a '+(podeShare?'':'class="p" ')+'data-d download="'+nome+'">Baixar imagem</a><button data-f>Fechar</button></div>'+
    '<p>Formato do feed do Instagram, com o endereço do Atlas dos Mundos.</p>';
   v.querySelector("img").src=r.url;var a=v.querySelector("[data-d]");var ou=URL.createObjectURL(r.blob);a.href=ou;

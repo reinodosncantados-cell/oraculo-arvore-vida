@@ -193,6 +193,8 @@
 <meta name="twitter:image" content="https://atlasdosmundos.vercel.app/compartilhar/mitos.jpg">
 <!-- /prévia -->
 <script src="/arvore/hora.js?v=2"></script>
+<script src="/arvore/ouvir.js?v=1"></script>
+<script src="/atlas/gestos.js?v=1"></script>
 </head>
 <body>
 <div class="cosmos"></div><div class="arte"></div>
@@ -545,7 +547,7 @@ function capitulo(n){
    ${k.hist.map((h,j)=>{const gx=comGrego(h.res.concat(h.mais||[])),rs=gx.slice(0,h.res.length),ms=gx.slice(h.res.length);return `<article class="lv-hist" id="h${j}"><h3>${esc(h.t)}</h3>${rs.map(x=>`<p>${x}</p>`).join('')}
      ${h.mais?`<div class="lv-mais oculto" id="m${j}">${ms.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
      ${h.quem?`<div class="lv-quem">${h.quem.map(q=>`<span title="${esc(q[1])}">${esc(q[0])}: ${esc(q[1])}</span>`).join('')}</div>`:''}
-     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}<button data-pi="${j}">Partilhar como imagem</button></div></article>`;}).join('')}
+     <div class="lv-acoes">${h.mais?`<button data-m="${j}">Aprofundar</button>`:''}${VISOES_DE[h.t]?`<button data-v="${VISOES_DE[h.t]}">✦ Ver em poeira de estrelas</button>`:''}${h.arq&&ARQ[h.arq]?`<button data-a="${h.arq}">Ver no Espelho: ${esc(ARQ[h.arq].nome)}</button>`:''}<button data-ou="${j}">▶ Ouvir</button><button data-gu="${j}">Guardar</button><button data-pr="${j}">Presentear</button></div></article>`;}).join('')}
    ${LIVRO.aprof&&LIVRO.aprof[n]?`<details class="lv-aprof"><summary>✦ Aprofundar: as fontes antigas e a leitura</summary><div class="ap-c">${comGrego(LIVRO.aprof[n].t).map(x=>`<p>${x}</p>`).join('')}<div class="ap-o"><b>Para ir às obras</b><ul>${LIVRO.aprof[n].obras.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></div></details>`:''}
    <div class="painel centro"><div class="botoes">
      <button class="btn${o.lidos[n]?'':' ouro'}" id="cpLido">${o.lidos[n]?'Capítulo lido ✓':'Marcar como lido'}</button>
@@ -556,11 +558,17 @@ function capitulo(n){
   $('t-cap').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=$('m'+b.dataset.m);const ab=m.classList.toggle('oculto');b.textContent=ab?'Aprofundar':'Mostrar menos';});
   $('t-cap').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>arquetipo(b.dataset.a));
   $('t-cap').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>visao(b.dataset.v));
-  /* partilhar a história como imagem (dez/2026), como na Mensagem do Dia */
-  $('t-cap').querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{const h=k.hist[+b.dataset.pi];if(!h||!window.PartilhaImagem)return;
+  /* os mesmos gestos dos outros mundos (dez/2026): Ouvir, Aprofundar, Guardar e Presentear */
+  const txtH=h=>h.res.concat(h.mais||[]).join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  $('t-cap').querySelectorAll('[data-ou]').forEach(b=>{if(!window.Ouvir){b.hidden=true;return;}Ouvir.botao(b,()=>{const h=k.hist[+b.dataset.ou];return h?h.t+'. '+txtH(h):'';});});
+  $('t-cap').querySelectorAll('[data-gu]').forEach(b=>b.onclick=()=>{const h=k.hist[+b.dataset.gu];if(!h||!window.Gestos)return;
+    Gestos.guardar({app:'Mitologia Grega',titulo:h.t,txt:h.res.join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),url:location.origin+'/mitologia.html?cap='+n+'&h='+b.dataset.gu});});
+  $('t-cap').querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.pr,h=k.hist[j];if(!h||!window.Gestos)return;
+    Gestos.presentear({tipo:'um mito',titulo:h.t,caminho:'/mitologia.html?cap='+n+'&h='+j,imagem:window.PartilhaImagem?()=>imgH(j):null});});
+  const imgH=pi=>{const h=k.hist[pi];if(!h||!window.PartilhaImagem)return;
     const txt=h.res.join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
     PartilhaImagem.gerar({kicker:'Mitologia grega',data:'Bulfinch, capítulo '+ROM(n),titulo:h.t,img:CIMG(n),texto:txt,
-      arquivo:'mito-'+h.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()});});
+      arquivo:'mito-'+h.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()});};
   $('cpLido').onclick=()=>{const q=lvCarrega();if(q.lidos[n])delete q.lidos[n];else q.lidos[n]=1;lvSalva(q);const l=!!q.lidos[n];$('cpLido').textContent=l?'Capítulo lido ✓':'Marcar como lido';$('cpLido').classList.toggle('ouro',!l);};
   if(prox)$('cpProx').onclick=()=>{const q=lvCarrega();q.lidos[n]=1;lvSalva(q);capitulo(prox);};
   /* quem chega ao fim do capítulo já o leu: conta sozinho, sem precisar marcar (dez/2026) */
@@ -736,12 +744,17 @@ $('abreTutor').onclick=()=>{S.tela='tutor';render();};$('abreVisoes').onclick=()
 $('eVolta').onclick=()=>VOLTAR.volta(inicio);
 $('sorteiaArq').onclick=()=>{const nv=AIDS.filter(a=>!P.vis[a]),l=nv.length?nv:AIDS;arquetipo(l[Math.floor(Math.random()*l.length)]);};
 inicio();VOLTAR.marca();
+/* ?cap=N&h=J abre o capítulo e a história (links de presente e do Caderno) */
+(function(){try{const q=new URLSearchParams(location.search),c=+q.get('cap');if(!c||!LIVRO.caps[c])return;capitulo(c);
+  const j=q.get('h');if(j!=null){const a=$('h'+(+j));if(a)setTimeout(()=>a.scrollIntoView({block:'start'}),80);}
+  if(window.Gestos)Gestos.chegada({tipo:'um mito'});
+  const u=new URL(location.href);u.searchParams.delete('cap');u.searchParams.delete('h');history.replaceState(history.state,'',u);}catch(e){}})();
 </script>
-<script src="estudo/estudo.js?v=7"></script>
+<script src="estudo/estudo.js?v=12"></script>
 <script src="/arvore/fio.js?v=2"></script>
 <script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/arvore/leitura.js?v=2"></script>
-<script src="/arvore/partilha-img.js?v=2"></script>
+<script src="/arvore/partilha-img.js?v=3"></script>
 </body>
 </html>

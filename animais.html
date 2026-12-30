@@ -98,6 +98,8 @@
 <meta name="twitter:image" content="https://atlasdosmundos.vercel.app/compartilhar/animais.jpg">
 <!-- /prévia -->
 <script src="/arvore/hora.js?v=2"></script>
+<style>.gestos-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 6px}.gestos-a button{padding:8px 15px;border-radius:999px;border:1px solid rgba(233,199,123,.5);background:rgba(10,12,30,.55);color:#ffe3a3;font:600 13px 'Cinzel',Georgia,serif;cursor:pointer}.gestos-a button[hidden]{display:none}</style>
+<script src="/atlas/gestos.js?v=1"></script>
 </head>
 <body>
   <div class="wrap" id="app"></div>
@@ -291,6 +293,7 @@ function renderAnimal(){
     <div class="animal-elem">Elemento: ${esc(a.e)}</div>
     <div class="animal-poder">${esc(a.p)}</div>
     <div class="leituras" id="leituras"></div>
+    <div class="gestos-a"><button type="button" id="gOuvir">▶ Ouvir</button><button type="button" id="gGuardar">Guardar</button><button type="button" id="gPres">Presentear</button></div>
     ${blocoPratica(a)}
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   document.getElementById("volta").onclick=()=>history.back();
@@ -301,6 +304,17 @@ function renderAnimal(){
     : `<div class="leitura">Leituras em preparação para este animal.</div>`;
   ligaPratica(a);
   ligaPoeira(a);
+  ligaGestos(a,ls);
+}
+/* os mesmos gestos dos outros mundos (dez/2026): Ouvir, Guardar e Presentear */
+function ligaGestos(a,ls){
+  const txt=a.n+". "+a.p+". "+ls.map(l=>l.t+": "+l.x).join(" "),bo=document.getElementById("gOuvir");
+  bo.onclick=()=>{if(!window.Ouvir||!Ouvir.ok){bo.hidden=true;return;}
+    if(Ouvir.falando()){Ouvir.parar();bo.textContent="▶ Ouvir";return;}
+    if(Ouvir.ler(txt,()=>{bo.textContent="▶ Ouvir";}))bo.textContent="■ Parar a leitura";};
+  document.getElementById("gGuardar").onclick=()=>{if(window.Gestos)Gestos.guardar({app:"Animais do Poder",titulo:a.n,txt:a.p+"\n\n"+ls.map(l=>l.t+": "+l.x).join("\n\n"),url:location.origin+"/animais.html?bicho="+encodeURIComponent(a.s)});};
+  document.getElementById("gPres").onclick=()=>{if(!window.Gestos)return;const bi=document.getElementById("bImgA");
+    Gestos.presentear({tipo:"um animal de poder",titulo:a.n,caminho:"/animais.html?bicho="+encodeURIComponent(a.s),imagem:bi?()=>bi.click():null});};
 }
 function renderSorteio(){
   if(S.sorteado){S.animal=S.sorteado;S.volta="sorteio";S.tela="animal";render();return;}
@@ -317,11 +331,15 @@ function renderSorteio(){
     S.sorteado=fonte[Math.floor(Math.random()*fonte.length)].s; render();
   };
 }
+/* ?bicho=<animal> abre o animal (links de presente e do Caderno) */
+(function(){try{const q=new URLSearchParams(location.search),b=q.get("bicho");if(!b||!AMAP[b])return;S.animal=b;S.volta="indice";S.tela="animal";
+  q.delete("bicho");const u=new URL(location.href);u.searchParams.delete("bicho");history.replaceState(history.state,"",u);
+  setTimeout(()=>{if(window.Gestos)Gestos.chegada({tipo:"um animal de poder"});},0);}catch(e){}})();
 render();
 </script>
 <script src="/arvore/ouvir.js?v=1"></script><script src="/arvore/fio.js?v=2"></script>
 <script src="/arvore/poeira.js?v=3"></script>
-<script src="/arvore/partilha-img.js?v=2"></script>
+<script src="/arvore/partilha-img.js?v=3"></script>
 <script>
 /* Modo vela (dez/2026): durante a prática de três minutos, a tela escurece e fica só uma vela acesa, com o tempo e a respiração.
    A tela não apaga enquanto a prática corre (quando o aparelho permite). No modo calma ou com "reduzir movimento", a chama fica parada. */

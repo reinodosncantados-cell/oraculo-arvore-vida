@@ -310,7 +310,7 @@ function render(anim){
 function folhaVazia(){
  var f=el("article","folha pautada dir");
  f.innerHTML='<div class="marcador"></div><div class="sum"><h2>&nbsp;</h2><p class="vazio">Escolha uma nota no sumário, ou comece uma folha nova.</p>'+
-  '<p class="vazio">Nos apps, selecione um trecho e toque em <b>Guardar no caderno</b>: ele aparece aqui e leva de volta ao texto.</p></div>';
+  '<p class="vazio">Nos apps, selecione um trecho e toque em <b>Guardar no Caderno</b>: ele aparece aqui e leva de volta ao texto.</p></div>';
  return f;
 }
 function dataCurta(t){var d=new Date(t);return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2);}
@@ -339,7 +339,7 @@ function folhaSumario(lado){
   return true;});
  f.__lista=lista;
  if(!lista.length){
-  h+='<p class="vazio">'+(notas.length?"Nada encontrado com esse filtro.":"O caderno ainda está em branco. Selecione um trecho em qualquer app e toque em Guardar no caderno, ou comece uma folha nova.")+'</p>';
+  h+='<p class="vazio">'+(notas.length?"Nada encontrado com esse filtro.":"O caderno ainda está em branco. Selecione um trecho em qualquer app e toque em Guardar no Caderno, ou comece uma folha nova.")+'</p>';
  }else{
   h+='<ol class="lista">'+lista.map(function(n){var r=resumo(n);
    return '<li><button type="button" data-id="'+esc(n.id)+'"'+(n.id===S.id?' class="atual"':'')+'><span class="l1"><span class="ic">'+r.ic+'</span><span class="tx">'+esc(r.tx)+'</span><span class="dt">'+dataCurta(n.atual||n.criada)+'</span></span><span class="l2">'+esc(r.l2)+'</span></button></li>';}).join("")+'</ol>';

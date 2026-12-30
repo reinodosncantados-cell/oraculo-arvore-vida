@@ -69,10 +69,10 @@ function responde(t){
  if(!achados.length){document.getElementById("pm-r").innerHTML='<p class="fosco">Não consegui ouvir os mundos agora. Tente de novo em instantes.</p>';return;}
  var por={};achados.forEach(function(a){por[a.g.id]=a.e;});
  var frases=[];
- if(por.carta)frases.push("A carta "+por.carta.t+" fala de "+limpa(por.carta.s).split(".")[0].toLowerCase()+".");
+ if(por.carta)frases.push("A carta "+por.carta.t+" fala de "+limpa(por.carta.s).split(".")[0].replace(/[,;:]+\s*$/,"").toLowerCase()+".");
  if(por.mito)frases.push("No mito, "+por.mito.t+" lembra que a sua questão já foi vivida antes, por outros, em outra forma.");
  if(por.animal)frases.push("O animal "+por.animal.t+" traz "+limpa(por.animal.s).replace(/^[^:]*:\s*/,"").toLowerCase()+".");
- if(por.trad)frases.push("E "+por.trad.k.split(" · ")[0]+", em "+por.trad.t+", ensina: "+limpa(por.trad.s).split(".")[0].toLowerCase()+".");
+ if(por.trad)frases.push("E no curso de "+por.trad.k.split(" · ")[0]+", o tema \u201c"+por.trad.t.replace(/[.:;,]+$/,"")+"\u201d mostra como uma tradição inteira atravessou a mesma pergunta.");
  frases.push("Leia as quatro juntas. O que se repete entre elas é o que pede a sua atenção agora.");
  var leitura=frases.join(" ");
  var h='<p style="margin-top:12px">'+esc(leitura)+'</p><div class="pm-cartas">'+achados.map(function(a){

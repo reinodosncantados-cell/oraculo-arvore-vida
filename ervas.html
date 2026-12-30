@@ -2245,7 +2245,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
         bar.innerHTML = ja
           ? `<span class="guarda-ok">Já está no seu caderno.</span> <button type="button" class="btn-primary" data-ir>Abrir o caderno</button>`
           : `<input type="text" maxlength="160" placeholder="Sua intenção (ex.: dormir melhor, firmar a coragem)" aria-label="Sua intenção" />
-             <button type="button" class="btn-primary" data-g>Guardar no caderno</button>`;
+             <button type="button" class="btn-primary" data-g>Guardar no Caderno</button>`;
         alvo.appendChild(bar);
         bar.addEventListener("click", (ev) => {
           if (ev.target.closest("[data-ir]")) { ativaAba("caderno"); renderCaderno(); VOLTAR.marca(); scrollTo(0, 0); return; }
@@ -2263,7 +2263,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
         if (!lista) return;
         const usos = c.reduce((a, x) => a + (x.usos || []).length, 0);
         if (!c.length) {
-          res.innerHTML = "Seu caderno está vazio. Abra uma erva, uma pedra ou monte um banho e toque em <b>Guardar no caderno</b>.";
+          res.innerHTML = "Seu caderno está vazio. Abra uma erva, uma pedra ou monte um banho e toque em <b>Guardar no Caderno</b>.";
         } else {
           let txt = `<b>${c.length}</b> ${c.length === 1 ? "item guardado" : "itens guardados"} e <b>${usos}</b> ${usos === 1 ? "uso registrado" : "usos registrados"}.`;
           const avaliados = c.filter((x) => (x.usos || []).length).sort((a, b) => media(b.usos) - media(a.usos));
