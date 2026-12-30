@@ -614,7 +614,7 @@ Agora o passo de RESSIGNIFICAR. Ver o padrão não basta; a pessoa precisa tomar
 4) praticas: exatamente 3 práticas simples para os próximos 7 dias, de poucos minutos, sem custo e sem exigir ninguém, ligadas a esta sessão. Cada uma com "titulo" (curto) e "como" (uma ou duas frases).
 5) observar: 2 frases: um sinal do padrão antigo voltando no dia a dia e a frase para dizer nessa hora; e um sinal de que algo se moveu.
 6) cuidado: uma linha sóbria lembrando que isto é reflexão, não terapia nem constelação ao vivo, e que, se mexer muito, vale conversar com um facilitador ou um psicólogo.
-Regras: sem promessa de cura, sem diagnóstico, sem acusar ninguém, sem obrigar contato com quem feriu, sem travessão.
+Regras: sem promessa de cura, sem diagnóstico, sem acusar ninguém, sem obrigar contato com quem feriu, sem travessão. Se o relato não deixar claro se a pessoa é homem ou mulher, não suponha: use formas que sirvam para os dois (por exemplo "eu sou quem veio depois", "eu sou da geração seguinte") em vez de "o filho" ou "a filha".
 Responda SOMENTE JSON: {"lugares":["..."],"passos":[{"acao":"...","frase":"..."}],"imagem":"...","praticas":[{"titulo":"...","como":"..."}],"observar":["...","..."],"cuidado":"..."}`;
   chamar(instr,"deep").then(t=>{const d=parseJSON(t)||{};
     const R={lugares:(Array.isArray(d.lugares)?d.lugares:[]).filter(Boolean).map(String),
