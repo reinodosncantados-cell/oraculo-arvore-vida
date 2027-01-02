@@ -17,7 +17,7 @@
      radial-gradient(900px 560px at 10% 110%,#1a2a3a 0%,transparent 55%),
      radial-gradient(900px 560px at 90% 115%,#3a1a3d 0%,transparent 55%),
      linear-gradient(180deg,#0a0818,#0d1020)}
-  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('/filo-art/fundo.jpg') center/cover no-repeat;opacity:.45}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('/filo-art/fundo.webp') center/cover no-repeat;opacity:.45}
   .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.45) 0%,rgba(7,6,22,.7) 45%,rgba(7,6,22,.88) 100%)}
   .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;min-height:100vh;padding:18px 16px 70px}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
@@ -221,16 +221,16 @@ if(window.CRO_CENAS)TRILHAS.cro={E:CRO_ERAS,C:CRO_CENAS,M:CRO_MARCOS,sig:"⊕",n
    livro:"Sitchin",bSobre:"Sobre Sitchin e as Crônicas",fala:"O texto antigo diz: ",linha:"Da formação do sistema solar ao futuro, segundo Sitchin",ano:anoCro,alem:"",
    tutor:"um tutor sobre a obra de Zecharia Sitchin (as Crônicas da Terra) e sobre os textos antigos que ele lia, em português do Brasil, para um leitor adulto com formação em Filosofia e Direito",
    refs:"Separe sempre o que é leitura de Sitchin do que dizem os textos antigos e do que dizem os especialistas (assiriólogos, hebraístas, arqueólogos, astrônomos). Atribua cada afirmação a um livro, uma tábua, um versículo ou um autor identificável. Não cite trechos literais dos livros de Sitchin"};
-/* fundo pintado das Crônicas: um geral e um por era (cronicas-art/fundo.jpg, e1.jpg a e9.jpg); sem a da era, fica o geral */
+/* fundo pintado das Crônicas: um geral e um por era (cronicas-art/fundo.webp, e1.jpg a e9.jpg); sem a da era, fica o geral */
 const ARTE_CRO={ok:{},atual:null};
 function arteCro(){const el=document.querySelector(".arte");if(!el)return;
   if(S.tr!=="cro"){document.documentElement.classList.remove("tr-cro");ARTE_CRO.atual=null;el.style.backgroundImage="";return;}
   document.documentElement.classList.add("tr-cro");
   const eid=S.tela==="era"?S.era:S.tela==="cena"&&S.c&&IDX[S.c]!=null?CENAS[IDX[S.c]].era:null,nome=eid&&ARTE_CRO.ok[eid]!==false?eid:"fundo";
   if(ARTE_CRO.atual===nome)return;ARTE_CRO.atual=nome;
-  const usa=n=>{if(ARTE_CRO.atual===n)el.style.backgroundImage="url('/cronicas-art/"+n+".jpg?v=2')";};
+  const usa=n=>{if(ARTE_CRO.atual===n)el.style.backgroundImage="url('/cronicas-art/"+n+".webp?v=2')";};
   if(ARTE_CRO.ok[nome]===true||nome==="fundo"){usa(nome);return;}
-  const im=new Image();im.onload=()=>{ARTE_CRO.ok[nome]=true;usa(nome);};im.onerror=()=>{ARTE_CRO.ok[nome]=false;if(ARTE_CRO.atual===nome){ARTE_CRO.atual="fundo";usa("fundo");}};im.src="/cronicas-art/"+nome+".jpg?v=2";}
+  const im=new Image();im.onload=()=>{ARTE_CRO.ok[nome]=true;usa(nome);};im.onerror=()=>{ARTE_CRO.ok[nome]=false;if(ARTE_CRO.atual===nome){ARTE_CRO.atual="fundo";usa("fundo");}};im.src="/cronicas-art/"+nome+".webp?v=2";}
 let T=TRILHAS.filo,ERA={},IDX={};
 function usa(tr){T=TRILHAS[tr]||TRILHAS.filo;S.tr=TRILHAS[tr]?tr:"filo";ERAS=T.E;CENAS=T.C;MARCOS_H=T.M;ERA={};ERAS.forEach(e=>ERA[e.id]=e);IDX={};CENAS.forEach((c,i)=>IDX[c.id]=i);}
 function carrega(){try{const o=JSON.parse(localStorage.getItem(CHAVE));if(o&&o.vistas)return o;}catch(e){}return {vistas:{},certas:{},ult:null};}
@@ -529,7 +529,7 @@ VOLTAR.liga(()=>({t:S.tela,r:S.tr,e:S.tela==="era"?S.era:null,c:S.tela==="cena"?
 if(window.SOLO&&$("marca"))$("marca").onclick=e=>{e.preventDefault();ir({tela:"portal"});};
 render();
 </script>
-<script>if(!window.SOLO)document.write('<script src="/arvore/fio.js?v=2"><\/script>');
+<script>if(!window.SOLO)document.write('<script src="/arvore/fio.js?v=3"><\/script>');
 else if("serviceWorker" in navigator&&/^(historia|filosofia)-em-cenas\./.test(location.hostname)){addEventListener("load",function(){navigator.serviceWorker.register("/historia/sw.js",{scope:"/"}).catch(function(){});});}</script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/atlas/rastro.js?v=8" defer></script>

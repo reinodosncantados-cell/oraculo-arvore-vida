@@ -99,7 +99,7 @@
   .nota-rodape{margin-top:26px;text-align:center;font-size:11.5px;font-style:italic;color:rgba(195,180,144,.55);line-height:1.5}
   .marca-autor{text-align:center;font-size:10px;letter-spacing:.3px;color:var(--ouro);opacity:.35;margin-top:14px}
   @media (prefers-reduced-motion:reduce){.carta{transition:none}.verso .sig,.carta.virada .frente{animation:none}.leitura{transition:none}}
-  .arte{position:fixed;inset:-5%;z-index:0;pointer-events:none;background:#07061a url('entradas/mensagem.jpg') center top/cover no-repeat;opacity:.7;animation:arteDeriva 70s ease-in-out infinite alternate}
+  .arte{position:fixed;inset:-5%;z-index:0;pointer-events:none;background:#07061a url('entradas/mensagem.webp') center top/cover no-repeat;opacity:.7;animation:arteDeriva 70s ease-in-out infinite alternate}
   .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.30) 0%,rgba(7,6,22,.50) 45%,rgba(7,6,22,.78) 100%)}
   @keyframes arteDeriva{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1.6%)}}
   @media (prefers-reduced-motion:reduce){.arte{animation:none}}
@@ -243,7 +243,7 @@ const S={n:HOJE};
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function dataDe(n){return new Date(n*86400000).toLocaleDateString("pt-BR",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});}
-function img(a){return "taro-art-leve/"+String(a).padStart(2,"0")+".jpg";}
+function img(a){return "taro-art-leve/"+String(a).padStart(2,"0")+".webp";}
 
 function arvoreSVG(A){
   const linhas=[["Kether","Chokmah"],["Kether","Binah"],["Kether","Tiphareth"],["Chokmah","Binah"],["Chokmah","Tiphareth"],["Chokmah","Chesed"],["Binah","Tiphareth"],["Binah","Geburah"],["Chesed","Geburah"],["Chesed","Tiphareth"],["Chesed","Netzach"],["Geburah","Tiphareth"],["Geburah","Hod"],["Tiphareth","Netzach"],["Tiphareth","Yesod"],["Tiphareth","Hod"],["Netzach","Hod"],["Netzach","Yesod"],["Netzach","Malkuth"],["Hod","Yesod"],["Hod","Malkuth"],["Yesod","Malkuth"]];
@@ -346,7 +346,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
 VOLTAR.liga(()=>({n:S.n}),st=>{S.n=st.n;render();});
 render();VOLTAR.marca();
 </script>
-<script src="/arvore/instalar.js?v=2"></script><script src="/arvore/fio.js?v=2"></script>
+<script src="/arvore/instalar.js?v=2"></script><script src="/arvore/fio.js?v=3"></script>
 <script src="/arvore/partilha-img.js?v=3"></script>
 <script src="/arvore/toque.js?v=1"></script>
 <script src="/arvore/leitura.js?v=2"></script>

@@ -123,7 +123,7 @@ function livroDoMes(){
    return h+'</section>';}).join("");
   var html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Livro do Viajante · '+esc(D.mes)+'</title>'+
    '<style>@page{size:A4;margin:18mm}body{font-family:Georgia,serif;color:#222;max-width:720px;margin:0 auto;padding:20px;line-height:1.5}'+
-   '.capa{min-height:min(88vh,1000px);display:flex;flex-direction:column;justify-content:flex-end;padding:40px;color:#fff;background:#0b0e20 url('+location.origin+'/atlas/fundo.jpg) center 30%/cover;border-radius:6px;page-break-after:always;text-shadow:0 2px 10px #000}'+
+   '.capa{min-height:min(88vh,1000px);display:flex;flex-direction:column;justify-content:flex-end;padding:40px;color:#fff;background:#0b0e20 url('+location.origin+'/atlas/fundo.webp) center 30%/cover;border-radius:6px;page-break-after:always;text-shadow:0 2px 10px #000}'+
    '.capa small{letter-spacing:4px;text-transform:uppercase;font-size:12px}.capa h1{font-size:44px;margin:8px 0;font-weight:normal}.capa p{font-style:italic;font-size:18px}'+
    'h2{font-weight:normal;font-size:24px;border-bottom:1px solid #c9a86a;padding-bottom:6px;margin-top:30px}.pg{margin:18px 0;page-break-inside:avoid}.dt{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a6a2a}'+
    'blockquote{margin:8px 0;padding-left:14px;border-left:3px solid #c9a86a;font-style:italic}.nota{color:#777;font-style:italic}'+

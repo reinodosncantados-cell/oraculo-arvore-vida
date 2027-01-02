@@ -111,8 +111,8 @@
   </div>
 
   <div class="orbita" id="orbita">
-    <img class="arvore" id="arvoreImg" src="hub-art/arvore.jpg" alt="Árvore da Vida" />
-    <script>(function(){var f=null;try{f=new URLSearchParams(location.search).get("hora");}catch(e){}if(["madrugada","amanhecer","dia","entardecer","noite"].indexOf(f)<0){var h=new Date().getHours();f=h<5?"madrugada":h<7?"amanhecer":h<17?"dia":h<19?"entardecer":"noite";}if(f!=="noite")document.getElementById("arvoreImg").src="hub-art/hora/"+f+".jpg?v=1";})();</script>
+    <img class="arvore" id="arvoreImg" src="hub-art/arvore.webp" alt="Árvore da Vida" />
+    <script>(function(){var f=null;try{f=new URLSearchParams(location.search).get("hora");}catch(e){}if(["madrugada","amanhecer","dia","entardecer","noite"].indexOf(f)<0){var h=new Date().getHours();f=h<5?"madrugada":h<7?"amanhecer":h<17?"dia":h<19?"entardecer":"noite";}if(f!=="noite")document.getElementById("arvoreImg").src="hub-art/hora/"+f+".webp?v=1";})();</script>
     <canvas id="orbita-cv"></canvas>
   </div>
   <section class="frutos-lista" id="frutos-lista" aria-label="O que há em cada fruto"><h2>O que há em cada fruto</h2><ul style="list-style:none"></ul></section>
@@ -226,7 +226,7 @@
   let rt;
   window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{posiciona();dims();estatico();},160);});
 </script>
-<script src="/arvore/fio.js?v=2" data-pagina="hub"></script>
+<script src="/arvore/fio.js?v=3" data-pagina="hub"></script>
 <script src="/arvore/boasvindas.js?v=2" data-classica></script>
 <script>window.addEventListener("load",function(){if(window.BOAS_VINDAS)BOAS_VINDAS.talvez();});</script>
 <script src="/arvore/som-mundo.js?v=2" data-som="sinos"></script>

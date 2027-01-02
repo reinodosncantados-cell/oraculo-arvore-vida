@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
-<link rel="preload" as="image" href="hub-art/arvore3d.jpg" />
+<link rel="preload" as="image" href="hub-art/arvore3d.webp" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -208,7 +208,7 @@ const fr=[];       // {spr,brilho,anel,pos}
 let fio,fioGlow,curva,TF=[],cometa,rastro=[],coracao;
 
 async function monta(){
-  const [arte,prof,atlas]=await Promise.all([carregaImg('hub-art/arvore3d.jpg'),carregaImg('hub-art/arvore3d_prof.png'),carregaImg('hub-art/frutos.png')]);
+  const [arte,prof,atlas]=await Promise.all([carregaImg('hub-art/arvore3d.webp'),carregaImg('hub-art/arvore3d_prof.png'),carregaImg('hub-art/frutos.png')]);
   // a arte vira um relevo: céu ao fundo, árvore e moldura à frente
   const c=document.createElement('canvas');c.width=prof.width;c.height=prof.height;const cx=c.getContext('2d');cx.drawImage(prof,0,0);
   const px=cx.getImageData(0,0,c.width,c.height).data,PW=c.width,PH=c.height;

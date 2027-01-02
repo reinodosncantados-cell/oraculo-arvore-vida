@@ -12,7 +12,7 @@
   *{box-sizing:border-box}html,body{margin:0;height:100%}
   body{background:radial-gradient(130% 100% at 50% 0%,#15181f 0%,var(--bg) 60%,#07080b 100%);color:var(--ink);
     font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('entradas/mesa.jpg') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
+  body::before{content:"";position:fixed;inset:-6%;z-index:-3;background:#07080b url('entradas/mesa.webp') center top/cover no-repeat;animation:drift 70s ease-in-out infinite alternate}
   body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,11,.22) 0%,rgba(7,8,11,.40) 55%,rgba(7,8,11,.62) 100%)}
   #motes{position:fixed;inset:0;z-index:-1;pointer-events:none}
   @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
@@ -532,7 +532,7 @@ render();
 if(IS_GUEST)conectarGuest();
 addEventListener("resize",()=>{const stage=document.getElementById("stage");if(stage){layoutTray(stage);S.figs.forEach((f,i)=>drawFig(stage,f,i));}});
 </script>
-<script src="/arvore/fio.js?v=2"></script><script src="/arvore/ensinamentos.js?v=1" defer></script>
+<script src="/arvore/fio.js?v=3"></script><script src="/arvore/ensinamentos.js?v=1" defer></script>
 <script src="/arvore/areia.js" defer></script>
 </body>
 </html>

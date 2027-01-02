@@ -55,7 +55,7 @@ window.CONTOS={
  },
  {
   "id": "diocleciano",
-  "imagem": "/contos/arte/diocleciano.jpg",
+  "imagem": "/contos/arte/diocleciano.webp",
   "titulo": "Diocleciano e a renúncia",
   "livro": "jardim-historia",
   "paragrafos": [
@@ -113,7 +113,7 @@ window.CONTOS={
  },
  {
   "id": "rio-de-heraclito",
-  "imagem": "/contos/arte/rio-de-heraclito.jpg",
+  "imagem": "/contos/arte/rio-de-heraclito.webp",
   "titulo": "O Rio de Heráclito",
   "livro": "jardim-filosofia",
   "paragrafos": [
@@ -129,7 +129,7 @@ window.CONTOS={
  },
  {
   "id": "cavalo-de-nietzsche",
-  "imagem": "/contos/arte/cavalo-de-nietzsche.jpg",
+  "imagem": "/contos/arte/cavalo-de-nietzsche.webp",
   "titulo": "O cavalo de Nietzsche",
   "livro": "jardim-historia",
   "paragrafos": [

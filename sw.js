@@ -4,7 +4,7 @@
    Páginas: rede primeiro (6 s), guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado.
    Gerado por gera_sw.py (notas da tarefa); para mudar o núcleo, edite o gerador. */
-const VERSAO="15736ddfd5";
+const VERSAO="9b0e5d1e7e";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const MAX_RUN=260;
@@ -33,8 +33,8 @@ const LISTA=[
 "/atlas/mapa.js?v=8",
 "/arvore/notas.js?v=6",
 "/arvore/leitura.js?v=2",
-"/hub-art/relevo.jpg?v=v2026.12.17-b",
-"/arvore/fio.js?v=2",
+"/hub-art/relevo.webp?v=v2026.12.17-b",
+"/arvore/fio.js?v=3",
 "/arvore/raizes.js",
 "/arvore/boasvindas.js?v=2",
 "/arvore/som-mundo.js?v=2"

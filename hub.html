@@ -6,7 +6,7 @@
 <title>Árvore da Vida</title>
 <meta name="description" content="Árvore da Vida: portal dos aplicativos espirituais. Cada fruto da árvore abre um caminho." />
 
-<link rel="preload" as="image" href="hub-art/relevo.jpg?v=v2026.12.17-b" />
+<link rel="preload" as="image" href="hub-art/relevo.webp?v=v2026.12.17-b" />
 <style>
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.0.8/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5.0.8/index.css');
@@ -404,10 +404,10 @@ function frame(now){
 function faseHora(){let f=null;try{f=new URLSearchParams(location.search).get('hora');}catch(e){}
   if(['madrugada','amanhecer','dia','entardecer','noite'].indexOf(f)>=0)return f;const h=new Date().getHours();
   return h<5?'madrugada':h<7?'amanhecer':h<17?'dia':h<19?'entardecer':'noite';}
-const FASE_ARV=faseHora(),ARTE_HORA=FASE_ARV==='noite'?'hub-art/arvore14.jpg?v='+VERSAO:'hub-art/hora/'+FASE_ARV+'.jpg?v=1';
-if(FASE_ARV!=='noite')document.documentElement.style.setProperty('--fundo-hora','url(hub-art/hora/'+FASE_ARV+'-fundo.jpg)');
+const FASE_ARV=faseHora(),ARTE_HORA=FASE_ARV==='noite'?'hub-art/arvore14.webp?v='+VERSAO:'hub-art/hora/'+FASE_ARV+'.webp?v=1';
+if(FASE_ARV!=='noite')document.documentElement.style.setProperty('--fundo-hora','url(hub-art/hora/'+FASE_ARV+'-fundo.webp)');
 async function monta(){
-  const[a,r]=await Promise.all([carrega(ARTE_HORA),carrega('hub-art/relevo.jpg?v='+VERSAO)]);
+  const[a,r]=await Promise.all([carrega(ARTE_HORA),carrega('hub-art/relevo.webp?v='+VERSAO)]);
   textura(a,0);textura(r,1);medidas();
   if(VOLTA)veu.style.transition='opacity .35s';
   veu.classList.add('sumiu');t0Intro=performance.now();
@@ -421,7 +421,7 @@ monta().catch(e=>{console.error(e);location.replace('hub2d.html'+location.search
   rots.forEach(r=>r.classList.remove('visitado'));chips.forEach(c=>c.classList.remove('visitado'));rb.textContent='caminho recomeçado';setTimeout(()=>{rb.textContent='recomeçar o caminho';},2500);});}
 
 </script>
-<script src="/arvore/fio.js?v=2" data-pagina="hub"></script>
+<script src="/arvore/fio.js?v=3" data-pagina="hub"></script>
 <script src="/arvore/raizes.js"></script>
 <script src="/arvore/boasvindas.js?v=2"></script>
 <script src="/arvore/som-mundo.js?v=2" data-som="sinos"></script>

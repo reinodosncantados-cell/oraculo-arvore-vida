@@ -94,7 +94,7 @@
       text-align: center;
       background:
         linear-gradient(180deg, rgba(12, 11, 9, 0.5), rgba(12, 11, 9, 0.82)),
-        url('entradas/ervas.jpg') center 38%/cover no-repeat;
+        url('entradas/ervas.webp') center 38%/cover no-repeat;
     }
 
     .eyebrow {
@@ -2782,15 +2782,8 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
 
       /* Inicialização: tenta ervas.json e usa FALLBACK_DATA se falhar */
       async function init() {
+        /* jan/2027: não há ervas.json no site; o catálogo embutido é a fonte (evita um pedido perdido a cada abertura) */
         let data = null;
-        try {
-          const resp = await fetch("ervas.json");
-          if (resp.ok) {
-            data = await resp.json();
-          }
-        } catch (_) {
-          data = null;
-        }
 
         if (!data || !Array.isArray(data.ervas) || !Array.isArray(data.pedras)) {
           data = FALLBACK_DATA;
@@ -2810,7 +2803,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
       init();
     })();
   </script>
-<script src="/arvore/fio.js?v=2"></script>
+<script src="/arvore/fio.js?v=3"></script>
 <script src="/arvore/som-mundo.js?v=2" data-som="agua"></script>
 <script src="/arvore/leitura.js?v=2"></script>
 </body>

@@ -17,7 +17,7 @@
      radial-gradient(900px 560px at 10% 110%,#1a2a3a 0%,transparent 55%),
      radial-gradient(900px 560px at 90% 115%,#3a1a3d 0%,transparent 55%),
      linear-gradient(180deg,#0a0818,#0d1020)}
-  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('mito-art/fundo.jpg') center/cover no-repeat;opacity:.6}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('mito-art/fundo.webp') center/cover no-repeat;opacity:.6}
   .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.35) 0%,rgba(7,6,22,.6) 45%,rgba(7,6,22,.82) 100%)}
   .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;min-height:100vh;padding:22px 16px 60px}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;letter-spacing:1px}
@@ -514,6 +514,7 @@ function lvSalva(o){try{localStorage.setItem(LV_K,JSON.stringify(o));}catch(e){}
 const ROM=n=>{const v=[[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[a,b]of v)while(n>=a){r+=b;n-=a;}return r;};
 const CAPA_PARTE={deuses:1,amores:11,herois:15,poetas:24,troia:28,eneias:31,outros:38};
 function CIMG(n){return 'mito-art/livro/c'+String(n).padStart(2,'0')+'.jpg';}
+function CMINI(n){return 'mito-art/livro/mini/c'+String(n).padStart(2,'0')+'.webp';}
 function lvOrdem(){return [].concat(...LIVRO.partes.map(p=>p.caps));}
 function livroInicio(){
   if(!window.LIVRO)return;
@@ -524,7 +525,7 @@ function livroInicio(){
   $('livCont').textContent=o.ult?`Continuar: capítulo ${ROM(prox)}, ${LIVRO.caps[prox].t}`:'Começar a ler';
   $('livCont').onclick=()=>capitulo(prox);
   $('livPartes').innerHTML='<div class="rotulo">As partes do livro: seis gregas e uma de outros povos</div>'+LIVRO.partes.map(p=>{const f=p.caps.filter(c=>o.lidos[c]).length;
-    return `<button class="porta com-img" data-p="${p.id}"><img class="mini" src="${CIMG(CAPA_PARTE[p.id]||p.caps[0])}" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(p.t)}</b><small>${esc(p.d)} · ${f} de ${p.caps.length} lidos</small></span></button>`;}).join('');
+    return `<button class="porta com-img" data-p="${p.id}"><img class="mini" src="${CMINI(CAPA_PARTE[p.id]||p.caps[0])}" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(p.t)}</b><small>${esc(p.d)} · ${f} de ${p.caps.length} lidos</small></span></button>`;}).join('');
   $('livPartes').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>parte(b.dataset.p));
 }
 function parte(id){
@@ -532,7 +533,7 @@ function parte(id){
   NAV.p=id;NAV.c=null;const o=lvCarrega();
   $('t-parte').innerHTML=`<button class="voltar" id="ptVolta">‹ voltar</button>
    <div class="painel"><div class="rotulo">${esc(p.t)}</div><p>${esc(p.d)}</p>
-   ${p.caps.map(c=>{const k=LIVRO.caps[c];return `<button class="lv-cap${o.lidos[c]?' lido':''}" data-c="${c}"><span class="n">${ROM(c)}</span><span><b>${esc(k.t)}</b><small>${k.hist.map(h=>esc(h.t)).join(' · ')}</small></span><img class="mini" src="${CIMG(c)}" alt="" loading="lazy" onerror="this.remove()"></button>`;}).join('')}</div>`;
+   ${p.caps.map(c=>{const k=LIVRO.caps[c];return `<button class="lv-cap${o.lidos[c]?' lido':''}" data-c="${c}"><span class="n">${ROM(c)}</span><span><b>${esc(k.t)}</b><small>${k.hist.map(h=>esc(h.t)).join(' · ')}</small></span><img class="mini" src="${CMINI(c)}" alt="" loading="lazy" onerror="this.remove()"></button>`;}).join('')}</div>`;
   mostra('parte');VOLTAR.marca();
   $('ptVolta').onclick=()=>VOLTAR.volta(inicio);
   $('t-parte').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>capitulo(+b.dataset.c));
@@ -609,7 +610,7 @@ function arquetipo(id){
    <div class="painel">${imagem(id)}<div class="rotulo">Força</div><h2>${A.sig} ${esc(A.nome)}</h2><p>${esc(A.ess)}</p><p class="selo">${LA}</p></div>
    <div class="painel"><div class="rotulo" id="rotRev">Vire as cartas · ${rev.length} de ${tot}</div><p class="dica" style="margin-top:0">Antes de virar, tente adivinhar quem encarna esta força em cada mitologia.</p><div class="cartas">${cartas}</div><div id="detArq"></div>
     <div class="botoes">${rev.length<tot?'<button class="btn" id="virarTudo">Virar todas</button>':''}</div></div>
-   <div class="painel"><div class="rotulo">Nas linhas espirituais</div>${A.linhas.map(L=>`<div class="linha">${L.n!=null?`<img src="taro-art-leve/${String(L.n).padStart(2,'0')}.jpg" alt="" onerror="this.remove()">`:''}<div><span class="lt">${esc(L.l)}</span><b>${esc(L.i)}</b><p>${esc(L.t)}</p>${tipo(L.k)}${L.ref?`<div class="ref">${esc(L.ref)}</div>`:''}${L.a?`<div class="ref"><a href="${L.a}">Ver no app ${esc(L.an)}</a></div>`:''}</div></div>`).join('')}</div>
+   <div class="painel"><div class="rotulo">Nas linhas espirituais</div>${A.linhas.map(L=>`<div class="linha">${L.n!=null?`<img src="taro-art-leve/${String(L.n).padStart(2,'0')}.webp" alt="" onerror="this.remove()">`:''}<div><span class="lt">${esc(L.l)}</span><b>${esc(L.i)}</b><p>${esc(L.t)}</p>${tipo(L.k)}${L.ref?`<div class="ref">${esc(L.ref)}</div>`:''}${L.a?`<div class="ref"><a href="${L.a}">Ver no app ${esc(L.an)}</a></div>`:''}</div></div>`).join('')}</div>
    <div class="painel"><div class="rotulo">Vizinhos no espelho</div>${lg}</div>`;
   mostra('arq');VOLTAR.marca();
   $('aVolta').onclick=()=>VOLTAR.volta(()=>espelho(id));
@@ -751,7 +752,7 @@ inicio();VOLTAR.marca();
   const u=new URL(location.href);u.searchParams.delete('cap');u.searchParams.delete('h');history.replaceState(history.state,'',u);}catch(e){}})();
 </script>
 <script src="estudo/estudo.js?v=12"></script>
-<script src="/arvore/fio.js?v=2"></script>
+<script src="/arvore/fio.js?v=3"></script>
 <script src="/arvore/poeira.js?v=3"></script>
 <script src="/arvore/areia.js" defer></script>
 <script src="/arvore/leitura.js?v=2"></script>

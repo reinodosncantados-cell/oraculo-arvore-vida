@@ -94,7 +94,7 @@ const L=[
  ["ש","Shin",31,"m",20,"Fogo","","Que chamado você está ouvindo e ainda não atendeu?"],
  ["ת","Tau",32,"d",21,"Saturno","♄","O que você já completou e ainda não celebrou?"]
 ];
-const img=a=>"taro-art-leve/"+String(a).padStart(2,"0")+".jpg";
+const img=a=>"taro-art-leve/"+String(a).padStart(2,"0")+".webp";
 const atr=x=>x[5]+(x[6]?" "+x[6]+T:"");
 
 function detHTML(x){

@@ -119,7 +119,7 @@
   .recorr{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px auto 4px;max-width:560px}
   .rchip{font-size:13px;color:var(--pergaminho);border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:5px 11px;background:rgba(8,6,22,.4)}
   .rchip b{color:var(--ouro-claro)}
-  .arte{position:fixed;inset:-5%;z-index:0;pointer-events:none;background:#07061a url('entradas/baralho.jpg') center top/cover no-repeat;opacity:.7;animation:arteDeriva 70s ease-in-out infinite alternate}
+  .arte{position:fixed;inset:-5%;z-index:0;pointer-events:none;background:#07061a url('entradas/baralho.webp') center top/cover no-repeat;opacity:.7;animation:arteDeriva 70s ease-in-out infinite alternate}
   .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,22,.30) 0%,rgba(7,6,22,.50) 45%,rgba(7,6,22,.78) 100%)}
   @keyframes arteDeriva{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1.6%)}}
   @media (prefers-reduced-motion:reduce){.arte{animation:none}}
@@ -151,7 +151,7 @@
   <div class="wrap" id="app"></div>
 <script>
 const CODE="constelacao";
-const ARTE="tapecaria-art/kabbalah.jpg";
+const ARTE="tapecaria-art/kabbalah.webp";
 
 /* As 36 cartas do baralho cigano (Petit Lenormand). A casa de cada posição no Grand Tableau
    herda o tema da carta de mesmo número. */
@@ -311,7 +311,7 @@ function registra(modo,cartas,pergunta){S.diario.push({ts:Date.now(),modo,cartas
 
 function embaralha(n){const a=deckArr().map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return n?a.slice(0,n):a;}
 function sorteiaDe(arr,n){const a=arr.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
-function artSrc(deckKey,i){return (deckKey==="taro"?"taro-art-leve":"cigano-art")+"/"+String(i).padStart(2,"0")+".jpg";}
+function artSrc(deckKey,i){return (deckKey==="taro"?"taro-art-leve":"cigano-art")+"/"+String(i).padStart(2,"0")+".webp";}
 function icoHTML(deckKey,i,emoji){return '<span class="emo">'+emoji+'</span><img class="cimg" src="'+artSrc(deckKey,i)+'" alt="" loading="lazy" onerror="this.remove()">';}
 
 async function chamaProxy(prompt){
@@ -692,7 +692,7 @@ function renderRecebida(){
 
 render();
 </script>
-<script src="/arvore/fio.js?v=2"></script>
+<script src="/arvore/fio.js?v=3"></script>
 <script src="/arvore/partilha-img.js?v=3"></script>
 <script src="/arvore/toque.js?v=1"></script>
 <script src="/arvore/leitura.js?v=2"></script>
