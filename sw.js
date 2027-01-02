@@ -4,7 +4,7 @@
    Páginas: rede primeiro (6 s), guardado se não houver rede. Imagens, scripts e fontes: guardado primeiro,
    atualizado em segundo plano. As chamadas ao tutor (/api/) nunca passam pelo guardado.
    Gerado por gera_sw.py (notas da tarefa); para mudar o núcleo, edite o gerador. */
-const VERSAO="9b0e5d1e7e";
+const VERSAO="7c5f585db9";
 const CORE="arvore-core-"+VERSAO;
 const RUN="arvore-run-v1";
 const MAX_RUN=260;
@@ -13,6 +13,7 @@ const LISTA=[
 "/atlas-dos-mundos",
 "/atlas.html",
 "/hub.html",
+"/hub2d.html",
 "/manifest.json",
 "/atlas/manifest.json",
 "/atlas/ceu/noite.webp",
