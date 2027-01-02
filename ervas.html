@@ -2429,7 +2429,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
       }
 
       /* Seleção e exibição de detalhes de erva */
-      async function selectErva(id) {
+      async function selectErva(id, rolar) {
         const item = state.ervas.find((e) => e.id === id);
         if (!item) return;
         state.selectedErvaId = id;
@@ -2489,7 +2489,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
         `;
 
         addGuarda(el.detailErvas, "erva", item.nome, item.id, banho.indicacao || "");
-        if (window.innerWidth <= 860) {
+        if (rolar !== false && window.innerWidth <= 860) {
           el.detailErvas.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
@@ -2509,7 +2509,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
       }
 
       /* Seleção e exibição de detalhes de pedra/cristal */
-      async function selectPedra(id) {
+      async function selectPedra(id, rolar) {
         const item = state.pedras.find((p) => p.id === id);
         if (!item) return;
         state.selectedPedraId = id;
@@ -2568,7 +2568,7 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
         `;
 
         addGuarda(el.detailPedras, "pedra", item.nome, item.id, Array.isArray(item.usos) ? item.usos.slice(0, 3).join(", ") : (item.propriedade || ""));
-        if (window.innerWidth <= 860) {
+        if (rolar !== false && window.innerWidth <= 860) {
           el.detailPedras.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
@@ -2802,8 +2802,8 @@ const VOLTAR=(function(){let ult=null,pop=false,fn=null,d=0,ignora=false;const p
         renderErvasList();
         renderPedrasList();
 
-        if (state.ervas.length) selectErva(state.ervas[0].id);
-        if (state.pedras.length) selectPedra(state.pedras[0].id);
+        if (state.ervas.length) selectErva(state.ervas[0].id, false);
+        if (state.pedras.length) selectPedra(state.pedras[0].id, false);
         VOLTAR.marca();
       }
 
