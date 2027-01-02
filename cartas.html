@@ -74,6 +74,8 @@
   .pres-conv{max-width:480px;margin:18px auto 6px;padding:14px 16px;border:1px solid rgba(217,180,90,.35);border-radius:12px;background:rgba(10,8,20,.5);font-size:15px;line-height:1.55;text-align:center}
   .pres-conv a{color:var(--ouro-claro)}
   .pres-acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+  .pres-modos{display:flex;gap:8px;max-width:460px;margin:12px auto 0}.pres-modo{flex:1;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid rgba(217,180,90,.35);background:rgba(10,8,20,.5);color:var(--pergaminho);font-family:inherit;cursor:pointer}
+  .pres-modo b{display:block;font-weight:400;color:var(--ouro-claro);font-size:14px}.pres-modo span{display:block;font-size:12px;opacity:.8;margin-top:3px;line-height:1.35}.pres-modo.ativo{border-color:var(--ouro-claro);background:rgba(217,180,90,.14)}
   .btn.ghost{background:none;border:1px solid var(--ouro-fosco);color:var(--ouro-claro);box-shadow:none}
   .centrado{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .carregando{text-align:center;color:var(--pergaminho-fosco);font-style:italic;padding:16px}
@@ -359,7 +361,7 @@ function renderHome(){
   const spreads=Object.keys(TIRAGENS).filter(id=>{const d=TIRAGENS[id].deck;return d==="both"||d===dk;});
   const fixos= taro ? [
    ["indice","📇","As 78 cartas","Arcanos maiores e menores, com significado."],
-   ["presente","🎁","Presentear uma carta","Sorteie uma carta para alguém e envie pelo WhatsApp."],
+   ["presente","🎁","Presentear uma carta","Sorteie uma carta boa para alguém, ou envie a tiragem fechada, pelo WhatsApp."],
    ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
    ["escola","📚","Escola do tarô","Estrutura, arcanos, naipes e tiradas."],
@@ -367,7 +369,7 @@ function renderHome(){
   ] : [
    ["tableau","🗺️","Grand Tableau","As 36 cartas abertas como um mapa, lidas por casa."],
    ["indice","📇","As 36 cartas","Cada carta com significado e palavras-chave."],
-   ["presente","🎁","Presentear uma carta","Sorteie uma carta para alguém e envie pelo WhatsApp."],
+   ["presente","🎁","Presentear uma carta","Sorteie uma carta boa para alguém, ou envie a tiragem fechada, pelo WhatsApp."],
    ["dialogo","🔮","Diálogo cigano ↔ tarô","A mesma pergunta nos dois sistemas, lado a lado."],
    ["diario","📓","Diário de tiragens","Suas leituras no tempo e o que se repete."],
    ["escola","📚","Escola do baralho","Aprender o sistema: combinação, tiradas e tableau."],
@@ -408,7 +410,7 @@ function renderCarta(){
     <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   document.getElementById("pImg").onclick=()=>partilhaCarta(c,S.carta);
-  document.getElementById("pPres").onclick=()=>{S.pres={deck:S.baralho,i:S.carta};S.tela="presente";render();};
+  document.getElementById("pPres").onclick=()=>{S.pres={deck:S.baralho,i:S.carta,modo:"vista",escolhida:true};S.presModo="vista";S.tela="presente";render();};
 }
 
 function partilhaCarta(c,i){if(!window.PartilhaImagem)return;PartilhaImagem.gerar({kicker:"Baralho Vivo · "+deckNome(),titulo:c.n,sub:c.c,img:artSrc(S.baralho==="taro"?"taro":"cigano",i),texto:c.l,arquivo:"carta-"+String(c.n).normalize("NFD").replace(/[\u0300-\u036f]/g,"")});}
@@ -591,69 +593,102 @@ PERGUNTA: ${q}`;
 }
 
 // ---------- presente: sortear uma carta para alguém e enviar pelo WhatsApp ----------
+/* Dois modos (pedido dele, jan/2027): "vista", quem presenteia sorteia antes e vê a carta;
+   "fechada", quem presenteia envia a tiragem sem saber a carta, que só sai quando a pessoa abre.
+   Nos dois, o sorteio do presente usa só as cartas favoráveis. Quem recebe vê qual dos dois foi. */
 const SITE="https://atlasdosmundos.vercel.app";
+const BOAS={cigano:[0,1,2,3,4,8,11,12,14,15,16,17,19,21,23,24,25,26,29,30,31,32,33,34],
+  taro:[0,1,2,3,4,5,6,7,8,9,10,11,14,17,19,20,21,22,23,24,25,27,29,32,33,34,35,36,37,38,41,44,45,46,47,48,49,50,53,55,64,65,66,69,70,71,72,73,74,75,76,77]};
+function sorteiaBoa(deck,evita){const L=BOAS[deck==="taro"?"taro":"cigano"];let i;do{i=L[Math.floor(Math.random()*L.length)];}while(L.length>1&&i===evita);return i;}
+function hashTxt(t){let h=2166136261;for(let k=0;k<t.length;k++){h^=t.charCodeAt(k);h=Math.imul(h,16777619);}return h>>>0;}
+function cartaDaSemente(deck,s){const L=BOAS[deck==="taro"?"taro":"cigano"];return L[hashTxt(deck+":"+s)%L.length];}
+function novaSemente(){let s="";const a="abcdefghijkmnpqrstuvwxyz23456789";const r=new Uint32Array(8);try{crypto.getRandomValues(r);}catch(e){for(let k=0;k<8;k++)r[k]=Math.random()*1e9;}for(let k=0;k<8;k++)s+=a[r[k]%a.length];return s;}
 function limpaNome(x){return String(x||"").replace(/[<>\u0000-\u001f]/g,"").replace(/\s+/g," ").trim().slice(0,40);}
 function deckDe(k){return k==="taro"?TARO:LEN;}
-function linkPresente(p){const q=new URLSearchParams();q.set("presente",(p.deck==="taro"?"t":"c")+p.i);if(p.para)q.set("para",p.para);if(p.de)q.set("de",p.de);return SITE+"/cartas.html?"+q.toString();}
-function textoPresente(p){return (p.para?p.para+", t":"T")+"irei uma carta do Baralho Vivo pensando em você. Vire a carta e veja o que ela diz: "+linkPresente(p);}
-function cartaVirarHTML(p,virada){const ar=p.deck==="taro"?"640/914":"640/910";
-  return `<div class="pres-carta${virada?" virada":""}" id="presC"><div class="pres-in" style="aspect-ratio:${ar}"><div class="pres-v"><b>✦</b><span>${virada?"":"TOQUE PARA VIRAR"}</span></div><div class="pres-f"><img src="${artSrc(p.deck==="taro"?"taro":"cigano",p.i)}" alt="${esc(deckDe(p.deck)[p.i].n)}"></div></div></div>`;}
+function linkPresente(p){const q=new URLSearchParams(),d=p.deck==="taro"?"t":"c";
+  if(p.modo==="fechada"){q.set("presente",d+"x");q.set("s",p.s);}else{q.set("presente",d+p.i);q.set("m",p.escolhida?"e":"s");}
+  if(p.para)q.set("para",p.para);if(p.de)q.set("de",p.de);return SITE+"/cartas.html?"+q.toString();}
+function textoPresente(p){const cap=t=>p.para?p.para+", "+t:t.charAt(0).toUpperCase()+t.slice(1);
+  if(p.modo==="fechada")return cap("tenho um presente para você: uma tiragem do Baralho Vivo que ninguém viu ainda, nem eu. Abra e tire a sua carta: ")+linkPresente(p);
+  return cap((p.escolhida?"escolhi":"sorteei")+" uma carta do Baralho Vivo pensando em você. Vire a carta e veja o que ela diz: ")+linkPresente(p);}
+function cartaVirarHTML(p,virada,rotulo){const ar=p.deck==="taro"?"640/914":"640/910",tem=p.i!=null;
+  return `<div class="pres-carta${virada?" virada":""}" id="presC" role="button" tabindex="0" aria-label="${esc(rotulo||"Virar a carta")}"><div class="pres-in" style="aspect-ratio:${ar}"><div class="pres-v"><b>✦</b><span>${virada?"":esc(rotulo||"TOQUE PARA VIRAR")}</span></div><div class="pres-f">${tem?`<img src="${artSrc(p.deck==="taro"?"taro":"cigano",p.i)}" alt="${esc(deckDe(p.deck)[p.i].n)}">`:""}</div></div></div>`;}
 function imagemPresente(p){if(!window.PartilhaImagem||!PartilhaImagem.desenha)return Promise.resolve(null);const c=deckDe(p.deck)[p.i];
   return new Promise(ok=>{const im=new Image();im.onload=()=>fim(im);im.onerror=()=>fim(null);im.src=artSrc(p.deck==="taro"?"taro":"cigano",p.i);
     function fim(q){try{const cv=PartilhaImagem.desenha({kicker:"Um presente do Baralho Vivo",data:p.para?"para "+p.para:"",titulo:c.n,sub:c.c,texto:c.l},q);cv.toBlob(b=>{if(!b)return ok(null);let f=null;try{f=new File([b],"presente-baralho-vivo.png",{type:"image/png"});}catch(e){}ok({blob:b,file:f});},"image/png");}catch(e){ok(null);}}});}
 function renderPresente(){
   setBg(ARTE);let meu="";try{meu=localStorage.getItem("baralhovivo_meunome")||"";}catch(e){}
-  const p=S.pres;
+  const p=S.pres;if(p&&p.escolhida)S.presModo="vista";const modo=S.presModo==="fechada"?"fechada":"vista";
   app.innerHTML=cab("presentear uma carta")+`<div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
-   <p class="nota-rodape" style="margin-top:0">Sorteie uma carta para alguém e envie pelo seu WhatsApp. Quem receber abre o link, vira a carta e lê o que ela diz.</p>
+   <p class="nota-rodape" style="margin-top:0">Presenteie alguém pelo seu WhatsApp. O sorteio do presente usa só as cartas de sentido favorável.</p>
    <div class="pres-campos"><label for="prPara">Para quem é o presente? (opcional)</label><input id="prPara" maxlength="40" placeholder="o nome de quem vai receber" value="${esc(p&&p.para||"")}">
    <label for="prDe">Seu nome, para aparecer no presente (opcional)</label><input id="prDe" maxlength="40" placeholder="como a pessoa conhece você" value="${esc(p&&p.de!=null?p.de:meu)}"></div>
    <div class="tabs" style="margin-top:14px"><span class="tab ${S.baralho!=="taro"?"ativa":""}" data-b="cigano">Baralho cigano</span><span class="tab ${S.baralho==="taro"?"ativa":""}" data-b="taro">Tarô</span></div>
+   <div class="pres-modos" role="radiogroup" aria-label="Como presentear">
+    <button class="pres-modo${modo==="vista"?" ativo":""}" data-m="vista" role="radio" aria-checked="${modo==="vista"}"><b>Sortear e ver</b><span>você sorteia antes, vê a carta e envia</span></button>
+    <button class="pres-modo${modo==="fechada"?" ativo":""}" data-m="fechada" role="radio" aria-checked="${modo==="fechada"}"><b>Tiragem fechada</b><span>a carta só sai quando a pessoa abrir; nem você sabe</span></button></div>
    <div id="prArea"></div>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   volta();
   const area=document.getElementById("prArea"),iPara=document.getElementById("prPara"),iDe=document.getElementById("prDe");
   function dados(){const de=limpaNome(iDe.value);try{localStorage.setItem("baralhovivo_meunome",de);}catch(e){}return{para:limpaNome(iPara.value),de};}
   document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;S.baralho=t.dataset.b;S.pres=null;renderPresente();});
+  document.querySelector(".pres-modos").addEventListener("click",e=>{const b=e.target.closest(".pres-modo");if(!b||b.dataset.m===modo)return;Object.assign(S,{presModo:b.dataset.m,pres:null});
+    const d=dados();S.presRasc=d;renderPresente();});
+  if(S.presRasc){iPara.value=S.presRasc.para||iPara.value;S.presRasc=null;}
+  function zap(P){Object.assign(P,dados());window.open("https://wa.me/?text="+encodeURIComponent(textoPresente(P)),"_blank","noopener");}
+  function fechada(){const P=S.pres&&S.pres.modo==="fechada"&&S.pres.deck===S.baralho?S.pres:(S.pres={deck:S.baralho,modo:"fechada",s:novaSemente()});Object.assign(P,dados());
+    area.innerHTML=cartaVirarHTML(P,false,"TIRAGEM FECHADA")+`<div class="pres-txt"><p style="max-width:440px;margin:0 auto">A pessoa recebe a carta virada para baixo e tira a sua ao abrir. Nem você fica sabendo qual saiu.</p>
+     <div class="pres-acoes"><button class="btn" id="prZap">Enviar pelo WhatsApp</button></div>
+     <p class="nota-rodape">O WhatsApp abre com a mensagem pronta e o link; você escolhe a conversa e envia.</p></div>`;
+    document.getElementById("presC").style.cursor="default";
+    document.getElementById("prZap").onclick=()=>zap(P);}
   function semCarta(){area.innerHTML=`<div class="centrado" style="margin-top:16px"><button class="btn" id="prSort">Sortear a carta do presente</button></div>`;
-    document.getElementById("prSort").onclick=()=>{const i=Math.floor(Math.random()*deckArr().length);S.pres=Object.assign({deck:S.baralho,i},dados());comCarta(false);};}
+    document.getElementById("prSort").onclick=()=>{S.pres=Object.assign({deck:S.baralho,modo:"vista",i:sorteiaBoa(S.baralho)},dados());comCarta(false);};}
   function comCarta(virada){const P=Object.assign(S.pres,dados()),c=deckDe(P.deck)[P.i];
     area.innerHTML=cartaVirarHTML(P,virada)+`<div class="pres-txt${virada?"":" pres-oculto"}" id="prTxt"><h2 style="margin:6px 0 2px">${esc(c.n)}</h2><p style="margin:0 0 6px"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p style="max-width:460px;margin:0 auto">${esc(c.l)}</p>
      <div class="pres-acoes"><button class="btn" id="prZap">Enviar pelo WhatsApp</button><button class="btn ghost" id="prImg" disabled>Enviar com a imagem</button></div>
-     <div class="pres-acoes" style="margin-top:0"><button class="btn ghost" id="prOutra">Sortear outra</button></div>
+     ${P.escolhida?"":`<div class="pres-acoes" style="margin-top:0"><button class="btn ghost" id="prOutra">Sortear outra</button></div>`}
      <p class="nota-rodape" id="prNota">O WhatsApp abre com a mensagem pronta e o link; você escolhe a conversa e envia.</p></div>`;
     const cEl=document.getElementById("presC");
     if(!virada)cEl.onclick=()=>{cEl.classList.add("virada");cEl.querySelector(".pres-v span").textContent="";document.getElementById("prTxt").classList.remove("pres-oculto");cEl.onclick=null;};
-    document.getElementById("prOutra").onclick=()=>{S.pres=null;semCarta();document.getElementById("prSort").click();};
-    document.getElementById("prZap").onclick=()=>{Object.assign(P,dados());window.open("https://wa.me/?text="+encodeURIComponent(textoPresente(P)),"_blank","noopener");};
+    const bo=document.getElementById("prOutra");if(bo)bo.onclick=()=>{const ant=P.i;S.pres=Object.assign({deck:S.baralho,modo:"vista",i:sorteiaBoa(S.baralho,ant)},dados());comCarta(false);};
+    document.getElementById("prZap").onclick=()=>zap(P);
     const bImg=document.getElementById("prImg");
     imagemPresente(P).then(r=>{if(!r||!document.body.contains(bImg))return;
       const pode=!!(r.file&&navigator.canShare&&navigator.canShare({files:[r.file]}));
       if(pode){bImg.disabled=false;bImg.onclick=()=>{Object.assign(P,dados());navigator.share({files:[r.file],text:textoPresente(P)}).catch(()=>{});};}
       else{const u=URL.createObjectURL(r.blob);bImg.outerHTML=`<a class="btn ghost" id="prImg" href="${u}" download="presente-baralho-vivo.png" style="text-decoration:none">Baixar a imagem</a>`;
         document.getElementById("prNota").textContent="O WhatsApp abre com a mensagem pronta e o link; se quiser, anexe também a imagem baixada.";}});}
-  if(p&&p.deck===S.baralho)comCarta(true);else semCarta();
+  if(modo==="fechada")fechada();else if(p&&p.deck===S.baralho&&p.i!=null)comCarta(true);else semCarta();
 }
 function renderRecebida(){
   setBg(ARTE);const R=S.recebida;if(!R){S.tela="home";return renderHome();}
-  const c=deckDe(R.deck)[R.i];
-  app.innerHTML=cab("um presente para você")+
+  const c=deckDe(R.deck)[R.i],quem=R.de?esc(R.de):"Alguém",dq=R.deck==="taro"?"do tarô":"do baralho cigano";
+  const frase=R.modo==="fechada"?`${quem} te presenteou uma tiragem ${dq}, sem saber qual carta sairia. A carta é sua para tirar.`
+    :R.modo==="e"?`${quem} escolheu esta carta ${dq} para você.`
+    :R.modo==="s"?`${quem} sorteou esta carta ${dq} para você.`
+    :`${quem} tirou uma carta ${dq} pensando em você.`;
+  app.innerHTML=cab(R.modo==="fechada"?"uma tiragem de presente":"um presente para você")+
    `${R.para?`<p class="sub" style="margin:-4px 0 4px;font-size:15px">Para ${esc(R.para)}</p>`:""}
-   <p style="text-align:center;margin:4px auto 0;max-width:440px">${R.de?esc(R.de)+" tirou":"Alguém tirou"} uma carta ${R.deck==="taro"?"do tarô":"do baralho cigano"} pensando em você.</p>
-   ${cartaVirarHTML(R,false)}
+   <p style="text-align:center;margin:4px auto 0;max-width:440px">${frase}</p>
+   ${cartaVirarHTML(R,false,R.modo==="fechada"?"TOQUE PARA TIRAR A SUA CARTA":"TOQUE PARA VIRAR")}
    <div class="pres-txt pres-oculto" id="prTxt"><h2 style="margin:6px 0 2px">${esc(c.n)}</h2><div class="dom" style="text-align:center">${esc(c.kw)}</div><p style="margin:6px 0"><b style="color:var(--ouro-claro)">${esc(c.c)}</b></p><p style="max-width:460px;margin:0 auto">${esc(c.l)}</p>
     <p class="nota-rodape">Uma carta é um convite à reflexão, não uma previsão.</p>
     <div class="pres-conv">O Baralho Vivo é um dos frutos da <a href="/hub.html">Árvore da Vida</a>, um conjunto de apps de autoconhecimento e prática. Cursos, mitos e outras ferramentas estão no <a href="${SITE}/">Atlas dos Mundos</a>.</div>
     <div class="pres-acoes"><button class="btn" id="prMinha">Fazer a minha tiragem</button><button class="btn ghost" id="prVolta">Presentear alguém</button></div></div>
    <div class="marca-autor">Elaborado por Thiago Cabral Rodrigues</div>`;
   const cEl=document.getElementById("presC");
-  cEl.onclick=()=>{cEl.classList.add("virada");cEl.querySelector(".pres-v span").textContent="";document.getElementById("prTxt").classList.remove("pres-oculto");cEl.onclick=null;};
+  const vira=()=>{cEl.classList.add("virada");cEl.querySelector(".pres-v span").textContent="";document.getElementById("prTxt").classList.remove("pres-oculto");cEl.onclick=null;cEl.onkeydown=null;};
+  cEl.onclick=vira;cEl.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();vira();}};
   document.getElementById("prMinha").onclick=()=>{S.tela="home";render();};
   document.getElementById("prVolta").onclick=()=>{S.pres=null;S.tela="presente";render();};
 }
-(function(){try{const q=new URLSearchParams(location.search),m=/^([ct])(\d{1,2})$/.exec(q.get("presente")||"");if(!m)return;
-  const deck=m[1]==="t"?"taro":"cigano",i=+m[2];if(i>=deckDe(deck).length)return;
-  S.baralho=deck;S.recebida={deck,i,para:limpaNome(q.get("para")),de:limpaNome(q.get("de"))};S.tela="recebida";}catch(e){}})();
+(function(){try{const q=new URLSearchParams(location.search),m=/^([ct])(\d{1,2}|x)$/.exec(q.get("presente")||"");if(!m)return;
+  const deck=m[1]==="t"?"taro":"cigano";let i,modo=q.get("m");
+  if(m[2]==="x"){const s=String(q.get("s")||"").replace(/[^a-z0-9]/gi,"").slice(0,16);if(!s)return;i=cartaDaSemente(deck,s);modo="fechada";}
+  else{i=+m[2];if(i>=deckDe(deck).length)return;if(modo!=="s"&&modo!=="e")modo="";}
+  S.baralho=deck;S.recebida={deck,i,modo,para:limpaNome(q.get("para")),de:limpaNome(q.get("de"))};S.tela="recebida";}catch(e){}})();
 
 render();
 </script>
