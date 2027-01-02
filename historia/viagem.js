@@ -130,7 +130,7 @@ function cenaEm(i,ime){const c=CENAS[i],e=ERA[c.era],L=lugaresDe(c.id);V.i=i;V.b
   document.documentElement.style.setProperty("--era",e.cor);
   const ano=document.getElementById("vgAno"),loc=document.getElementById("vgLoc");ano.classList.add("troca");loc.style.opacity=0;
   setTimeout(()=>{if(!V.on)return;ano.textContent=anoTxt(c.ano);ano.classList.remove("troca");loc.textContent=`${e.nome} · ${L.rot||c.onde}`;loc.style.opacity=1;},380);
-  const r=document.getElementById("vgRosto");if(c.img){r.src=`/filo-art/${c.img}.jpg`;r.hidden=false;}else r.hidden=true;
+  const r=document.getElementById("vgRosto");if(c.img){r.src=`/filo-art/${c.img}.webp`;r.hidden=false;}else r.hidden=true;
   document.getElementById("vgN").textContent=`${i+1}/${CENAS.length}`;document.getElementById("vgAnt").disabled=i===0;
   document.getElementById("vgCur").style.left=(i/(CENAS.length-1)*100)+"%";document.getElementById("vgCur").style.background=e.cor;
   document.querySelectorAll("#vgTl .vg-tk").forEach(t=>t.classList.toggle("feito",!!P.vistas[CENAS[+t.dataset.i].id]));

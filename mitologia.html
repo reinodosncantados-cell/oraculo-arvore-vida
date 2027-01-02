@@ -209,7 +209,7 @@
 
   <section id="t-inicio">
     <div class="painel">
-      <img class="lv-hero" src="mito-art/livro/c01.jpg" alt="Os deuses do Olimpo reunidos" onerror="this.remove()">
+      <img class="lv-hero" src="mito-art/livro/c01.webp" alt="Os deuses do Olimpo reunidos" onerror="this.remove()">
       <div class="rotulo">Mitologia grega · O livro de ouro da mitologia</div>
       <p>O centro deste app é a mitologia grega. Ele percorre o livro de Thomas Bulfinch, capítulo por capítulo: os deuses do Olimpo e a criação do mundo, os amores e as metamorfoses, os heróis, a Guerra de Troia, Eneias e, no fim, os mitos de outros povos para comparar. Cada história vem em resumo, com a opção de aprofundar.</p>
       <p class="nota-nomes">Bulfinch usa os nomes romanos dos deuses. Aqui o nome grego vem ao lado na primeira vez em cada história: Júpiter (Zeus), Juno (Hera), Minerva (Atena), Vênus (Afrodite).</p>
@@ -483,7 +483,7 @@ const NAV={tela:'inicio',a:null,e:null,m:null,p:null,c:null};
 const TELAS=['inicio','espelho','arq','jornada','etapa','retorno','jogo','panteoes','estudo','parte','cap'];
 function mostra(t){NAV.tela=t;TELAS.forEach(x=>$('t-'+x).classList.toggle('oculto',x!==t));scrollTo(0,0);}
 function trecho(x,cls){return `<blockquote class="trecho ${cls||''}">“${esc(x.txt)}”<cite>${esc(x.ref)}</cite></blockquote>`;}
-function imagem(id){return `<img class="retrato" src="mito-art/${id}.jpg" alt="" onerror="this.remove()">`;}
+function imagem(id){return `<img class="retrato" src="mito-art/${id}.webp" alt="" onerror="this.remove()">`;}
 function tipo(k){return `<span class="tipo ${k}">${esc(TIPO[k])}</span>`;}
 
 function inicio(){
@@ -515,7 +515,7 @@ function lvCarrega(){try{return JSON.parse(localStorage.getItem(LV_K))||{lidos:{
 function lvSalva(o){try{localStorage.setItem(LV_K,JSON.stringify(o));}catch(e){}}
 const ROM=n=>{const v=[[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='';for(const[a,b]of v)while(n>=a){r+=b;n-=a;}return r;};
 const CAPA_PARTE={deuses:1,amores:11,herois:15,poetas:24,troia:28,eneias:31,outros:38};
-function CIMG(n){return 'mito-art/livro/c'+String(n).padStart(2,'0')+'.jpg';}
+function CIMG(n){return 'mito-art/livro/c'+String(n).padStart(2,'0')+'.webp';}
 function CMINI(n){return 'mito-art/livro/mini/c'+String(n).padStart(2,'0')+'.webp';}
 function lvOrdem(){return [].concat(...LIVRO.partes.map(p=>p.caps));}
 function livroInicio(){

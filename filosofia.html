@@ -273,7 +273,7 @@ const NAV={tela:'inicio',q:null,fase:null,f:null,op:null};
 const TELAS=['inicio','pergunta','mapa','filosofo'];
 function mostra(t){NAV.tela=t;TELAS.forEach(x=>$('t-'+x).classList.toggle('oculto',x!==t));scrollTo(0,0);}
 function trecho(id,cls){const x=T[id];return `<blockquote class="trecho ${cls||''}">“${esc(x.txt)}”<cite>${esc(x.ref)}</cite></blockquote>`;}
-function retrato(f){return `<img class="retrato" src="filo-art/${f}.jpg" alt="" onerror="this.remove()">`;}
+function retrato(f){return `<img class="retrato" src="filo-art/${f}.webp" alt="" onerror="this.remove()">`;}
 
 function inicio(){
   NAV.q=null;NAV.fase=null;NAV.f=null;NAV.op=null;

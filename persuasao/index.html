@@ -605,7 +605,7 @@ function vBoas(){
 <p class="muted">Um curso prático de influência que parte do que você já faz bem, mostra de onde vem cada ideia e quanto a pesquisa a sustenta.</p>
 <div class="gift"><strong>Antes de qualquer pergunta, um presente.</strong><p style="margin:.4em 0 0">Na próxima conversa, quando alguém disser algo importante, repita as duas ou três últimas palavras da frase, em tom de pergunta, e espere. A pessoa costuma explicar mais, e você não precisou perguntar nada. Chris Voss chama isso de espelhar.</p></div>
 <div class="row"><a class="btn go" href="#passo-1">Quero aprender mais</a><a class="link" href="#fontes">Ver as fontes primeiro</a></div></div>
-<div class="art"><img class="capa" src="art/capa.jpg" alt="" onload="this.nextElementSibling.remove()" onerror="this.remove()">${ART}</div></div>`;
+<div class="art"><img class="capa" src="art/capa.webp" alt="" onload="this.nextElementSibling.remove()" onerror="this.remove()">${ART}</div></div>`;
 }
 function vPasso(n){
   if(n===1){mark("passo");mark("livre");
@@ -649,11 +649,11 @@ function vCaminho(){
 <p>${n?`Você já percorreu <b>${pct}%</b>, ${n} de ${L.length} lições.`:`Ele começa ${S.inicio==="calibradas"?"pela pergunta":S.inicio==="espelho"?"pela escuta":"pelo que você já faz bem"} e chega à ética no fim.`}</p>
 <div class="prog" aria-hidden="true"><i style="width:${Math.max(pct,2)}%"></i></div>
 <div class="grid2" style="margin:22px 0">
-${px?`<div class="card hot"><img class="cart" src="art/${px}.jpg" alt="" onerror="this.remove()"><p class="muted" style="margin:0 0 4px">Próxima lição</p><h2>${esc(LB[px].g)}</h2><p>${esc(LB[px].t)}</p><a class="btn" href="#l-${px}">Abrir a lição</a></div>`:`<div class="card hot"><h2>Você percorreu o caminho inteiro.</h2><p>Volte às práticas que mais funcionaram para você, ou treine uma conversa.</p><a class="btn" href="#treinar">Treinar uma conversa</a></div>`}
+${px?`<div class="card hot"><img class="cart" src="art/${px}.webp" alt="" onerror="this.remove()"><p class="muted" style="margin:0 0 4px">Próxima lição</p><h2>${esc(LB[px].g)}</h2><p>${esc(LB[px].t)}</p><a class="btn" href="#l-${px}">Abrir a lição</a></div>`:`<div class="card hot"><h2>Você percorreu o caminho inteiro.</h2><p>Volte às práticas que mais funcionaram para você, ou treine uma conversa.</p><a class="btn" href="#treinar">Treinar uma conversa</a></div>`}
 <div class="card"><p class="muted" style="margin:0 0 4px">Prática de hoje</p><h3>${esc(prat.p)}</h3><p class="small muted">De “${esc(prat.t)}”.</p><a href="#l-${prat.id}">Rever a lição e anotar como foi</a></div></div>
 <h2>Na ordem feita para você</h2>
 <ul class="path">${ord.map((id,i)=>{const l=LB[id];const cls=S.feitas[id]?"done":id===px?"next":"";const sab=S.sabe.some(k=>(SABE_LICOES[k]||[]).includes(id));
-return `<li class="${cls}"><a href="#l-${id}"><span class="dot">${S.feitas[id]?"✓":i+1}</span><img class="tth" src="art/trilha-${l.tr+1}.jpg" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(l.t)}</b><small>${esc(TRILHAS[l.tr])}${sab?" · você já conhece a base":""}</small></span></a></li>`}).join("")}</ul>
+return `<li class="${cls}"><a href="#l-${id}"><span class="dot">${S.feitas[id]?"✓":i+1}</span><img class="tth" src="art/trilha-${l.tr+1}.webp" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(l.t)}</b><small>${esc(TRILHAS[l.tr])}${sab?" · você já conhece a base":""}</small></span></a></li>`}).join("")}</ul>
 <div class="row" style="margin-top:22px"><a class="btn" href="#treinar">Treinar uma conversa</a><a class="btn" href="#bastidores">Ver os bastidores</a></div>`;
 }
 function praticaDoDia(){
@@ -690,7 +690,7 @@ function vLicao(id){
   const ponte=S.forca?PONTE[S.forca]:"";
   view.innerHTML=`<article class="lesson wrap">
 <p class="trilha">${esc(TRILHAS[l.tr])}</p><p class="hook">${esc(l.g)}</p><h2 style="font-size:22px;color:var(--soft)">${esc(l.t)}</h2>
-<img class="lart" src="art/${id}.jpg" alt="" onerror="this.remove()">
+<img class="lart" src="art/${id}.webp" alt="" onerror="this.remove()">
 <span class="tag ev-${l.ev[0]}">${EV[l.ev[0]]}</span>
 <section>${idea}</section>
 ${APROF[id]?`<details class="aprof"><summary>Aprofundar</summary>${APROF[id].p.map(x=>`<p>${esc(x)}</p>`).join("")}<h4>Para ir além</h4><ul class="refs">${APROF[id].r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}

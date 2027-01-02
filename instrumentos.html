@@ -282,7 +282,7 @@ function abreInst(id){
   const x=INSTR.find(i=>i.id===id);if(!x)return;
   const refs=[...new Set(x.linhas.map(l=>l.f).filter(f=>f!==LA))];
   $('instDet').innerHTML=`<button class="voltar" id="instVolta">← todos os instrumentos</button>
-   <div class="painel"><img class="foto" src="instr-art/${x.id}.jpg" alt="" onerror="this.remove()">
+   <div class="painel"><img class="foto" src="instr-art/${x.id}.webp" alt="" onerror="this.remove()">
    <div class="rotulo">${esc(x.tipo)}</div><h2>${x.sig} ${esc(x.nome)}</h2>
    <h3>Origem</h3><p>${esc(x.origem)}</p><h3>Como se toca</h3><p>${esc(x.tocar)}</p>
    ${CURSOS[x.id]?'<div class="botoes"><button class="btn ouro" id="irAulas">Ir para as aulas</button></div>':''}</div>
@@ -461,7 +461,7 @@ function abreCurso(c,semMarca){
   const x=INSTR.find(i=>i.id===c),C=CURSOS[c];if(!x||!C)return;sustDesliga();
   const f=feitas(),n=C.aulas.filter(a=>f.includes(a.id)).length;
   $('aulasLista').innerHTML=`<button class="voltar" id="cursoVolta">← todos os cursos</button>
-   <div class="painel"><img class="foto" src="instr-art/aula-${c}.jpg" alt="" onerror="this.remove()"><div class="rotulo">Aulas de ${esc(x.nome.toLowerCase())}</div><h2>${x.sig} ${esc(x.nome)}</h2><p>${esc(C.intro)}</p>
+   <div class="painel"><img class="foto" src="instr-art/aula-${c}.webp" alt="" onerror="this.remove()"><div class="rotulo">Aulas de ${esc(x.nome.toLowerCase())}</div><h2>${x.sig} ${esc(x.nome)}</h2><p>${esc(C.intro)}</p>
    <div class="barra"><i style="width:${Math.round(100*n/C.aulas.length)}%"></i></div>
    <div>${C.aulas.map((a,i)=>`<button class="licao${f.includes(a.id)?' feita':''}" data-a="${a.id}"><span class="n">${f.includes(a.id)?'✓':i+1}</span><span><b>${esc(a.t)}</b><small>${esc(a.r)}</small></span></button>`).join('')}</div></div>`;
   $('aulasLista').querySelectorAll('.licao').forEach(b=>b.onclick=()=>abreAula(b.dataset.a));

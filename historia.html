@@ -360,7 +360,7 @@ function cena(id){
   $("app").innerHTML=`<button class="voltar" id="vv">← ${esc(e.nome)}</button>
   <div class="painel">
     <span class="tag">${i+1} de ${CENAS.length} · ${esc(e.nome)}</span>
-    ${c.img?`<img class="retrato" src="/filo-art/${c.img}.jpg" alt="">`:""}
+    ${c.img?`<img class="retrato" src="/filo-art/${c.img}.webp" alt="">`:""}
     <h2>${esc(c.titulo)}</h2>
     <div class="quem">${T.cro?"":esc(c.quem)+" · "}${esc(c.quando)} · ${esc(c.onde)}</div>
     <div class="palco" style="clear:both"><svg id="palco" viewBox="0 0 360 220" role="img" aria-label="${esc(c.titulo)}"></svg><div class="legenda" id="leg"></div></div>

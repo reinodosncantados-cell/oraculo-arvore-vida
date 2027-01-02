@@ -474,7 +474,7 @@ function texto3d(t,tam){return texCanvas(256,64,(g,w,h)=>{g.font=`italic ${tam||
 /* os anéis das gerações ficam num grupo à parte: aparecem quando se liga "Gerações", ao arrastar uma peça ou ao levar uma peça para o anel */
 let grupoAneis=null,grupoFundo=null,fogo=null,piscaT=0,CEU=null;
 /* pinturas de fundo feitas no Gemini: quando existe a do cenário, ela substitui o céu e os objetos que pinta */
-const PINTURA={raizes:"/mesa/art/raizes.jpg?v=1",fogo:"/mesa/art/fogo.jpg?v=1",tear:"/mesa/art/tear.jpg?v=1"},PINT={};
+const PINTURA={raizes:"/mesa/art/raizes.webp?v=1",fogo:"/mesa/art/fogo.webp?v=1",tear:"/mesa/art/tear.webp?v=1"},PINT={};
 function pintura(f){if(!scene)return;const url=PINTURA[f];const usa=t=>{if(SES.fundo!==f)return;scene.background=t;capa();
     if(arvore&&f==="raizes")arvore.visible=false;grupoFundo.traverse(o=>{if(o.userData.pinta)o.visible=false;});};
   if(!url){scene.background=CEU;return;}

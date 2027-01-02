@@ -17,7 +17,7 @@ window.CONTOS={
  textos:[
  {
   "id": "tempo-e-morte",
-  "imagem": "/contos/arte/tempo-e-morte.jpg",
+  "imagem": "/contos/arte/tempo-e-morte.webp",
   "titulo": "O Tempo e a Morte",
   "livro": "jardim-alma",
   "paragrafos": [
@@ -36,7 +36,7 @@ window.CONTOS={
  },
  {
   "id": "caverna-de-platao",
-  "imagem": "/contos/arte/caverna-de-platao.jpg",
+  "imagem": "/contos/arte/caverna-de-platao.webp",
   "titulo": "A Caverna de Platão",
   "livro": "jardim-filosofia",
   "paragrafos": [
@@ -73,7 +73,7 @@ window.CONTOS={
  },
  {
   "id": "efesto-pedra-sobre-pedra",
-  "imagem": "/contos/arte/efesto-pedra-sobre-pedra.jpg",
+  "imagem": "/contos/arte/efesto-pedra-sobre-pedra.webp",
   "titulo": "Pedra Sobre Pedra",
   "livro": "efesto",
   "paragrafos": [
@@ -96,7 +96,7 @@ window.CONTOS={
  },
  {
   "id": "icaro",
-  "imagem": "/contos/arte/icaro.jpg",
+  "imagem": "/contos/arte/icaro.webp",
   "titulo": "Ícaro e o Pertencimento",
   "livro": "jardim-alma",
   "paragrafos": [
@@ -152,7 +152,7 @@ window.CONTOS={
  },
  {
   "id": "guerra-corpo-sem-alma",
-  "imagem": "/contos/arte/guerra-corpo-sem-alma.jpg",
+  "imagem": "/contos/arte/guerra-corpo-sem-alma.webp",
   "titulo": "O Corpo sem Alma",
   "livro": "guerra",
   "paragrafos": [

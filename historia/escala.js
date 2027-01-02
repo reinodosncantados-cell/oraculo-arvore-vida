@@ -121,7 +121,7 @@ function desenha(){
     o.px=px;
     if(f<0){h+=`<button class="es-mini${v}" data-c="${c.id}" style="left:${px}px;top:${E.eixo}px;--c:${e.cor}" aria-label="${esc(c.titulo)}, ${esc(curto(c))}"></button>`;return;}
     fim[f]=px+larg/2;const top=E.eixo-84-f*alt-22;
-    const fig=c.img?`<img src="/filo-art/${c.img}.jpg" alt="" loading="lazy" decoding="async">`:`<span class="es-sig">${T.sig}</span>`;
+    const fig=c.img?`<img src="/filo-art/${c.img}.webp" alt="" loading="lazy" decoding="async">`:`<span class="es-sig">${T.sig}</span>`;
     h+=`<button class="es-m${v}" data-c="${c.id}" style="left:${px}px;top:${top}px;--c:${e.cor};--h:${E.eixo-top-(E.vw>=800?92:84)}px" aria-label="${esc(c.titulo)}, ${esc(curto(c))}, ${esc(anoTxt(c.ano))}">${fig}<b>${esc(curto(c))}</b><small>${esc(anoTxt(c.ano))}</small></button>`;});
   E.ms.forEach(o=>{h+=`<button class="es-k" data-m="${o.j}" style="left:${x(o.a)}px;top:${E.eixo+3}px" aria-label="${esc(anoTxt(o.a))}: acontecimento"></button>`;});
   E.dentro.innerHTML=h;E.reg=E.dentro.querySelector("#esReg");E.regFaixa=null;
@@ -172,7 +172,7 @@ function card(){
   if(E.fixo&&E.fixo.m){const m=E.fixo.m;el.style.setProperty("--c","#b9a4f0");el.innerHTML=`<div class="tx"><b>${esc(anoTxt(m.a))}</b><span>${esc(m.t)}</span></div>`;return;}
   const c=E.foco||(E.fixo&&E.fixo.c);
   if(c){const e=ERA[c.era]||{cor:"#d9b45a"};el.style.setProperty("--c",e.cor);
-    el.innerHTML=`${c.img?`<img src="/filo-art/${c.img}.jpg" alt="">`:""}<div class="tx"><b>${esc(c.titulo)}</b><span>${esc(c.quem)} · ${esc(anoTxt(c.ano))}</span></div><button class="btn ouro" id="esAbre">Abrir a cena</button>`;
+    el.innerHTML=`${c.img?`<img src="/filo-art/${c.img}.webp" alt="">`:""}<div class="tx"><b>${esc(c.titulo)}</b><span>${esc(c.quem)} · ${esc(anoTxt(c.ano))}</span></div><button class="btn ouro" id="esAbre">Abrir a cena</button>`;
     el.querySelector("#esAbre").onclick=()=>abre(c.id);return;}
   const p=proxima(1),a=proxima(-1),ca=centro();el.style.setProperty("--c","rgba(217,180,90,.5)");
   el.innerHTML=`<div class="tx">${p?`<b>Próxima cena: ${esc(curto(p.c))}</b><span>daqui a ${quanto(p.a-ca)}${a?` · a anterior, ${esc(curto(a.c))}, ficou ${quanto(ca-a.a)} atrás`:""}</span>`:`<b>Você chegou a hoje</b><span>${a?`a última cena, ${esc(curto(a.c))}, ficou ${quanto(ca-a.a)} atrás`:""}</span>`}</div>`;

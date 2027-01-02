@@ -215,12 +215,12 @@ function ligaPoeira(a){
   if(!a.img)return;const b=document.getElementById("bPoeira");
   if(b)b.onclick=()=>{if(!window.PoeiraLuz)return;const fs=parentes(a);
     PoeiraLuz.abrir({titulo:a.n,sub:"Toque a água para fazer ondas. O botão transforma o animal.",
-      formas:fs.map((x,i)=>({img:"animais-art/"+x.s+".jpg",masc:SEM_MASC[x.s]?null:"animais-art/mascara/"+x.s+".png",modo:"cor",leg:i===0?x.n+": "+x.p:"O animal muda de forma: "+x.n+", "+x.p}))});};
+      formas:fs.map((x,i)=>({img:"animais-art/"+x.s+".webp",masc:SEM_MASC[x.s]?null:"animais-art/mascara/"+x.s+".png",modo:"cor",leg:i===0?x.n+": "+x.p:"O animal muda de forma: "+x.n+", "+x.p}))});};
   const bi=document.getElementById("bImgA");
   if(bi)bi.onclick=()=>{if(!window.PartilhaImagem)return;const ls=(LEITURAS[a.s]||[]).slice(0,2);
-    PartilhaImagem.gerar({kicker:"Animais do Poder",titulo:a.n,sub:a.p,img:"animais-art/"+a.s+".jpg",
+    PartilhaImagem.gerar({kicker:"Animais do Poder",titulo:a.n,sub:a.p,img:"animais-art/"+a.s+".webp",
       texto:ls.map(l=>l.t+": "+l.x).join("\n\n"),arquivo:"animal-"+a.s});};
-  if(S.volta==="sorteio"&&S.surgiu!==S.animal&&window.PoeiraLuz){S.surgiu=S.animal;PoeiraLuz.sobre(document.getElementById("retrato"),{img:"animais-art/"+a.s+".jpg",masc:SEM_MASC[a.s]?null:"animais-art/mascara/"+a.s+".png",tempo:4200});}
+  if(S.volta==="sorteio"&&S.surgiu!==S.animal&&window.PoeiraLuz){S.surgiu=S.animal;PoeiraLuz.sobre(document.getElementById("retrato"),{img:"animais-art/"+a.s+".webp",masc:SEM_MASC[a.s]?null:"animais-art/mascara/"+a.s+".png",tempo:4200});}
 }
 function contagem(c){const m={};c.forEach(e=>{m[e.s]=(m[e.s]||0)+1;});return m;}
 function renderCaderno(){
@@ -232,7 +232,7 @@ function renderCaderno(){
   app.innerHTML=cab("Meu caderno")+`
     <div class="topbar"><span class="voltar" id="volta">‹ voltar</span><span></span></div>
     <p class="resumo">${resumo}</p>
-    <div id="lista">${c.map(e=>{const a=AMAP[e.s]||{n:e.s};return `<div class="ent"><div class="mini" style="${a.img?`background-image:url('animais-art/${a.s}.jpg')`:""}">${a.img?"":"✦"}</div>
+    <div id="lista">${c.map(e=>{const a=AMAP[e.s]||{n:e.s};return `<div class="ent"><div class="mini" style="${a.img?`background-image:url('animais-art/${a.s}.webp')`:""}">${a.img?"":"✦"}</div>
       <div class="tx"><small>${esc(dataBR(e.t))}${e.via==="sorteio"?" · veio no sorteio":""}</small><b>${esc(a.n)}</b>${e.r?"<br>"+esc(e.r):""}${e.i?`<br><i>Intenção: ${esc(e.i)}</i>`:""}</div>
       <button class="apaga" data-t="${e.t}" aria-label="Apagar este registro">apagar</button></div>`;}).join("")}</div>
     <p class="nota-rodape">O caderno fica guardado só neste aparelho.</p>
@@ -273,7 +273,7 @@ function renderHome(){
   document.getElementById("b-cad").onclick=()=>{S.tela="caderno";render();};
 }
 function cardFoto(a){
-  return a.img? `<div class="foto" style="background-image:url('animais-art/${a.s}.jpg')"></div>`
+  return a.img? `<div class="foto" style="background-image:url('animais-art/${a.s}.webp')"></div>`
               : `<div class="foto sem">✦</div>`;
 }
 function renderIndice(){
@@ -290,7 +290,7 @@ function renderAnimal(){
   const a=AMAP[S.animal];
   app.innerHTML=cab("")+`
     <div class="topbar"><span class="voltar" id="volta">‹ ${S.volta==="sorteio"?"sortear de novo":"voltar ao índice"}</span><span></span></div>
-    <div class="retrato ${a.img?'':'sem'}" id="retrato">${a.img?`<img src="animais-art/${a.s}.jpg" alt="${esc(a.n)}"><button class="rbtn" id="bPoeira" aria-label="Ver ${esc(a.n)} em poeira de estrelas" title="Poeira de estrelas">✦</button><button class="rbtn esq" id="bImgA" aria-label="Presentear como imagem" title="Presentear como imagem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:'✦'}</div>
+    <div class="retrato ${a.img?'':'sem'}" id="retrato">${a.img?`<img src="animais-art/${a.s}.webp" alt="${esc(a.n)}"><button class="rbtn" id="bPoeira" aria-label="Ver ${esc(a.n)} em poeira de estrelas" title="Poeira de estrelas">✦</button><button class="rbtn esq" id="bImgA" aria-label="Presentear como imagem" title="Presentear como imagem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:'✦'}</div>
     <div class="animal-nome">${esc(a.n)}</div>
     <div class="animal-elem">Elemento: ${esc(a.e)}</div>
     <div class="animal-poder">${esc(a.p)}</div>

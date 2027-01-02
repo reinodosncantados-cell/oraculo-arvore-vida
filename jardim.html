@@ -19,7 +19,7 @@
      radial-gradient(900px 560px at 10% 110%,#123a2a 0%,transparent 55%),
      radial-gradient(900px 560px at 90% 115%,#3a1330 0%,transparent 55%),
      linear-gradient(180deg,#0a0820,#0d1020)}
-  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('jardim-art/00.jpg') center/cover no-repeat;opacity:.28;filter:blur(1px) saturate(1.05);animation:deriva 70s ease-in-out infinite alternate}
+  .arte{position:fixed;inset:-4%;z-index:0;pointer-events:none;background:url('jardim-art/00.webp') center/cover no-repeat;opacity:.28;filter:blur(1px) saturate(1.05);animation:deriva 70s ease-in-out infinite alternate}
   .arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,26,.55),rgba(7,6,26,.82) 55%,#07061a)}
   @keyframes deriva{to{transform:scale(1.06) translateY(-1.5%)}}
   .motes{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 12% 20%,rgba(240,213,138,.85),transparent),radial-gradient(1.6px 1.6px at 32% 55%,rgba(217,180,90,.7),transparent),radial-gradient(2px 2px at 55% 80%,rgba(240,213,138,.6),transparent),radial-gradient(1.4px 1.4px at 72% 35%,rgba(217,180,90,.7),transparent),radial-gradient(1.8px 1.8px at 88% 65%,rgba(240,213,138,.6),transparent);background-size:100% 72vh;animation:sobe 24s linear infinite}
@@ -131,7 +131,7 @@
   <section id="telaEscrever">
     <div class="painel oculto" id="painelHistoria">
       <div class="mestraBox">
-        <video class="mestra" id="mestraVid" poster="jardim-art/mestra.jpg" muted loop playsinline preload="metadata" aria-label="A Mestra Nada planta uma semente de luz e dela nasce uma rosa"><source src="jardim-art/mestra.mp4?v=1" type="video/mp4"><img class="mestra" src="jardim-art/mestra.jpg" alt="A Mestra Nada plantando uma semente de luz no seu jardim"></video>
+        <video class="mestra" id="mestraVid" poster="jardim-art/mestra.webp" muted loop playsinline preload="metadata" aria-label="A Mestra Nada planta uma semente de luz e dela nasce uma rosa"><source src="jardim-art/mestra.mp4?v=1" type="video/mp4"><img class="mestra" src="jardim-art/mestra.webp" alt="A Mestra Nada plantando uma semente de luz no seu jardim"></video>
         <button type="button" class="somMestra" id="somMestra" aria-pressed="false" title="Ouvir o jardim">♪ som</button>
       </div>
       <div class="rotulo" style="text-align:center;margin-top:12px">Uma história</div>
@@ -296,7 +296,7 @@ const CHAVE="jardim_dor_v1";
 const $=id=>document.getElementById(id);
 const carrega=()=>{try{return JSON.parse(localStorage.getItem(CHAVE)||"[]")}catch(e){return[]}};
 const salva=l=>{try{localStorage.setItem(CHAVE,JSON.stringify(l));return true}catch(e){return false}};
-const img=i=>"jardim-art/"+String(i).padStart(2,"0")+".jpg";
+const img=i=>"jardim-art/"+String(i).padStart(2,"0")+".webp";
 const norm=s=>s.toLowerCase();
 let atual=null;
 
